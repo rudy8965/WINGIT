@@ -1,0 +1,13 @@
+{
+  "name": "rh-story-silhouette-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RH STORY: platform produksi animasi horor siluet wayang Indonesia",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "registry": "node scripts/build-registry.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { validateProject, buildRegistry, checkSvg, KINDS, LAYERS } from '../scripts/validate.mjs';
+
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g><rect width="5" height="5"/></g></svg>';
+
+function makeProject(mutate) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rh-'));
+  fs.mkdirSync(path.join(root, 'data'));
+  fs.mkdirSync(path.join(root, 'assets'));
+  fs.writeFileSync(path.join(root, 'assets/a.svg'), SVG);
+  const data = {};
+  for (const [k] of Object.entries(KINDS)) data[k] = { schema_version: 1, items: [] };
+  data.characters.items.push({ id: 'CHR-0001', name: 'Ayah', category: 'human', files: ['assets/a.svg'] });
+  const layers = Object.fromEntries(LAYERS.map((l) => [l, 'assets/a.svg']));
+  data.environments.items.push({ id: 'LOC-0001', name: 'Desa', category: 'villages', layers });
+  if (mutate) mutate(data, root);
+  for (const [k, spec] of Object.entries(KINDS)) fs.writeFileSync(path.join(root, spec.file), JSON.stringify(data[k]));
+  fs.writeFileSync(path.join(root, 'data/asset-registry.json'), JSON.stringify(buildRegistry(root)));
+  return root;
+}
+const errs = (root) => validateProject(root).errors;
+
+test('proyek valid lulus', () => assert.deepEqual(errs(makeProject()), []));
+
+test('id duplikat terdeteksi', () => {
+  const r = makeProject((d) => d.characters.items.push({ ...d.characters.items[0] }));
+  assert.ok(errs(r).some((e) => e.includes('duplikat')));
+});
+
+test('format id salah terdeteksi', () => {
+  const r = makeProject((d) => { d.characters.items[0].id = 'X-1'; });
+  assert.ok(errs(r).some((e) => e.includes('berformat')));
+});
+
+test('file aset hilang terdeteksi', () => {
+  const r = makeProject((d) => { d.characters.items[0].files = ['assets/tidak-ada.svg']; });
+  assert.ok(errs(r).some((e) => e.includes('tidak ada')));
+});
+
+test('path traversal ditolak', () => {
+  const r = makeProject((d) => { d.characters.items[0].files = ['../luar.svg']; });
+  assert.ok(errs(r).some((e) => e.includes('tidak aman')));
+});
+
+test('SVG rusak terdeteksi', () => {
+  const r = makeProject((d, root) => {
+    fs.writeFileSync(path.join(root, 'assets/rusak.svg'), '<svg xmlns="x" viewBox="0 0 1 1"><g></svg>');
+    d.characters.items[0].files = ['assets/rusak.svg'];
+  });
+  assert.ok(errs(r).some((e) => e.includes('SVG')));
+});
+
+test('layer lingkungan kurang terdeteksi', () => {
+  const r = makeProject((d) => { delete d.environments.items[0].layers.fog; });
+  assert.ok(errs(r).some((e) => e.includes('"fog"')));
+});
+
+test('kategori tidak dikenal terdeteksi', () => {
+  const r = makeProject((d) => { d.characters.items[0].category = 'alien'; });
+  assert.ok(errs(r).some((e) => e.includes('kategori')));
+});
+
+test('registry tidak sinkron terdeteksi', () => {
+  const r = makeProject();
+  fs.writeFileSync(path.join(r, 'data/asset-registry.json'), JSON.stringify({ schema_version: 1, assets: [] }));
+  assert.ok(errs(r).some((e) => e.includes('belum terdaftar')));
+});
+
+test('JSON rusak terdeteksi', () => {
+  const r = makeProject();
+  fs.writeFileSync(path.join(r, 'data/props.json'), '{ rusak');
+  assert.ok(errs(r).some((e) => e.includes('JSON tidak valid')));
+});
+
+test('checkSvg menolak non-svg dan menerima svg valid', () => {
+  assert.deepEqual(checkSvg(SVG), []);
+  assert.ok(checkSvg('<html></html>').length > 0);
+  assert.ok(checkSvg('<svg viewBox="0 0 1 1"></svg>').some((p) => p.includes('xmlns')));
+});
