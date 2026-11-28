@@ -2,7 +2,7 @@
 
 Terakhir diperbarui: 2026-11-28
 
-Pengujian: `npm test` → 49 tes lulus; `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
+Pengujian: `npm test` → 62 tes lulus; `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
 
 ## PHASE 1 — Foundation: SELESAI
 - Struktur folder, skema data, Asset Registry otomatis, validator, CI, dokumentasi.
@@ -26,7 +26,14 @@ Belum:
 - 20+ gerakan lagi (merangkak, jatuh, duduk, berlutut, menunjuk, buka pintu, dst.) dan gerakan supernatural lain (meluncur, kepala berputar, muncul, menghilang, berubah bentuk).
 - Foot lock, blending antar-gerakan, interaksi properti.
 
-## PHASE 4 — Environment Library (target 320 lokasi): BELUM DIMULAI (0 lokasi)
+## PHASE 4 — Environment Library: SEBAGIAN (14 dari 320 lokasi)
+Selesai:
+- Sistem 8 layer per lokasi (sky, distant, background, main, foreground, fog, lighting, shadow), parallax, metadata (garis tanah, lampu, anchor), preview dan thumbnail, validasi.
+- Batch 1: 14 lokasi dengan komposisi berbeda, satu per kategori (lihat `docs/environment-system.md`; contact sheet `docs/environments-*.png`).
+Belum:
+- 306 lokasi lagi (dikerjakan per batch 10–20); tiap kategori baru punya 1 lokasi dari target 15–30.
+- PNG transparan per layer, animasi lingkungan (kabut bergerak, nyala api, pohon bergoyang), elemen interaktif (pintu, tirai).
+- Karakter belum ditempatkan di lokasi (penggabungan terjadi di Phase 7/9).
 ## PHASE 5 — Props and Effects (target 100 properti, 20 efek): BELUM DIMULAI (0)
 ## PHASE 6 — Narrative Engine: BELUM DIMULAI
 ## PHASE 7 — Storyboard and Camera: BELUM DIMULAI
@@ -39,4 +46,4 @@ Belum:
 - Skala target (80 karakter, 320 lokasi, 100 properti) tidak realistis dalam satu sesi; dikerjakan bertahap.
 
 ## Langkah berikutnya
-Phase 4 batch pertama (10–20 lokasi dengan 8 layer), atau melengkapi Phase 2/3 (lebih banyak karakter dan gerakan). Urutan ditentukan pemilik proyek.
+Pilihan: batch lokasi berikutnya (Phase 4), properti dan efek (Phase 5), atau Narrative Engine (Phase 6) agar cerita bisa mulai diubah menjadi scene dengan aset yang sudah ada. Urutan ditentukan pemilik proyek.

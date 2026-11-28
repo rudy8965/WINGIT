@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0014",
+  "name": "Gerbang Alam Gaib",
+  "category": "fantasy-horror",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "tanpa-waktu",
+  "description": "Gunungan raksasa berbentuk gerbang berputar bercahaya amber, di antara pulau batu melayang dan pohon terbalik.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.3,
+      "x": 960,
+      "y": 520,
+      "r": 560
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.5,
+      "x": 560,
+      "y": 420,
+      "r": 120
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.5,
+      "x": 1360,
+      "y": 360,
+      "r": 120
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 320,
+      "op": 0.35
+    },
+    {
+      "y": 420,
+      "h": 200,
+      "op": 0.15
+    }
+  ],
+  "anchors": {
+    "portal_center": [
+      960,
+      560
+    ],
+    "steps": [
+      960,
+      880
+    ],
+    "floating_lantern": [
+      560,
+      420
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/sky.svg",
+    "distant": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/distant.svg",
+    "background": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/background.svg",
+    "main": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/main.svg",
+    "foreground": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/foreground.svg",
+    "fog": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/fog.svg",
+    "lighting": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/lighting.svg",
+    "shadow": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/shadow.svg"
+  }
+}

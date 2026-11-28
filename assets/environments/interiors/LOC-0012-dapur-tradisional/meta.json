@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0012",
+  "name": "Dapur Tradisional",
+  "category": "interiors",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Dapur berdinding anyaman bambu dengan tungku menyala, rak peralatan, dan pintu belakang yang terbuka ke gelap.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.8,
+      "x": 940,
+      "y": 730,
+      "r": 480
+    }
+  ],
+  "beams": [
+    {
+      "x": 1530,
+      "top": 316,
+      "topW": 200,
+      "bottomW": 460,
+      "h": 560,
+      "color": "#8fa0b8"
+    }
+  ],
+  "fog": [
+    {
+      "y": 340,
+      "h": 300,
+      "op": 0.25
+    }
+  ],
+  "anchors": {
+    "stove": [
+      940,
+      880
+    ],
+    "back_door": [
+      1530,
+      880
+    ],
+    "shelf": [
+      460,
+      330
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/interiors/LOC-0012-dapur-tradisional/sky.svg",
+    "distant": "assets/environments/interiors/LOC-0012-dapur-tradisional/distant.svg",
+    "background": "assets/environments/interiors/LOC-0012-dapur-tradisional/background.svg",
+    "main": "assets/environments/interiors/LOC-0012-dapur-tradisional/main.svg",
+    "foreground": "assets/environments/interiors/LOC-0012-dapur-tradisional/foreground.svg",
+    "fog": "assets/environments/interiors/LOC-0012-dapur-tradisional/fog.svg",
+    "lighting": "assets/environments/interiors/LOC-0012-dapur-tradisional/lighting.svg",
+    "shadow": "assets/environments/interiors/LOC-0012-dapur-tradisional/shadow.svg"
+  }
+}

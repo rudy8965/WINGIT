@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0004",
+  "name": "Kuburan Desa",
+  "category": "cemeteries",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Barisan nisan batu dan kayu di bawah pohon kamboja tua; sebatang lilin menyala di salah satu makam.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.6,
+      "x": 792,
+      "y": 862,
+      "r": 220
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 600,
+      "h": 220,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "candle_grave": [
+      792,
+      880
+    ],
+    "gate": [
+      225,
+      690
+    ],
+    "kamboja_tree": [
+      1560,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/cemeteries/LOC-0004-kuburan-desa/sky.svg",
+    "distant": "assets/environments/cemeteries/LOC-0004-kuburan-desa/distant.svg",
+    "background": "assets/environments/cemeteries/LOC-0004-kuburan-desa/background.svg",
+    "main": "assets/environments/cemeteries/LOC-0004-kuburan-desa/main.svg",
+    "foreground": "assets/environments/cemeteries/LOC-0004-kuburan-desa/foreground.svg",
+    "fog": "assets/environments/cemeteries/LOC-0004-kuburan-desa/fog.svg",
+    "lighting": "assets/environments/cemeteries/LOC-0004-kuburan-desa/lighting.svg",
+    "shadow": "assets/environments/cemeteries/LOC-0004-kuburan-desa/shadow.svg"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0011",
+  "name": "Dermaga Tua",
+  "category": "coastal",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Dermaga kayu panjang menjorok ke laut di bawah bulan besar; perahu tertambat dan lentera di ujung dermaga.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.4,
+      "x": 1805,
+      "y": 680,
+      "r": 280
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 720,
+      "h": 200,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "pier_end": [
+      1805,
+      810
+    ],
+    "boat": [
+      300,
+      810
+    ],
+    "pier_start": [
+      600,
+      810
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/coastal/LOC-0011-dermaga-tua/sky.svg",
+    "distant": "assets/environments/coastal/LOC-0011-dermaga-tua/distant.svg",
+    "background": "assets/environments/coastal/LOC-0011-dermaga-tua/background.svg",
+    "main": "assets/environments/coastal/LOC-0011-dermaga-tua/main.svg",
+    "foreground": "assets/environments/coastal/LOC-0011-dermaga-tua/foreground.svg",
+    "fog": "assets/environments/coastal/LOC-0011-dermaga-tua/fog.svg",
+    "lighting": "assets/environments/coastal/LOC-0011-dermaga-tua/lighting.svg",
+    "shadow": "assets/environments/coastal/LOC-0011-dermaga-tua/shadow.svg"
+  }
+}

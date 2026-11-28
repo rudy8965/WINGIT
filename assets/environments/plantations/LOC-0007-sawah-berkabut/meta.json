@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0007",
+  "name": "Sawah Berkabut",
+  "category": "plantations",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "subuh",
+  "description": "Sawah bertingkat diselimuti kabut, gubuk di pematang dengan lampu, dan orang-orangan sawah di tengah.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.35,
+      "x": 1475,
+      "y": 604,
+      "r": 260
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 640,
+      "h": 300,
+      "op": 0.65
+    },
+    {
+      "y": 520,
+      "h": 200,
+      "op": 0.35
+    }
+  ],
+  "anchors": {
+    "scarecrow": [
+      760,
+      880
+    ],
+    "field_hut": [
+      1475,
+      880
+    ],
+    "paddy_bund": [
+      960,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/plantations/LOC-0007-sawah-berkabut/sky.svg",
+    "distant": "assets/environments/plantations/LOC-0007-sawah-berkabut/distant.svg",
+    "background": "assets/environments/plantations/LOC-0007-sawah-berkabut/background.svg",
+    "main": "assets/environments/plantations/LOC-0007-sawah-berkabut/main.svg",
+    "foreground": "assets/environments/plantations/LOC-0007-sawah-berkabut/foreground.svg",
+    "fog": "assets/environments/plantations/LOC-0007-sawah-berkabut/fog.svg",
+    "lighting": "assets/environments/plantations/LOC-0007-sawah-berkabut/lighting.svg",
+    "shadow": "assets/environments/plantations/LOC-0007-sawah-berkabut/shadow.svg"
+  }
+}

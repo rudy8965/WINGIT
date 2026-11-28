@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0008",
+  "name": "Jembatan Bambu di Atas Sungai Gelap",
+  "category": "waterways",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Jembatan bambu melengkung di atas sungai hitam yang tenang; alang-alang di tepi dan lentera di tengah jembatan.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.4,
+      "x": 960,
+      "y": 612,
+      "r": 330
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 740,
+      "h": 260,
+      "op": 0.5
+    }
+  ],
+  "anchors": {
+    "bridge_center": [
+      960,
+      560
+    ],
+    "left_bank": [
+      200,
+      660
+    ],
+    "right_bank": [
+      1720,
+      660
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/waterways/LOC-0008-jembatan-bambu/sky.svg",
+    "distant": "assets/environments/waterways/LOC-0008-jembatan-bambu/distant.svg",
+    "background": "assets/environments/waterways/LOC-0008-jembatan-bambu/background.svg",
+    "main": "assets/environments/waterways/LOC-0008-jembatan-bambu/main.svg",
+    "foreground": "assets/environments/waterways/LOC-0008-jembatan-bambu/foreground.svg",
+    "fog": "assets/environments/waterways/LOC-0008-jembatan-bambu/fog.svg",
+    "lighting": "assets/environments/waterways/LOC-0008-jembatan-bambu/lighting.svg",
+    "shadow": "assets/environments/waterways/LOC-0008-jembatan-bambu/shadow.svg"
+  }
+}

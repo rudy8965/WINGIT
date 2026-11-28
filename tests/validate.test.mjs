@@ -6,6 +6,8 @@ import path from 'node:path';
 import { validateProject, buildRegistry, checkSvg, KINDS, LAYERS } from '../scripts/validate.mjs';
 import { buildRig } from '../engine/character-animation/rig-builder.mjs';
 import { DEFS } from '../engine/character-animation/character-defs.mjs';
+import { buildLocation } from '../engine/environment-animation/compose.mjs';
+import { LOCATIONS } from '../engine/environment-animation/locations.mjs';
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g><rect width="5" height="5"/></g></svg>';
 
@@ -21,7 +23,8 @@ function makeProject(mutate) {
   for (const [k] of Object.entries(KINDS)) data[k] = { schema_version: 1, items: [] };
   data.characters.items.push({ id: 'CHR-0001', name: 'Ayah', category: 'human', files: ['assets/a.svg'], rig: 'assets/rig.json' });
   const layers = Object.fromEntries(LAYERS.map((l) => [l, 'assets/a.svg']));
-  data.environments.items.push({ id: 'LOC-0001', name: 'Desa', category: 'villages', layers });
+  data.environments.items.push({ id: 'LOC-0001', name: 'Desa', category: 'villages', layers, meta: 'assets/meta.json' });
+  fs.writeFileSync(path.join(root, 'assets/meta.json'), JSON.stringify({ ...buildLocation(LOCATIONS[0]).meta, layers }));
   if (mutate) mutate(data, root);
   for (const [k, spec] of Object.entries(KINDS)) fs.writeFileSync(path.join(root, spec.file), JSON.stringify(data[k]));
   fs.writeFileSync(path.join(root, 'data/asset-registry.json'), JSON.stringify(buildRegistry(root)));
@@ -126,4 +129,17 @@ test('repo asli lulus validasi penuh', () => {
   const { errors, stats } = validateProject(path.resolve('.'));
   assert.deepEqual(errors, []);
   assert.equal(stats.characters, 12);
+});
+
+test('meta lokasi dengan anchor di luar kanvas terdeteksi', () => {
+  const r = makeProject((d, root) => {
+    const m = JSON.parse(fs.readFileSync(path.join(root, 'assets/meta.json'), 'utf8')); m.anchors = { pintu: [5000, 10] };
+    fs.writeFileSync(path.join(root, 'assets/meta.json'), JSON.stringify(m));
+  });
+  assert.ok(errs(r).some((e) => e.includes('di luar kanvas')));
+});
+
+test('lokasi tanpa meta atau dengan id meta berbeda terdeteksi', () => {
+  assert.ok(errs(makeProject((d) => { delete d.environments.items[0].meta; })).some((e) => e.includes('"meta"')));
+  assert.ok(errs(makeProject((d) => { d.environments.items[0].id = 'LOC-0099'; })).some((e) => e.includes('tidak sama dengan id lokasi')));
 });

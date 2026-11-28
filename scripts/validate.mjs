@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { validateRig } from '../engine/character-animation/rig.mjs';
 import { MOTIONS } from '../engine/character-animation/motion.mjs';
 import { validateStateMachine } from '../engine/character-animation/state-machine.mjs';
+import { validateLocationMeta } from '../engine/environment-animation/compose.mjs';
 
 export const LAYERS = ['sky', 'background', 'distant', 'main', 'foreground', 'fog', 'lighting', 'shadow'];
 
@@ -17,7 +18,7 @@ export const KINDS = {
   },
   environments: {
     file: 'data/environments.json', prefix: 'LOC',
-    required: ['id', 'name', 'category', 'layers'],
+    required: ['id', 'name', 'category', 'layers', 'meta'],
     categories: ['villages', 'traditional-houses', 'forests', 'cemeteries', 'abandoned-buildings',
       'public-facilities', 'plantations', 'waterways', 'spiritual-places', 'caves-mountains',
       'coastal', 'interiors', 'roads-transport', 'fantasy-horror'],
@@ -138,6 +139,17 @@ export function validateProject(root) {
             const rig = JSON.parse(fs.readFileSync(rp, 'utf8'));
             for (const e of validateRig(rig)) errors.push(`${owner}: rig "${it.rig}" rusak: ${e}`);
             if (rig.id !== it.id) errors.push(`${owner}: id rig "${rig.id}" tidak sama dengan id karakter`);
+          } catch { /* sudah dilaporkan oleh checkAssetFile */ }
+        }
+      }
+      if (kind === 'environments' && it.meta) {
+        checkAssetFile(root, owner, it.meta, errors);
+        const mp = path.join(root, String(it.meta));
+        if (fs.existsSync(mp)) {
+          try {
+            const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+            for (const e of validateLocationMeta(meta, it.layers)) errors.push(`${owner}: meta "${it.meta}" bermasalah: ${e}`);
+            if (meta.id !== it.id) errors.push(`${owner}: id meta "${meta.id}" tidak sama dengan id lokasi`);
           } catch { /* sudah dilaporkan oleh checkAssetFile */ }
         }
       }

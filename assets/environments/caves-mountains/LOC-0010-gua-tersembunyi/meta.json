@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0010",
+  "name": "Gua Tersembunyi",
+  "category": "caves-mountains",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "tanpa-waktu",
+  "description": "Mulut gua lebar dengan stalaktit dan stalagmit; lorong di tengah berpendar samar dan kolam kecil di lantai.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#c98a3c",
+      "flicker": 0.15,
+      "x": 960,
+      "y": 560,
+      "r": 400
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 600,
+      "h": 300,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "tunnel_mouth": [
+      960,
+      560
+    ],
+    "pool": [
+      1100,
+      950
+    ],
+    "cave_entrance": [
+      200,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/sky.svg",
+    "distant": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/distant.svg",
+    "background": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/background.svg",
+    "main": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/main.svg",
+    "foreground": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/foreground.svg",
+    "fog": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/fog.svg",
+    "lighting": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/lighting.svg",
+    "shadow": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/shadow.svg"
+  }
+}

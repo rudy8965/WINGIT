@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0005",
+  "name": "Rumah Sakit Terbengkalai",
+  "category": "abandoned-buildings",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Gedung tiga lantai berjendela pecah dengan tanda palang di atap; satu jendela masih berpendar redup.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.7,
+      "x": 1000,
+      "y": 480,
+      "r": 190
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.5,
+      "x": 570,
+      "y": 650,
+      "r": 130
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 780,
+      "h": 220,
+      "op": 0.4
+    }
+  ],
+  "anchors": {
+    "entrance": [
+      960,
+      880
+    ],
+    "cross_sign": [
+      960,
+      250
+    ],
+    "lit_window": [
+      1000,
+      480
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/sky.svg",
+    "distant": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/distant.svg",
+    "background": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/background.svg",
+    "main": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/main.svg",
+    "foreground": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/foreground.svg",
+    "fog": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/fog.svg",
+    "lighting": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/lighting.svg",
+    "shadow": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/shadow.svg"
+  }
+}

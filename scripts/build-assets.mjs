@@ -7,6 +7,7 @@ import { DEFS } from '../engine/character-animation/character-defs.mjs';
 import { MOTIONS, samplePose } from '../engine/character-animation/motion.mjs';
 import { renderFrameSvg } from '../engine/character-animation/rig.mjs';
 import { buildRegistry, REGISTRY_FILE } from './validate.mjs';
+import { buildEnvironments } from './build-environments.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const write = (rel, text) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), text); };
@@ -30,5 +31,6 @@ const motions = Object.entries(MOTIONS).map(([key, m], i) => ({
 }));
 write('data/motions.json', JSON.stringify({ schema_version: 1, items: motions }, null, 2) + '\n');
 
+const envs = buildEnvironments(root);
 write(REGISTRY_FILE, JSON.stringify(buildRegistry(root), null, 2) + '\n');
-console.log(`Karakter: ${characters.length}, motion: ${motions.length}, registry diperbarui.`);
+console.log(`Karakter: ${characters.length}, lokasi: ${envs.length}, motion: ${motions.length}, registry diperbarui.`);

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0013",
+  "name": "Jalan Desa Berkelok",
+  "category": "roads-transport",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Jalan aspal sempit berkelok ke arah gunung, tiang listrik berkabel melengkung, halte kayu, dan satu lampu jalan.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.25,
+      "x": 262,
+      "y": 336,
+      "r": 360
+    }
+  ],
+  "beams": [
+    {
+      "x": 262,
+      "top": 340,
+      "topW": 40,
+      "bottomW": 400,
+      "h": 540,
+      "color": "#e8a33a"
+    }
+  ],
+  "fog": [
+    {
+      "y": 640,
+      "h": 300,
+      "op": 0.45
+    }
+  ],
+  "anchors": {
+    "street_lamp": [
+      262,
+      880
+    ],
+    "bus_stop": [
+      1605,
+      880
+    ],
+    "road_center": [
+      970,
+      960
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/sky.svg",
+    "distant": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/distant.svg",
+    "background": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/background.svg",
+    "main": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/main.svg",
+    "foreground": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/foreground.svg",
+    "fog": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/fog.svg",
+    "lighting": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/lighting.svg",
+    "shadow": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/shadow.svg"
+  }
+}

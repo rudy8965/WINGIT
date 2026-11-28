@@ -62,6 +62,76 @@
       "name": "Tuyul"
     },
     {
+      "id": "LOC-0001",
+      "type": "environments",
+      "name": "Desa Terpencil"
+    },
+    {
+      "id": "LOC-0002",
+      "type": "environments",
+      "name": "Rumah Joglo Tua"
+    },
+    {
+      "id": "LOC-0003",
+      "type": "environments",
+      "name": "Hutan Bambu"
+    },
+    {
+      "id": "LOC-0004",
+      "type": "environments",
+      "name": "Kuburan Desa"
+    },
+    {
+      "id": "LOC-0005",
+      "type": "environments",
+      "name": "Rumah Sakit Terbengkalai"
+    },
+    {
+      "id": "LOC-0006",
+      "type": "environments",
+      "name": "Sekolah Tua"
+    },
+    {
+      "id": "LOC-0007",
+      "type": "environments",
+      "name": "Sawah Berkabut"
+    },
+    {
+      "id": "LOC-0008",
+      "type": "environments",
+      "name": "Jembatan Bambu di Atas Sungai Gelap"
+    },
+    {
+      "id": "LOC-0009",
+      "type": "environments",
+      "name": "Pohon Beringin Keramat"
+    },
+    {
+      "id": "LOC-0010",
+      "type": "environments",
+      "name": "Gua Tersembunyi"
+    },
+    {
+      "id": "LOC-0011",
+      "type": "environments",
+      "name": "Dermaga Tua"
+    },
+    {
+      "id": "LOC-0012",
+      "type": "environments",
+      "name": "Dapur Tradisional"
+    },
+    {
+      "id": "LOC-0013",
+      "type": "environments",
+      "name": "Jalan Desa Berkelok"
+    },
+    {
+      "id": "LOC-0014",
+      "type": "environments",
+      "name": "Gerbang Alam Gaib"
+    },
+    {
       "id": "MOT-0001",
       "type": "motions",
       "name": "Idle"

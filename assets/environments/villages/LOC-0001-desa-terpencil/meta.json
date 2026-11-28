@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0001",
+  "name": "Desa Terpencil",
+  "category": "villages",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Jalan setapak tanah di antara rumah panggung bambu, warung dengan lentera, dan kebun kelapa; gunung gelap di kejauhan.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.4,
+      "x": 1160,
+      "y": 772,
+      "r": 300
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.2,
+      "x": 290,
+      "y": 610,
+      "r": 150
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.2,
+      "x": 1530,
+      "y": 620,
+      "r": 120
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 260,
+      "op": 0.45
+    },
+    {
+      "y": 560,
+      "h": 160,
+      "op": 0.2
+    }
+  ],
+  "anchors": {
+    "house_door": [
+      330,
+      750
+    ],
+    "warung": [
+      1160,
+      810
+    ],
+    "village_gate": [
+      650,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/villages/LOC-0001-desa-terpencil/sky.svg",
+    "distant": "assets/environments/villages/LOC-0001-desa-terpencil/distant.svg",
+    "background": "assets/environments/villages/LOC-0001-desa-terpencil/background.svg",
+    "main": "assets/environments/villages/LOC-0001-desa-terpencil/main.svg",
+    "foreground": "assets/environments/villages/LOC-0001-desa-terpencil/foreground.svg",
+    "fog": "assets/environments/villages/LOC-0001-desa-terpencil/fog.svg",
+    "lighting": "assets/environments/villages/LOC-0001-desa-terpencil/lighting.svg",
+    "shadow": "assets/environments/villages/LOC-0001-desa-terpencil/shadow.svg"
+  }
+}

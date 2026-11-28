@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0006",
+  "name": "Sekolah Tua",
+  "category": "public-facilities",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Bangunan sekolah satu lantai memanjang dengan tiang bendera robek dan lonceng tua di halaman.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.6,
+      "x": 805,
+      "y": 710,
+      "r": 170
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 790,
+      "h": 200,
+      "op": 0.35
+    }
+  ],
+  "anchors": {
+    "classroom_door": [
+      1225,
+      880
+    ],
+    "flagpole": [
+      1566,
+      880
+    ],
+    "bell": [
+      1625,
+      730
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/public-facilities/LOC-0006-sekolah-tua/sky.svg",
+    "distant": "assets/environments/public-facilities/LOC-0006-sekolah-tua/distant.svg",
+    "background": "assets/environments/public-facilities/LOC-0006-sekolah-tua/background.svg",
+    "main": "assets/environments/public-facilities/LOC-0006-sekolah-tua/main.svg",
+    "foreground": "assets/environments/public-facilities/LOC-0006-sekolah-tua/foreground.svg",
+    "fog": "assets/environments/public-facilities/LOC-0006-sekolah-tua/fog.svg",
+    "lighting": "assets/environments/public-facilities/LOC-0006-sekolah-tua/lighting.svg",
+    "shadow": "assets/environments/public-facilities/LOC-0006-sekolah-tua/shadow.svg"
+  }
+}

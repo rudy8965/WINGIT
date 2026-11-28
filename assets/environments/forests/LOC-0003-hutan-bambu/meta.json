@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0003",
+  "name": "Hutan Bambu",
+  "category": "forests",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Rumpun bambu rapat dengan jalan tanah sempit di tengah; cahaya bulan menembus dari celah atas.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 980,
+      "y": 140,
+      "r": 420
+    }
+  ],
+  "beams": [
+    {
+      "x": 980,
+      "top": 140,
+      "topW": 80,
+      "bottomW": 520,
+      "h": 740
+    }
+  ],
+  "fog": [
+    {
+      "y": 640,
+      "h": 340,
+      "op": 0.6
+    },
+    {
+      "y": 360,
+      "h": 220,
+      "op": 0.25
+    }
+  ],
+  "anchors": {
+    "path_start": [
+      960,
+      1040
+    ],
+    "path_end": [
+      960,
+      700
+    ],
+    "clearing": [
+      960,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/forests/LOC-0003-hutan-bambu/sky.svg",
+    "distant": "assets/environments/forests/LOC-0003-hutan-bambu/distant.svg",
+    "background": "assets/environments/forests/LOC-0003-hutan-bambu/background.svg",
+    "main": "assets/environments/forests/LOC-0003-hutan-bambu/main.svg",
+    "foreground": "assets/environments/forests/LOC-0003-hutan-bambu/foreground.svg",
+    "fog": "assets/environments/forests/LOC-0003-hutan-bambu/fog.svg",
+    "lighting": "assets/environments/forests/LOC-0003-hutan-bambu/lighting.svg",
+    "shadow": "assets/environments/forests/LOC-0003-hutan-bambu/shadow.svg"
+  }
+}

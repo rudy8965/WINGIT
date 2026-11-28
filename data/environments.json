@@ -1,4 +1,327 @@
 {
   "schema_version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "LOC-0001",
+      "name": "Desa Terpencil",
+      "category": "villages",
+      "layers": {
+        "sky": "assets/environments/villages/LOC-0001-desa-terpencil/sky.svg",
+        "distant": "assets/environments/villages/LOC-0001-desa-terpencil/distant.svg",
+        "background": "assets/environments/villages/LOC-0001-desa-terpencil/background.svg",
+        "main": "assets/environments/villages/LOC-0001-desa-terpencil/main.svg",
+        "foreground": "assets/environments/villages/LOC-0001-desa-terpencil/foreground.svg",
+        "fog": "assets/environments/villages/LOC-0001-desa-terpencil/fog.svg",
+        "lighting": "assets/environments/villages/LOC-0001-desa-terpencil/lighting.svg",
+        "shadow": "assets/environments/villages/LOC-0001-desa-terpencil/shadow.svg"
+      },
+      "files": [
+        "assets/environments/villages/LOC-0001-desa-terpencil/preview.svg",
+        "assets/environments/villages/LOC-0001-desa-terpencil/thumbnail.svg"
+      ],
+      "meta": "assets/environments/villages/LOC-0001-desa-terpencil/meta.json",
+      "thumbnail": "assets/environments/villages/LOC-0001-desa-terpencil/thumbnail.svg",
+      "time": "malam",
+      "description": "Jalan setapak tanah di antara rumah panggung bambu, warung dengan lentera, dan kebun kelapa; gunung gelap di kejauhan."
+    },
+    {
+      "id": "LOC-0002",
+      "name": "Rumah Joglo Tua",
+      "category": "traditional-houses",
+      "layers": {
+        "sky": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/sky.svg",
+        "distant": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/distant.svg",
+        "background": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/background.svg",
+        "main": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/main.svg",
+        "foreground": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/foreground.svg",
+        "fog": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/fog.svg",
+        "lighting": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/lighting.svg",
+        "shadow": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/shadow.svg"
+      },
+      "files": [
+        "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/preview.svg",
+        "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/thumbnail.svg"
+      ],
+      "meta": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/meta.json",
+      "thumbnail": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/thumbnail.svg",
+      "time": "malam",
+      "description": "Pendopo joglo berundak tiga dengan soko guru, pintu tengah bercahaya redup, dan gapura kebun di belakang."
+    },
+    {
+      "id": "LOC-0003",
+      "name": "Hutan Bambu",
+      "category": "forests",
+      "layers": {
+        "sky": "assets/environments/forests/LOC-0003-hutan-bambu/sky.svg",
+        "distant": "assets/environments/forests/LOC-0003-hutan-bambu/distant.svg",
+        "background": "assets/environments/forests/LOC-0003-hutan-bambu/background.svg",
+        "main": "assets/environments/forests/LOC-0003-hutan-bambu/main.svg",
+        "foreground": "assets/environments/forests/LOC-0003-hutan-bambu/foreground.svg",
+        "fog": "assets/environments/forests/LOC-0003-hutan-bambu/fog.svg",
+        "lighting": "assets/environments/forests/LOC-0003-hutan-bambu/lighting.svg",
+        "shadow": "assets/environments/forests/LOC-0003-hutan-bambu/shadow.svg"
+      },
+      "files": [
+        "assets/environments/forests/LOC-0003-hutan-bambu/preview.svg",
+        "assets/environments/forests/LOC-0003-hutan-bambu/thumbnail.svg"
+      ],
+      "meta": "assets/environments/forests/LOC-0003-hutan-bambu/meta.json",
+      "thumbnail": "assets/environments/forests/LOC-0003-hutan-bambu/thumbnail.svg",
+      "time": "malam",
+      "description": "Rumpun bambu rapat dengan jalan tanah sempit di tengah; cahaya bulan menembus dari celah atas."
+    },
+    {
+      "id": "LOC-0004",
+      "name": "Kuburan Desa",
+      "category": "cemeteries",
+      "layers": {
+        "sky": "assets/environments/cemeteries/LOC-0004-kuburan-desa/sky.svg",
+        "distant": "assets/environments/cemeteries/LOC-0004-kuburan-desa/distant.svg",
+        "background": "assets/environments/cemeteries/LOC-0004-kuburan-desa/background.svg",
+        "main": "assets/environments/cemeteries/LOC-0004-kuburan-desa/main.svg",
+        "foreground": "assets/environments/cemeteries/LOC-0004-kuburan-desa/foreground.svg",
+        "fog": "assets/environments/cemeteries/LOC-0004-kuburan-desa/fog.svg",
+        "lighting": "assets/environments/cemeteries/LOC-0004-kuburan-desa/lighting.svg",
+        "shadow": "assets/environments/cemeteries/LOC-0004-kuburan-desa/shadow.svg"
+      },
+      "files": [
+        "assets/environments/cemeteries/LOC-0004-kuburan-desa/preview.svg",
+        "assets/environments/cemeteries/LOC-0004-kuburan-desa/thumbnail.svg"
+      ],
+      "meta": "assets/environments/cemeteries/LOC-0004-kuburan-desa/meta.json",
+      "thumbnail": "assets/environments/cemeteries/LOC-0004-kuburan-desa/thumbnail.svg",
+      "time": "malam",
+      "description": "Barisan nisan batu dan kayu di bawah pohon kamboja tua; sebatang lilin menyala di salah satu makam."
+    },
+    {
+      "id": "LOC-0005",
+      "name": "Rumah Sakit Terbengkalai",
+      "category": "abandoned-buildings",
+      "layers": {
+        "sky": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/sky.svg",
+        "distant": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/distant.svg",
+        "background": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/background.svg",
+        "main": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/main.svg",
+        "foreground": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/foreground.svg",
+        "fog": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/fog.svg",
+        "lighting": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/lighting.svg",
+        "shadow": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/shadow.svg"
+      },
+      "files": [
+        "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/preview.svg",
+        "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/thumbnail.svg"
+      ],
+      "meta": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/meta.json",
+      "thumbnail": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/thumbnail.svg",
+      "time": "malam",
+      "description": "Gedung tiga lantai berjendela pecah dengan tanda palang di atap; satu jendela masih berpendar redup."
+    },
+    {
+      "id": "LOC-0006",
+      "name": "Sekolah Tua",
+      "category": "public-facilities",
+      "layers": {
+        "sky": "assets/environments/public-facilities/LOC-0006-sekolah-tua/sky.svg",
+        "distant": "assets/environments/public-facilities/LOC-0006-sekolah-tua/distant.svg",
+        "background": "assets/environments/public-facilities/LOC-0006-sekolah-tua/background.svg",
+        "main": "assets/environments/public-facilities/LOC-0006-sekolah-tua/main.svg",
+        "foreground": "assets/environments/public-facilities/LOC-0006-sekolah-tua/foreground.svg",
+        "fog": "assets/environments/public-facilities/LOC-0006-sekolah-tua/fog.svg",
+        "lighting": "assets/environments/public-facilities/LOC-0006-sekolah-tua/lighting.svg",
+        "shadow": "assets/environments/public-facilities/LOC-0006-sekolah-tua/shadow.svg"
+      },
+      "files": [
+        "assets/environments/public-facilities/LOC-0006-sekolah-tua/preview.svg",
+        "assets/environments/public-facilities/LOC-0006-sekolah-tua/thumbnail.svg"
+      ],
+      "meta": "assets/environments/public-facilities/LOC-0006-sekolah-tua/meta.json",
+      "thumbnail": "assets/environments/public-facilities/LOC-0006-sekolah-tua/thumbnail.svg",
+      "time": "malam",
+      "description": "Bangunan sekolah satu lantai memanjang dengan tiang bendera robek dan lonceng tua di halaman."
+    },
+    {
+      "id": "LOC-0007",
+      "name": "Sawah Berkabut",
+      "category": "plantations",
+      "layers": {
+        "sky": "assets/environments/plantations/LOC-0007-sawah-berkabut/sky.svg",
+        "distant": "assets/environments/plantations/LOC-0007-sawah-berkabut/distant.svg",
+        "background": "assets/environments/plantations/LOC-0007-sawah-berkabut/background.svg",
+        "main": "assets/environments/plantations/LOC-0007-sawah-berkabut/main.svg",
+        "foreground": "assets/environments/plantations/LOC-0007-sawah-berkabut/foreground.svg",
+        "fog": "assets/environments/plantations/LOC-0007-sawah-berkabut/fog.svg",
+        "lighting": "assets/environments/plantations/LOC-0007-sawah-berkabut/lighting.svg",
+        "shadow": "assets/environments/plantations/LOC-0007-sawah-berkabut/shadow.svg"
+      },
+      "files": [
+        "assets/environments/plantations/LOC-0007-sawah-berkabut/preview.svg",
+        "assets/environments/plantations/LOC-0007-sawah-berkabut/thumbnail.svg"
+      ],
+      "meta": "assets/environments/plantations/LOC-0007-sawah-berkabut/meta.json",
+      "thumbnail": "assets/environments/plantations/LOC-0007-sawah-berkabut/thumbnail.svg",
+      "time": "subuh",
+      "description": "Sawah bertingkat diselimuti kabut, gubuk di pematang dengan lampu, dan orang-orangan sawah di tengah."
+    },
+    {
+      "id": "LOC-0008",
+      "name": "Jembatan Bambu di Atas Sungai Gelap",
+      "category": "waterways",
+      "layers": {
+        "sky": "assets/environments/waterways/LOC-0008-jembatan-bambu/sky.svg",
+        "distant": "assets/environments/waterways/LOC-0008-jembatan-bambu/distant.svg",
+        "background": "assets/environments/waterways/LOC-0008-jembatan-bambu/background.svg",
+        "main": "assets/environments/waterways/LOC-0008-jembatan-bambu/main.svg",
+        "foreground": "assets/environments/waterways/LOC-0008-jembatan-bambu/foreground.svg",
+        "fog": "assets/environments/waterways/LOC-0008-jembatan-bambu/fog.svg",
+        "lighting": "assets/environments/waterways/LOC-0008-jembatan-bambu/lighting.svg",
+        "shadow": "assets/environments/waterways/LOC-0008-jembatan-bambu/shadow.svg"
+      },
+      "files": [
+        "assets/environments/waterways/LOC-0008-jembatan-bambu/preview.svg",
+        "assets/environments/waterways/LOC-0008-jembatan-bambu/thumbnail.svg"
+      ],
+      "meta": "assets/environments/waterways/LOC-0008-jembatan-bambu/meta.json",
+      "thumbnail": "assets/environments/waterways/LOC-0008-jembatan-bambu/thumbnail.svg",
+      "time": "malam",
+      "description": "Jembatan bambu melengkung di atas sungai hitam yang tenang; alang-alang di tepi dan lentera di tengah jembatan."
+    },
+    {
+      "id": "LOC-0009",
+      "name": "Pohon Beringin Keramat",
+      "category": "spiritual-places",
+      "layers": {
+        "sky": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/sky.svg",
+        "distant": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/distant.svg",
+        "background": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/background.svg",
+        "main": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/main.svg",
+        "foreground": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/foreground.svg",
+        "fog": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/fog.svg",
+        "lighting": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/lighting.svg",
+        "shadow": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/shadow.svg"
+      },
+      "files": [
+        "assets/environments/spiritual-places/LOC-0009-beringin-keramat/preview.svg",
+        "assets/environments/spiritual-places/LOC-0009-beringin-keramat/thumbnail.svg"
+      ],
+      "meta": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/meta.json",
+      "thumbnail": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/thumbnail.svg",
+      "time": "malam",
+      "description": "Beringin raksasa berakar gantung dengan kain kuning melilit batang dan sesajen bernyala di kakinya."
+    },
+    {
+      "id": "LOC-0010",
+      "name": "Gua Tersembunyi",
+      "category": "caves-mountains",
+      "layers": {
+        "sky": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/sky.svg",
+        "distant": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/distant.svg",
+        "background": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/background.svg",
+        "main": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/main.svg",
+        "foreground": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/foreground.svg",
+        "fog": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/fog.svg",
+        "lighting": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/lighting.svg",
+        "shadow": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/shadow.svg"
+      },
+      "files": [
+        "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/preview.svg",
+        "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/thumbnail.svg"
+      ],
+      "meta": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/meta.json",
+      "thumbnail": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/thumbnail.svg",
+      "time": "tanpa-waktu",
+      "description": "Mulut gua lebar dengan stalaktit dan stalagmit; lorong di tengah berpendar samar dan kolam kecil di lantai."
+    },
+    {
+      "id": "LOC-0011",
+      "name": "Dermaga Tua",
+      "category": "coastal",
+      "layers": {
+        "sky": "assets/environments/coastal/LOC-0011-dermaga-tua/sky.svg",
+        "distant": "assets/environments/coastal/LOC-0011-dermaga-tua/distant.svg",
+        "background": "assets/environments/coastal/LOC-0011-dermaga-tua/background.svg",
+        "main": "assets/environments/coastal/LOC-0011-dermaga-tua/main.svg",
+        "foreground": "assets/environments/coastal/LOC-0011-dermaga-tua/foreground.svg",
+        "fog": "assets/environments/coastal/LOC-0011-dermaga-tua/fog.svg",
+        "lighting": "assets/environments/coastal/LOC-0011-dermaga-tua/lighting.svg",
+        "shadow": "assets/environments/coastal/LOC-0011-dermaga-tua/shadow.svg"
+      },
+      "files": [
+        "assets/environments/coastal/LOC-0011-dermaga-tua/preview.svg",
+        "assets/environments/coastal/LOC-0011-dermaga-tua/thumbnail.svg"
+      ],
+      "meta": "assets/environments/coastal/LOC-0011-dermaga-tua/meta.json",
+      "thumbnail": "assets/environments/coastal/LOC-0011-dermaga-tua/thumbnail.svg",
+      "time": "malam",
+      "description": "Dermaga kayu panjang menjorok ke laut di bawah bulan besar; perahu tertambat dan lentera di ujung dermaga."
+    },
+    {
+      "id": "LOC-0012",
+      "name": "Dapur Tradisional",
+      "category": "interiors",
+      "layers": {
+        "sky": "assets/environments/interiors/LOC-0012-dapur-tradisional/sky.svg",
+        "distant": "assets/environments/interiors/LOC-0012-dapur-tradisional/distant.svg",
+        "background": "assets/environments/interiors/LOC-0012-dapur-tradisional/background.svg",
+        "main": "assets/environments/interiors/LOC-0012-dapur-tradisional/main.svg",
+        "foreground": "assets/environments/interiors/LOC-0012-dapur-tradisional/foreground.svg",
+        "fog": "assets/environments/interiors/LOC-0012-dapur-tradisional/fog.svg",
+        "lighting": "assets/environments/interiors/LOC-0012-dapur-tradisional/lighting.svg",
+        "shadow": "assets/environments/interiors/LOC-0012-dapur-tradisional/shadow.svg"
+      },
+      "files": [
+        "assets/environments/interiors/LOC-0012-dapur-tradisional/preview.svg",
+        "assets/environments/interiors/LOC-0012-dapur-tradisional/thumbnail.svg"
+      ],
+      "meta": "assets/environments/interiors/LOC-0012-dapur-tradisional/meta.json",
+      "thumbnail": "assets/environments/interiors/LOC-0012-dapur-tradisional/thumbnail.svg",
+      "time": "malam",
+      "description": "Dapur berdinding anyaman bambu dengan tungku menyala, rak peralatan, dan pintu belakang yang terbuka ke gelap."
+    },
+    {
+      "id": "LOC-0013",
+      "name": "Jalan Desa Berkelok",
+      "category": "roads-transport",
+      "layers": {
+        "sky": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/sky.svg",
+        "distant": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/distant.svg",
+        "background": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/background.svg",
+        "main": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/main.svg",
+        "foreground": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/foreground.svg",
+        "fog": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/fog.svg",
+        "lighting": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/lighting.svg",
+        "shadow": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/shadow.svg"
+      },
+      "files": [
+        "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/preview.svg",
+        "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/thumbnail.svg"
+      ],
+      "meta": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/meta.json",
+      "thumbnail": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/thumbnail.svg",
+      "time": "malam",
+      "description": "Jalan aspal sempit berkelok ke arah gunung, tiang listrik berkabel melengkung, halte kayu, dan satu lampu jalan."
+    },
+    {
+      "id": "LOC-0014",
+      "name": "Gerbang Alam Gaib",
+      "category": "fantasy-horror",
+      "layers": {
+        "sky": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/sky.svg",
+        "distant": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/distant.svg",
+        "background": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/background.svg",
+        "main": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/main.svg",
+        "foreground": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/foreground.svg",
+        "fog": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/fog.svg",
+        "lighting": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/lighting.svg",
+        "shadow": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/shadow.svg"
+      },
+      "files": [
+        "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/preview.svg",
+        "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/thumbnail.svg"
+      ],
+      "meta": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/meta.json",
+      "thumbnail": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/thumbnail.svg",
+      "time": "tanpa-waktu",
+      "description": "Gunungan raksasa berbentuk gerbang berputar bercahaya amber, di antara pulau batu melayang dan pohon terbalik."
+    }
+  ]
 }
