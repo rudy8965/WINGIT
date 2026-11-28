@@ -7,6 +7,7 @@ import { validateRig } from '../engine/character-animation/rig.mjs';
 import { MOTIONS } from '../engine/character-animation/motion.mjs';
 import { validateStateMachine } from '../engine/character-animation/state-machine.mjs';
 import { validateLocationMeta } from '../engine/environment-animation/compose.mjs';
+import { validateCameraPresets } from '../engine/narrative/camera-presets.mjs';
 
 export const LAYERS = ['sky', 'background', 'distant', 'main', 'foreground', 'fog', 'lighting', 'shadow'];
 
@@ -176,6 +177,9 @@ export function validateProject(root) {
   const smRel = 'animation/state-machines/states.json';
   const sm = readJson(root, smRel, errors);
   if (sm) for (const e of validateStateMachine(sm)) errors.push(`${smRel}: ${e}`);
+  const cpRel = 'animation/camera-presets/presets.json';
+  const cp = readJson(root, cpRel, errors);
+  if (cp) for (const e of validateCameraPresets(cp)) errors.push(`${cpRel}: ${e}`);
   return { errors, stats };
 }
 

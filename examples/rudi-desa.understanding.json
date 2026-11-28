@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "generator": "rh-story-narrative-engine/0.1 (berbasis aturan)",
+  "source": {
+    "sentences": 7,
+    "words": 41,
+    "timing": "estimasi"
+  },
+  "characters": [
+    {
+      "key": "name:Rudi",
+      "name": "Rudi",
+      "kind": "named",
+      "asset_id": "CHR-0005",
+      "asset_name": "Pemuda",
+      "category": "human",
+      "confidence": "low",
+      "note": "nama laki-laki: dipakai Pemuda",
+      "first_sentence": 0,
+      "scenes": [
+        "SC-001",
+        "SC-003",
+        "SC-004"
+      ]
+    },
+    {
+      "key": "CHR-0032",
+      "name": "Kuntilanak",
+      "kind": "library",
+      "asset_id": "CHR-0032",
+      "asset_name": "Kuntilanak",
+      "category": "supernatural",
+      "confidence": "low",
+      "note": "\"sesosok perempuan\" belum punya karakter sendiri di library; dipakai Kuntilanak sementara",
+      "first_sentence": 2,
+      "scenes": [
+        "SC-002"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "LOC-0013",
+      "name": "Jalan Desa Berkelok",
+      "scenes": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ]
+    },
+    {
+      "id": "LOC-0004",
+      "name": "Kuburan Desa",
+      "scenes": [
+        "SC-004"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "SC-001",
+      "index": 1,
+      "boundary_reasons": [
+        "awal cerita"
+      ],
+      "narration": [
+        "Malam itu, Rudi berjalan sendirian melewati jalan desa.",
+        "Tiba-tiba, terdengar suara dari belakang."
+      ],
+      "sentences": [
+        0,
+        1
+      ],
+      "start": 0,
+      "end": 6.65,
+      "duration": 6.65,
+      "location": {
+        "id": "LOC-0013",
+        "name": "Jalan Desa Berkelok",
+        "source": "mentioned",
+        "matched": "jalan desa",
+        "alternatives": [
+          {
+            "id": "LOC-0001",
+            "name": "Desa Terpencil"
+          }
+        ]
+      },
+      "time_of_day": "malam",
+      "time_source": "mentioned",
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "asset_name": "Pemuda",
+          "first_appearance": true
+        }
+      ],
+      "offscreen_context": [],
+      "props": [],
+      "actions": [
+        {
+          "character": "name:Rudi",
+          "motion": "walk",
+          "state": "WALK",
+          "supported": true,
+          "label": "loco",
+          "evidence": "berjalan",
+          "implied": false,
+          "modifiers": [],
+          "abrupt": false,
+          "notes": [],
+          "emotion": null,
+          "kind": "loco",
+          "start": 0,
+          "end": 3.98,
+          "transition": {
+            "from": "IDLE",
+            "to": "WALK",
+            "path": [
+              "WALK"
+            ],
+            "blend": 0.25
+          }
+        },
+        {
+          "character": "name:Rudi",
+          "implied": true,
+          "rule": "sound_reaction",
+          "modifiers": [],
+          "abrupt": false,
+          "notes": [
+            "aksi tersirat dari suara di belakang; hapus di storyboard jika tidak diinginkan"
+          ],
+          "emotion": "tense",
+          "supported": true,
+          "motion": "idle",
+          "state": "IDLE",
+          "label": "berhenti",
+          "evidence": "unknown_sound dari belakang",
+          "kind": "stop",
+          "start": 3.98,
+          "end": 4.91,
+          "transition": {
+            "from": "WALK",
+            "to": "IDLE",
+            "path": [
+              "IDLE"
+            ],
+            "blend": 0.25
+          }
+        },
+        {
+          "character": "name:Rudi",
+          "implied": true,
+          "rule": "sound_reaction",
+          "modifiers": [],
+          "abrupt": false,
+          "notes": [
+            "aksi tersirat dari suara di belakang; hapus di storyboard jika tidak diinginkan"
+          ],
+          "emotion": "tense",
+          "supported": true,
+          "motion": "look_back",
+          "state": "LOOK",
+          "label": "menoleh ke belakang",
+          "evidence": "unknown_sound dari belakang",
+          "kind": "look",
+          "start": 4.91,
+          "end": 6.65,
+          "transition": {
+            "from": "IDLE",
+            "to": "LOOK",
+            "path": [
+              "LOOK"
+            ],
+            "blend": 0.2
+          }
+        }
+      ],
+      "expressions": [
+        {
+          "character": "name:Rudi",
+          "emotion": "tense"
+        }
+      ],
+      "environment": {
+        "fog_density": null,
+        "dark": false,
+        "atmosphere": []
+      },
+      "effects_missing": [],
+      "camera": {
+        "shots": [
+          {
+            "preset": "wide",
+            "start": 0,
+            "end": 3.98,
+            "follow": "name:Rudi",
+            "reason": "memperkenalkan lokasi"
+          },
+          {
+            "preset": "push_in",
+            "start": 3.98,
+            "end": 6.65,
+            "follow": null,
+            "reason": "tokoh menyadari sesuatu"
+          }
+        ]
+      },
+      "sound_effects": [
+        {
+          "cue": "unknown_sound",
+          "direction": "belakang",
+          "start": 3.98,
+          "available": false
+        }
+      ],
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 3.98,
+          "text": "Malam itu, Rudi berjalan sendirian melewati jalan desa."
+        },
+        {
+          "start": 3.98,
+          "end": 6.65,
+          "text": "Tiba-tiba, terdengar suara dari belakang."
+        }
+      ],
+      "transition_in": "cut",
+      "tension": 0.35
+    },
+    {
+      "scene_id": "SC-002",
+      "index": 2,
+      "boundary_reasons": [
+        "supernatural_intro"
+      ],
+      "narration": [
+        "Sesosok perempuan berdiri di balik pohon."
+      ],
+      "sentences": [
+        2
+      ],
+      "start": 6.65,
+      "end": 9.76,
+      "duration": 3.11,
+      "location": {
+        "id": "LOC-0013",
+        "name": "Jalan Desa Berkelok",
+        "source": "carried",
+        "matched": null,
+        "alternatives": []
+      },
+      "time_of_day": "malam",
+      "time_source": "mentioned",
+      "characters": [
+        {
+          "key": "CHR-0032",
+          "name": "Kuntilanak",
+          "asset_id": "CHR-0032",
+          "asset_name": "Kuntilanak",
+          "first_appearance": true
+        }
+      ],
+      "offscreen_context": [
+        "name:Rudi"
+      ],
+      "props": [
+        {
+          "name": "pohon",
+          "available": false,
+          "staging": "behind"
+        }
+      ],
+      "actions": [
+        {
+          "character": "CHR-0032",
+          "motion": "idle",
+          "state": "IDLE",
+          "supported": true,
+          "label": "stand",
+          "evidence": "berdiri",
+          "implied": false,
+          "modifiers": [],
+          "abrupt": false,
+          "notes": [],
+          "emotion": null,
+          "kind": "stand",
+          "start": 6.65,
+          "end": 9.76
+        }
+      ],
+      "expressions": [],
+      "environment": {
+        "fog_density": null,
+        "dark": false,
+        "atmosphere": []
+      },
+      "effects_missing": [],
+      "camera": {
+        "shots": [
+          {
+            "preset": "reveal",
+            "start": 6.65,
+            "end": 9.76,
+            "follow": null,
+            "reason": "kemunculan sosok supernatural"
+          }
+        ]
+      },
+      "sound_effects": [],
+      "subtitles": [
+        {
+          "start": 6.65,
+          "end": 9.76,
+          "text": "Sesosok perempuan berdiri di balik pohon."
+        }
+      ],
+      "transition_in": "cut",
+      "tension": 0.5
+    },
+    {
+      "scene_id": "SC-003",
+      "index": 3,
+      "boundary_reasons": [
+        "flight_start"
+      ],
+      "narration": [
+        "Rudi langsung berlari ketakutan.",
+        "Ia berlari sekuat tenaga menuju kuburan desa."
+      ],
+      "sentences": [
+        3,
+        4
+      ],
+      "start": 9.76,
+      "end": 15.54,
+      "duration": 5.78,
+      "location": {
+        "id": "LOC-0013",
+        "name": "Jalan Desa Berkelok",
+        "source": "carried",
+        "matched": "kuburan desa",
+        "alternatives": [
+          {
+            "id": "LOC-0001",
+            "name": "Desa Terpencil"
+          }
+        ]
+      },
+      "time_of_day": "malam",
+      "time_source": "mentioned",
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "asset_name": "Pemuda",
+          "first_appearance": false
+        }
+      ],
+      "offscreen_context": [
+        "CHR-0032"
+      ],
+      "props": [],
+      "actions": [
+        {
+          "character": "name:Rudi",
+          "motion": "run",
+          "state": "RUN",
+          "supported": true,
+          "label": "loco",
+          "evidence": "berlari",
+          "implied": false,
+          "modifiers": [
+            "langsung"
+          ],
+          "abrupt": true,
+          "notes": [],
+          "emotion": "fear",
+          "kind": "loco",
+          "start": 9.76,
+          "end": 12,
+          "transition": {
+            "from": "LOOK",
+            "to": "RUN",
+            "path": [
+              "RUN"
+            ],
+            "blend": 0.15
+          }
+        },
+        {
+          "character": "name:Rudi",
+          "motion": "sprint",
+          "state": "SPRINT",
+          "supported": true,
+          "label": "loco",
+          "evidence": "berlari",
+          "implied": false,
+          "modifiers": [
+            "kencang"
+          ],
+          "abrupt": false,
+          "notes": [],
+          "emotion": null,
+          "kind": "loco",
+          "start": 12,
+          "end": 15.54,
+          "transition": {
+            "from": "RUN",
+            "to": "SPRINT",
+            "path": [
+              "SPRINT"
+            ],
+            "blend": 0.15
+          }
+        }
+      ],
+      "expressions": [
+        {
+          "character": "name:Rudi",
+          "emotion": "fear"
+        }
+      ],
+      "environment": {
+        "fog_density": null,
+        "dark": false,
+        "atmosphere": []
+      },
+      "effects_missing": [],
+      "camera": {
+        "shots": [
+          {
+            "preset": "tracking",
+            "start": 9.76,
+            "end": 15.54,
+            "follow": "name:Rudi",
+            "reason": "karakter berlari"
+          }
+        ]
+      },
+      "sound_effects": [],
+      "subtitles": [
+        {
+          "start": 9.76,
+          "end": 12,
+          "text": "Rudi langsung berlari ketakutan."
+        },
+        {
+          "start": 12,
+          "end": 15.54,
+          "text": "Ia berlari sekuat tenaga menuju kuburan desa."
+        }
+      ],
+      "transition_in": "cut",
+      "tension": 0.7
+    },
+    {
+      "scene_id": "SC-004",
+      "index": 4,
+      "boundary_reasons": [
+        "location_change"
+      ],
+      "narration": [
+        "Di sana, kabut tebal menyelimuti nisan-nisan tua.",
+        "Rudi terdiam dan gemetar."
+      ],
+      "sentences": [
+        5,
+        6
+      ],
+      "start": 15.54,
+      "end": 21.33,
+      "duration": 5.79,
+      "location": {
+        "id": "LOC-0004",
+        "name": "Kuburan Desa",
+        "source": "mentioned",
+        "matched": "nisan-nisan",
+        "alternatives": []
+      },
+      "time_of_day": "malam",
+      "time_source": "mentioned",
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "asset_name": "Pemuda",
+          "first_appearance": false
+        }
+      ],
+      "offscreen_context": [],
+      "props": [],
+      "actions": [
+        {
+          "character": "name:Rudi",
+          "motion": "fear",
+          "state": "FEAR",
+          "supported": true,
+          "label": "emo",
+          "evidence": "gemetar",
+          "implied": false,
+          "modifiers": [],
+          "abrupt": false,
+          "notes": [],
+          "emotion": "fear",
+          "kind": "emo",
+          "start": 19.09,
+          "end": 21.33,
+          "transition": {
+            "from": "SPRINT",
+            "to": "FEAR",
+            "path": [
+              "RUN",
+              "FEAR"
+            ],
+            "blend": 0.25
+          }
+        }
+      ],
+      "expressions": [
+        {
+          "character": "name:Rudi",
+          "emotion": "fear"
+        }
+      ],
+      "environment": {
+        "fog_density": 0.8,
+        "dark": false,
+        "atmosphere": [
+          "fog"
+        ]
+      },
+      "effects_missing": [],
+      "camera": {
+        "shots": [
+          {
+            "preset": "wide",
+            "start": 15.54,
+            "end": 19.09,
+            "follow": null,
+            "reason": "memperkenalkan lokasi"
+          },
+          {
+            "preset": "close_up",
+            "start": 19.09,
+            "end": 21.33,
+            "follow": "name:Rudi",
+            "reason": "ketakutan"
+          }
+        ]
+      },
+      "sound_effects": [],
+      "subtitles": [
+        {
+          "start": 15.54,
+          "end": 19.09,
+          "text": "Di sana, kabut tebal menyelimuti nisan-nisan tua."
+        },
+        {
+          "start": 19.09,
+          "end": 21.33,
+          "text": "Rudi terdiam dan gemetar."
+        }
+      ],
+      "transition_in": "fade_through_black",
+      "tension": 0.5
+    }
+  ],
+  "duration": 21.33,
+  "arc": {
+    "opening_scene": "SC-001",
+    "climax_scene": "SC-003",
+    "peak_tension": 0.7,
+    "ending_scene": "SC-004"
+  },
+  "warnings": [
+    {
+      "sentence": 0,
+      "code": "auto_cast",
+      "message": "Tokoh \"Rudi\" belum ada di library; nama laki-laki: dipakai Pemuda. Ganti lewat opsi cast atau storyboard."
+    },
+    {
+      "sentence": 2,
+      "code": "low_confidence_cast",
+      "message": "\"sesosok perempuan\" belum punya karakter sendiri di library; dipakai Kuntilanak sementara"
+    }
+  ]
+}

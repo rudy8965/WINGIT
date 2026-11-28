@@ -22,6 +22,14 @@
       "meta": "assets/environments/villages/LOC-0001-desa-terpencil/meta.json",
       "thumbnail": "assets/environments/villages/LOC-0001-desa-terpencil/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "desa",
+        "kampung",
+        "perkampungan",
+        "dusun",
+        "warung",
+        "rumah panggung"
+      ],
       "description": "Jalan setapak tanah di antara rumah panggung bambu, warung dengan lentera, dan kebun kelapa; gunung gelap di kejauhan."
     },
     {
@@ -45,6 +53,13 @@
       "meta": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/meta.json",
       "thumbnail": "assets/environments/traditional-houses/LOC-0002-rumah-joglo-tua/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "joglo",
+        "pendopo",
+        "rumah joglo",
+        "rumah tua",
+        "rumah adat"
+      ],
       "description": "Pendopo joglo berundak tiga dengan soko guru, pintu tengah bercahaya redup, dan gapura kebun di belakang."
     },
     {
@@ -68,6 +83,12 @@
       "meta": "assets/environments/forests/LOC-0003-hutan-bambu/meta.json",
       "thumbnail": "assets/environments/forests/LOC-0003-hutan-bambu/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "hutan bambu",
+        "rumpun bambu",
+        "bambu",
+        "hutan"
+      ],
       "description": "Rumpun bambu rapat dengan jalan tanah sempit di tengah; cahaya bulan menembus dari celah atas."
     },
     {
@@ -91,6 +112,14 @@
       "meta": "assets/environments/cemeteries/LOC-0004-kuburan-desa/meta.json",
       "thumbnail": "assets/environments/cemeteries/LOC-0004-kuburan-desa/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "kuburan desa",
+        "kuburan",
+        "makam",
+        "pemakaman",
+        "pekuburan",
+        "nisan"
+      ],
       "description": "Barisan nisan batu dan kayu di bawah pohon kamboja tua; sebatang lilin menyala di salah satu makam."
     },
     {
@@ -114,6 +143,11 @@
       "meta": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/meta.json",
       "thumbnail": "assets/environments/abandoned-buildings/LOC-0005-rumah-sakit-terbengkalai/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "rumah sakit",
+        "rumah sakit tua",
+        "rumah sakit terbengkalai"
+      ],
       "description": "Gedung tiga lantai berjendela pecah dengan tanda palang di atap; satu jendela masih berpendar redup."
     },
     {
@@ -137,6 +171,11 @@
       "meta": "assets/environments/public-facilities/LOC-0006-sekolah-tua/meta.json",
       "thumbnail": "assets/environments/public-facilities/LOC-0006-sekolah-tua/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "sekolah",
+        "sekolah tua",
+        "ruang kelas"
+      ],
       "description": "Bangunan sekolah satu lantai memanjang dengan tiang bendera robek dan lonceng tua di halaman."
     },
     {
@@ -160,6 +199,12 @@
       "meta": "assets/environments/plantations/LOC-0007-sawah-berkabut/meta.json",
       "thumbnail": "assets/environments/plantations/LOC-0007-sawah-berkabut/thumbnail.svg",
       "time": "subuh",
+      "keywords": [
+        "sawah",
+        "persawahan",
+        "pematang",
+        "orang-orangan sawah"
+      ],
       "description": "Sawah bertingkat diselimuti kabut, gubuk di pematang dengan lampu, dan orang-orangan sawah di tengah."
     },
     {
@@ -183,6 +228,11 @@
       "meta": "assets/environments/waterways/LOC-0008-jembatan-bambu/meta.json",
       "thumbnail": "assets/environments/waterways/LOC-0008-jembatan-bambu/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "jembatan",
+        "jembatan bambu",
+        "sungai"
+      ],
       "description": "Jembatan bambu melengkung di atas sungai hitam yang tenang; alang-alang di tepi dan lentera di tengah jembatan."
     },
     {
@@ -206,6 +256,12 @@
       "meta": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/meta.json",
       "thumbnail": "assets/environments/spiritual-places/LOC-0009-beringin-keramat/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "beringin",
+        "pohon beringin",
+        "pohon keramat",
+        "sesajen"
+      ],
       "description": "Beringin raksasa berakar gantung dengan kain kuning melilit batang dan sesajen bernyala di kakinya."
     },
     {
@@ -229,6 +285,11 @@
       "meta": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/meta.json",
       "thumbnail": "assets/environments/caves-mountains/LOC-0010-gua-tersembunyi/thumbnail.svg",
       "time": "tanpa-waktu",
+      "keywords": [
+        "gua",
+        "goa",
+        "mulut gua"
+      ],
       "description": "Mulut gua lebar dengan stalaktit dan stalagmit; lorong di tengah berpendar samar dan kolam kecil di lantai."
     },
     {
@@ -252,6 +313,12 @@
       "meta": "assets/environments/coastal/LOC-0011-dermaga-tua/meta.json",
       "thumbnail": "assets/environments/coastal/LOC-0011-dermaga-tua/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "dermaga",
+        "pelabuhan",
+        "pantai",
+        "laut"
+      ],
       "description": "Dermaga kayu panjang menjorok ke laut di bawah bulan besar; perahu tertambat dan lentera di ujung dermaga."
     },
     {
@@ -275,6 +342,10 @@
       "meta": "assets/environments/interiors/LOC-0012-dapur-tradisional/meta.json",
       "thumbnail": "assets/environments/interiors/LOC-0012-dapur-tradisional/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "dapur",
+        "tungku"
+      ],
       "description": "Dapur berdinding anyaman bambu dengan tungku menyala, rak peralatan, dan pintu belakang yang terbuka ke gelap."
     },
     {
@@ -298,6 +369,14 @@
       "meta": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/meta.json",
       "thumbnail": "assets/environments/roads-transport/LOC-0013-jalan-desa-berkelok/thumbnail.svg",
       "time": "malam",
+      "keywords": [
+        "jalan desa",
+        "jalan raya",
+        "jalan aspal",
+        "jalan",
+        "halte",
+        "tiang listrik"
+      ],
       "description": "Jalan aspal sempit berkelok ke arah gunung, tiang listrik berkabel melengkung, halte kayu, dan satu lampu jalan."
     },
     {
@@ -321,6 +400,12 @@
       "meta": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/meta.json",
       "thumbnail": "assets/environments/fantasy-horror/LOC-0014-gerbang-alam-gaib/thumbnail.svg",
       "time": "tanpa-waktu",
+      "keywords": [
+        "alam gaib",
+        "gerbang gaib",
+        "dunia lain",
+        "gunungan"
+      ],
       "description": "Gunungan raksasa berbentuk gerbang berputar bercahaya amber, di antara pulau batu melayang dan pohon terbalik."
     }
   ]

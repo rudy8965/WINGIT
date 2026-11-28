@@ -13,6 +13,13 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "ayah",
+        "bapak",
+        "papa",
+        "abah"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Peci hitam dan sarung selutut; bahu lebar, postur tegap.",
       "proportions": {
         "leg": 80,
@@ -54,6 +61,14 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "ibu",
+        "emak",
+        "mama",
+        "mamak",
+        "bunda"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Sanggul dan jarik panjang sampai mata kaki; langkah pendek karena jarik.",
       "proportions": {
         "leg": 76,
@@ -101,6 +116,12 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "kakek",
+        "mbah kakung",
+        "aki"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Punggung bungkuk, janggut tipis, bertumpu pada tongkat, sarung longgar.",
       "proportions": {
         "leg": 75,
@@ -147,6 +168,12 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "nenek",
+        "mbah putri",
+        "nini"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Tubuh kecil dan sangat bungkuk, sanggul kecil, jarik, tongkat.",
       "proportions": {
         "leg": 69,
@@ -195,6 +222,13 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "pemuda",
+        "pria muda",
+        "lelaki muda",
+        "pemuda desa"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Tinggi dan ramping, jambul, membawa ransel.",
       "proportions": {
         "leg": 88,
@@ -243,6 +277,13 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "anak laki-laki",
+        "bocah laki-laki",
+        "bocah",
+        "anak lelaki"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Tubuh mungil berkepala besar, rambut poni mangkuk, gerak lincah.",
       "proportions": {
         "leg": 52,
@@ -293,6 +334,12 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "dukun",
+        "orang pintar",
+        "paranormal"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Blangkon, jubah panjang menjuntai ke belakang, selendang amber.",
       "proportions": {
         "leg": 80,
@@ -336,6 +383,13 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "penjaga malam",
+        "hansip",
+        "peronda",
+        "satpam"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Caping lebar, sarung, membawa lentera yang menyala amber.",
       "proportions": {
         "leg": 80,
@@ -379,6 +433,10 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "pocong"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Terbungkus kain kafan putih, ikatan di kepala dan kaki, bergerak dengan melompat.",
       "proportions": {
         "leg": 80,
@@ -420,6 +478,17 @@
       "rig": "assets/characters/supernatural/CHR-0032-kuntilanak.rig.json",
       "views": [
         "side"
+      ],
+      "keywords": [
+        "kuntilanak",
+        "kunti"
+      ],
+      "keywords_low": [
+        "sosok perempuan",
+        "perempuan berbaju putih",
+        "perempuan berambut panjang",
+        "wanita berbaju putih",
+        "perempuan misterius"
       ],
       "ciri_khas": "Gaun putih panjang, rambut hitam terurai menutupi wajah, lengan terlalu panjang, melayang.",
       "proportions": {
@@ -470,6 +539,10 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "genderuwo"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Sangat besar dan berbulu lebat, bungkuk, lengan menjuntai panjang, mata menyala amber.",
       "proportions": {
         "leg": 88,
@@ -522,6 +595,10 @@
       "views": [
         "side"
       ],
+      "keywords": [
+        "tuyul"
+      ],
+      "keywords_low": [],
       "ciri_khas": "Tubuh anak kecil berkepala botak besar, telinga runcing, mata menyala amber.",
       "proportions": {
         "leg": 44,

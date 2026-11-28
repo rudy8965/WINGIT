@@ -27,6 +27,7 @@
     { "from": "WALK", "to": "RUN", "blend": 0.2 }, { "from": "RUN", "to": "WALK", "blend": 0.25 },
     { "from": "RUN", "to": "SPRINT", "blend": 0.15 }, { "from": "SPRINT", "to": "RUN", "blend": 0.15 },
     { "from": "IDLE", "to": "LOOK", "blend": 0.2 }, { "from": "LOOK", "to": "IDLE", "blend": 0.2 },
+    { "from": "LOOK", "to": "WALK", "blend": 0.2 }, { "from": "LOOK", "to": "RUN", "blend": 0.15 }, { "from": "LOOK", "to": "FEAR", "blend": 0.15 }, { "from": "LOOK", "to": "SNEAK", "blend": 0.25 },
     { "from": "IDLE", "to": "FEAR", "blend": 0.15 }, { "from": "FEAR", "to": "IDLE", "blend": 0.3 },
     { "from": "WALK", "to": "FEAR", "blend": 0.15 }, { "from": "RUN", "to": "FEAR", "blend": 0.1 },
     { "from": "FEAR", "to": "RUN", "blend": 0.1 },

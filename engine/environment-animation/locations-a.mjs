@@ -3,7 +3,7 @@ import { W, H, GY, C, rect, poly, path, circle, ellipse, stroke, line, rng, ridg
 const NIGHT = { top: C.sky0, bottom: C.sky2 };
 
 export const LOCATIONS_A = [
-  { id: 'LOC-0001', slug: 'desa-terpencil', name: 'Desa Terpencil', category: 'villages', seed: 11, time: 'malam',
+  { id: 'LOC-0001', slug: 'desa-terpencil', keywords: ['desa', 'kampung', 'perkampungan', 'dusun', 'warung', 'rumah panggung'], name: 'Desa Terpencil', category: 'villages', seed: 11, time: 'malam',
     desc: 'Jalan setapak tanah di antara rumah panggung bambu, warung dengan lentera, dan kebun kelapa; gunung gelap di kejauhan.',
     sky: { ...NIGHT, moon: { x: 1480, y: 210, r: 66 }, stars: 70, clouds: 3 },
     distant: () => ridge(11, 650, 130, C.far) + poly([[300, 700], [640, 340], [940, 700]], C.far, 0.85),
@@ -19,7 +19,7 @@ export const LOCATIONS_A = [
     shadows: [{ x: 210, w: 310, len: -180 }, { x: 1430, w: 250, len: -150 }],
     anchors: { house_door: [330, GY - 130], warung: [1160, GY - 70], village_gate: [650, GY] } },
 
-  { id: 'LOC-0002', slug: 'rumah-joglo-tua', name: 'Rumah Joglo Tua', category: 'traditional-houses', seed: 12, time: 'malam',
+  { id: 'LOC-0002', slug: 'rumah-joglo-tua', keywords: ['joglo', 'pendopo', 'rumah joglo', 'rumah tua', 'rumah adat'], name: 'Rumah Joglo Tua', category: 'traditional-houses', seed: 12, time: 'malam',
     desc: 'Pendopo joglo berundak tiga dengan soko guru, pintu tengah bercahaya redup, dan gapura kebun di belakang.',
     sky: { ...NIGHT, moon: { x: 330, y: 190, r: 52, phase: 'crescent' }, stars: 90 },
     distant: () => ridge(14, 700, 90, C.far) + tree(260, 700, 260, C.far, 2) + tree(1650, 700, 300, C.far, 3),
@@ -41,7 +41,7 @@ export const LOCATIONS_A = [
     shadows: [{ x: 300, w: 1260, len: 160 }],
     anchors: { front_door: [960, GY - 46], pendopo_center: [960, GY], gate: [190, 740] } },
 
-  { id: 'LOC-0003', slug: 'hutan-bambu', name: 'Hutan Bambu', category: 'forests', seed: 13, time: 'malam',
+  { id: 'LOC-0003', slug: 'hutan-bambu', keywords: ['hutan bambu', 'rumpun bambu', 'bambu', 'hutan'], name: 'Hutan Bambu', category: 'forests', seed: 13, time: 'malam',
     desc: 'Rumpun bambu rapat dengan jalan tanah sempit di tengah; cahaya bulan menembus dari celah atas.',
     sky: { ...NIGHT, moon: { x: 980, y: 120, r: 60 }, stars: 40 },
     distant: () => { const r = rng(31); let s = ''; for (let i = 0; i < 46; i++) s += bamboo(r() * W, 760, 540 + r() * 220, 9 + r() * 6, C.far, 100 + i, null, 40); return s; },
@@ -56,7 +56,7 @@ export const LOCATIONS_A = [
     shadows: [{ x: 90, w: 60, len: 260 }, { x: 1560, w: 90, len: -240 }],
     anchors: { path_start: [960, H - 40], path_end: [960, 700], clearing: [960, GY] } },
 
-  { id: 'LOC-0004', slug: 'kuburan-desa', name: 'Kuburan Desa', category: 'cemeteries', seed: 14, time: 'malam',
+  { id: 'LOC-0004', slug: 'kuburan-desa', keywords: ['kuburan desa', 'kuburan', 'makam', 'pemakaman', 'pekuburan', 'nisan'], name: 'Kuburan Desa', category: 'cemeteries', seed: 14, time: 'malam',
     desc: 'Barisan nisan batu dan kayu di bawah pohon kamboja tua; sebatang lilin menyala di salah satu makam.',
     sky: { ...NIGHT, moon: { x: 1350, y: 250, r: 78, phase: 'crescent' }, stars: 110, clouds: 4 },
     distant: () => ridge(41, 690, 110, C.far) + deadTree(420, 700, 330, C.far, 4) + deadTree(1500, 700, 280, C.far, 5),
@@ -75,7 +75,7 @@ export const LOCATIONS_A = [
     shadows: [{ x: 380, w: 1000, len: -200 }],
     anchors: { candle_grave: [792, GY], gate: [225, GY - 190], kamboja_tree: [1560, GY] } },
 
-  { id: 'LOC-0005', slug: 'rumah-sakit-terbengkalai', name: 'Rumah Sakit Terbengkalai', category: 'abandoned-buildings', seed: 15, time: 'malam',
+  { id: 'LOC-0005', slug: 'rumah-sakit-terbengkalai', keywords: ['rumah sakit', 'rumah sakit tua', 'rumah sakit terbengkalai'], name: 'Rumah Sakit Terbengkalai', category: 'abandoned-buildings', seed: 15, time: 'malam',
     desc: 'Gedung tiga lantai berjendela pecah dengan tanda palang di atap; satu jendela masih berpendar redup.',
     sky: { ...NIGHT, moon: { x: 250, y: 160, r: 44 }, stars: 60, clouds: 5 },
     distant: () => ridge(51, 700, 80, C.far) + tree(1700, 720, 380, C.far, 8),
@@ -96,7 +96,7 @@ export const LOCATIONS_A = [
     shadows: [{ x: 340, w: 1240, len: -200 }],
     anchors: { entrance: [960, GY], cross_sign: [960, 250], lit_window: [1000, 480] } },
 
-  { id: 'LOC-0006', slug: 'sekolah-tua', name: 'Sekolah Tua', category: 'public-facilities', seed: 16, time: 'malam',
+  { id: 'LOC-0006', slug: 'sekolah-tua', keywords: ['sekolah', 'sekolah tua', 'ruang kelas'], name: 'Sekolah Tua', category: 'public-facilities', seed: 16, time: 'malam',
     desc: 'Bangunan sekolah satu lantai memanjang dengan tiang bendera robek dan lonceng tua di halaman.',
     sky: { ...NIGHT, moon: { x: 1600, y: 200, r: 58 }, stars: 80, clouds: 2 },
     distant: () => ridge(61, 690, 100, C.far),
@@ -114,7 +114,7 @@ export const LOCATIONS_A = [
     shadows: [{ x: 160, w: 1200, len: -230 }],
     anchors: { classroom_door: [1225, GY], flagpole: [1566, GY], bell: [1625, 730] } },
 
-  { id: 'LOC-0007', slug: 'sawah-berkabut', name: 'Sawah Berkabut', category: 'plantations', seed: 17, time: 'subuh',
+  { id: 'LOC-0007', slug: 'sawah-berkabut', keywords: ['sawah', 'persawahan', 'pematang', 'orang-orangan sawah'], name: 'Sawah Berkabut', category: 'plantations', seed: 17, time: 'subuh',
     desc: 'Sawah bertingkat diselimuti kabut, gubuk di pematang dengan lampu, dan orang-orangan sawah di tengah.',
     sky: { ...NIGHT, bottom: '#6e4520', moon: { x: 400, y: 260, r: 40 }, stars: 30, clouds: 6 },
     distant: () => poly([[600, 700], [1100, 330], [1600, 700]], C.far) + ridge(71, 710, 70, C.far),

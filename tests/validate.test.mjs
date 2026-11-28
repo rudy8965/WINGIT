@@ -19,6 +19,8 @@ function makeProject(mutate) {
   fs.writeFileSync(path.join(root, 'assets/rig.json'), JSON.stringify(buildRig({ ...DEFS[0], id: 'CHR-0001' })));
   fs.mkdirSync(path.join(root, 'animation/state-machines'), { recursive: true });
   fs.copyFileSync('animation/state-machines/states.json', path.join(root, 'animation/state-machines/states.json'));
+  fs.mkdirSync(path.join(root, 'animation/camera-presets'), { recursive: true });
+  fs.copyFileSync('animation/camera-presets/presets.json', path.join(root, 'animation/camera-presets/presets.json'));
   const data = {};
   for (const [k] of Object.entries(KINDS)) data[k] = { schema_version: 1, items: [] };
   data.characters.items.push({ id: 'CHR-0001', name: 'Ayah', category: 'human', files: ['assets/a.svg'], rig: 'assets/rig.json' });
@@ -142,4 +144,12 @@ test('meta lokasi dengan anchor di luar kanvas terdeteksi', () => {
 test('lokasi tanpa meta atau dengan id meta berbeda terdeteksi', () => {
   assert.ok(errs(makeProject((d) => { delete d.environments.items[0].meta; })).some((e) => e.includes('"meta"')));
   assert.ok(errs(makeProject((d) => { d.environments.items[0].id = 'LOC-0099'; })).some((e) => e.includes('tidak sama dengan id lokasi')));
+});
+
+test('preset kamera rusak terdeteksi', () => {
+  const r = makeProject((d, root) => {
+    const f = path.join(root, 'animation/camera-presets/presets.json'), cp = JSON.parse(fs.readFileSync(f, 'utf8'));
+    cp.presets = cp.presets.filter((p) => p.id !== 'reveal'); fs.writeFileSync(f, JSON.stringify(cp));
+  });
+  assert.ok(errs(r).some((e) => e.includes('"reveal"')));
 });

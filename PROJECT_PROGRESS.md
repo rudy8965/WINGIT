@@ -2,7 +2,7 @@
 
 Terakhir diperbarui: 2026-11-28
 
-Pengujian: `npm test` → 62 tes lulus; `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
+Pengujian: `npm test` → 92 tes lulus; `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
 
 ## PHASE 1 — Foundation: SELESAI
 - Struktur folder, skema data, Asset Registry otomatis, validator, CI, dokumentasi.
@@ -35,8 +35,15 @@ Belum:
 - PNG transparan per layer, animasi lingkungan (kabut bergerak, nyala api, pohon bergoyang), elemen interaktif (pintu, tirai).
 - Karakter belum ditempatkan di lokasi (penggabungan terjadi di Phase 7/9).
 ## PHASE 5 — Props and Effects (target 100 properti, 20 efek): BELUM DIMULAI (0)
-## PHASE 6 — Narrative Engine: BELUM DIMULAI
-## PHASE 7 — Storyboard and Camera: BELUM DIMULAI
+## PHASE 6 — Narrative Engine: SEBAGIAN (berbasis aturan)
+Selesai:
+- Analisis naskah Indonesia → Story Understanding Data: tokoh (ke aset library), lokasi, waktu, aksi (Action Classifier dengan konteks negasi/keterangan), emosi, scene breakdown berdasarkan peristiwa, kamera (16 preset), linimasa, transisi state machine, ketegangan/klimaks, validasi keluaran. CLI `scripts/analyze-story.mjs`, contoh di `examples/`.
+- Diuji dengan contoh spesifikasi dan teks pengujian tambahan; 6 cacat yang ditemukan lewat pengujian itu sudah diperbaiki (lihat riwayat commit).
+Belum:
+- Pemahaman bahasa sesungguhnya (ini pencocokan pola, leksikon kecil); hubungan antartokoh, kilas balik, dialog, emosi bernuansa.
+- Continuity lintas-episode lewat Asset Registry penuh; anti-repetition (Phase 19).
+- Aset yang disebut naskah tapi belum ada (properti, efek, gerakan, karakter pemudi/pendukung) hanya dilaporkan, belum dibuat.
+## PHASE 7 — Storyboard and Camera: BELUM DIMULAI (preset kamera dan pemilihan shot per kalimat sudah ada dari Phase 6; belum ada storyboard visual/editor atau animasi kamera)
 ## PHASE 8 — Audio and Subtitle: BELUM DIMULAI
 ## PHASE 9 — Rendering and Thumbnail: BELUM DIMULAI (video belum bisa dirender)
 ## PHASE 10 — Final Integration: BELUM DIMULAI
@@ -46,4 +53,4 @@ Belum:
 - Skala target (80 karakter, 320 lokasi, 100 properti) tidak realistis dalam satu sesi; dikerjakan bertahap.
 
 ## Langkah berikutnya
-Pilihan: batch lokasi berikutnya (Phase 4), properti dan efek (Phase 5), atau Narrative Engine (Phase 6) agar cerita bisa mulai diubah menjadi scene dengan aset yang sudah ada. Urutan ditentukan pemilik proyek.
+Pilihan: Storyboard (Phase 7: menampilkan scene hasil analisis sebagai frame yang bisa diedit), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.

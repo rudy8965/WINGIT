@@ -4,7 +4,7 @@ const NIGHT = { top: C.sky0, bottom: C.sky2 };
 const n = (v) => Math.round(v * 10) / 10;
 
 export const LOCATIONS_B = [
-  { id: 'LOC-0008', slug: 'jembatan-bambu', name: 'Jembatan Bambu di Atas Sungai Gelap', category: 'waterways', seed: 18, time: 'malam',
+  { id: 'LOC-0008', slug: 'jembatan-bambu', keywords: ['jembatan', 'jembatan bambu', 'sungai'], name: 'Jembatan Bambu di Atas Sungai Gelap', category: 'waterways', seed: 18, time: 'malam',
     desc: 'Jembatan bambu melengkung di atas sungai hitam yang tenang; alang-alang di tepi dan lentera di tengah jembatan.',
     sky: { ...NIGHT, moon: { x: 1450, y: 190, r: 54, phase: 'crescent' }, stars: 100 },
     distant: () => ridge(81, 640, 120, C.far),
@@ -22,7 +22,7 @@ export const LOCATIONS_B = [
     shadows: [{ x: 0, w: 380, len: 140 }],
     anchors: { bridge_center: [960, 560], left_bank: [200, 660], right_bank: [1720, 660] } },
 
-  { id: 'LOC-0009', slug: 'beringin-keramat', name: 'Pohon Beringin Keramat', category: 'spiritual-places', seed: 19, time: 'malam',
+  { id: 'LOC-0009', slug: 'beringin-keramat', keywords: ['beringin', 'pohon beringin', 'pohon keramat', 'sesajen'], name: 'Pohon Beringin Keramat', category: 'spiritual-places', seed: 19, time: 'malam',
     desc: 'Beringin raksasa berakar gantung dengan kain kuning melilit batang dan sesajen bernyala di kakinya.',
     sky: { ...NIGHT, moon: { x: 1550, y: 150, r: 50 }, stars: 60 },
     distant: () => ridge(91, 690, 100, C.far),
@@ -42,7 +42,7 @@ export const LOCATIONS_B = [
     shadows: [{ x: 560, w: 440, len: -250 }],
     anchors: { shrine: [1145, GY - 40], trunk_base: [780, GY], offering: [1160, GY - 60] } },
 
-  { id: 'LOC-0010', slug: 'gua-tersembunyi', name: 'Gua Tersembunyi', category: 'caves-mountains', seed: 20, time: 'tanpa-waktu',
+  { id: 'LOC-0010', slug: 'gua-tersembunyi', keywords: ['gua', 'goa', 'mulut gua'], name: 'Gua Tersembunyi', category: 'caves-mountains', seed: 20, time: 'tanpa-waktu',
     desc: 'Mulut gua lebar dengan stalaktit dan stalagmit; lorong di tengah berpendar samar dan kolam kecil di lantai.',
     sky: { defs: '<radialGradient id="c" cx="0.5" cy="0.52" r="0.55"><stop offset="0" stop-color="#8a5a24"/><stop offset="0.35" stop-color="#3a2210"/><stop offset="1" stop-color="#090503"/></radialGradient>', svg: '<rect width="1920" height="1080" fill="url(#c)"/>' },
     distant: () => { const r = rng(201); let s = poly([[0, 0], [W, 0], [W, 300], ...Array.from({ length: 24 }, (_, i) => [W - i * 80, 300 + (i % 2 ? 180 : 30) + r() * 120]), [0, 330]], C.far); return s + poly([[0, H], [0, 760], ...Array.from({ length: 24 }, (_, i) => [i * 80, 760 - (i % 2 ? 90 : 10) - r() * 60]), [W, 760], [W, H]], C.far); },
@@ -57,7 +57,7 @@ export const LOCATIONS_B = [
     shadows: [{ x: 0, w: 620, len: 260 }],
     anchors: { tunnel_mouth: [960, 560], pool: [1100, GY + 70], cave_entrance: [200, GY] } },
 
-  { id: 'LOC-0011', slug: 'dermaga-tua', name: 'Dermaga Tua', category: 'coastal', seed: 21, time: 'malam',
+  { id: 'LOC-0011', slug: 'dermaga-tua', keywords: ['dermaga', 'pelabuhan', 'pantai', 'laut'], name: 'Dermaga Tua', category: 'coastal', seed: 21, time: 'malam',
     desc: 'Dermaga kayu panjang menjorok ke laut di bawah bulan besar; perahu tertambat dan lentera di ujung dermaga.',
     sky: { ...NIGHT, moon: { x: 1250, y: 290, r: 110 }, stars: 60, clouds: 3 },
     distant: () => poly([[0, 640], [300, 600], [520, 640], [760, 626], [900, 640]], C.far) + rect(0, 640, W, 20, C.far),
@@ -73,7 +73,7 @@ export const LOCATIONS_B = [
     shadows: [{ x: 560, w: 1360, len: -60 }],
     anchors: { pier_end: [1805, GY - 70], boat: [300, GY - 70], pier_start: [600, GY - 70] } },
 
-  { id: 'LOC-0012', slug: 'dapur-tradisional', name: 'Dapur Tradisional', category: 'interiors', seed: 22, time: 'malam',
+  { id: 'LOC-0012', slug: 'dapur-tradisional', keywords: ['dapur', 'tungku'], name: 'Dapur Tradisional', category: 'interiors', seed: 22, time: 'malam',
     desc: 'Dapur berdinding anyaman bambu dengan tungku menyala, rak peralatan, dan pintu belakang yang terbuka ke gelap.',
     sky: { defs: '<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0e07"/><stop offset="1" stop-color="#2f1c0d"/></linearGradient>', svg: '<rect width="1920" height="1080" fill="url(#w)"/>' + Array.from({ length: 64 }, (_, i) => rect(i * 30, 0, 3, GY, i % 2 ? '#3a2412' : '#120a05', 0.7)).join('') },
     distant: () => rect(1380, 300, 300, 420, C.near) + rect(1396, 316, 268, 388, '#211409') + line(1530, 316, 1530, 704, C.near, 6) + line(1396, 510, 1664, 510, C.near, 6),
@@ -91,7 +91,7 @@ export const LOCATIONS_B = [
     shadows: [{ x: 780, w: 320, len: 220 }],
     anchors: { stove: [940, GY], back_door: [1530, GY], shelf: [460, 330] } },
 
-  { id: 'LOC-0013', slug: 'jalan-desa-berkelok', name: 'Jalan Desa Berkelok', category: 'roads-transport', seed: 23, time: 'malam',
+  { id: 'LOC-0013', slug: 'jalan-desa-berkelok', keywords: ['jalan desa', 'jalan raya', 'jalan aspal', 'jalan', 'halte', 'tiang listrik'], name: 'Jalan Desa Berkelok', category: 'roads-transport', seed: 23, time: 'malam',
     desc: 'Jalan aspal sempit berkelok ke arah gunung, tiang listrik berkabel melengkung, halte kayu, dan satu lampu jalan.',
     sky: { ...NIGHT, moon: { x: 1500, y: 170, r: 56 }, stars: 80, clouds: 2 },
     distant: () => ridge(131, 620, 150, C.far) + poly([[700, 640], [1000, 400], [1300, 640]], C.far),
@@ -109,7 +109,7 @@ export const LOCATIONS_B = [
     shadows: [{ x: 300, w: 12, len: 300 }],
     anchors: { street_lamp: [262, GY], bus_stop: [1605, GY], road_center: [970, GY + 80] } },
 
-  { id: 'LOC-0014', slug: 'gerbang-alam-gaib', name: 'Gerbang Alam Gaib', category: 'fantasy-horror', seed: 24, time: 'tanpa-waktu',
+  { id: 'LOC-0014', slug: 'gerbang-alam-gaib', keywords: ['alam gaib', 'gerbang gaib', 'dunia lain', 'gunungan'], name: 'Gerbang Alam Gaib', category: 'fantasy-horror', seed: 24, time: 'tanpa-waktu',
     desc: 'Gunungan raksasa berbentuk gerbang berputar bercahaya amber, di antara pulau batu melayang dan pohon terbalik.',
     sky: { defs: '<radialGradient id="p" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stop-color="#8a4a18"/><stop offset="0.5" stop-color="#3a1d0b"/><stop offset="1" stop-color="#080403"/></radialGradient>', svg: '<rect width="1920" height="1080" fill="url(#p)"/>' + [260, 380, 500].map((r, i) => `<circle cx="960" cy="480" r="${r}" fill="none" stroke="${C.amber}" stroke-width="${2 + i}" opacity="${0.35 - i * 0.08}"/>`).join('') },
     distant: () => { const r = rng(241); let s = ''; for (let i = 0; i < 7; i++) { const x = 140 + i * 270 + r() * 60, y = 220 + r() * 300, w = 90 + r() * 120; s += poly([[x - w, y], [x + w, y], [x + w * 0.6, y + 30], [x + w * 0.2, y + 70 + r() * 60], [x - w * 0.4, y + 40]], C.far); } return s; },

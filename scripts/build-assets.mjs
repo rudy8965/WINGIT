@@ -20,7 +20,7 @@ const characters = DEFS.map((def) => {
   write(`${base}.svg`, svg + '\n');
   return {
     id: def.id, name: def.name, category: def.category, files: [`${base}.svg`, `${base}.rig.json`], rig: `${base}.rig.json`,
-    views: ['side'], ciri_khas: def.ciri_khas, proportions: { ...rig.metrics, ...def.base },
+    views: ['side'], keywords: def.keywords, keywords_low: def.keywords_low, ciri_khas: def.ciri_khas, proportions: { ...rig.metrics, ...def.base },
     accessories: (def.accessories ?? []).map((a) => a[0]), palette: rig.palette, motion_style: def.style, default_motion: def.default_motion,
   };
 });

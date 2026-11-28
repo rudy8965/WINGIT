@@ -14,7 +14,7 @@ export function buildEnvironments(root) {
     fs.writeFileSync(path.join(root, `${dir}/thumbnail.svg`), b.thumbnail + '\n');
     b.meta.layers = layers;
     fs.writeFileSync(path.join(root, `${dir}/meta.json`), JSON.stringify(b.meta, null, 2) + '\n');
-    return { id: L.id, name: L.name, category: L.category, layers, files: [`${dir}/preview.svg`, `${dir}/thumbnail.svg`], meta: `${dir}/meta.json`, thumbnail: `${dir}/thumbnail.svg`, time: L.time, description: L.desc };
+    return { id: L.id, name: L.name, category: L.category, layers, files: [`${dir}/preview.svg`, `${dir}/thumbnail.svg`], meta: `${dir}/meta.json`, thumbnail: `${dir}/thumbnail.svg`, time: L.time, keywords: L.keywords, description: L.desc };
   });
   fs.writeFileSync(path.join(root, 'data/environments.json'), JSON.stringify({ schema_version: 1, items }, null, 2) + '\n');
   return items;

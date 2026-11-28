@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "presets": [
+    { "id": "static", "label": "Static shot", "use": "adegan tenang atau penekanan pada diam", "params": { "zoom": [1, 1], "pan": [0, 0] } },
+    { "id": "slow_zoom_in", "label": "Slow zoom in", "use": "ketegangan meningkat perlahan", "params": { "zoom": [1, 1.15], "pan": [0, 0] } },
+    { "id": "slow_zoom_out", "label": "Slow zoom out", "use": "menunjukkan kesendirian atau skala", "params": { "zoom": [1.15, 1], "pan": [0, 0] } },
+    { "id": "pan_left", "label": "Pan left", "use": "mengikuti pandangan ke kiri", "params": { "zoom": [1, 1], "pan": [-200, 0] } },
+    { "id": "pan_right", "label": "Pan right", "use": "mengikuti pandangan ke kanan", "params": { "zoom": [1, 1], "pan": [200, 0] } },
+    { "id": "tilt_up", "label": "Tilt up", "use": "memperlihatkan sosok tinggi atau langit", "params": { "zoom": [1, 1], "pan": [0, -150] } },
+    { "id": "tilt_down", "label": "Tilt down", "use": "memperlihatkan tanah atau sesuatu di bawah", "params": { "zoom": [1, 1], "pan": [0, 150] } },
+    { "id": "tracking", "label": "Tracking shot", "use": "karakter berlari atau bergerak cepat", "params": { "zoom": [1, 1], "follow": true } },
+    { "id": "follow_character", "label": "Follow character", "use": "karakter berjalan; kamera mengikuti", "params": { "zoom": [1, 1], "follow": true, "lag": 0.4 } },
+    { "id": "push_in", "label": "Push in", "use": "tokoh menyadari sesuatu", "params": { "zoom": [1, 1.3], "pan": [0, 0] } },
+    { "id": "pull_back", "label": "Pull back", "use": "menyingkap sesuatu di sekitar tokoh", "params": { "zoom": [1.3, 1], "pan": [0, 0] } },
+    { "id": "close_up", "label": "Close-up", "use": "ekspresi atau ketakutan", "params": { "zoom": [1.8, 1.8], "pan": [0, 0] } },
+    { "id": "wide", "label": "Wide shot", "use": "memperkenalkan lokasi", "params": { "zoom": [1, 1], "pan": [0, 0] } },
+    { "id": "over_the_shoulder", "label": "Over-the-shoulder", "use": "melihat dari sudut pandang tokoh", "params": { "zoom": [1.4, 1.4], "pan": [-120, 0] } },
+    { "id": "reveal", "label": "Reveal shot", "use": "kemunculan sosok supernatural", "params": { "zoom": [1, 1.2], "pan": [160, 0] } },
+    { "id": "silhouette_framing", "label": "Silhouette framing", "use": "sosok dibingkai oleh objek di latar", "params": { "zoom": [1.1, 1.1], "pan": [0, 0] } }
+  ]
+}
