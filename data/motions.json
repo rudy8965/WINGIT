@@ -1,4 +1,149 @@
 {
   "schema_version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "MOT-0001",
+      "name": "Idle",
+      "key": "idle",
+      "category": "basic",
+      "state": "IDLE",
+      "loop": true,
+      "duration": 3,
+      "phases": [
+        "inhale",
+        "exhale"
+      ]
+    },
+    {
+      "id": "MOT-0002",
+      "name": "Berjalan",
+      "key": "walk",
+      "category": "basic",
+      "state": "WALK",
+      "loop": true,
+      "duration": 1,
+      "phases": [
+        "contact",
+        "down",
+        "passing",
+        "up"
+      ]
+    },
+    {
+      "id": "MOT-0003",
+      "name": "Berjalan perlahan",
+      "key": "walk_slow",
+      "category": "basic",
+      "state": "WALK",
+      "loop": true,
+      "duration": 1.5,
+      "phases": [
+        "contact",
+        "down",
+        "passing",
+        "up"
+      ]
+    },
+    {
+      "id": "MOT-0004",
+      "name": "Mengendap-endap",
+      "key": "sneak",
+      "category": "basic",
+      "state": "SNEAK",
+      "loop": true,
+      "duration": 1.6,
+      "phases": [
+        "contact",
+        "down",
+        "passing",
+        "up"
+      ]
+    },
+    {
+      "id": "MOT-0005",
+      "name": "Berlari",
+      "key": "run",
+      "category": "basic",
+      "state": "RUN",
+      "loop": true,
+      "duration": 0.64,
+      "phases": [
+        "anticipation",
+        "stride",
+        "airborne",
+        "landing",
+        "recovery"
+      ]
+    },
+    {
+      "id": "MOT-0006",
+      "name": "Berlari kencang",
+      "key": "sprint",
+      "category": "basic",
+      "state": "SPRINT",
+      "loop": true,
+      "duration": 0.5,
+      "phases": [
+        "anticipation",
+        "stride",
+        "airborne",
+        "landing",
+        "recovery"
+      ]
+    },
+    {
+      "id": "MOT-0007",
+      "name": "Menengok ke belakang",
+      "key": "look_back",
+      "category": "basic",
+      "state": "LOOK",
+      "loop": false,
+      "duration": 1.8,
+      "phases": [
+        "turn",
+        "hold",
+        "return"
+      ]
+    },
+    {
+      "id": "MOT-0008",
+      "name": "Ketakutan",
+      "key": "fear",
+      "category": "basic",
+      "state": "FEAR",
+      "loop": true,
+      "duration": 0.7,
+      "phases": [
+        "tremble"
+      ]
+    },
+    {
+      "id": "MOT-0009",
+      "name": "Melayang",
+      "key": "float",
+      "category": "supernatural",
+      "state": "FLOAT",
+      "loop": true,
+      "duration": 2.4,
+      "phases": [
+        "ascend",
+        "descend"
+      ]
+    },
+    {
+      "id": "MOT-0010",
+      "name": "Melompat (pocong)",
+      "key": "hop",
+      "category": "supernatural",
+      "state": "FLOAT",
+      "loop": true,
+      "duration": 1.1,
+      "phases": [
+        "crouch",
+        "launch",
+        "airborne",
+        "land"
+      ]
+    }
+  ]
 }

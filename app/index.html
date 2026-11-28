@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RH STORY — Preview Animasi</title>
+<style>:root{color-scheme:dark;--bg:#120b07;--fg:#e9d9bd}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+header{padding:10px 14px;font-weight:600;letter-spacing:.04em}#stage{width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;background:#1b120b}
+#stage svg{width:100%;height:100%;display:block}.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;align-items:center;max-width:960px;margin:0 auto}
+select,button,input{background:#2a190e;color:var(--fg);border:1px solid #5a3b1f;border-radius:6px;padding:6px 10px;font:inherit}
+#info{padding:0 14px 14px;max-width:960px;margin:0 auto;opacity:.85}</style></head>
+<body><header>RH STORY — Preview Animasi</header><div id="stage"></div>
+<div class="bar"><label>Karakter <select id="char"></select></label> <label>Gerakan <select id="motion"></select></label>
+<button id="play">Jeda</button><button id="prev">◀ Frame</button><button id="next">Frame ▶</button>
+<label>Kecepatan <input id="speed" type="range" min="0.1" max="2" step="0.05" value="1"></label><button id="flip">Balik arah</button></div>
+<div id="info"></div>
+<script>
+const RIGS = [{"schema_version":1,"id":"CHR-0001","name":"Ayah","style":{"speed":1,"stride":1,"armSwing":1,"lean":2,"hunch":0},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":80,"restFootY":89},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-50]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-43]},{"id":"armL_far","parent":"armU_far","offset":[0,28]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,40]},{"id":"armU_near","parent":"torso","offset":[0,-43]},{"id":"armL_near","parent":"armU_near","offset":[0,28]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,40]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-4.6 0A4.6 4.6 0 0 1 4.6 0L3.6 40A3.6 3.6 0 0 1 -3.6 40Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-3.6 0A3.6 3.6 0 0 1 3.6 0L2.8 40A2.8 2.8 0 0 1 -2.8 40Z","fill":"far"},{"d":"M-3.6 36L3.6 36L14 43L14 45L-3.6 45Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-3.4 0A3.4 3.4 0 0 1 3.4 0L2.8 28A2.8 2.8 0 0 1 -2.8 28Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.8 0A2.8 2.8 0 0 1 2.8 0L2.2 28A2.2 2.2 0 0 1 -2.2 28Z","fill":"far"},{"d":"M-3.04 29A3.04 3.36 0 1 1 3.04 29A3.04 3.36 0 1 1 -3.04 29Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-4.6 0A4.6 4.6 0 0 1 4.6 0L3.6 40A3.6 3.6 0 0 1 -3.6 40Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-3.6 0A3.6 3.6 0 0 1 3.6 0L2.8 40A2.8 2.8 0 0 1 -2.8 40Z","fill":"near"},{"d":"M-3.6 36L3.6 36L14 43L14 45L-3.6 45Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-3.4 0A3.4 3.4 0 0 1 3.4 0L2.8 28A2.8 2.8 0 0 1 -2.8 28Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.8 0A2.8 2.8 0 0 1 2.8 0L2.2 28A2.2 2.2 0 0 1 -2.2 28Z","fill":"near"},{"d":"M-3.04 29A3.04 3.36 0 1 1 3.04 29A3.04 3.36 0 1 1 -3.04 29Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-10 0A10 7.5 0 1 1 10 0A10 7.5 0 1 1 -10 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-10 2L-13 -44Q-13 -50 0 -50Q13 -50 13 -44L10 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-9.84 -11.4A9.84 12 0 1 1 9.84 -11.4A9.84 12 0 1 1 -9.84 -11.4Z","fill":"near"},{"d":"M9 -12.4L13.2 -8.4L8.4 -7.8Z","fill":"near"}]},{"bone":"head","z":24,"paths":[{"d":"M-9.6 -19.2L-8.64 -28.8L8.64 -28.8L9.6 -19.2Z","fill":"near"}]},{"bone":"hips","z":35,"paths":[{"d":"M-12 -2L12 -2L14 58Q3 62 -2 58Q-8 54 -14 58Z","fill":"cloth"}]}],"ground":[{"bone":"shin_near","p":[4.2,45]},{"bone":"shin_far","p":[4.2,45]}]},{"schema_version":1,"id":"CHR-0002","name":"Ibu","style":{"speed":0.95,"stride":0.62,"armSwing":0.7,"lean":0,"hunch":0},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":76,"restFootY":85},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-46]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-39]},{"id":"armL_far","parent":"armU_far","offset":[0,28]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,38]},{"id":"armU_near","parent":"torso","offset":[0,-39]},{"id":"armL_near","parent":"armU_near","offset":[0,28]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,38]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-4.31 0A4.31 4.31 0 0 1 4.31 0L3.38 38A3.38 3.38 0 0 1 -3.37 38Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-3.37 0A3.38 3.38 0 0 1 3.38 0L2.63 38A2.63 2.63 0 0 1 -2.62 38Z","fill":"far"},{"d":"M-3.37 34L3.38 34L14 41L14 43L-3.37 43Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-3.19 0A3.19 3.19 0 0 1 3.19 0L2.63 28A2.63 2.63 0 0 1 -2.62 28Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.62 0A2.63 2.63 0 0 1 2.63 0L2.06 28A2.06 2.06 0 0 1 -2.06 28Z","fill":"far"},{"d":"M-2.85 29A2.85 3.15 0 1 1 2.85 29A2.85 3.15 0 1 1 -2.85 29Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-4.31 0A4.31 4.31 0 0 1 4.31 0L3.38 38A3.38 3.38 0 0 1 -3.37 38Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-3.37 0A3.38 3.38 0 0 1 3.38 0L2.63 38A2.63 2.63 0 0 1 -2.62 38Z","fill":"near"},{"d":"M-3.37 34L3.38 34L14 41L14 43L-3.37 43Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-3.19 0A3.19 3.19 0 0 1 3.19 0L2.63 28A2.63 2.63 0 0 1 -2.62 28Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.62 0A2.63 2.63 0 0 1 2.63 0L2.06 28A2.06 2.06 0 0 1 -2.06 28Z","fill":"near"},{"d":"M-2.85 29A2.85 3.15 0 1 1 2.85 29A2.85 3.15 0 1 1 -2.85 29Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-11 0A11 8.25 0 1 1 11 0A11 8.25 0 1 1 -11 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-9 2L-11 -40Q-11 -46 0 -46Q11 -46 11 -40L9 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-9.43 -10.92A9.43 11.5 0 1 1 9.43 -10.92A9.43 11.5 0 1 1 -9.43 -10.92Z","fill":"near"},{"d":"M8.63 -11.92L12.65 -8.05L8.05 -7.47Z","fill":"near"}]},{"bone":"head","z":24,"paths":[{"d":"M-9.43 -10.92Q-9.77 -23.57 0 -23Q6.9 -22.42 6.33 -15.53L-1.15 -13.22Z","fill":"hair"},{"d":"M-15.18 -20.12A5.98 5.52 0 1 1 -3.22 -20.12A5.98 5.52 0 1 1 -15.18 -20.12Z","fill":"hair"}]},{"bone":"hips","z":35,"paths":[{"d":"M-11 -2L11 -2L12.1 74L-12.1 74Z","fill":"cloth"},{"d":"M-12.1 65L12.1 65L12.1 69L-12.1 69Z","fill":"accent","opacity":0.8}]}],"ground":[{"bone":"shin_near","p":[4.2,43]},{"bone":"shin_far","p":[4.2,43]}]},{"schema_version":1,"id":"CHR-0003","name":"Kakek","style":{"speed":0.62,"stride":0.62,"armSwing":0.35,"lean":6,"hunch":16},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":75,"restFootY":84},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-46]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-39]},{"id":"armL_far","parent":"armU_far","offset":[0,28]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,37]},{"id":"armU_near","parent":"torso","offset":[0,-39]},{"id":"armL_near","parent":"armU_near","offset":[0,28]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,37]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-4.02 0A4.02 4.02 0 0 1 4.02 0L3.15 37A3.15 3.15 0 0 1 -3.15 37Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-3.15 0A3.15 3.15 0 0 1 3.15 0L2.45 38A2.45 2.45 0 0 1 -2.45 38Z","fill":"far"},{"d":"M-3.15 34L3.15 34L14 41L14 43L-3.15 43Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-2.97 0A2.98 2.98 0 0 1 2.98 0L2.45 28A2.45 2.45 0 0 1 -2.45 28Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.45 0A2.45 2.45 0 0 1 2.45 0L1.93 28A1.93 1.93 0 0 1 -1.93 28Z","fill":"far"},{"d":"M-2.66 29A2.66 2.94 0 1 1 2.66 29A2.66 2.94 0 1 1 -2.66 29Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-4.02 0A4.02 4.02 0 0 1 4.02 0L3.15 37A3.15 3.15 0 0 1 -3.15 37Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-3.15 0A3.15 3.15 0 0 1 3.15 0L2.45 38A2.45 2.45 0 0 1 -2.45 38Z","fill":"near"},{"d":"M-3.15 34L3.15 34L14 41L14 43L-3.15 43Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-2.97 0A2.98 2.98 0 0 1 2.98 0L2.45 28A2.45 2.45 0 0 1 -2.45 28Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.45 0A2.45 2.45 0 0 1 2.45 0L1.93 28A1.93 1.93 0 0 1 -1.93 28Z","fill":"near"},{"d":"M-2.66 29A2.66 2.94 0 1 1 2.66 29A2.66 2.94 0 1 1 -2.66 29Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-10 0A10 7.5 0 1 1 10 0A10 7.5 0 1 1 -10 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-10 2L-11 -40Q-11 -46 0 -46Q11 -46 11 -40L10 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-9.84 -11.4A9.84 12 0 1 1 9.84 -11.4A9.84 12 0 1 1 -9.84 -11.4Z","fill":"near"},{"d":"M9 -12.4L13.2 -8.4L8.4 -7.8Z","fill":"near"}]},{"bone":"head","z":24,"paths":[{"d":"M3.6 -2.4L5.4 9L0.6 -0.6Z","fill":"far"}]},{"bone":"armL_near","z":36,"paths":[{"d":"M-1.6 16.8L1.6 16.8L1.4 91.75L-1.4 91.75Z","fill":"near"},{"d":"M-3.2 16.8A3.2 3.2 0 1 1 3.2 16.8A3.2 3.2 0 1 1 -3.2 16.8Z","fill":"near"}]},{"bone":"hips","z":35,"paths":[{"d":"M-11 -2L11 -2L13 50Q3 54 -2 50Q-8 46 -13 50Z","fill":"cloth"}]}],"ground":[{"bone":"shin_near","p":[4.2,43]},{"bone":"shin_far","p":[4.2,43]}]},{"schema_version":1,"id":"CHR-0004","name":"Nenek","style":{"speed":0.6,"stride":0.55,"armSwing":0.3,"lean":6,"hunch":20},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":69,"restFootY":78},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-42]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-35]},{"id":"armL_far","parent":"armU_far","offset":[0,28]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,34]},{"id":"armU_near","parent":"torso","offset":[0,-35]},{"id":"armL_near","parent":"armU_near","offset":[0,28]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,34]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-3.74 0A3.74 3.74 0 0 1 3.74 0L2.93 34A2.93 2.93 0 0 1 -2.92 34Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-2.92 0A2.93 2.93 0 0 1 2.93 0L2.28 35A2.28 2.28 0 0 1 -2.27 35Z","fill":"far"},{"d":"M-2.92 31L2.93 31L14 38L14 40L-2.92 40Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-2.76 0A2.76 2.76 0 0 1 2.76 0L2.28 28A2.28 2.28 0 0 1 -2.27 28Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.27 0A2.28 2.28 0 0 1 2.28 0L1.79 28A1.79 1.79 0 0 1 -1.79 28Z","fill":"far"},{"d":"M-2.47 29A2.47 2.73 0 1 1 2.47 29A2.47 2.73 0 1 1 -2.47 29Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-3.74 0A3.74 3.74 0 0 1 3.74 0L2.93 34A2.93 2.93 0 0 1 -2.92 34Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-2.92 0A2.93 2.93 0 0 1 2.93 0L2.28 35A2.28 2.28 0 0 1 -2.27 35Z","fill":"near"},{"d":"M-2.92 31L2.93 31L14 38L14 40L-2.92 40Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-2.76 0A2.76 2.76 0 0 1 2.76 0L2.28 28A2.28 2.28 0 0 1 -2.27 28Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.27 0A2.28 2.28 0 0 1 2.28 0L1.79 28A1.79 1.79 0 0 1 -1.79 28Z","fill":"near"},{"d":"M-2.47 29A2.47 2.73 0 1 1 2.47 29A2.47 2.73 0 1 1 -2.47 29Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-10 0A10 7.5 0 1 1 10 0A10 7.5 0 1 1 -10 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-9 2L-10 -36Q-10 -42 0 -42Q10 -42 10 -36L9 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-9.02 -10.45A9.02 11 0 1 1 9.02 -10.45A9.02 11 0 1 1 -9.02 -10.45Z","fill":"near"},{"d":"M8.25 -11.45L12.1 -7.7L7.7 -7.15Z","fill":"near"}]},{"bone":"head","z":24,"paths":[{"d":"M-9.02 -10.45Q-9.35 -22.55 0 -22Q6.6 -21.45 6.05 -14.85L-1.1 -12.65Z","fill":"hair"},{"d":"M-12.98 -19.25A4.18 3.96 0 1 1 -4.62 -19.25A4.18 3.96 0 1 1 -12.98 -19.25Z","fill":"hair"}]},{"bone":"hips","z":35,"paths":[{"d":"M-9.5 -2L9.5 -2L10.5 66L-10.5 66Z","fill":"cloth"},{"d":"M-10.5 57L10.5 57L10.5 61L-10.5 61Z","fill":"accent","opacity":0.8}]},{"bone":"armL_near","z":36,"paths":[{"d":"M-1.6 16.8L1.6 16.8L1.4 86.65L-1.4 86.65Z","fill":"near"},{"d":"M-3.2 16.8A3.2 3.2 0 1 1 3.2 16.8A3.2 3.2 0 1 1 -3.2 16.8Z","fill":"near"}]}],"ground":[{"bone":"shin_near","p":[4.2,40]},{"bone":"shin_far","p":[4.2,40]}]},{"schema_version":1,"id":"CHR-0005","name":"Pemuda","style":{"speed":1.12,"stride":1.15,"armSwing":1.1,"lean":0,"hunch":0},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":88,"restFootY":97},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-52]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-45]},{"id":"armL_far","parent":"armU_far","offset":[0,30]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,44]},{"id":"armU_near","parent":"torso","offset":[0,-45]},{"id":"armL_near","parent":"armU_near","offset":[0,30]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,44]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-4.6 0A4.6 4.6 0 0 1 4.6 0L3.6 44A3.6 3.6 0 0 1 -3.6 44Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-3.6 0A3.6 3.6 0 0 1 3.6 0L2.8 44A2.8 2.8 0 0 1 -2.8 44Z","fill":"far"},{"d":"M-3.6 40L3.6 40L14 47L14 49L-3.6 49Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-3.4 0A3.4 3.4 0 0 1 3.4 0L2.8 30A2.8 2.8 0 0 1 -2.8 30Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.8 0A2.8 2.8 0 0 1 2.8 0L2.2 30A2.2 2.2 0 0 1 -2.2 30Z","fill":"far"},{"d":"M-3.04 31A3.04 3.36 0 1 1 3.04 31A3.04 3.36 0 1 1 -3.04 31Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-4.6 0A4.6 4.6 0 0 1 4.6 0L3.6 44A3.6 3.6 0 0 1 -3.6 44Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-3.6 0A3.6 3.6 0 0 1 3.6 0L2.8 44A2.8 2.8 0 0 1 -2.8 44Z","fill":"near"},{"d":"M-3.6 40L3.6 40L14 47L14 49L-3.6 49Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-3.4 0A3.4 3.4 0 0 1 3.4 0L2.8 30A2.8 2.8 0 0 1 -2.8 30Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.8 0A2.8 2.8 0 0 1 2.8 0L2.2 30A2.2 2.2 0 0 1 -2.2 30Z","fill":"near"},{"d":"M-3.04 31A3.04 3.36 0 1 1 3.04 31A3.04 3.36 0 1 1 -3.04 31Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-9.5 0A9.5 7.13 0 1 1 9.5 0A9.5 7.13 0 1 1 -9.5 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-9 2L-12 -46Q-12 -52 0 -52Q12 -52 12 -46L9 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-9.43 -10.92A9.43 11.5 0 1 1 9.43 -10.92A9.43 11.5 0 1 1 -9.43 -10.92Z","fill":"near"},{"d":"M8.63 -11.92L12.65 -8.05L8.05 -7.47Z","fill":"near"}]},{"bone":"head","z":24,"paths":[{"d":"M-5.75 -18.98Q1.15 -32.77 11.5 -23.57Q5.75 -21.27 6.33 -16.1Z","fill":"hair"},{"d":"M-9.77 -10.92Q-10.35 -22.42 -1.15 -21.27L-2.3 -14.37Z","fill":"hair"}]},{"bone":"torso","z":24,"paths":[{"d":"M-15 -44L-15 -18L-4 -18L-4 -44Z","fill":"cloth"}]}],"ground":[{"bone":"shin_near","p":[4.2,49]},{"bone":"shin_far","p":[4.2,49]}]},{"schema_version":1,"id":"CHR-0006","name":"Anak Laki-laki","style":{"speed":1.3,"stride":0.9,"armSwing":1.2,"lean":0,"hunch":0},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":52,"restFootY":61},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-30]},{"id":"head","parent":"neck","offset":[0,-4]},{"id":"armU_far","parent":"torso","offset":[0,-23]},{"id":"armL_far","parent":"armU_far","offset":[0,19]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,26]},{"id":"armU_near","parent":"torso","offset":[0,-23]},{"id":"armL_near","parent":"armU_near","offset":[0,19]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,26]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-3.74 0A3.74 3.74 0 0 1 3.74 0L2.93 26A2.93 2.93 0 0 1 -2.92 26Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-2.92 0A2.93 2.93 0 0 1 2.93 0L2.28 26A2.28 2.28 0 0 1 -2.27 26Z","fill":"far"},{"d":"M-2.92 22L2.93 22L11 29L11 31L-2.92 31Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-2.76 0A2.76 2.76 0 0 1 2.76 0L2.28 19A2.28 2.28 0 0 1 -2.27 19Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.27 0A2.28 2.28 0 0 1 2.28 0L1.79 19A1.79 1.79 0 0 1 -1.79 19Z","fill":"far"},{"d":"M-2.47 20A2.47 2.73 0 1 1 2.47 20A2.47 2.73 0 1 1 -2.47 20Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-3.74 0A3.74 3.74 0 0 1 3.74 0L2.93 26A2.93 2.93 0 0 1 -2.92 26Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-2.92 0A2.93 2.93 0 0 1 2.93 0L2.28 26A2.28 2.28 0 0 1 -2.27 26Z","fill":"near"},{"d":"M-2.92 22L2.93 22L11 29L11 31L-2.92 31Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-2.76 0A2.76 2.76 0 0 1 2.76 0L2.28 19A2.28 2.28 0 0 1 -2.27 19Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.27 0A2.28 2.28 0 0 1 2.28 0L1.79 19A1.79 1.79 0 0 1 -1.79 19Z","fill":"near"},{"d":"M-2.47 20A2.47 2.73 0 1 1 2.47 20A2.47 2.73 0 1 1 -2.47 20Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-8 0A8 6 0 1 1 8 0A8 6 0 1 1 -8 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-8 2L-9 -24Q-9 -30 0 -30Q9 -30 9 -24L8 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -5L3 -5L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-10.66 -12.35A10.66 13 0 1 1 10.66 -12.35A10.66 13 0 1 1 -10.66 -12.35Z","fill":"near"},{"d":"M9.75 -13.35L14.3 -9.1L9.1 -8.45Z","fill":"near"}]},{"bone":"head","z":24,"paths":[{"d":"M-11.7 -11.05Q-13 -26.65 0 -26.65Q13 -26.65 12.35 -14.95L2.6 -19.5L-6.5 -14.95Z","fill":"hair"}]}],"ground":[{"bone":"shin_near","p":[3.3,31]},{"bone":"shin_far","p":[3.3,31]}]},{"schema_version":1,"id":"CHR-0007","name":"Dukun","style":{"speed":0.8,"stride":0.85,"armSwing":0.5,"lean":3,"hunch":6},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":80,"restFootY":89},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-50]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-43]},{"id":"armL_far","parent":"armU_far","offset":[0,28]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,40]},{"id":"armU_near","parent":"torso","offset":[0,-43]},{"id":"armL_near","parent":"armU_near","offset":[0,28]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,40]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-4.89 0A4.89 4.89 0 0 1 4.89 0L3.83 40A3.83 3.83 0 0 1 -3.82 40Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-3.82 0A3.83 3.83 0 0 1 3.83 0L2.97 40A2.97 2.97 0 0 1 -2.97 40Z","fill":"far"},{"d":"M-3.82 36L3.83 36L14 43L14 45L-3.82 45Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-3.61 0A3.61 3.61 0 0 1 3.61 0L2.97 28A2.97 2.97 0 0 1 -2.97 28Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.97 0A2.97 2.97 0 0 1 2.97 0L2.34 28A2.34 2.34 0 0 1 -2.34 28Z","fill":"far"},{"d":"M-3.23 29A3.23 3.57 0 1 1 3.23 29A3.23 3.57 0 1 1 -3.23 29Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-4.89 0A4.89 4.89 0 0 1 4.89 0L3.83 40A3.83 3.83 0 0 1 -3.82 40Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-3.82 0A3.83 3.83 0 0 1 3.83 0L2.97 40A2.97 2.97 0 0 1 -2.97 40Z","fill":"near"},{"d":"M-3.82 36L3.83 36L14 43L14 45L-3.82 45Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-3.61 0A3.61 3.61 0 0 1 3.61 0L2.97 28A2.97 2.97 0 0 1 -2.97 28Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.97 0A2.97 2.97 0 0 1 2.97 0L2.34 28A2.34 2.34 0 0 1 -2.34 28Z","fill":"near"},{"d":"M-3.23 29A3.23 3.57 0 1 1 3.23 29A3.23 3.57 0 1 1 -3.23 29Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-10 0A10 7.5 0 1 1 10 0A10 7.5 0 1 1 -10 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-10 2L-14 -44Q-14 -50 0 -50Q14 -50 14 -44L10 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-9.84 -11.4A9.84 12 0 1 1 9.84 -11.4A9.84 12 0 1 1 -9.84 -11.4Z","fill":"near"},{"d":"M9 -12.4L13.2 -8.4L8.4 -7.8Z","fill":"near"}]},{"bone":"torso","z":25,"paths":[{"d":"M-12.6 -48L7 -48L12.6 64L-29.4 64Q-21 25.6 -12.6 -48Z","fill":"cloth"}]},{"bone":"torso","z":26,"paths":[{"d":"M-11.2 -42L-4.2 -46L11.2 -2L5.6 3Z","fill":"accent","opacity":0.9}]},{"bone":"head","z":24,"paths":[{"d":"M-10.32 -17.4Q-11.4 -30.6 0 -30.6Q11.4 -30.6 10.32 -17.4Z","fill":"near"},{"d":"M-15 -18A3.6 4.08 0 1 1 -7.8 -18A3.6 4.08 0 1 1 -15 -18Z","fill":"near"}]}],"ground":[{"bone":"shin_near","p":[4.2,45]},{"bone":"shin_far","p":[4.2,45]}]},{"schema_version":1,"id":"CHR-0008","name":"Penjaga Malam","style":{"speed":0.9,"stride":0.95,"armSwing":0.2,"lean":2,"hunch":0},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":80,"restFootY":89},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-50]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-43]},{"id":"armL_far","parent":"armU_far","offset":[0,28]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,40]},{"id":"armU_near","parent":"torso","offset":[0,-43]},{"id":"armL_near","parent":"armU_near","offset":[0,28]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,40]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-4.89 0A4.89 4.89 0 0 1 4.89 0L3.83 40A3.83 3.83 0 0 1 -3.82 40Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-3.82 0A3.83 3.83 0 0 1 3.83 0L2.97 40A2.97 2.97 0 0 1 -2.97 40Z","fill":"far"},{"d":"M-3.82 36L3.83 36L14 43L14 45L-3.82 45Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-3.61 0A3.61 3.61 0 0 1 3.61 0L2.97 28A2.97 2.97 0 0 1 -2.97 28Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.97 0A2.97 2.97 0 0 1 2.97 0L2.34 28A2.34 2.34 0 0 1 -2.34 28Z","fill":"far"},{"d":"M-3.23 29A3.23 3.57 0 1 1 3.23 29A3.23 3.57 0 1 1 -3.23 29Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-4.89 0A4.89 4.89 0 0 1 4.89 0L3.83 40A3.83 3.83 0 0 1 -3.82 40Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-3.82 0A3.83 3.83 0 0 1 3.83 0L2.97 40A2.97 2.97 0 0 1 -2.97 40Z","fill":"near"},{"d":"M-3.82 36L3.83 36L14 43L14 45L-3.82 45Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-3.61 0A3.61 3.61 0 0 1 3.61 0L2.97 28A2.97 2.97 0 0 1 -2.97 28Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.97 0A2.97 2.97 0 0 1 2.97 0L2.34 28A2.34 2.34 0 0 1 -2.34 28Z","fill":"near"},{"d":"M-3.23 29A3.23 3.57 0 1 1 3.23 29A3.23 3.57 0 1 1 -3.23 29Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-10 0A10 7.5 0 1 1 10 0A10 7.5 0 1 1 -10 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-10 2L-13.5 -44Q-13.5 -50 0 -50Q13.5 -50 13.5 -44L10 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-9.84 -11.4A9.84 12 0 1 1 9.84 -11.4A9.84 12 0 1 1 -9.84 -11.4Z","fill":"near"},{"d":"M9 -12.4L13.2 -8.4L8.4 -7.8Z","fill":"near"}]},{"bone":"head","z":25,"paths":[{"d":"M-25.2 -18L0 -36.6L25.2 -18Q0 -13.8 -25.2 -18Z","fill":"near"}]},{"bone":"hips","z":35,"paths":[{"d":"M-11.5 -2L11.5 -2L13.5 56Q3 60 -2 56Q-8 52 -13.5 56Z","fill":"cloth"}]},{"bone":"armL_near","z":36,"paths":[{"d":"M-11 46A11 11 0 1 1 11 46A11 11 0 1 1 -11 46Z","fill":"accent","opacity":0.25},{"d":"M-7 46A7 8 0 1 1 7 46A7 8 0 1 1 -7 46Z","fill":"accent","opacity":0.4},{"d":"M-0.8 28L0.8 28L0.8 38L-0.8 38Z","fill":"near"},{"d":"M-5 38L5 38L6 54L-6 54Z","fill":"near"},{"d":"M-2.8 46A2.8 5 0 1 1 2.8 46A2.8 5 0 1 1 -2.8 46Z","fill":"accent"}]}],"ground":[{"bone":"shin_near","p":[4.2,45]},{"bone":"shin_far","p":[4.2,45]}]},{"schema_version":1,"id":"CHR-0031","name":"Pocong","style":{"speed":1,"stride":1,"armSwing":0,"lean":0,"hunch":0},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":80,"restFootY":99},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-50]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-43]},{"id":"armL_far","parent":"armU_far","offset":[0,28]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,40]},{"id":"armU_near","parent":"torso","offset":[0,-43]},{"id":"armL_near","parent":"armU_near","offset":[0,28]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,40]}],"draw":[{"bone":"hips","z":20,"paths":[{"d":"M-10 0A10 7.5 0 1 1 10 0A10 7.5 0 1 1 -10 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-10 2L-13 -44Q-13 -50 0 -50Q13 -50 13 -44L10 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"pale"}]},{"bone":"head","z":23,"paths":[{"d":"M-10.25 -11.87A10.25 12.5 0 1 1 10.25 -11.87A10.25 12.5 0 1 1 -10.25 -11.87Z","fill":"pale"}]},{"bone":"torso","z":40,"paths":[{"d":"M-14.95 -56Q-17.94 26.1 -11.96 87L11.96 87Q17.94 26.1 14.95 -56Z","fill":"pale"},{"d":"M-11.96 87L-17.94 96L-5.98 91L0 97L5.98 91L17.94 96L11.96 87Z","fill":"pale"}]},{"bone":"head","z":30,"paths":[{"d":"M-3 -23.37L0 -33.75L3 -23.37Z","fill":"pale"},{"d":"M1 -13.75A2.13 3 0 1 1 5.25 -13.75A2.13 3 0 1 1 1 -13.75Z","fill":"near"},{"d":"M-5.87 -13.75A2.13 3 0 1 1 -1.62 -13.75A2.13 3 0 1 1 -5.87 -13.75Z","fill":"near"}]}],"ground":[{"bone":"torso","p":[0,97]}]},{"schema_version":1,"id":"CHR-0032","name":"Kuntilanak","style":{"speed":0.8,"stride":1,"armSwing":1,"lean":0,"hunch":4},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":84,"restFootY":93},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-50]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-43]},{"id":"armL_far","parent":"armU_far","offset":[0,33]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,42]},{"id":"armU_near","parent":"torso","offset":[0,-43]},{"id":"armL_near","parent":"armU_near","offset":[0,33]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,42]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-3.45 0A3.45 3.45 0 0 1 3.45 0L2.7 42A2.7 2.7 0 0 1 -2.7 42Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-2.7 0A2.7 2.7 0 0 1 2.7 0L2.1 42A2.1 2.1 0 0 1 -2.1 42Z","fill":"far"},{"d":"M-2.7 38L2.7 38L14 45L14 47L-2.7 47Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-2.55 0A2.55 2.55 0 0 1 2.55 0L2.1 33A2.1 2.1 0 0 1 -2.1 33Z","fill":"pale2"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.1 0A2.1 2.1 0 0 1 2.1 0L1.65 36A1.65 1.65 0 0 1 -1.65 36Z","fill":"pale2"},{"d":"M-2.28 37A2.28 2.52 0 1 1 2.28 37A2.28 2.52 0 1 1 -2.28 37Z","fill":"pale2"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-3.45 0A3.45 3.45 0 0 1 3.45 0L2.7 42A2.7 2.7 0 0 1 -2.7 42Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-2.7 0A2.7 2.7 0 0 1 2.7 0L2.1 42A2.1 2.1 0 0 1 -2.1 42Z","fill":"near"},{"d":"M-2.7 38L2.7 38L14 45L14 47L-2.7 47Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-2.55 0A2.55 2.55 0 0 1 2.55 0L2.1 33A2.1 2.1 0 0 1 -2.1 33Z","fill":"pale"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.1 0A2.1 2.1 0 0 1 2.1 0L1.65 36A1.65 1.65 0 0 1 -1.65 36Z","fill":"pale"},{"d":"M-2.28 37A2.28 2.52 0 1 1 2.28 37A2.28 2.52 0 1 1 -2.28 37Z","fill":"pale"}]},{"bone":"hips","z":20,"paths":[{"d":"M-9 0A9 6.75 0 1 1 9 0A9 6.75 0 1 1 -9 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-8.5 2L-11.5 -44Q-11.5 -50 0 -50Q11.5 -50 11.5 -44L8.5 2Z","fill":"pale"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"pale"}]},{"bone":"head","z":23,"paths":[{"d":"M-9.84 -11.4A9.84 12 0 1 1 9.84 -11.4A9.84 12 0 1 1 -9.84 -11.4Z","fill":"pale"}]},{"bone":"head","z":26,"paths":[{"d":"M5.4 -22.2Q-10.8 -25.8 -11.4 -11.4L-14.4 52Q-18 91 -10.8 130Q-8.4 110.5 -5.4 130Q-3.6 78 1.2 -7.8Z","fill":"hair"},{"d":"M8.4 -18.6Q10.8 -11.4 6 -0.6L-3.6 -11.4Z","fill":"hair"}]},{"bone":"hips","z":36,"paths":[{"d":"M-11.5 -46Q-13.22 -15 -10.8 0L-20.7 98Q-14.4 92 -9.9 100Q-3.6 93 1.8 101Q8.1 93 13.5 99L18.9 98L10.8 0Q13.23 -15 11.5 -46Z","fill":"pale"}]}],"ground":[{"bone":"shin_near","p":[4.2,47]},{"bone":"shin_far","p":[4.2,47]}]},{"schema_version":1,"id":"CHR-0033","name":"Genderuwo","style":{"speed":0.8,"stride":1.1,"armSwing":0.9,"lean":8,"hunch":22},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":88,"restFootY":97},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-62]},{"id":"head","parent":"neck","offset":[0,-6]},{"id":"armU_far","parent":"torso","offset":[0,-55]},{"id":"armL_far","parent":"armU_far","offset":[0,44]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,44]},{"id":"armU_near","parent":"torso","offset":[0,-55]},{"id":"armL_near","parent":"armU_near","offset":[0,44]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,44]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-8.05 0A8.05 8.05 0 0 1 8.05 0L6.3 44A6.3 6.3 0 0 1 -6.3 44Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-6.3 0A6.3 6.3 0 0 1 6.3 0L4.9 44A4.9 4.9 0 0 1 -4.9 44Z","fill":"far"},{"d":"M-6.3 40L6.3 40L18 47L18 49L-6.3 49Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-5.95 0A5.95 5.95 0 0 1 5.95 0L4.9 44A4.9 4.9 0 0 1 -4.9 44Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-4.9 0A4.9 4.9 0 0 1 4.9 0L3.85 42A3.85 3.85 0 0 1 -3.85 42Z","fill":"far"},{"d":"M-5.32 43A5.32 5.88 0 1 1 5.32 43A5.32 5.88 0 1 1 -5.32 43Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-8.05 0A8.05 8.05 0 0 1 8.05 0L6.3 44A6.3 6.3 0 0 1 -6.3 44Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-6.3 0A6.3 6.3 0 0 1 6.3 0L4.9 44A4.9 4.9 0 0 1 -4.9 44Z","fill":"near"},{"d":"M-6.3 40L6.3 40L18 47L18 49L-6.3 49Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-5.95 0A5.95 5.95 0 0 1 5.95 0L4.9 44A4.9 4.9 0 0 1 -4.9 44Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-4.9 0A4.9 4.9 0 0 1 4.9 0L3.85 42A3.85 3.85 0 0 1 -3.85 42Z","fill":"near"},{"d":"M-5.32 43A5.32 5.88 0 1 1 5.32 43A5.32 5.88 0 1 1 -5.32 43Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-15 0A15 11.25 0 1 1 15 0A15 11.25 0 1 1 -15 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-18 2L-24 -56Q-24 -62 0 -62Q24 -62 24 -56L18 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -7L3 -7L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-13.12 -15.2A13.12 16 0 1 1 13.12 -15.2A13.12 16 0 1 1 -13.12 -15.2Z","fill":"near"},{"d":"M12 -16.2L17.6 -11.2L11.2 -10.4Z","fill":"near"}]},{"bone":"torso","z":27,"paths":[{"d":"M-20 2L-23.86 -7.14L-21.71 -16.29L-25.57 -25.43L-23.43 -34.57L-27.29 -43.71L-25.14 -52.86L-29 -62L0 -66L29 -62L25.14 -52.86L27.29 -43.71L23.43 -34.57L25.57 -25.43L21.71 -16.29L23.86 -7.14L20 2Z","fill":"near"}]},{"bone":"head","z":24,"paths":[{"d":"M-14.4 -15.2L-17.6 -31.2L-9.6 -26.4L-8 -39.2L0 -28.8L3.2 -40.8L8 -26.4L14.4 -32.8L11.2 -15.2Z","fill":"hair"}]},{"bone":"head","z":30,"paths":[{"d":"M2.4 -16.8A4.8 3.84 0 1 1 12 -16.8A4.8 3.84 0 1 1 2.4 -16.8Z","fill":"accent","opacity":0.3},{"d":"M4.96 -16.8A2.24 1.6 0 1 1 9.44 -16.8A2.24 1.6 0 1 1 4.96 -16.8Z","fill":"accent"}]},{"bone":"head","z":30,"paths":[{"d":"M8.8 -8L10.4 -0.8L12 -8Z","fill":"pale"}]}],"ground":[{"bone":"shin_near","p":[5.3999999999999995,49]},{"bone":"shin_far","p":[5.3999999999999995,49]}]},{"schema_version":1,"id":"CHR-0034","name":"Tuyul","style":{"speed":1.35,"stride":0.8,"armSwing":1.3,"lean":4,"hunch":0},"palette":{"near":"#140c07","far":"#2b190d","cloth":"#3b2412","accent":"#e8a33a","pale":"#cfc2a6","pale2":"#a99d83","hair":"#0a0604"},"metrics":{"leg":44,"restFootY":53},"bones":[{"id":"hips","parent":null,"offset":[0,0]},{"id":"torso","parent":"hips","offset":[0,2]},{"id":"neck","parent":"torso","offset":[0,-26]},{"id":"head","parent":"neck","offset":[0,-3]},{"id":"armU_far","parent":"torso","offset":[0,-19]},{"id":"armL_far","parent":"armU_far","offset":[0,17]},{"id":"thigh_far","parent":"hips","offset":[0,4]},{"id":"shin_far","parent":"thigh_far","offset":[0,22]},{"id":"armU_near","parent":"torso","offset":[0,-19]},{"id":"armL_near","parent":"armU_near","offset":[0,17]},{"id":"thigh_near","parent":"hips","offset":[0,4]},{"id":"shin_near","parent":"thigh_near","offset":[0,22]}],"draw":[{"bone":"thigh_far","z":10,"paths":[{"d":"M-3.45 0A3.45 3.45 0 0 1 3.45 0L2.7 22A2.7 2.7 0 0 1 -2.7 22Z","fill":"far"}]},{"bone":"shin_far","z":10,"paths":[{"d":"M-2.7 0A2.7 2.7 0 0 1 2.7 0L2.1 22A2.1 2.1 0 0 1 -2.1 22Z","fill":"far"},{"d":"M-2.7 18L2.7 18L10 25L10 27L-2.7 27Z","fill":"far"}]},{"bone":"armU_far","z":11,"paths":[{"d":"M-2.55 0A2.55 2.55 0 0 1 2.55 0L2.1 17A2.1 2.1 0 0 1 -2.1 17Z","fill":"far"}]},{"bone":"armL_far","z":11,"paths":[{"d":"M-2.1 0A2.1 2.1 0 0 1 2.1 0L1.65 17A1.65 1.65 0 0 1 -1.65 17Z","fill":"far"},{"d":"M-2.28 18A2.28 2.52 0 1 1 2.28 18A2.28 2.52 0 1 1 -2.28 18Z","fill":"far"}]},{"bone":"thigh_near","z":30,"paths":[{"d":"M-3.45 0A3.45 3.45 0 0 1 3.45 0L2.7 22A2.7 2.7 0 0 1 -2.7 22Z","fill":"near"}]},{"bone":"shin_near","z":30,"paths":[{"d":"M-2.7 0A2.7 2.7 0 0 1 2.7 0L2.1 22A2.1 2.1 0 0 1 -2.1 22Z","fill":"near"},{"d":"M-2.7 18L2.7 18L10 25L10 27L-2.7 27Z","fill":"near"}]},{"bone":"armU_near","z":31,"paths":[{"d":"M-2.55 0A2.55 2.55 0 0 1 2.55 0L2.1 17A2.1 2.1 0 0 1 -2.1 17Z","fill":"near"}]},{"bone":"armL_near","z":31,"paths":[{"d":"M-2.1 0A2.1 2.1 0 0 1 2.1 0L1.65 17A1.65 1.65 0 0 1 -1.65 17Z","fill":"near"},{"d":"M-2.28 18A2.28 2.52 0 1 1 2.28 18A2.28 2.52 0 1 1 -2.28 18Z","fill":"near"}]},{"bone":"hips","z":20,"paths":[{"d":"M-7.5 0A7.5 5.63 0 1 1 7.5 0A7.5 5.63 0 1 1 -7.5 0Z","fill":"near"}]},{"bone":"torso","z":21,"paths":[{"d":"M-8 2L-8 -20Q-8 -26 0 -26Q8 -26 8 -20L8 2Z","fill":"near"}]},{"bone":"neck","z":22,"paths":[{"d":"M-3 2L-3 -4L3 -4L3 2Z","fill":"near"}]},{"bone":"head","z":23,"paths":[{"d":"M-11.48 -13.3A11.48 14 0 1 1 11.48 -13.3A11.48 14 0 1 1 -11.48 -13.3Z","fill":"near"},{"d":"M10.5 -14.3L15.4 -9.8L9.8 -9.1Z","fill":"near"}]},{"bone":"head","z":22,"paths":[{"d":"M-2.8 -14.7L-11.9 -27.3L-7.7 -10.5Z","fill":"near"}]},{"bone":"head","z":30,"paths":[{"d":"M2.1 -14.7A4.2 3.36 0 1 1 10.5 -14.7A4.2 3.36 0 1 1 2.1 -14.7Z","fill":"accent","opacity":0.3},{"d":"M4.34 -14.7A1.96 1.4 0 1 1 8.26 -14.7A1.96 1.4 0 1 1 4.34 -14.7Z","fill":"accent"}]},{"bone":"hips","z":35,"paths":[{"d":"M-8.25 -2L8.25 -2L9.75 15Q2.25 19 -1.5 15Q-6 11 -9.75 15Z","fill":"cloth"}]}],"ground":[{"bone":"shin_near","p":[3,27]},{"bone":"shin_far","p":[3,27]}]}];
+// Rig 2D: forward kinematics, grounding, dan render SVG.
+// Murni (tanpa import) supaya bisa dipakai di Node dan di browser (preview).
+const REQUIRED_BONES = ['hips', 'torso', 'neck', 'head', 'armU_far', 'armL_far', 'armU_near', 'armL_near',
+  'thigh_far', 'shin_far', 'thigh_near', 'shin_near'];
+
+const IDENT = [1, 0, 0, 1, 0, 0];
+const f2 = (n) => Math.round(n * 100) / 100;
+
+function mul(m, n) {
+  return [
+    m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1],
+    m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
+    m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5],
+  ];
+}
+
+function localMatrix(offset, deg, sx = 1, sy = 1) {
+  const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  return mul([1, 0, 0, 1, offset[0], offset[1]], mul([c, s, -s, c, 0, 0], [sx, 0, 0, sy, 0, 0]));
+}
+
+function pointOf(m, p) {
+  return [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]];
+}
+
+/** Hitung matriks dunia tiap tulang. dy = geseran vertikal akar. */
+function solveFK(rig, sample = {}, dy = 0) {
+  const angles = sample.angles ?? {}, scales = sample.scales ?? {}, root = sample.root ?? [0, 0];
+  const byId = Object.fromEntries(rig.bones.map((b) => [b.id, b]));
+  const world = {};
+  const visit = (id) => {
+    if (world[id]) return world[id];
+    const b = byId[id];
+    const parent = b.parent ? visit(b.parent) : IDENT;
+    const off = b.parent ? b.offset : [b.offset[0] + root[0], b.offset[1] + root[1] + dy];
+    const sc = scales[id] ?? [1, 1];
+    world[id] = mul(parent, localMatrix(off, angles[id] ?? 0, sc[0], sc[1]));
+    return world[id];
+  };
+  rig.bones.forEach((b) => visit(b.id));
+  return world;
+}
+
+const lowest = (rig, world) => Math.max(...rig.ground.map((g) => pointOf(world[g.bone], g.p)[1]));
+
+/** Posisi y (pose diam) titik kontak terendah. */
+function restFootY(rig) { return lowest(rig, solveFK(rig, {})); }
+
+/** Geseran vertikal agar titik kontak terendah menyentuh tanah. */
+function groundOffset(rig, sample) {
+  return restFootY(rig) - lowest(rig, solveFK(rig, sample));
+}
+
+function poseWorld(rig, sample = {}) {
+  const unit = rig.metrics.leg / 80;
+  const dy = (sample.ground ?? 'fix') === 'fix'
+    ? groundOffset(rig, sample) - (sample.air ?? 0) * unit
+    : (sample.rootY ?? 0) * unit;
+  return { world: solveFK(rig, sample, dy), dy };
+}
+
+const fillOf = (rig, t) => rig.palette[t] ?? t;
+
+function renderActorGroup(rig, sample = {}) {
+  const { world } = poseWorld(rig, sample);
+  return [...rig.draw].sort((a, b) => a.z - b.z).map((it) => {
+    const m = world[it.bone];
+    const paths = it.paths.map((p) =>
+      `<path d="${p.d}" fill="${fillOf(rig, p.fill ?? 'near')}"${p.opacity != null ? ` opacity="${p.opacity}"` : ''}/>`).join('');
+    return `<g transform="matrix(${m.map(f2).join(' ')})">${paths}</g>`;
+  }).join('');
+}
+
+/** Render satu frame SVG. actors: [{rig, sample, x, scale, flip}] */
+function renderFrameSvg({ width = 1920, height = 1080, background = '#1b120b', ground = true, groundY = null, actors = [], extra = '' }) {
+  const gy = groundY ?? Math.round(height * 0.82);
+  const bg = background ? `<rect width="${width}" height="${height}" fill="${background}"/>` : '';
+  const gr = background && ground ? `<rect y="${gy}" width="${width}" height="${height - gy}" fill="#0d0805"/>` : '';
+  const body = actors.map((a) => {
+    const s = a.scale ?? 1, fx = a.flip ? -1 : 1;
+    return `<g transform="translate(${f2(a.x)} ${f2(gy)}) scale(${f2(s * fx)} ${f2(s)}) translate(0 ${f2(-a.rig.metrics.restFootY)})">${renderActorGroup(a.rig, a.sample)}</g>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${bg}${gr}${extra}${body}</svg>`;
+}
+
+function validateRig(rig) {
+  const e = [];
+  if (!rig || typeof rig !== 'object') return ['rig bukan objek'];
+  if (typeof rig.id !== 'string') e.push('id rig tidak ada');
+  if (!Array.isArray(rig.bones)) return [...e, 'bones harus array'];
+  const ids = rig.bones.map((b) => b?.id);
+  if (new Set(ids).size !== ids.length) e.push('id tulang duplikat');
+  for (const req of REQUIRED_BONES) if (!ids.includes(req)) e.push(`tulang wajib "${req}" tidak ada`);
+  const roots = rig.bones.filter((b) => !b.parent);
+  if (roots.length !== 1) e.push('harus tepat satu tulang akar');
+  for (const b of rig.bones) {
+    if (b.parent && !ids.includes(b.parent)) e.push(`tulang "${b.id}" punya parent tidak dikenal "${b.parent}"`);
+    if (!Array.isArray(b.offset) || b.offset.length !== 2 || b.offset.some((n) => typeof n !== 'number' || !Number.isFinite(n))) e.push(`offset tulang "${b.id}" tidak valid`);
+  }
+  for (const b of rig.bones) { // deteksi siklus
+    let cur = b, depth = 0;
+    while (cur?.parent && depth++ < 100) cur = rig.bones.find((x) => x.id === cur.parent);
+    if (depth >= 100) { e.push(`siklus parent pada "${b.id}"`); break; }
+  }
+  if (!Array.isArray(rig.draw) || !rig.draw.length) e.push('draw harus array tidak kosong');
+  else rig.draw.forEach((it, i) => {
+    if (!ids.includes(it.bone)) e.push(`draw[${i}] merujuk tulang tidak dikenal "${it.bone}"`);
+    if (typeof it.z !== 'number') e.push(`draw[${i}] tanpa z`);
+    if (!Array.isArray(it.paths) || !it.paths.length) e.push(`draw[${i}] tanpa path`);
+    else for (const p of it.paths) if (typeof p.d !== 'string' || !p.d || /NaN|undefined|Infinity/.test(p.d)) e.push(`draw[${i}] punya path rusak`);
+  });
+  if (!Array.isArray(rig.ground) || !rig.ground.length) e.push('ground harus array tidak kosong');
+  else for (const g of rig.ground) if (!ids.includes(g.bone) || !Array.isArray(g.p) || g.p.length !== 2) e.push('titik ground tidak valid');
+  if (!rig.palette?.near || !rig.palette?.far) e.push('palette.near dan palette.far wajib');
+  if (typeof rig.metrics?.leg !== 'number' || typeof rig.metrics?.restFootY !== 'number') e.push('metrics.leg dan metrics.restFootY wajib');
+  return e;
+}
+
+// Motion library: sampel pose per waktu. Murni (tanpa import). Sudut dalam derajat SVG,
+// karakter menghadap kanan. Positif = searah jarum jam. Paha ke depan = negatif, lutut menekuk ke belakang = positif.
+const STATES = ['IDLE', 'WALK', 'RUN', 'SPRINT', 'SNEAK', 'CRAWL', 'JUMP', 'FALL', 'SIT', 'STAND', 'TURN',
+  'LOOK', 'FEAR', 'ATTACK', 'INTERACT', 'FLOAT', 'DISAPPEAR'];
+
+const WALK_PH = ['contact', 'down', 'passing', 'up'];
+const RUN_PH = ['anticipation', 'stride', 'airborne', 'landing', 'recovery'];
+
+const MOTIONS = {
+  idle: { label: 'Idle', category: 'basic', state: 'IDLE', loop: true, duration: 3, phases: ['inhale', 'exhale'] },
+  walk: { label: 'Berjalan', category: 'basic', state: 'WALK', loop: true, duration: 1, phases: WALK_PH },
+  walk_slow: { label: 'Berjalan perlahan', category: 'basic', state: 'WALK', loop: true, duration: 1.5, phases: WALK_PH },
+  sneak: { label: 'Mengendap-endap', category: 'basic', state: 'SNEAK', loop: true, duration: 1.6, phases: WALK_PH },
+  run: { label: 'Berlari', category: 'basic', state: 'RUN', loop: true, duration: 0.64, phases: RUN_PH },
+  sprint: { label: 'Berlari kencang', category: 'basic', state: 'SPRINT', loop: true, duration: 0.5, phases: RUN_PH },
+  look_back: { label: 'Menengok ke belakang', category: 'basic', state: 'LOOK', loop: false, duration: 1.8, phases: ['turn', 'hold', 'return'] },
+  fear: { label: 'Ketakutan', category: 'basic', state: 'FEAR', loop: true, duration: 0.7, phases: ['tremble'] },
+  float: { label: 'Melayang', category: 'supernatural', state: 'FLOAT', loop: true, duration: 2.4, phases: ['ascend', 'descend'] },
+  hop: { label: 'Melompat (pocong)', category: 'supernatural', state: 'FLOAT', loop: true, duration: 1.1, phases: ['crouch', 'launch', 'airborne', 'land'] },
+};
+
+const TAU = Math.PI * 2;
+const wrap = (u) => ((u % 1) + 1) % 1;
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const sstep = (a, b, x) => { const k = clamp01((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+const phaseOf = (names, x) => names[Math.floor(wrap(x) * names.length)];
+
+/** Spline Catmull-Rom periodik melalui nilai kunci. u dalam siklus. */
+function cyc(vals, u) {
+  const n = vals.length, p = wrap(u) * n, i = Math.floor(p), t = p - i;
+  const p0 = vals[(i + n - 1) % n], p1 = vals[i % n], p2 = vals[(i + 1) % n], p3 = vals[(i + 2) % n];
+  return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+}
+const half = (vals, u) => cyc(vals, wrap(u) * 2); // periode setengah siklus
+
+// Lintasan satu kaki (near) sepanjang siklus penuh; kaki far = lintasan yang sama bergeser setengah siklus.
+const LOCO = {
+  walk: { // 8 kunci: contact, down, passing, up, lalu kaki berikutnya
+    T: [-28, -18, -2, 16, 20, 24, -10, -22], S: [4, 16, 6, 10, 10, 28, 50, 34],
+    torso: [3, 4, 3, 2], head: [0, 1, 0, -1], air: [0, 0, 0, 0], gain: -0.75, bend: -10, names: WALK_PH, travel: 100,
+  },
+  run: { // 10 kunci: anticipation, stride, airborne, landing, recovery, lalu kaki berikutnya
+    T: [5, 40, 38, 20, -30, -45, -48, -50, -40, -12], S: [30, 8, 70, 100, 95, 45, 20, 15, 22, 50],
+    torso: [12, 15, 15, 14, 12], head: [-4, -4, -4, -4, -4], air: [0, 2, 10, 1, 0], gain: -1.1, bend: -85, names: RUN_PH, travel: 260,
+  },
+};
+
+const MODS = {
+  walk: { base: 'walk' },
+  walk_slow: { base: 'walk', ampT: 0.8, ampArm: 0.8, baseTorso: 6, baseHead: -3, travel: 55 },
+  sneak: { base: 'walk', ampT: 0.6, ampArm: 0.5, baseT: -18, baseS: 34, baseTorso: 20, baseHead: -14, travel: 45 },
+  run: { base: 'run' },
+  sprint: { base: 'run', ampT: 1.15, baseTorso: 6, airMul: 1.25, travel: 380 },
+};
+
+function locomote(mod, u, st) {
+  const c = LOCO[mod.base], amp = (mod.ampT ?? 1) * st.stride;
+  const tN = cyc(c.T, u) * amp, tF = cyc(c.T, u + 0.5) * amp;
+  const sN = cyc(c.S, u) * amp, sF = cyc(c.S, u + 0.5) * amp;
+  const bt = mod.baseT ?? 0, bs = mod.baseS ?? 0, sw = st.armSwing * (mod.ampArm ?? 1);
+  return {
+    angles: {
+      thigh_near: bt + tN, thigh_far: bt + tF, shin_near: bs + sN, shin_far: bs + sF,
+      armU_near: c.gain * tN * sw, armU_far: c.gain * tF * sw, armL_near: c.bend, armL_far: c.bend,
+      torso: half(c.torso, u) + (mod.baseTorso ?? 0), head: half(c.head, u) + (mod.baseHead ?? 0),
+    },
+    air: Math.max(0, half(c.air, u) * (mod.airMul ?? 1)), ground: 'fix',
+    phase: phaseOf(c.names, wrap(u) * 2), travel: (mod.travel ?? c.travel) * st.stride * st.speed,
+  };
+}
+
+const FNS = {
+  idle: (u) => ({
+    angles: {
+      torso: Math.sin(u * TAU) * 1.2, head: Math.sin(u * TAU + 0.8), armU_near: 5 + Math.sin(u * TAU + 0.3) * 1.2,
+      armU_far: 3 + Math.sin(u * TAU + 0.5) * 1.2, armL_near: -6, armL_far: -6, thigh_near: 1, thigh_far: -1,
+    },
+    ground: 'fix', phase: phaseOf(['inhale', 'exhale'], u), travel: 0,
+  }),
+  look_back: (u) => {
+    const s = sstep(0.15, 0.4, u) - sstep(0.7, 0.95, u);
+    return {
+      angles: { torso: -4 * s, armU_near: 5, armU_far: 3, armL_near: -6, armL_far: -6 },
+      scales: { head: [Math.cos(Math.PI * s), 1] }, ground: 'fix',
+      phase: u < 0.4 ? 'turn' : u < 0.7 ? 'hold' : 'return', travel: 0,
+    };
+  },
+  fear: (u) => {
+    const tr = (ph) => Math.sin(TAU * 10 * u + ph) * 2.2;
+    return {
+      angles: {
+        thigh_near: -14 + tr(0) * 0.3, thigh_far: -8, shin_near: 32, shin_far: 26, torso: -6 + tr(1), head: -8 + tr(2),
+        armU_near: -75 + tr(3), armL_near: -70 + tr(4), armU_far: -55 + tr(5), armL_far: -60 + tr(6),
+      },
+      ground: 'fix', phase: 'tremble', travel: 0,
+    };
+  },
+  float: (u) => {
+    const s = Math.sin(u * TAU);
+    return {
+      angles: {
+        thigh_near: 4 + s * 3, thigh_far: -2 - s * 3, shin_near: 10 + s * 4, shin_far: 14 - s * 4, torso: 2 + s * 1.5,
+        head: s * 1.5, armU_near: 16 + s * 4, armU_far: 10 - s * 4, armL_near: -18, armL_far: -14,
+      },
+      rootY: -(14 + 3 * s), ground: 'free', phase: Math.cos(u * TAU) > 0 ? 'ascend' : 'descend', travel: 30,
+    };
+  },
+  hop: (u) => {
+    const x = wrap(u);
+    let air = 0, torso, phase;
+    if (x < 0.2) { phase = 'crouch'; torso = 8 * sstep(0, 0.2, x); }
+    else if (x < 0.35) { phase = 'launch'; torso = 8 - 14 * sstep(0.2, 0.35, x); }
+    else if (x < 0.8) { phase = 'airborne'; const k = (x - 0.35) / 0.45; air = 16 * Math.sin(Math.PI * k); torso = -6 + 10 * k; }
+    else { phase = 'land'; torso = 4 * (1 - sstep(0.8, 1, x)); }
+    return { angles: { torso, armU_near: 8, armU_far: 8, armL_near: -6, armL_far: -6 }, air, ground: 'fix', phase, travel: 60 };
+  },
+};
+
+const DEFAULT_STYLE = { speed: 1, stride: 1, armSwing: 1, lean: 0, hunch: 0 };
+
+/** Sampel pose gerakan `name` pada waktu t (detik), dipersonalisasi oleh style karakter. */
+function samplePose(name, t, style = {}) {
+  const m = MOTIONS[name];
+  if (!m) throw new Error(`Motion tidak dikenal: ${name}`);
+  const st = { ...DEFAULT_STYLE, ...style };
+  const u = m.loop ? (t * st.speed) / m.duration : clamp01((t * st.speed) / m.duration);
+  const raw = MODS[name] ? locomote(MODS[name], u, st) : FNS[name](u);
+  const a = { ...raw.angles };
+  a.torso = (a.torso ?? 0) + st.lean + st.hunch * 0.6;
+  a.neck = (a.neck ?? 0) + st.hunch * 0.5;
+  a.head = (a.head ?? 0) - st.hunch * 0.3;
+  return {
+    motion: name, t, u, phase: raw.phase, angles: a, scales: raw.scales ?? {}, air: raw.air ?? 0,
+    rootY: raw.rootY ?? 0, ground: raw.ground ?? 'fix', travel: raw.travel ?? 0, root: [0, 0],
+  };
+}
+
+// UI preview animasi (dijalankan di dalam app/index.html bersama engine rig + motion).
+const $ = (id) => document.getElementById(id);
+const W = 960, H = 540, GY = 440, SC = 1.7;
+let t = 0, playing = true, flip = false, speed = 1, last = null;
+const cur = () => RIGS[Number($('char').value) || 0];
+$('char').innerHTML = RIGS.map((r, i) => '<option value="' + i + '">' + r.name + ' (' + r.id + ')</option>').join('');
+$('motion').innerHTML = Object.keys(MOTIONS).map((k) => '<option value="' + k + '">' + MOTIONS[k].label + '</option>').join('');
+function draw() {
+  const rig = cur(), key = $('motion').value, m = MOTIONS[key];
+  const tt = m.loop ? t : t % (m.duration / (rig.style.speed || 1));
+  const s = samplePose(key, tt, rig.style);
+  const shift = (s.travel * tt * SC) % 120;
+  let ticks = '';
+  for (let i = -1; i < 10; i++) ticks += '<rect x="' + (i * 120 + (flip ? shift : -shift)) + '" y="' + GY + '" width="6" height="14" fill="#3a2414"/>';
+  $('stage').innerHTML = renderFrameSvg({ width: W, height: H, groundY: GY, actors: [{ rig, sample: s, x: W / 2, scale: SC, flip }], extra: ticks });
+  $('info').textContent = rig.name + ' · ' + m.label + ' · fase: ' + s.phase + ' · t=' + tt.toFixed(2) + ' dtk';
+}
+function tick(ts) { if (last !== null && playing) t += ((ts - last) / 1000) * speed; last = ts; draw(); requestAnimationFrame(tick); }
+function reset() { t = 0; draw(); }
+function pause() { playing = false; $('play').textContent = 'Putar'; }
+$('char').addEventListener('change', reset);
+$('motion').addEventListener('change', reset);
+$('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Jeda' : 'Putar'; });
+$('prev').addEventListener('click', () => { pause(); t = Math.max(0, t - 1 / 24); draw(); });
+$('next').addEventListener('click', () => { pause(); t += 1 / 24; draw(); });
+$('speed').addEventListener('input', (e) => { speed = Number(e.target.value); });
+$('flip').addEventListener('click', () => { flip = !flip; draw(); });
+draw();
+requestAnimationFrame(tick);
+
+</script></body></html>

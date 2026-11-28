@@ -11,7 +11,7 @@ Setiap tahap membaca dan menulis JSON, sehingga satu tahap bisa diulang tanpa me
 - `data/*.json`: katalog aset (characters, environments, props, motions, effects). Format: `{ "schema_version": 1, "items": [...] }`.
 - `data/asset-registry.json`: indeks semua ID aset, dibangun otomatis dari `data/*.json`.
 - `scripts/validate.mjs`: memeriksa JSON, format ID (`CHR-0001`, `LOC-0001`, `PRP-0001`, `MOT-0001`, `FX-0001`), ID duplikat, kategori, field wajib, keberadaan file aset, path tidak aman, SVG/PNG/JSON aset, 8 layer lingkungan, dan sinkronisasi registry.
-- `tests/`: uji validator dengan proyek sementara (kasus valid dan 10 kasus rusak).
+- `tests/`: uji validator, rig, motion, state machine, dan preview.
 - `.github/workflows/ci.yml`: menjalankan test dan validasi setiap push.
 
 ## Konvensi aset

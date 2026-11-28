@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { validateProject, buildRegistry, checkSvg, KINDS, LAYERS } from '../scripts/validate.mjs';
+import { buildRig } from '../engine/character-animation/rig-builder.mjs';
+import { DEFS } from '../engine/character-animation/character-defs.mjs';
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g><rect width="5" height="5"/></g></svg>';
 
@@ -12,9 +14,12 @@ function makeProject(mutate) {
   fs.mkdirSync(path.join(root, 'data'));
   fs.mkdirSync(path.join(root, 'assets'));
   fs.writeFileSync(path.join(root, 'assets/a.svg'), SVG);
+  fs.writeFileSync(path.join(root, 'assets/rig.json'), JSON.stringify(buildRig({ ...DEFS[0], id: 'CHR-0001' })));
+  fs.mkdirSync(path.join(root, 'animation/state-machines'), { recursive: true });
+  fs.copyFileSync('animation/state-machines/states.json', path.join(root, 'animation/state-machines/states.json'));
   const data = {};
   for (const [k] of Object.entries(KINDS)) data[k] = { schema_version: 1, items: [] };
-  data.characters.items.push({ id: 'CHR-0001', name: 'Ayah', category: 'human', files: ['assets/a.svg'] });
+  data.characters.items.push({ id: 'CHR-0001', name: 'Ayah', category: 'human', files: ['assets/a.svg'], rig: 'assets/rig.json' });
   const layers = Object.fromEntries(LAYERS.map((l) => [l, 'assets/a.svg']));
   data.environments.items.push({ id: 'LOC-0001', name: 'Desa', category: 'villages', layers });
   if (mutate) mutate(data, root);
@@ -80,4 +85,45 @@ test('checkSvg menolak non-svg dan menerima svg valid', () => {
   assert.deepEqual(checkSvg(SVG), []);
   assert.ok(checkSvg('<html></html>').length > 0);
   assert.ok(checkSvg('<svg viewBox="0 0 1 1"></svg>').some((p) => p.includes('xmlns')));
+});
+
+const smPath = (r) => path.join(r, 'animation/state-machines/states.json');
+
+test('rig karakter rusak terdeteksi', () => {
+  const r = makeProject((d, root) => {
+    const rig = JSON.parse(fs.readFileSync(path.join(root, 'assets/rig.json'), 'utf8'));
+    rig.bones = rig.bones.filter((b) => b.id !== 'head');
+    fs.writeFileSync(path.join(root, 'assets/rig.json'), JSON.stringify(rig));
+  });
+  assert.ok(errs(r).some((e) => e.includes('tulang wajib')));
+});
+
+test('id rig tidak cocok dengan id karakter terdeteksi', () => {
+  const r = makeProject((d) => { d.characters.items[0].id = 'CHR-0099'; });
+  assert.ok(errs(r).some((e) => e.includes('tidak sama dengan id karakter')));
+});
+
+test('karakter tanpa rig terdeteksi', () => {
+  const r = makeProject((d) => { delete d.characters.items[0].rig; });
+  assert.ok(errs(r).some((e) => e.includes('"rig"')));
+});
+
+test('motion dengan key tak dikenal terdeteksi', () => {
+  const r = makeProject((d) => d.motions.items.push({ id: 'MOT-0001', name: 'X', category: 'basic', key: 'terbang' }));
+  assert.ok(errs(r).some((e) => e.includes('tidak ada di engine')));
+});
+
+test('state machine rusak di proyek terdeteksi', () => {
+  const r = makeProject((d, root) => {
+    const sm = JSON.parse(fs.readFileSync(smPath(root), 'utf8'));
+    sm.transitions.push({ from: 'IDLE', to: 'NOPE', blend: 0.1 });
+    fs.writeFileSync(smPath(root), JSON.stringify(sm));
+  });
+  assert.ok(errs(r).some((e) => e.includes('states.json')));
+});
+
+test('repo asli lulus validasi penuh', () => {
+  const { errors, stats } = validateProject(path.resolve('.'));
+  assert.deepEqual(errors, []);
+  assert.equal(stats.characters, 12);
 });

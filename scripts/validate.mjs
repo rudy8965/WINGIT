@@ -3,13 +3,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateRig } from '../engine/character-animation/rig.mjs';
+import { MOTIONS } from '../engine/character-animation/motion.mjs';
+import { validateStateMachine } from '../engine/character-animation/state-machine.mjs';
 
 export const LAYERS = ['sky', 'background', 'distant', 'main', 'foreground', 'fog', 'lighting', 'shadow'];
 
 export const KINDS = {
   characters: {
     file: 'data/characters.json', prefix: 'CHR',
-    required: ['id', 'name', 'category', 'files'],
+    required: ['id', 'name', 'category', 'files', 'rig'],
     categories: ['human', 'supernatural', 'supporting'],
   },
   environments: {
@@ -20,7 +23,7 @@ export const KINDS = {
       'coastal', 'interiors', 'roads-transport', 'fantasy-horror'],
   },
   props: { file: 'data/props.json', prefix: 'PRP', required: ['id', 'name', 'category', 'files'], categories: null },
-  motions: { file: 'data/motions.json', prefix: 'MOT', required: ['id', 'name', 'category'], categories: ['basic', 'supernatural'] },
+  motions: { file: 'data/motions.json', prefix: 'MOT', required: ['id', 'name', 'category', 'key'], categories: ['basic', 'supernatural'] },
   effects: { file: 'data/effects.json', prefix: 'FX', required: ['id', 'name', 'category'], categories: null },
 };
 
@@ -127,6 +130,22 @@ export function validateProject(root) {
         if (!Array.isArray(it.files) || !it.files.length) errors.push(`${owner}: "files" harus array tidak kosong`);
         else it.files.forEach((f) => checkAssetFile(root, owner, f, errors));
       }
+      if (kind === 'characters' && it.rig) {
+        checkAssetFile(root, owner, it.rig, errors);
+        const rp = path.join(root, String(it.rig));
+        if (fs.existsSync(rp)) {
+          try {
+            const rig = JSON.parse(fs.readFileSync(rp, 'utf8'));
+            for (const e of validateRig(rig)) errors.push(`${owner}: rig "${it.rig}" rusak: ${e}`);
+            if (rig.id !== it.id) errors.push(`${owner}: id rig "${rig.id}" tidak sama dengan id karakter`);
+          } catch { /* sudah dilaporkan oleh checkAssetFile */ }
+        }
+      }
+      if (kind === 'motions' && it.key) {
+        const m = MOTIONS[it.key];
+        if (!m) errors.push(`${owner}: motion key "${it.key}" tidak ada di engine`);
+        else if (m.category !== it.category) errors.push(`${owner}: kategori motion tidak cocok dengan engine`);
+      }
       if (kind === 'environments' && it.layers && typeof it.layers === 'object') {
         for (const layer of LAYERS) {
           if (!it.layers[layer]) errors.push(`${owner}: layer "${layer}" tidak ada`);
@@ -142,6 +161,9 @@ export function validateProject(root) {
     for (const id of seen.keys()) if (!regIds.has(id)) errors.push(`${REGISTRY_FILE}: ${id} belum terdaftar (jalankan npm run registry)`);
     for (const id of regIds) if (!seen.has(id)) errors.push(`${REGISTRY_FILE}: ${id} tidak ada di data/*.json`);
   }
+  const smRel = 'animation/state-machines/states.json';
+  const sm = readJson(root, smRel, errors);
+  if (sm) for (const e of validateStateMachine(sm)) errors.push(`${smRel}: ${e}`);
   return { errors, stats };
 }
 

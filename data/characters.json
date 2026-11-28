@@ -1,4 +1,566 @@
 {
   "schema_version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "CHR-0001",
+      "name": "Ayah",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0001-ayah.svg",
+        "assets/characters/humans/CHR-0001-ayah.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0001-ayah.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Peci hitam dan sarung selutut; bahu lebar, postur tegap.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "shoulderW": 13,
+        "torsoLen": 50
+      },
+      "accessories": [
+        "peci",
+        "sarung"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 1,
+        "stride": 1,
+        "armSwing": 1,
+        "lean": 2,
+        "hunch": 0
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0002",
+      "name": "Ibu",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0002-ibu.svg",
+        "assets/characters/humans/CHR-0002-ibu.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0002-ibu.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Sanggul dan jarik panjang sampai mata kaki; langkah pendek karena jarik.",
+      "proportions": {
+        "leg": 76,
+        "restFootY": 85,
+        "headR": 11.5,
+        "torsoLen": 46,
+        "thigh": 38,
+        "shin": 38,
+        "shoulderW": 11,
+        "waistW": 9,
+        "hipW": 11,
+        "limbW": 7.5
+      },
+      "accessories": [
+        "sanggul",
+        "jarik"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 0.95,
+        "stride": 0.62,
+        "armSwing": 0.7,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0003",
+      "name": "Kakek",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0003-kakek.svg",
+        "assets/characters/humans/CHR-0003-kakek.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0003-kakek.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Punggung bungkuk, janggut tipis, bertumpu pada tongkat, sarung longgar.",
+      "proportions": {
+        "leg": 75,
+        "restFootY": 84,
+        "headR": 12,
+        "torsoLen": 46,
+        "thigh": 37,
+        "shin": 38,
+        "shoulderW": 11,
+        "limbW": 7
+      },
+      "accessories": [
+        "beard",
+        "tongkat",
+        "sarung"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 0.62,
+        "stride": 0.62,
+        "armSwing": 0.35,
+        "lean": 6,
+        "hunch": 16
+      },
+      "default_motion": "walk_slow"
+    },
+    {
+      "id": "CHR-0004",
+      "name": "Nenek",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0004-nenek.svg",
+        "assets/characters/humans/CHR-0004-nenek.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0004-nenek.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Tubuh kecil dan sangat bungkuk, sanggul kecil, jarik, tongkat.",
+      "proportions": {
+        "leg": 69,
+        "restFootY": 78,
+        "headR": 11,
+        "torsoLen": 42,
+        "thigh": 34,
+        "shin": 35,
+        "shoulderW": 10,
+        "waistW": 9,
+        "hipW": 10,
+        "limbW": 6.5
+      },
+      "accessories": [
+        "sanggul",
+        "jarik",
+        "tongkat"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 0.6,
+        "stride": 0.55,
+        "armSwing": 0.3,
+        "lean": 6,
+        "hunch": 20
+      },
+      "default_motion": "walk_slow"
+    },
+    {
+      "id": "CHR-0005",
+      "name": "Pemuda",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0005-pemuda.svg",
+        "assets/characters/humans/CHR-0005-pemuda.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0005-pemuda.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Tinggi dan ramping, jambul, membawa ransel.",
+      "proportions": {
+        "leg": 88,
+        "restFootY": 97,
+        "headR": 11.5,
+        "torsoLen": 52,
+        "thigh": 44,
+        "shin": 44,
+        "upperArm": 30,
+        "lowerArm": 30,
+        "shoulderW": 12,
+        "waistW": 9,
+        "hipW": 9.5
+      },
+      "accessories": [
+        "jambul",
+        "ransel"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 1.12,
+        "stride": 1.15,
+        "armSwing": 1.1,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0006",
+      "name": "Anak Laki-laki",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0006-anak-laki-laki.svg",
+        "assets/characters/humans/CHR-0006-anak-laki-laki.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0006-anak-laki-laki.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Tubuh mungil berkepala besar, rambut poni mangkuk, gerak lincah.",
+      "proportions": {
+        "leg": 52,
+        "restFootY": 61,
+        "headR": 13,
+        "neckLen": 4,
+        "torsoLen": 30,
+        "thigh": 26,
+        "shin": 26,
+        "upperArm": 19,
+        "lowerArm": 19,
+        "shoulderW": 9,
+        "waistW": 8,
+        "hipW": 8,
+        "limbW": 6.5,
+        "footLen": 11
+      },
+      "accessories": [
+        "poni"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 1.3,
+        "stride": 0.9,
+        "armSwing": 1.2,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "run"
+    },
+    {
+      "id": "CHR-0007",
+      "name": "Dukun",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0007-dukun.svg",
+        "assets/characters/humans/CHR-0007-dukun.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0007-dukun.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Blangkon, jubah panjang menjuntai ke belakang, selendang amber.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "torsoLen": 50,
+        "shoulderW": 14,
+        "limbW": 8.5
+      },
+      "accessories": [
+        "jubah",
+        "selendang",
+        "blangkon"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 0.8,
+        "stride": 0.85,
+        "armSwing": 0.5,
+        "lean": 3,
+        "hunch": 6
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0008",
+      "name": "Penjaga Malam",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0008-penjaga-malam.svg",
+        "assets/characters/humans/CHR-0008-penjaga-malam.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0008-penjaga-malam.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Caping lebar, sarung, membawa lentera yang menyala amber.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "torsoLen": 50,
+        "shoulderW": 13.5,
+        "limbW": 8.5
+      },
+      "accessories": [
+        "caping",
+        "sarung",
+        "lentera"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 0.9,
+        "stride": 0.95,
+        "armSwing": 0.2,
+        "lean": 2,
+        "hunch": 0
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0031",
+      "name": "Pocong",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0031-pocong.svg",
+        "assets/characters/supernatural/CHR-0031-pocong.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0031-pocong.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Terbungkus kain kafan putih, ikatan di kepala dan kaki, bergerak dengan melompat.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 99,
+        "headR": 12.5,
+        "torsoLen": 50,
+        "shoulderW": 13
+      },
+      "accessories": [
+        "pocong_body",
+        "pocong_head"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 1,
+        "stride": 1,
+        "armSwing": 0,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "hop"
+    },
+    {
+      "id": "CHR-0032",
+      "name": "Kuntilanak",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0032-kuntilanak.svg",
+        "assets/characters/supernatural/CHR-0032-kuntilanak.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0032-kuntilanak.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Gaun putih panjang, rambut hitam terurai menutupi wajah, lengan terlalu panjang, melayang.",
+      "proportions": {
+        "leg": 84,
+        "restFootY": 93,
+        "headR": 12,
+        "torsoLen": 50,
+        "thigh": 42,
+        "shin": 42,
+        "upperArm": 33,
+        "lowerArm": 36,
+        "shoulderW": 11.5,
+        "waistW": 8.5,
+        "hipW": 9,
+        "limbW": 6
+      },
+      "accessories": [
+        "hair_long",
+        "gown"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 0.8,
+        "stride": 1,
+        "armSwing": 1,
+        "lean": 0,
+        "hunch": 4
+      },
+      "default_motion": "float"
+    },
+    {
+      "id": "CHR-0033",
+      "name": "Genderuwo",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0033-genderuwo.svg",
+        "assets/characters/supernatural/CHR-0033-genderuwo.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0033-genderuwo.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Sangat besar dan berbulu lebat, bungkuk, lengan menjuntai panjang, mata menyala amber.",
+      "proportions": {
+        "leg": 88,
+        "restFootY": 97,
+        "headR": 16,
+        "torsoLen": 62,
+        "thigh": 44,
+        "shin": 44,
+        "upperArm": 44,
+        "lowerArm": 42,
+        "shoulderW": 24,
+        "waistW": 18,
+        "hipW": 15,
+        "limbW": 14,
+        "footLen": 18
+      },
+      "accessories": [
+        "fur_torso",
+        "spiky_hair",
+        "eye_glow",
+        "fangs"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 0.8,
+        "stride": 1.1,
+        "armSwing": 0.9,
+        "lean": 8,
+        "hunch": 22
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0034",
+      "name": "Tuyul",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0034-tuyul.svg",
+        "assets/characters/supernatural/CHR-0034-tuyul.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0034-tuyul.rig.json",
+      "views": [
+        "side"
+      ],
+      "ciri_khas": "Tubuh anak kecil berkepala botak besar, telinga runcing, mata menyala amber.",
+      "proportions": {
+        "leg": 44,
+        "restFootY": 53,
+        "headR": 14,
+        "neckLen": 3,
+        "torsoLen": 26,
+        "thigh": 22,
+        "shin": 22,
+        "upperArm": 17,
+        "lowerArm": 17,
+        "shoulderW": 8,
+        "waistW": 8,
+        "hipW": 7.5,
+        "limbW": 6,
+        "footLen": 10
+      },
+      "accessories": [
+        "ears_pointed",
+        "eye_glow",
+        "sarung"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604"
+      },
+      "motion_style": {
+        "speed": 1.35,
+        "stride": 0.8,
+        "armSwing": 1.3,
+        "lean": 4,
+        "hunch": 0
+      },
+      "default_motion": "run"
+    }
+  ]
 }

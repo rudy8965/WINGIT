@@ -1,4 +1,115 @@
 {
   "schema_version": 1,
-  "assets": []
+  "assets": [
+    {
+      "id": "CHR-0001",
+      "type": "characters",
+      "name": "Ayah"
+    },
+    {
+      "id": "CHR-0002",
+      "type": "characters",
+      "name": "Ibu"
+    },
+    {
+      "id": "CHR-0003",
+      "type": "characters",
+      "name": "Kakek"
+    },
+    {
+      "id": "CHR-0004",
+      "type": "characters",
+      "name": "Nenek"
+    },
+    {
+      "id": "CHR-0005",
+      "type": "characters",
+      "name": "Pemuda"
+    },
+    {
+      "id": "CHR-0006",
+      "type": "characters",
+      "name": "Anak Laki-laki"
+    },
+    {
+      "id": "CHR-0007",
+      "type": "characters",
+      "name": "Dukun"
+    },
+    {
+      "id": "CHR-0008",
+      "type": "characters",
+      "name": "Penjaga Malam"
+    },
+    {
+      "id": "CHR-0031",
+      "type": "characters",
+      "name": "Pocong"
+    },
+    {
+      "id": "CHR-0032",
+      "type": "characters",
+      "name": "Kuntilanak"
+    },
+    {
+      "id": "CHR-0033",
+      "type": "characters",
+      "name": "Genderuwo"
+    },
+    {
+      "id": "CHR-0034",
+      "type": "characters",
+      "name": "Tuyul"
+    },
+    {
+      "id": "MOT-0001",
+      "type": "motions",
+      "name": "Idle"
+    },
+    {
+      "id": "MOT-0002",
+      "type": "motions",
+      "name": "Berjalan"
+    },
+    {
+      "id": "MOT-0003",
+      "type": "motions",
+      "name": "Berjalan perlahan"
+    },
+    {
+      "id": "MOT-0004",
+      "type": "motions",
+      "name": "Mengendap-endap"
+    },
+    {
+      "id": "MOT-0005",
+      "type": "motions",
+      "name": "Berlari"
+    },
+    {
+      "id": "MOT-0006",
+      "type": "motions",
+      "name": "Berlari kencang"
+    },
+    {
+      "id": "MOT-0007",
+      "type": "motions",
+      "name": "Menengok ke belakang"
+    },
+    {
+      "id": "MOT-0008",
+      "type": "motions",
+      "name": "Ketakutan"
+    },
+    {
+      "id": "MOT-0009",
+      "type": "motions",
+      "name": "Melayang"
+    },
+    {
+      "id": "MOT-0010",
+      "type": "motions",
+      "name": "Melompat (pocong)"
+    }
+  ]
 }
