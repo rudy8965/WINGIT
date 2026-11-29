@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "source_duration": 21.33,
+  "scenes": [
+    {
+      "scene_id": "SC-001",
+      "index": 1,
+      "narration": [
+        "Malam itu, Rudi berjalan sendirian melewati jalan desa.",
+        "Tiba-tiba, terdengar suara dari belakang."
+      ],
+      "start": 0,
+      "end": 6.65,
+      "duration": 6.65,
+      "location_id": "LOC-0013",
+      "time_of_day": "malam",
+      "fog_density": null,
+      "dark": false,
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "x": 960,
+          "flip": false,
+          "motion": "walk"
+        }
+      ],
+      "camera": {
+        "preset": "wide",
+        "follow": "name:Rudi"
+      },
+      "transition_in": "cut",
+      "notes": []
+    },
+    {
+      "scene_id": "SC-002",
+      "index": 2,
+      "narration": [
+        "Sesosok perempuan berdiri di balik pohon."
+      ],
+      "start": 6.65,
+      "end": 9.76,
+      "duration": 3.11,
+      "location_id": "LOC-0013",
+      "time_of_day": "malam",
+      "fog_density": null,
+      "dark": false,
+      "characters": [
+        {
+          "key": "CHR-0032",
+          "name": "Kuntilanak",
+          "asset_id": "CHR-0032",
+          "x": 1300,
+          "flip": true,
+          "motion": "idle"
+        }
+      ],
+      "camera": {
+        "preset": "reveal",
+        "follow": null
+      },
+      "transition_in": "cut",
+      "notes": [
+        "Properti \"pohon\" belum ada di library; tidak ditampilkan."
+      ]
+    },
+    {
+      "scene_id": "SC-003",
+      "index": 3,
+      "narration": [
+        "Rudi langsung berlari ketakutan.",
+        "Ia berlari sekuat tenaga menuju kuburan desa."
+      ],
+      "start": 9.76,
+      "end": 15.54,
+      "duration": 5.78,
+      "location_id": "LOC-0013",
+      "time_of_day": "malam",
+      "fog_density": null,
+      "dark": false,
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "x": 960,
+          "flip": false,
+          "motion": "sprint"
+        }
+      ],
+      "camera": {
+        "preset": "tracking",
+        "follow": "name:Rudi"
+      },
+      "transition_in": "cut",
+      "notes": []
+    },
+    {
+      "scene_id": "SC-004",
+      "index": 4,
+      "narration": [
+        "Di sana, kabut tebal menyelimuti nisan-nisan tua.",
+        "Rudi terdiam dan gemetar."
+      ],
+      "start": 15.54,
+      "end": 21.33,
+      "duration": 5.79,
+      "location_id": "LOC-0004",
+      "time_of_day": "malam",
+      "fog_density": 0.8,
+      "dark": false,
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "x": 960,
+          "flip": false,
+          "motion": "fear"
+        }
+      ],
+      "camera": {
+        "preset": "wide",
+        "follow": null
+      },
+      "transition_in": "fade_through_black",
+      "notes": []
+    }
+  ]
+}

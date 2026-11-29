@@ -2,7 +2,7 @@
 
 Terakhir diperbarui: 2026-11-28
 
-Pengujian: `npm test` → 92 tes lulus; `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
+Pengujian: `npm test` → 108 tes lulus; `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
 
 ## PHASE 1 — Foundation: SELESAI
 - Struktur folder, skema data, Asset Registry otomatis, validator, CI, dokumentasi.
@@ -43,7 +43,16 @@ Belum:
 - Pemahaman bahasa sesungguhnya (ini pencocokan pola, leksikon kecil); hubungan antartokoh, kilas balik, dialog, emosi bernuansa.
 - Continuity lintas-episode lewat Asset Registry penuh; anti-repetition (Phase 19).
 - Aset yang disebut naskah tapi belum ada (properti, efek, gerakan, karakter pemudi/pendukung) hanya dilaporkan, belum dibuat.
-## PHASE 7 — Storyboard and Camera: BELUM DIMULAI (preset kamera dan pemilihan shot per kalimat sudah ada dari Phase 6; belum ada storyboard visual/editor atau animasi kamera)
+## PHASE 7 — Storyboard and Camera: SEBAGIAN
+Selesai:
+- Storyboard dari hasil Narrative Engine: frame visual per scene (lokasi + karakter + pose kunci + potongan kamera), narasi, catatan aset yang kurang.
+- Penyuntingan: ganti karakter/lokasi/gerakan/kamera/durasi/urutan, hapus scene; validasi; linimasa dihitung ulang.
+- Render ulang hanya scene yang berubah (cache berbasis hash); editor HTML mandiri (`examples/rudi-desa.storyboard.html`).
+- 16 preset kamera (Phase 6) dipakai untuk potongan frame.
+Belum:
+- Gerakan kamera sungguhan (hanya potongan akhir), multi-shot per scene, pemutaran scene/animasi.
+- Menambah scene/karakter, menggeser posisi, membuat ulang satu scene dari analisis; editor belum diuji di browser sungguhan.
+- Ekspor perubahan editor ke engine render (Phase 9).
 ## PHASE 8 — Audio and Subtitle: BELUM DIMULAI
 ## PHASE 9 — Rendering and Thumbnail: BELUM DIMULAI (video belum bisa dirender)
 ## PHASE 10 — Final Integration: BELUM DIMULAI
@@ -53,4 +62,4 @@ Belum:
 - Skala target (80 karakter, 320 lokasi, 100 properti) tidak realistis dalam satu sesi; dikerjakan bertahap.
 
 ## Langkah berikutnya
-Pilihan: Storyboard (Phase 7: menampilkan scene hasil analisis sebagai frame yang bisa diedit), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.
+Pilihan: Phase 8 (audio, subtitle, safe area), Phase 9 (render video: butuh FFmpeg dan rasterizer di pipeline), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.

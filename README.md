@@ -2,7 +2,7 @@
 
 Platform produksi animasi horor siluet wayang Indonesia: naskah + audio narasi → storyboard → animasi → video Shorts/long → thumbnail.
 
-**Status: Phase 1 selesai; Phase 2, 3, 4, dan 6 sebagian (12 karakter, 10 gerakan, state machine, preview, 14 lokasi, Narrative Engine). Fase 5, 7–10 belum dikerjakan.** Lihat [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) untuk rincian jujur apa yang ada dan apa yang belum.
+**Status: Phase 1 selesai; Phase 2, 3, 4, 6, dan 7 sebagian (12 karakter, 10 gerakan, 14 lokasi, Narrative Engine, Storyboard). Fase 5, 8–10 belum dikerjakan; video belum bisa dirender.** Lihat [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) untuk rincian jujur apa yang ada dan apa yang belum.
 
 ## Menjalankan
 
@@ -27,3 +27,7 @@ Buka `app/index.html` di browser (file mandiri). Contact sheet karakter: `docs/c
 ## Naskah → scene
 
 `node scripts/analyze-story.mjs naskah.txt --out hasil.json` — lihat [docs/narrative-engine.md](docs/narrative-engine.md) dan `examples/`.
+
+## Storyboard
+
+Buka `examples/rudi-desa.storyboard.html` di browser. Lihat [docs/storyboard-system.md](docs/storyboard-system.md).
