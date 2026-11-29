@@ -2,7 +2,7 @@
 
 Terakhir diperbarui: 2026-11-28
 
-Pengujian: `npm test` → 108 tes lulus; `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
+Pengujian: `npm test` → 141 tes lulus (termasuk produksi video nyata; lokal dengan `REQUIRE_RENDER=1`); `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
 
 ## PHASE 1 — Foundation: SELESAI
 - Struktur folder, skema data, Asset Registry otomatis, validator, CI, dokumentasi.
@@ -34,7 +34,22 @@ Belum:
 - 306 lokasi lagi (dikerjakan per batch 10–20); tiap kategori baru punya 1 lokasi dari target 15–30.
 - PNG transparan per layer, animasi lingkungan (kabut bergerak, nyala api, pohon bergoyang), elemen interaktif (pintu, tirai).
 - Karakter belum ditempatkan di lokasi (penggabungan terjadi di Phase 7/9).
-## PHASE 5 — Props and Effects (target 100 properti, 20 efek): BELUM DIMULAI (0)
+## PHASE 5 — Props and Effects: BELUM DIMULAI (0 properti di library, 0 efek terdaftar)
+- Tiga efek lingkungan hidup sudah ada **di dalam renderer** (kabut melayang, lampu berkedip, pudar gelap) tetapi belum terdaftar sebagai aset efek; efek lain (hujan, petir, hantu muncul/menghilang, dll.) belum ada.
+- Naskah yang menyebut properti (mis. "pohon") hanya dilaporkan sebagai belum tersedia.
+
+## PHASE 8 — Audio and Subtitle: SEBAGIAN BESAR
+Selesai: safe area (long, Shorts, rasio lain) dengan validasi dan perbaikan otomatis; subtitle (≤2 baris, SRT + tertanam, diukur nyata); impor audio WAV, deteksi jeda, penyelarasan kalimat, timing menyetir scene; penempatan judul; generator metadata (judul, deskripsi, tag, hashtag, judul thumbnail; judul YouTube dipisah dari judul overlay).
+Belum: format audio selain WAV (PCM16/float32), TTS/pembuatan narasi, musik latar dan efek suara, pengenalan suara (ASR), track subtitle lunak, pengaturan gaya subtitle lewat CLI/editor.
+
+## PHASE 9 — Rendering and Thumbnail: SEBAGIAN BESAR
+Selesai: renderer frame (animasi tokoh + blending, kamera bergerak, parallax, kabut/lampu hidup, transisi); MP4 H.264 + AAC untuk long 1920×1080 dan Shorts 1080×1920; render per scene dengan cache klip; thumbnail otomatis (hanya setelah video lulus uji dekode); QC 30 pemeriksaan. Contoh nyata di `examples/output/`.
+Belum: musik/efek suara, crossfade sungguhan (saat ini pudar gelap singkat), hanya shot kamera pertama per scene, komposisi vertikal asli (Shorts = potongan dari 16:9), uji di pemutar/platform nyata, 30 fps belum dijalankan penuh.
+
+## PHASE 10 — Final Integration: SEBAGIAN
+Selesai: `npm run produce` menghubungkan semua modul dan diuji dengan cerita contoh serta cerita sintetis (long, Shorts, dengan/tanpa audio), termasuk tes yang membuktikan QC menolak hasil rusak.
+Belum: diuji pada banyak cerita nyata yang beragam; editor storyboard belum terhubung ke `produce` (perubahan di editor belum bisa dirender langsung); aset terlalu sedikit untuk cerita bebas.
+
 ## PHASE 6 — Narrative Engine: SEBAGIAN (berbasis aturan)
 Selesai:
 - Analisis naskah Indonesia → Story Understanding Data: tokoh (ke aset library), lokasi, waktu, aksi (Action Classifier dengan konteks negasi/keterangan), emosi, scene breakdown berdasarkan peristiwa, kamera (16 preset), linimasa, transisi state machine, ketegangan/klimaks, validasi keluaran. CLI `scripts/analyze-story.mjs`, contoh di `examples/`.
@@ -53,12 +68,30 @@ Belum:
 - Gerakan kamera sungguhan (hanya potongan akhir), multi-shot per scene, pemutaran scene/animasi.
 - Menambah scene/karakter, menggeser posisi, membuat ulang satu scene dari analisis; editor belum diuji di browser sungguhan.
 - Ekspor perubahan editor ke engine render (Phase 9).
-## PHASE 8 — Audio and Subtitle: BELUM DIMULAI
-## PHASE 9 — Rendering and Thumbnail: BELUM DIMULAI (video belum bisa dirender)
-## PHASE 10 — Final Integration: BELUM DIMULAI
+
+## Definition of Done (Bagian 27) — status jujur
+
+| # | Kriteria | Status |
+|---|---|---|
+| 1 | Karakter dapat ditampilkan dan dipilih | ✅ (12 karakter) |
+| 2–3 | Karakter berjalan dan berlari | ✅ |
+| 4 | Gerakan lainnya | ⚠️ 10 dari 30+ |
+| 5–6 | Lokasi dapat dipilih; layer dapat dipakai | ✅ (14 lokasi, 8 layer) |
+| 7–8 | Narasi dianalisis; scene dari peristiwa | ✅ (berbasis aturan, leksikon kecil) |
+| 9–10 | Visual dan gerakan mengikuti narasi | ⚠️ ya untuk aksi/aset yang tersedia; sisanya dilaporkan "belum tersedia" |
+| 11 | Kamera dapat bergerak | ✅ (satu preset per scene) |
+| 12 | Audio dapat disinkronkan | ⚠️ WAV saja |
+| 13–15 | Subtitle, safe area, judul | ✅ |
+| 16–17 | Render Shorts dan long | ✅ |
+| 18 | Thumbnail setelah render berhasil | ✅ |
+| 19 | Hasil video dapat diputar | ⚠️ lulus dekode penuh FFmpeg; belum diuji di pemutar/platform |
+| 20 | Aset dan metadata dapat dipakai ulang | ✅ (Asset Registry) |
+
+**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter, 320 lokasi, 100 properti, 30+ gerakan, 20+ efek). RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
 
 ## Kendala
-- FFmpeg dan renderer rasterisasi belum menjadi bagian repo (resvg dipakai di luar repo hanya untuk verifikasi visual).
+- Render ±75 detik per video 21 detik di mesin 1 inti; video panjang akan lama (cache klip membantu).
+- CI: lihat catatan di bawah.
 - Skala target (80 karakter, 320 lokasi, 100 properti) tidak realistis dalam satu sesi; dikerjakan bertahap.
 
 ## Langkah berikutnya

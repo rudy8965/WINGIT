@@ -2,7 +2,7 @@
 
 Platform produksi animasi horor siluet wayang Indonesia: naskah + audio narasi → storyboard → animasi → video Shorts/long → thumbnail.
 
-**Status: Phase 1 selesai; Phase 2, 3, 4, 6, dan 7 sebagian (12 karakter, 10 gerakan, 14 lokasi, Narrative Engine, Storyboard). Fase 5, 8–10 belum dikerjakan; video belum bisa dirender.** Lihat [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) untuk rincian jujur apa yang ada dan apa yang belum.
+**Status: alur naskah → video MP4 (long dan Shorts) + subtitle + thumbnail + QC sudah berjalan dari ujung ke ujung, tetapi jumlah aset masih jauh di bawah target (12 dari 80 karakter, 14 dari 320 lokasi, 0 dari 100 properti). Belum "selesai" menurut Definition of Done; lihat [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md).** Lihat [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) untuk rincian jujur apa yang ada dan apa yang belum.
 
 ## Menjalankan
 
@@ -13,6 +13,7 @@ npm test          # uji validator
 npm run validate  # validasi seluruh data & aset
 npm run build     # bangun aset karakter, data/*.json, registry, dan app/index.html
 npm run example   # analisis naskah contoh (Narrative Engine)
+npm run produce -- naskah.txt --format both   # naskah → video MP4, SRT, thumbnail, QC (butuh ffmpeg + npm install)
 npm run registry  # bangun ulang data/asset-registry.json dari data/*.json
 ```
 
@@ -31,3 +32,12 @@ Buka `app/index.html` di browser (file mandiri). Contact sheet karakter: `docs/c
 ## Storyboard
 
 Buka `examples/rudi-desa.storyboard.html` di browser. Lihat [docs/storyboard-system.md](docs/storyboard-system.md).
+
+## Produksi video
+
+```
+npm install                      # memasang @resvg/resvg-js
+npm run produce -- examples/rudi-desa.txt --format both --out out/rudi-desa
+```
+
+Butuh FFmpeg/ffprobe dan font DejaVu Sans. Contoh hasil (21 detik): `examples/output/rudi-desa/long/` (1920×1080) dan `.../shorts/` (1080×1920): `video.mp4`, `video.srt`, `thumbnail.png/.jpg`, `metadata.json`, `qc-report.json`. Dokumentasi: [rendering](docs/rendering-system.md), [safe area](docs/safe-area-system.md), [subtitle](docs/subtitle-system.md), [thumbnail](docs/thumbnail-system.md), [QC](docs/quality-control.md).
