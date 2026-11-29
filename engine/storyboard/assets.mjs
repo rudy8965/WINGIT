@@ -9,7 +9,7 @@ export function loadAssets(root) {
   const locations = {}, rigs = {};
   for (const l of JSON.parse(read('data/environments.json')).items) {
     const meta = JSON.parse(read(l.meta));
-    locations[l.id] = { meta: { ground_y: meta.ground_y, character_scale: meta.character_scale }, layers: Object.fromEntries(Object.entries(l.layers).map(([k, f]) => [k, inner(read(f))])) };
+    locations[l.id] = { meta: { ground_y: meta.ground_y, character_scale: meta.character_scale, lights: meta.lights, beams: meta.beams }, layers: Object.fromEntries(Object.entries(l.layers).map(([k, f]) => [k, inner(read(f))])) };
   }
   for (const c of JSON.parse(read('data/characters.json')).items) rigs[c.id] = JSON.parse(read(c.rig));
   return { locations, rigs };

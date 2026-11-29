@@ -3,6 +3,7 @@
 // = { samplePose, renderActorGroup, MOTIONS }.
 export const CANVAS = { w: 1920, h: 1080 };
 const r2 = (n) => Math.round(n * 100) / 100;
+const r4 = (n) => Math.round(n * 10000) / 10000;
 const KEY_U = { idle: 0, walk: 0.25, walk_slow: 0.4, sneak: 0.4, run: 0.35, sprint: 0.3, look_back: 0.55, fear: 0.1, float: 0.6, hop: 0.5 };
 
 function layout(n) {
@@ -20,7 +21,7 @@ function pickMotion(actions, key) {
 
 function recalc(scenes) {
   let t = 0;
-  return scenes.map((s, i) => { const d = r2(s.duration); const o = { ...s, index: i + 1, start: r2(t), end: r2(t + d), duration: d }; t += d; return o; });
+  return scenes.map((s, i) => { const d = r4(s.duration); const o = { ...s, index: i + 1, start: r4(t), end: r4(t + d), duration: d }; t += d; return o; });
 }
 
 /** Buat storyboard dari Story Understanding Data. lib: { presets: [{id,params}], ... } */
@@ -38,11 +39,17 @@ export function createStoryboard(u) {
     return {
       scene_id: s.scene_id, index: s.index, narration: s.narration, start: s.start, end: s.end, duration: s.duration,
       location_id: s.location.id, time_of_day: s.time_of_day, fog_density: s.environment.fog_density, dark: s.environment.dark,
-      characters: s.characters.map((c, i) => ({ key: c.key, name: c.name, asset_id: c.asset_id, x: reveal ? 1300 : xs[i], flip: reveal ? true : i > 0, motion: pickMotion(s.actions, c.key) })),
+      characters: s.characters.map((c, i) => ({ key: c.key, name: c.name, asset_id: c.asset_id, x: reveal ? 1300 : xs[i], flip: reveal ? true : i > 0, motion: pickMotion(s.actions, c.key), auto_motion: pickMotion(s.actions, c.key) })),
       camera: { preset: shot.preset, follow: shot.follow ?? null }, transition_in: s.transition_in, notes,
     };
   });
   return { schema_version: 1, source_duration: u.duration, scenes: recalc(scenes) };
+}
+
+/** Kuantisasi durasi scene ke kelipatan frame agar jumlah frame tiap scene tidak bergantung pada scene lain
+ *  (membuat cache klip per scene stabil). Selisih maksimal setengah frame per scene. */
+export function quantizeToFps(sb, fps) {
+  return { ...sb, scenes: recalc(sb.scenes.map((s) => ({ ...s, duration: Math.max(1, Math.round(s.duration * fps)) / fps }))) };
 }
 
 export function makeLib(library, MOTIONS) {
@@ -137,7 +144,7 @@ export function renderScene(s, ctx) {
     box = cameraBox(s, ctx, actors);
     const fogOp = s.fog_density == null ? 0.7 : Math.min(1, s.fog_density / 0.8);
     body = scope(L.sky) + scope(L.distant) + scope(L.background) + scope(L.main) + actors.map((a) => a.svg).join('') + scope(L.foreground)
-      + `<g opacity="${r2(fogOp)}">${scope(L.fog)}</g>` + scope(L.lighting) + (s.dark ? '<rect width="1920" height="1080" fill="#000" opacity="0.25"/>' : '') + scope(L.shadow);
+      + `<g opacity="${r2(fogOp)}">${scope(L.fog)}</g>` + scope(L.lighting) + (s.dark ? '<rect width="1920" height="1080" fill="#000" fill-opacity="0.25"/>' : '') + scope(L.shadow);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}" width="1920" height="1080">${body}</svg>`;
 }

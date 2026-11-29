@@ -24,6 +24,7 @@
       "proportions": {
         "leg": 80,
         "restFootY": 89,
+        "headR": 12,
         "shoulderW": 13,
         "torsoLen": 50
       },
@@ -344,6 +345,7 @@
       "proportions": {
         "leg": 80,
         "restFootY": 89,
+        "headR": 12,
         "torsoLen": 50,
         "shoulderW": 14,
         "limbW": 8.5
@@ -394,6 +396,7 @@
       "proportions": {
         "leg": 80,
         "restFootY": 89,
+        "headR": 12,
         "torsoLen": 50,
         "shoulderW": 13.5,
         "limbW": 8.5

@@ -66,7 +66,7 @@ export function renderActorGroup(rig, sample = {}) {
   return [...rig.draw].sort((a, b) => a.z - b.z).map((it) => {
     const m = world[it.bone];
     const paths = it.paths.map((p) =>
-      `<path d="${p.d}" fill="${fillOf(rig, p.fill ?? 'near')}"${p.opacity != null ? ` opacity="${p.opacity}"` : ''}/>`).join('');
+      `<path d="${p.d}" fill="${fillOf(rig, p.fill ?? 'near')}"${p.opacity != null ? ` fill-opacity="${p.opacity}"` : ''}/>`).join('');
     return `<g transform="matrix(${m.map(f2).join(' ')})">${paths}</g>`;
   }).join('');
 }

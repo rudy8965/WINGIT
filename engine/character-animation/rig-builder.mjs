@@ -115,7 +115,7 @@ export function buildRig(def) {
     : ['near', 'far'].map((s) => ({ bone: `shin_${s}`, p: [b.footLen * 0.3, b.shin + 5] }));
   const rig = {
     schema_version: 1, id: def.id, name: def.name, style: def.style ?? {}, palette: { ...PALETTE, ...def.palette },
-    metrics: { leg: b.thigh + b.shin, restFootY: 0 }, bones, draw, ground,
+    metrics: { leg: b.thigh + b.shin, restFootY: 0, headR: b.headR }, bones, draw, ground,
   };
   const w = solveFK(rig, {});
   rig.metrics.restFootY = r2(Math.max(...ground.map((g) => pointOf(w[g.bone], g.p)[1])));

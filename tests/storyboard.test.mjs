@@ -102,7 +102,7 @@ test('gerakan memengaruhi gambar; kabut dan gelap mengikuti naskah', () => {
   const ctx = mkctx(), sb = base();
   assert.notEqual(renderScene(sb.scenes[0], ctx), renderScene(setMotion(sb, 0, 'name:Rudi', 'run', lib).scenes[0], ctx));
   assert.match(renderScene(sb.scenes[3], ctx), /<g opacity="1">/);
-  const dark = { ...sb.scenes[0], dark: true }; assert.match(renderScene(dark, ctx), /opacity="0.25"/);
+  const dark = { ...sb.scenes[0], dark: true }; assert.match(renderScene(dark, ctx), /fill-opacity="0.25"/);
 });
 
 test('scene tanpa lokasi: frame pengganti valid dan ada catatan', () => {

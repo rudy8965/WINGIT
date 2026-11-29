@@ -1,0 +1,220 @@
+{
+  "passed": true,
+  "summary": {
+    "checks": 30,
+    "errors": 0,
+    "warnings": 3
+  },
+  "checks": [
+    {
+      "category": "visual",
+      "id": "karakter_konsisten",
+      "level": "error",
+      "ok": true,
+      "message": "setiap tokoh memakai aset yang sama di semua scene"
+    },
+    {
+      "category": "visual",
+      "id": "lokasi_tersedia",
+      "level": "error",
+      "ok": true,
+      "message": "semua scene punya lokasi"
+    },
+    {
+      "category": "visual",
+      "id": "lokasi_konsisten",
+      "level": "warning",
+      "ok": true,
+      "message": "lokasi yang sama dipertahankan selama naskah tidak menggantinya"
+    },
+    {
+      "category": "visual",
+      "id": "gerakan_sesuai_narasi",
+      "level": "warning",
+      "ok": true,
+      "message": "semua aksi naskah punya gerakan"
+    },
+    {
+      "category": "visual",
+      "id": "properti_tersedia",
+      "level": "warning",
+      "ok": false,
+      "message": "properti disebut naskah tetapi belum ada di library: pohon"
+    },
+    {
+      "category": "animation",
+      "id": "tidak_ada_anggota_terlepas",
+      "level": "error",
+      "ok": true,
+      "message": "7 kombinasi karakter×gerakan diperiksa, semua sendi terhubung"
+    },
+    {
+      "category": "animation",
+      "id": "kaki_tidak_menembus_tanah",
+      "level": "error",
+      "ok": true,
+      "message": "kaki tidak menembus tanah"
+    },
+    {
+      "category": "animation",
+      "id": "transisi_gerakan_valid",
+      "level": "error",
+      "ok": true,
+      "message": "semua transisi gerakan punya jalur valid"
+    },
+    {
+      "category": "narration",
+      "id": "scene_sesuai_naskah",
+      "level": "error",
+      "ok": true,
+      "message": "scene, aksi (dengan bukti kutipan), kamera, dan waktu valid"
+    },
+    {
+      "category": "narration",
+      "id": "durasi_scene_masuk_akal",
+      "level": "warning",
+      "ok": true,
+      "message": "durasi tiap scene 1–60 dtk"
+    },
+    {
+      "category": "narration",
+      "id": "tidak_ada_kejadian_tambahan",
+      "level": "error",
+      "ok": true,
+      "message": "setiap aksi punya bukti di naskah atau aturan tersirat yang tercatat"
+    },
+    {
+      "category": "audio_subtitle",
+      "id": "cue_valid",
+      "level": "error",
+      "ok": true,
+      "message": "7 cue, maks. 2 baris, tidak bertumpuk"
+    },
+    {
+      "category": "audio_subtitle",
+      "id": "subtitle_sesuai_narasi",
+      "level": "error",
+      "ok": true,
+      "message": "teks subtitle persis sama dengan narasi"
+    },
+    {
+      "category": "audio_subtitle",
+      "id": "subtitle_mencakup_durasi",
+      "level": "error",
+      "ok": true,
+      "message": "subtitle dari awal sampai akhir video"
+    },
+    {
+      "category": "audio_subtitle",
+      "id": "timing_dari_audio",
+      "level": "warning",
+      "ok": false,
+      "message": "tidak ada audio narasi: timing hanya estimasi dari jumlah kata (sinkronisasi ulang setelah audio dimasukkan)"
+    },
+    {
+      "category": "safe_area",
+      "id": "subtitle_terukur_dalam_area_aman",
+      "level": "error",
+      "ok": true,
+      "message": "semua 7 cue terukur berada di dalam area aman"
+    },
+    {
+      "category": "safe_area",
+      "id": "judul_subtitle_aman_dan_tidak_menutupi_wajah",
+      "level": "error",
+      "ok": true,
+      "message": "diperiksa tiap 0,5 dtk: judul/subtitle di area aman, tidak bertumpuk, tidak menutupi wajah"
+    },
+    {
+      "category": "video",
+      "id": "resolusi",
+      "level": "error",
+      "ok": true,
+      "message": "1920×1080 (diharapkan 1920×1080)"
+    },
+    {
+      "category": "video",
+      "id": "resolusi_akhir",
+      "level": "warning",
+      "ok": true,
+      "message": "resolusi akhir 1920×1080"
+    },
+    {
+      "category": "video",
+      "id": "fps",
+      "level": "error",
+      "ok": true,
+      "message": "24 fps (diharapkan 24)"
+    },
+    {
+      "category": "video",
+      "id": "kodek",
+      "level": "error",
+      "ok": true,
+      "message": "video h264/yuv420p, audio aac"
+    },
+    {
+      "category": "video",
+      "id": "durasi",
+      "level": "error",
+      "ok": true,
+      "message": "21.38 dtk (diharapkan 21.38)"
+    },
+    {
+      "category": "video",
+      "id": "audio_sepanjang_video",
+      "level": "error",
+      "ok": true,
+      "message": "trek audio sepanjang video"
+    },
+    {
+      "category": "video",
+      "id": "dapat_didekode_penuh",
+      "level": "error",
+      "ok": true,
+      "message": "seluruh video didekode tanpa error"
+    },
+    {
+      "category": "video",
+      "id": "audio_narasi",
+      "level": "warning",
+      "ok": false,
+      "message": "tidak ada audio narasi: trek AAC senyap"
+    },
+    {
+      "category": "thumbnail",
+      "id": "thumbnail_ada",
+      "level": "error",
+      "ok": true,
+      "message": "file PNG dan JPG dibuat"
+    },
+    {
+      "category": "thumbnail",
+      "id": "thumbnail_ukuran_font",
+      "level": "error",
+      "ok": true,
+      "message": "ukuran teks 15.0% tinggi (minimal 6%)"
+    },
+    {
+      "category": "thumbnail",
+      "id": "thumbnail_teks_dalam_area_aman",
+      "level": "error",
+      "ok": true,
+      "message": "kotak teks terukur 98,71 284×103 di dalam area aman"
+    },
+    {
+      "category": "thumbnail",
+      "id": "thumbnail_tidak_menutupi_wajah",
+      "level": "error",
+      "ok": true,
+      "message": "teks tidak menutupi wajah tokoh"
+    },
+    {
+      "category": "thumbnail",
+      "id": "thumbnail_kontras",
+      "level": "error",
+      "ok": true,
+      "message": "teks amber dengan kontur hitam tebal"
+    }
+  ]
+}

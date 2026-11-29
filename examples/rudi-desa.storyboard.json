@@ -23,7 +23,8 @@
           "asset_id": "CHR-0005",
           "x": 960,
           "flip": false,
-          "motion": "walk"
+          "motion": "walk",
+          "auto_motion": "walk"
         }
       ],
       "camera": {
@@ -53,7 +54,8 @@
           "asset_id": "CHR-0032",
           "x": 1300,
           "flip": true,
-          "motion": "idle"
+          "motion": "idle",
+          "auto_motion": "idle"
         }
       ],
       "camera": {
@@ -86,7 +88,8 @@
           "asset_id": "CHR-0005",
           "x": 960,
           "flip": false,
-          "motion": "sprint"
+          "motion": "sprint",
+          "auto_motion": "sprint"
         }
       ],
       "camera": {
@@ -117,7 +120,8 @@
           "asset_id": "CHR-0005",
           "x": 960,
           "flip": false,
-          "motion": "fear"
+          "motion": "fear",
+          "auto_motion": "fear"
         }
       ],
       "camera": {

@@ -8,6 +8,7 @@ const WORDS_PER_SEC = 2.3, MIN_SENT = 1.2, LOCO = new Set(['walk', 'walk_slow', 
 const r2 = (n) => Math.round(n * 100) / 100;
 const words = (s) => s.match(/[A-Za-zÀ-ÿ0-9]+(?:-[A-Za-zÀ-ÿ0-9]+)*|[.,!?;:…]/g) ?? [];
 const isWord = (t) => /^[A-Za-zÀ-ÿ0-9]/.test(t);
+export const countWords = (s) => words(s).filter(isWord).length;
 
 function variants(tok) {
   const l = tok.toLowerCase(), out = [l], m = /^([a-z]+)-\1$/.exec(l);
@@ -36,7 +37,7 @@ function matchTable(table, w) {
   }
   return out;
 }
-const splitSentences = (t) => t.replace(/\r/g, '').split(/(?<=[.!?…])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
+export const splitSentences = (t) => t.replace(/\r/g, '').split(/(?<=[.!?…])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
 const findByKeyword = (lib, kw) => lib.characters.find((c) => (c.keywords ?? []).includes(kw));
 
 export function analyzeStory(text, library, options = {}) {

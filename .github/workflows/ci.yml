@@ -3,12 +3,18 @@ on:
   push:
   pull_request:
 jobs:
-  validate:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm test
+          node-version: 22
+      - name: Pasang FFmpeg dan font (dibutuhkan tes render nyata)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: npm ci
       - run: npm run validate
+      - name: Tes (render nyata wajib, tidak boleh dilewati)
+        run: npm test
+        env:
+          REQUIRE_RENDER: "1"

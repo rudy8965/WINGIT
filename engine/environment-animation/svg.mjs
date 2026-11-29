@@ -3,13 +3,14 @@ export const W = 1920, H = 1080, GY = 880;
 export const C = { sky0: '#0b0705', sky1: '#27150a', sky2: '#5a3515', moon: '#f1e3c0', far: '#3a2814', mid: '#241608', near: '#140c07',
   front: '#0a0604', amber: '#e8a33a', ember: '#c4621f', bone: '#cfc2a6', paper: '#6b4a28', water: '#17110c', fog: '#b9a584' };
 const n1 = (n) => Math.round(n * 10) / 10;
-const op = (o) => (o == null ? '' : ` opacity="${o}"`);
+const op = (o) => (o == null ? '' : ` fill-opacity="${o}"`);
+const sop = (o) => (o == null ? '' : ` stroke-opacity="${o}"`);
 export const rect = (x, y, w, h, f, o) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="${f}"${op(o)}/>`;
 export const poly = (pts, f, o) => `<path d="M${pts.map((p) => `${n1(p[0])} ${n1(p[1])}`).join('L')}Z" fill="${f}"${op(o)}/>`;
 export const path = (d, f, o) => `<path d="${d}" fill="${f}"${op(o)}/>`;
 export const circle = (cx, cy, r, f, o) => `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" fill="${f}"${op(o)}/>`;
 export const ellipse = (cx, cy, rx, ry, f, o) => `<ellipse cx="${n1(cx)}" cy="${n1(cy)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="${f}"${op(o)}/>`;
-export const stroke = (d, c, w, o) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n1(w)}" stroke-linecap="round"${op(o)}/>`;
+export const stroke = (d, c, w, o) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n1(w)}" stroke-linecap="round"${sop(o)}/>`;
 export const line = (x1, y1, x2, y2, c, w, o) => stroke(`M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}`, c, w, o);
 export const svgDoc = (inner, defs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${defs ? `<defs>${defs}</defs>` : ''}${inner}</svg>`;
 
