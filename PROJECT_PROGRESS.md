@@ -91,7 +91,7 @@ Belum:
 
 ## Kendala
 - Render ±75 detik per video 21 detik di mesin 1 inti; video panjang akan lama (cache klip membantu).
-- CI: lihat catatan di bawah.
+- **CI GitHub Actions tidak dapat dimulai saat ini** (diperiksa 2026-11-29): job selesai dalam 1–2 detik tanpa runner dan tanpa langkah. Run lama yang dulu sukses (`5d0267a`), dijalankan ulang tanpa perubahan, gagal dengan gejala yang sama, jadi penyebabnya bukan kode atau workflow baru. Kemungkinan: batas/penagihan Actions untuk repo privat atau gangguan layanan; periksa tab Actions dan Settings → Billing. Workflow baru (memasang ffmpeg + font, `REQUIRE_RENDER=1`) **belum terbukti jalan di GitHub**; lokal 141 tes lulus dengan `REQUIRE_RENDER=1`.
 - Skala target (80 karakter, 320 lokasi, 100 properti) tidak realistis dalam satu sesi; dikerjakan bertahap.
 
 ## Langkah berikutnya
