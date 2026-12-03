@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0042",
+  "name": "Alam Gaib",
+  "category": "fantasy-horror",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Dataran hampa berkabut merah dengan pohon-pohon tak berdaun, bulan membesar, dan siluet bangunan melayang di kejauhan.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#8a2a1a",
+      "flicker": 0,
+      "x": 960,
+      "y": 300,
+      "r": 640
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 600,
+      "h": 380,
+      "op": 0.5
+    },
+    {
+      "y": 800,
+      "h": 200,
+      "op": 0.45
+    }
+  ],
+  "anchors": {
+    "plain_center": [
+      960,
+      880
+    ],
+    "dead_tree_left": [
+      560,
+      880
+    ],
+    "dead_tree_right": [
+      1380,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/fantasy-horror/LOC-0042-alam-gaib/sky.svg",
+    "distant": "assets/environments/fantasy-horror/LOC-0042-alam-gaib/distant.svg",
+    "background": "assets/environments/fantasy-horror/LOC-0042-alam-gaib/background.svg",
+    "main": "assets/environments/fantasy-horror/LOC-0042-alam-gaib/main.svg",
+    "foreground": "assets/environments/fantasy-horror/LOC-0042-alam-gaib/foreground.svg",
+    "fog": "assets/environments/fantasy-horror/LOC-0042-alam-gaib/fog.svg",
+    "lighting": "assets/environments/fantasy-horror/LOC-0042-alam-gaib/lighting.svg",
+    "shadow": "assets/environments/fantasy-horror/LOC-0042-alam-gaib/shadow.svg"
+  }
+}

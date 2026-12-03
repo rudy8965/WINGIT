@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0036",
+  "name": "Jembatan di Atas Sungai",
+  "category": "waterways",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Jembatan kayu melengkung di atas sungai hitam berkabut, tiang obor di ujungnya, dan tepi sungai berumput tinggi.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.4,
+      "x": 403,
+      "y": 584,
+      "r": 300
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 780,
+      "h": 260,
+      "op": 0.5
+    }
+  ],
+  "anchors": {
+    "bridge_center": [
+      960,
+      750
+    ],
+    "torch_post": [
+      403,
+      880
+    ],
+    "riverbank": [
+      200,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/waterways/LOC-0036-jembatan-sungai/sky.svg",
+    "distant": "assets/environments/waterways/LOC-0036-jembatan-sungai/distant.svg",
+    "background": "assets/environments/waterways/LOC-0036-jembatan-sungai/background.svg",
+    "main": "assets/environments/waterways/LOC-0036-jembatan-sungai/main.svg",
+    "foreground": "assets/environments/waterways/LOC-0036-jembatan-sungai/foreground.svg",
+    "fog": "assets/environments/waterways/LOC-0036-jembatan-sungai/fog.svg",
+    "lighting": "assets/environments/waterways/LOC-0036-jembatan-sungai/lighting.svg",
+    "shadow": "assets/environments/waterways/LOC-0036-jembatan-sungai/shadow.svg"
+  }
+}

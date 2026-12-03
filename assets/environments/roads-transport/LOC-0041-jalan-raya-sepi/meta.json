@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0041",
+  "name": "Jalan Raya Sepi",
+  "category": "roads-transport",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Jalan aspal lengang dengan garis putus pudar, tiang listrik berjajar, dan tikungan yang hilang dalam kabut.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 300,
+      "y": 190,
+      "r": 420
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 280,
+      "op": 0.45
+    }
+  ],
+  "anchors": {
+    "road_center": [
+      960,
+      960
+    ],
+    "pole": [
+      1505,
+      880
+    ],
+    "roadside": [
+      120,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/roads-transport/LOC-0041-jalan-raya-sepi/sky.svg",
+    "distant": "assets/environments/roads-transport/LOC-0041-jalan-raya-sepi/distant.svg",
+    "background": "assets/environments/roads-transport/LOC-0041-jalan-raya-sepi/background.svg",
+    "main": "assets/environments/roads-transport/LOC-0041-jalan-raya-sepi/main.svg",
+    "foreground": "assets/environments/roads-transport/LOC-0041-jalan-raya-sepi/foreground.svg",
+    "fog": "assets/environments/roads-transport/LOC-0041-jalan-raya-sepi/fog.svg",
+    "lighting": "assets/environments/roads-transport/LOC-0041-jalan-raya-sepi/lighting.svg",
+    "shadow": "assets/environments/roads-transport/LOC-0041-jalan-raya-sepi/shadow.svg"
+  }
+}

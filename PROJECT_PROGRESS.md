@@ -29,7 +29,7 @@ Belum:
 - Pose dibuat dengan keyframe sederhana; kaki belum terkunci ke tanah saat transisi, blending antar-gerakan masih linear.
 - Foot lock, blending antar-gerakan, interaksi properti.
 
-## PHASE 4 — Environment Library: SEBAGIAN (28 dari 320 lokasi)
+## PHASE 4 — Environment Library: SEBAGIAN (42 dari 320 lokasi)
 Selesai:
 - Sistem 8 layer per lokasi (sky, distant, background, main, foreground, fog, lighting, shadow), parallax, metadata (garis tanah, lampu, anchor), preview dan thumbnail, validasi.
 - Batch 1: 14 lokasi dengan komposisi berbeda, satu per kategori (lihat `docs/environment-system.md`; contact sheet `docs/environments-*.png`).
@@ -80,7 +80,7 @@ Belum:
 | 1 | Karakter dapat ditampilkan dan dipilih | ✅ (53 aset karakter, 4 di antaranya kelompok) |
 | 2–3 | Karakter berjalan dan berlari | ✅ |
 | 4 | Gerakan lainnya | ✅ 30 gerakan (kualitas dasar) |
-| 5–6 | Lokasi dapat dipilih; layer dapat dipakai | ✅ (28 lokasi, 8 layer) |
+| 5–6 | Lokasi dapat dipilih; layer dapat dipakai | ✅ (42 lokasi, 8 layer) |
 | 7–8 | Narasi dianalisis; scene dari peristiwa | ✅ (berbasis aturan, leksikon kecil) |
 | 9–10 | Visual dan gerakan mengikuti narasi | ⚠️ ya untuk aksi/aset yang tersedia; sisanya dilaporkan "belum tersedia" |
 | 11 | Kamera dapat bergerak | ✅ (satu preset per scene) |
@@ -91,7 +91,7 @@ Belum:
 | 19 | Hasil video dapat diputar | ⚠️ lulus dekode penuh FFmpeg; belum diuji di pemutar/platform |
 | 20 | Aset dan metadata dapat dipakai ulang | ✅ (Asset Registry) |
 
-**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [49 + 4 kelompok], 320 lokasi [28], 100 properti [50], 20+ efek [21, tercapai]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
+**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [49 + 4 kelompok], 320 lokasi [42], 100 properti [50], 20+ efek [21, tercapai]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
 
 ## Kendala
 - Render ±75 detik per video 21 detik di mesin 1 inti; video panjang akan lama (cache klip membantu).

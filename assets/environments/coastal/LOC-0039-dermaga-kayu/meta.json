@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0039",
+  "name": "Dermaga Kayu",
+  "category": "coastal",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Dermaga kayu memanjang ke laut hitam, perahu tertambat, tiang-tiang miring, dan lampu tunggal di ujungnya.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.5,
+      "x": 1764,
+      "y": 604,
+      "r": 340
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 780,
+      "h": 220,
+      "op": 0.45
+    }
+  ],
+  "anchors": {
+    "pier_end": [
+      1700,
+      856
+    ],
+    "boat": [
+      1270,
+      856
+    ],
+    "lamp": [
+      1764,
+      604
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/coastal/LOC-0039-dermaga-kayu/sky.svg",
+    "distant": "assets/environments/coastal/LOC-0039-dermaga-kayu/distant.svg",
+    "background": "assets/environments/coastal/LOC-0039-dermaga-kayu/background.svg",
+    "main": "assets/environments/coastal/LOC-0039-dermaga-kayu/main.svg",
+    "foreground": "assets/environments/coastal/LOC-0039-dermaga-kayu/foreground.svg",
+    "fog": "assets/environments/coastal/LOC-0039-dermaga-kayu/fog.svg",
+    "lighting": "assets/environments/coastal/LOC-0039-dermaga-kayu/lighting.svg",
+    "shadow": "assets/environments/coastal/LOC-0039-dermaga-kayu/shadow.svg"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0029",
+  "name": "Balai Desa",
+  "category": "villages",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Pendopo terbuka bertiang kayu dengan atap joglo, lampu gantung temaram, dan bangku panjang kosong.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.3,
+      "x": 960,
+      "y": 604,
+      "r": 380
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 760,
+      "h": 200,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "pavilion": [
+      960,
+      880
+    ],
+    "bench": [
+      590,
+      880
+    ],
+    "lamp": [
+      960,
+      604
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/villages/LOC-0029-balai-desa/sky.svg",
+    "distant": "assets/environments/villages/LOC-0029-balai-desa/distant.svg",
+    "background": "assets/environments/villages/LOC-0029-balai-desa/background.svg",
+    "main": "assets/environments/villages/LOC-0029-balai-desa/main.svg",
+    "foreground": "assets/environments/villages/LOC-0029-balai-desa/foreground.svg",
+    "fog": "assets/environments/villages/LOC-0029-balai-desa/fog.svg",
+    "lighting": "assets/environments/villages/LOC-0029-balai-desa/lighting.svg",
+    "shadow": "assets/environments/villages/LOC-0029-balai-desa/shadow.svg"
+  }
+}

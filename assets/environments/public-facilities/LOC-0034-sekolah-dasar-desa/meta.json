@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0034",
+  "name": "Sekolah Dasar Desa",
+  "category": "public-facilities",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Sekolah dasar berdinding papan dengan tiang bendera, lonceng di teras, dan lapangan berumput di depannya.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.2,
+      "x": 760,
+      "y": 760,
+      "r": 260
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 760,
+      "h": 220,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "classroom_door": [
+      920,
+      880
+    ],
+    "flagpole": [
+      1544,
+      880
+    ],
+    "bell": [
+      1465,
+      780
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/public-facilities/LOC-0034-sekolah-dasar-desa/sky.svg",
+    "distant": "assets/environments/public-facilities/LOC-0034-sekolah-dasar-desa/distant.svg",
+    "background": "assets/environments/public-facilities/LOC-0034-sekolah-dasar-desa/background.svg",
+    "main": "assets/environments/public-facilities/LOC-0034-sekolah-dasar-desa/main.svg",
+    "foreground": "assets/environments/public-facilities/LOC-0034-sekolah-dasar-desa/foreground.svg",
+    "fog": "assets/environments/public-facilities/LOC-0034-sekolah-dasar-desa/fog.svg",
+    "lighting": "assets/environments/public-facilities/LOC-0034-sekolah-dasar-desa/lighting.svg",
+    "shadow": "assets/environments/public-facilities/LOC-0034-sekolah-dasar-desa/shadow.svg"
+  }
+}

@@ -512,6 +512,76 @@
       "name": "Pasar Malam Gaib"
     },
     {
+      "id": "LOC-0029",
+      "type": "environments",
+      "name": "Balai Desa"
+    },
+    {
+      "id": "LOC-0030",
+      "type": "environments",
+      "name": "Rumah Joglo"
+    },
+    {
+      "id": "LOC-0031",
+      "type": "environments",
+      "name": "Rumpun Bambu Lebat"
+    },
+    {
+      "id": "LOC-0032",
+      "type": "environments",
+      "name": "Pemakaman Umum"
+    },
+    {
+      "id": "LOC-0033",
+      "type": "environments",
+      "name": "Rumah Sakit Terbengkalai"
+    },
+    {
+      "id": "LOC-0034",
+      "type": "environments",
+      "name": "Sekolah Dasar Desa"
+    },
+    {
+      "id": "LOC-0035",
+      "type": "environments",
+      "name": "Ladang Jagung"
+    },
+    {
+      "id": "LOC-0036",
+      "type": "environments",
+      "name": "Jembatan di Atas Sungai"
+    },
+    {
+      "id": "LOC-0037",
+      "type": "environments",
+      "name": "Beringin Angker"
+    },
+    {
+      "id": "LOC-0038",
+      "type": "environments",
+      "name": "Mulut Gua Batu"
+    },
+    {
+      "id": "LOC-0039",
+      "type": "environments",
+      "name": "Dermaga Kayu"
+    },
+    {
+      "id": "LOC-0040",
+      "type": "environments",
+      "name": "Dapur Tua"
+    },
+    {
+      "id": "LOC-0041",
+      "type": "environments",
+      "name": "Jalan Raya Sepi"
+    },
+    {
+      "id": "LOC-0042",
+      "type": "environments",
+      "name": "Alam Gaib"
+    },
+    {
       "id": "MOT-0001",
       "type": "motions",
       "name": "Idle"

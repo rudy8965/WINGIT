@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0030",
+  "name": "Rumah Joglo",
+  "category": "traditional-houses",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Rumah joglo berundak dengan teras luas, pintu utama bercahaya, dan sepasang pot besar di halaman.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.4,
+      "x": 960,
+      "y": 750,
+      "r": 360
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 740,
+      "h": 220,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "front_door": [
+      960,
+      840
+    ],
+    "window": [
+      690,
+      720
+    ],
+    "tree_left": [
+      150,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/traditional-houses/LOC-0030-rumah-joglo/sky.svg",
+    "distant": "assets/environments/traditional-houses/LOC-0030-rumah-joglo/distant.svg",
+    "background": "assets/environments/traditional-houses/LOC-0030-rumah-joglo/background.svg",
+    "main": "assets/environments/traditional-houses/LOC-0030-rumah-joglo/main.svg",
+    "foreground": "assets/environments/traditional-houses/LOC-0030-rumah-joglo/foreground.svg",
+    "fog": "assets/environments/traditional-houses/LOC-0030-rumah-joglo/fog.svg",
+    "lighting": "assets/environments/traditional-houses/LOC-0030-rumah-joglo/lighting.svg",
+    "shadow": "assets/environments/traditional-houses/LOC-0030-rumah-joglo/shadow.svg"
+  }
+}

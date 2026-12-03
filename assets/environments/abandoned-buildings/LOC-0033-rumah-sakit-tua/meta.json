@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0033",
+  "name": "Rumah Sakit Terbengkalai",
+  "category": "abandoned-buildings",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Bangunan berlantai dua berjendela pecah, lorong gelap, brankar karatan, dan satu lampu yang berkedip.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.9,
+      "x": 960,
+      "y": 740,
+      "r": 300
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 780,
+      "h": 200,
+      "op": 0.35
+    }
+  ],
+  "anchors": {
+    "front_door": [
+      960,
+      880
+    ],
+    "window": [
+      345,
+      560
+    ],
+    "stretcher": [
+      1460,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/abandoned-buildings/LOC-0033-rumah-sakit-tua/sky.svg",
+    "distant": "assets/environments/abandoned-buildings/LOC-0033-rumah-sakit-tua/distant.svg",
+    "background": "assets/environments/abandoned-buildings/LOC-0033-rumah-sakit-tua/background.svg",
+    "main": "assets/environments/abandoned-buildings/LOC-0033-rumah-sakit-tua/main.svg",
+    "foreground": "assets/environments/abandoned-buildings/LOC-0033-rumah-sakit-tua/foreground.svg",
+    "fog": "assets/environments/abandoned-buildings/LOC-0033-rumah-sakit-tua/fog.svg",
+    "lighting": "assets/environments/abandoned-buildings/LOC-0033-rumah-sakit-tua/lighting.svg",
+    "shadow": "assets/environments/abandoned-buildings/LOC-0033-rumah-sakit-tua/shadow.svg"
+  }
+}

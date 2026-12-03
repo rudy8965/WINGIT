@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0038",
+  "name": "Mulut Gua Batu",
+  "category": "caves-mountains",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Mulut gua menganga di tebing batu, akar menjuntai, stalaktit di langit-langit, dan kegelapan pekat di dalamnya.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#5a3515",
+      "flicker": 0.5,
+      "x": 960,
+      "y": 680,
+      "r": 260
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 760,
+      "h": 240,
+      "op": 0.4
+    }
+  ],
+  "anchors": {
+    "cave_mouth": [
+      960,
+      880
+    ],
+    "rock_left": [
+      200,
+      880
+    ],
+    "rock_right": [
+      1700,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/caves-mountains/LOC-0038-gua-batu/sky.svg",
+    "distant": "assets/environments/caves-mountains/LOC-0038-gua-batu/distant.svg",
+    "background": "assets/environments/caves-mountains/LOC-0038-gua-batu/background.svg",
+    "main": "assets/environments/caves-mountains/LOC-0038-gua-batu/main.svg",
+    "foreground": "assets/environments/caves-mountains/LOC-0038-gua-batu/foreground.svg",
+    "fog": "assets/environments/caves-mountains/LOC-0038-gua-batu/fog.svg",
+    "lighting": "assets/environments/caves-mountains/LOC-0038-gua-batu/lighting.svg",
+    "shadow": "assets/environments/caves-mountains/LOC-0038-gua-batu/shadow.svg"
+  }
+}

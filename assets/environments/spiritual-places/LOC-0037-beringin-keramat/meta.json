@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0037",
+  "name": "Beringin Keramat",
+  "category": "spiritual-places",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Beringin raksasa berakar gantung dengan kain putih terikat di batang, sesajen dan dupa di akarnya.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.6,
+      "x": 960,
+      "y": 874,
+      "r": 200
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 720,
+      "h": 260,
+      "op": 0.45
+    }
+  ],
+  "anchors": {
+    "tree_base": [
+      960,
+      880
+    ],
+    "altar": [
+      960,
+      880
+    ],
+    "tree_left": [
+      600,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/spiritual-places/LOC-0037-beringin-keramat/sky.svg",
+    "distant": "assets/environments/spiritual-places/LOC-0037-beringin-keramat/distant.svg",
+    "background": "assets/environments/spiritual-places/LOC-0037-beringin-keramat/background.svg",
+    "main": "assets/environments/spiritual-places/LOC-0037-beringin-keramat/main.svg",
+    "foreground": "assets/environments/spiritual-places/LOC-0037-beringin-keramat/foreground.svg",
+    "fog": "assets/environments/spiritual-places/LOC-0037-beringin-keramat/fog.svg",
+    "lighting": "assets/environments/spiritual-places/LOC-0037-beringin-keramat/lighting.svg",
+    "shadow": "assets/environments/spiritual-places/LOC-0037-beringin-keramat/shadow.svg"
+  }
+}

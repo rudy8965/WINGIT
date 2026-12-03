@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0035",
+  "name": "Ladang Jagung",
+  "category": "plantations",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Barisan batang jagung setinggi manusia di bawah bulan, orang-orangan sawah di tengah, dan gubuk jaga kecil.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 1000,
+      "y": 180,
+      "r": 420
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 280,
+      "op": 0.35
+    }
+  ],
+  "anchors": {
+    "scarecrow": [
+      945,
+      880
+    ],
+    "hut_door": [
+      1600,
+      880
+    ],
+    "corn_row": [
+      380,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/plantations/LOC-0035-ladang-jagung/sky.svg",
+    "distant": "assets/environments/plantations/LOC-0035-ladang-jagung/distant.svg",
+    "background": "assets/environments/plantations/LOC-0035-ladang-jagung/background.svg",
+    "main": "assets/environments/plantations/LOC-0035-ladang-jagung/main.svg",
+    "foreground": "assets/environments/plantations/LOC-0035-ladang-jagung/foreground.svg",
+    "fog": "assets/environments/plantations/LOC-0035-ladang-jagung/fog.svg",
+    "lighting": "assets/environments/plantations/LOC-0035-ladang-jagung/lighting.svg",
+    "shadow": "assets/environments/plantations/LOC-0035-ladang-jagung/shadow.svg"
+  }
+}

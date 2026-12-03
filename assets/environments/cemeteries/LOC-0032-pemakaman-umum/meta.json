@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0032",
+  "name": "Pemakaman Umum",
+  "category": "cemeteries",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Deretan nisan batu rapi, gundukan tanah baru dengan bunga layu, pagar besi, dan pohon kamboja gundul.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 500,
+      "y": 170,
+      "r": 440
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 740,
+      "h": 240,
+      "op": 0.45
+    }
+  ],
+  "anchors": {
+    "grave_row": [
+      900,
+      880
+    ],
+    "tree_right": [
+      1700,
+      880
+    ],
+    "gravestone": [
+      540,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/cemeteries/LOC-0032-pemakaman-umum/sky.svg",
+    "distant": "assets/environments/cemeteries/LOC-0032-pemakaman-umum/distant.svg",
+    "background": "assets/environments/cemeteries/LOC-0032-pemakaman-umum/background.svg",
+    "main": "assets/environments/cemeteries/LOC-0032-pemakaman-umum/main.svg",
+    "foreground": "assets/environments/cemeteries/LOC-0032-pemakaman-umum/foreground.svg",
+    "fog": "assets/environments/cemeteries/LOC-0032-pemakaman-umum/fog.svg",
+    "lighting": "assets/environments/cemeteries/LOC-0032-pemakaman-umum/lighting.svg",
+    "shadow": "assets/environments/cemeteries/LOC-0032-pemakaman-umum/shadow.svg"
+  }
+}

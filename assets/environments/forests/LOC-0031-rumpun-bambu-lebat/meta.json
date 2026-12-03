@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0031",
+  "name": "Rumpun Bambu Lebat",
+  "category": "forests",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Rumpun bambu menjulang rapat, daun bergemerisik di kabut, dan jalan setapak sempit yang berbelok.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 1300,
+      "y": 160,
+      "r": 420
+    }
+  ],
+  "beams": [
+    {
+      "x": 1300,
+      "top": 140,
+      "topW": 60,
+      "bottomW": 420,
+      "h": 740
+    }
+  ],
+  "fog": [
+    {
+      "y": 600,
+      "h": 360,
+      "op": 0.5
+    },
+    {
+      "y": 300,
+      "h": 220,
+      "op": 0.25
+    }
+  ],
+  "anchors": {
+    "path_center": [
+      980,
+      880
+    ],
+    "bamboo_left": [
+      200,
+      880
+    ],
+    "bamboo_right": [
+      1700,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/forests/LOC-0031-rumpun-bambu-lebat/sky.svg",
+    "distant": "assets/environments/forests/LOC-0031-rumpun-bambu-lebat/distant.svg",
+    "background": "assets/environments/forests/LOC-0031-rumpun-bambu-lebat/background.svg",
+    "main": "assets/environments/forests/LOC-0031-rumpun-bambu-lebat/main.svg",
+    "foreground": "assets/environments/forests/LOC-0031-rumpun-bambu-lebat/foreground.svg",
+    "fog": "assets/environments/forests/LOC-0031-rumpun-bambu-lebat/fog.svg",
+    "lighting": "assets/environments/forests/LOC-0031-rumpun-bambu-lebat/lighting.svg",
+    "shadow": "assets/environments/forests/LOC-0031-rumpun-bambu-lebat/shadow.svg"
+  }
+}
