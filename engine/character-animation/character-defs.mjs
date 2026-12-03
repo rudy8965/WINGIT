@@ -1,3 +1,4 @@
+import { DEFS_B } from './character-defs-b.mjs';
 // Character DNA batch 1-2: 14 manusia + 9 supernatural (2 di antaranya generik). (Target akhir: 30 + 30 + 20.)
 // Setiap karakter punya proporsi, siluet, aksesori, dan gaya gerak sendiri.
 export const DEFS = [
@@ -72,7 +73,7 @@ export const DEFS = [
   { id: 'CHR-0013', slug: 'pedagang', keywords: ['pedagang', 'penjual keliling', 'tukang jamu', 'pedagang keliling'], keywords_low: [], name: 'Pedagang', category: 'human', folder: 'humans', default_motion: 'walk',
     ciri_khas: 'Memikul dua keranjang dengan pikulan di bahu, berjalan dengan langkah pendek.',
     base: { torsoLen: 48, shoulderW: 12, limbW: 8 }, accessories: [['hair_cap'], ['sarung', { drop: 44, flare: 1.1 }], ['pikulan']], style: { speed: 0.85, stride: 0.75, armSwing: 0.2, lean: 4, hunch: 4 } },
-  { id: 'CHR-0014', slug: 'guru', keywords: ['guru', 'pak guru', 'bu guru', 'ustaz', 'ustad'], keywords_low: [], name: 'Guru', category: 'human', folder: 'humans', default_motion: 'walk',
+  { id: 'CHR-0014', slug: 'guru', keywords: ['guru', 'pak guru', 'bu guru', 'ustad'], keywords_low: [], name: 'Guru', category: 'human', folder: 'humans', default_motion: 'walk',
     ciri_khas: 'Berkacamata, beskap rapi, menenteng tas buku.',
     base: { headR: 11.5, torsoLen: 50, shoulderW: 12, waistW: 9 }, accessories: [['hair_cap'], ['kacamata'], ['beskap'], ['tas_buku']], style: { speed: 0.95, stride: 0.95, armSwing: 0.8, lean: 1, hunch: 2 } },
   { id: 'CHR-0035', slug: 'sundel-bolong', keywords: ['sundel bolong'], keywords_low: [], name: 'Sundel Bolong', category: 'supernatural', folder: 'supernatural', default_motion: 'float',
@@ -99,3 +100,4 @@ export const DEFS = [
     tones: { arms: 'pale2', head: 'pale2', neck: 'pale2' }, torsoTone: 'pale2', nose: false, accessories: [['hair_long', { len: 110 }], ['gown', { tone: 'pale2' }]],
     style: { speed: 0.85, stride: 0.9, armSwing: 0.8, lean: 0, hunch: 2 } },
 ];
+DEFS.push(...DEFS_B);

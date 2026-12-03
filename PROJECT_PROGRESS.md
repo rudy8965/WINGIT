@@ -91,7 +91,7 @@ Belum:
 | 19 | Hasil video dapat diputar | ⚠️ lulus dekode penuh FFmpeg; belum diuji di pemutar/platform |
 | 20 | Aset dan metadata dapat dipakai ulang | ✅ (Asset Registry) |
 
-**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [23], 320 lokasi [28], 100 properti [27], 20+ efek [21, tercapai]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
+**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [49], 320 lokasi [28], 100 properti [27], 20+ efek [21, tercapai]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
 
 ## Kendala
 - Render ±75 detik per video 21 detik di mesin 1 inti; video panjang akan lama (cache klip membantu).

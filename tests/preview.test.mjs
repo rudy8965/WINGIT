@@ -34,7 +34,7 @@ test('preview: semua tombol berfungsi dan semua kombinasi karakter x gerakan dir
   els.next.listeners.click(); els.prev.listeners.click(); els.flip.listeners.click();
   els.speed.listeners.input({ target: { value: '1.5' } });
   const nChars = (els.char.innerHTML.match(/<option/g) || []).length;
-  assert.equal(nChars, 23);
+  assert.equal(nChars, 49);
   for (let c = 0; c < nChars; c++) for (const k of Object.keys(MOTIONS)) {
     els.char.value = String(c); els.motion.value = k; els.motion.listeners.change(); valid();
     els.next.listeners.click(); valid();

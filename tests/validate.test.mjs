@@ -130,7 +130,7 @@ test('state machine rusak di proyek terdeteksi', () => {
 test('repo asli lulus validasi penuh', () => {
   const { errors, stats } = validateProject(path.resolve('.'));
   assert.deepEqual(errors, []);
-  assert.equal(stats.characters, 23);
+  assert.equal(stats.characters, 49);
 });
 
 test('meta lokasi dengan anchor di luar kanvas terdeteksi', () => {

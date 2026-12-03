@@ -72,6 +72,86 @@
       "name": "Guru"
     },
     {
+      "id": "CHR-0015",
+      "type": "characters",
+      "name": "Bapak Haji"
+    },
+    {
+      "id": "CHR-0016",
+      "type": "characters",
+      "name": "Ustaz"
+    },
+    {
+      "id": "CHR-0017",
+      "type": "characters",
+      "name": "Bidan Desa"
+    },
+    {
+      "id": "CHR-0018",
+      "type": "characters",
+      "name": "Pemuda Kota"
+    },
+    {
+      "id": "CHR-0019",
+      "type": "characters",
+      "name": "Mahasiswi"
+    },
+    {
+      "id": "CHR-0020",
+      "type": "characters",
+      "name": "Nelayan"
+    },
+    {
+      "id": "CHR-0021",
+      "type": "characters",
+      "name": "Tukang Kayu"
+    },
+    {
+      "id": "CHR-0022",
+      "type": "characters",
+      "name": "Pengemis"
+    },
+    {
+      "id": "CHR-0023",
+      "type": "characters",
+      "name": "Penari"
+    },
+    {
+      "id": "CHR-0024",
+      "type": "characters",
+      "name": "Balita"
+    },
+    {
+      "id": "CHR-0025",
+      "type": "characters",
+      "name": "Remaja Putra"
+    },
+    {
+      "id": "CHR-0026",
+      "type": "characters",
+      "name": "Pak RT"
+    },
+    {
+      "id": "CHR-0027",
+      "type": "characters",
+      "name": "Pemburu"
+    },
+    {
+      "id": "CHR-0028",
+      "type": "characters",
+      "name": "Penjual Keliling"
+    },
+    {
+      "id": "CHR-0029",
+      "type": "characters",
+      "name": "Janda Desa"
+    },
+    {
+      "id": "CHR-0030",
+      "type": "characters",
+      "name": "Tukang Ojek"
+    },
+    {
       "id": "CHR-0031",
       "type": "characters",
       "name": "Pocong"
@@ -115,6 +195,56 @@
       "id": "CHR-0039",
       "type": "characters",
       "name": "Siluet Perempuan Misterius"
+    },
+    {
+      "id": "CHR-0040",
+      "type": "characters",
+      "name": "Arwah Anak"
+    },
+    {
+      "id": "CHR-0041",
+      "type": "characters",
+      "name": "Arwah Penasaran"
+    },
+    {
+      "id": "CHR-0042",
+      "type": "characters",
+      "name": "Penunggu Pohon"
+    },
+    {
+      "id": "CHR-0043",
+      "type": "characters",
+      "name": "Jin Hitam"
+    },
+    {
+      "id": "CHR-0044",
+      "type": "characters",
+      "name": "Hantu Pengantin"
+    },
+    {
+      "id": "CHR-0045",
+      "type": "characters",
+      "name": "Hantu Penari"
+    },
+    {
+      "id": "CHR-0046",
+      "type": "characters",
+      "name": "Arwah Kakek"
+    },
+    {
+      "id": "CHR-0047",
+      "type": "characters",
+      "name": "Hantu Pasien"
+    },
+    {
+      "id": "CHR-0048",
+      "type": "characters",
+      "name": "Siluet Anak Misterius"
+    },
+    {
+      "id": "CHR-0049",
+      "type": "characters",
+      "name": "Siluet Pria Misterius"
     },
     {
       "id": "FX-0001",
