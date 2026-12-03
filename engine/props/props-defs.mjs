@@ -1,5 +1,6 @@
 // Definisi 27 properti. Satuan rig (orang dewasa ±160), (0,0) = dasar tengah, atas = y negatif. Siluet gelap dengan aksen amber.
 import { PROP_TONES as T } from './props.mjs';
+import { PROP_DEFS_B } from './props-defs-b.mjs';
 const n1 = (n) => Math.round(n * 10) / 10;
 const R = (x, y, w, h, f = T.near, o) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="${f}"${o != null ? ` fill-opacity="${o}"` : ''}/>`;
 const P = (pts, f = T.near, o) => `<path d="M${pts.map((p) => `${n1(p[0])} ${n1(p[1])}`).join('L')}Z" fill="${f}"${o != null ? ` fill-opacity="${o}"` : ''}/>`;
@@ -73,3 +74,4 @@ export const PROP_DEFS = [
   { id: 'PRP-0027', slug: 'golok', name: 'Golok', category: 'weapon', keywords: ['golok', 'parang'], layer: 'back', height: 56, anchor_hints: ['tool'],
     states: { default: () => P([[-3, -54], [8, -52], [9, -22], [-3, -18]], T.metal) + R(-4, -18, 6, 16, T.wood) + R(-6, -20, 10, 3, T.near) } },
 ];
+PROP_DEFS.push(...PROP_DEFS_B);

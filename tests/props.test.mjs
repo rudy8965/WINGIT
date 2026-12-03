@@ -17,7 +17,7 @@ const A = (t) => analyzeStory(t, library), sbOf = (t) => createStoryboard(A(t), 
 const propsOf = (t) => A(t).scenes[0].props;
 
 test('library memuat 27 properti dengan file, kata kunci unik, dan state default', () => {
-  assert.equal(library.props.length, 27); assert.equal(PROP_DEFS.length, 27);
+  assert.equal(library.props.length, 50); assert.equal(PROP_DEFS.length, 50);
   const seen = new Map();
   for (const p of library.props) {
     assert.ok(fs.existsSync(p.prop) && p.states.includes('default'), p.id);
@@ -41,8 +41,8 @@ test('properti dengan sway bergerak mengikuti waktu; tanpa sway diam', () => {
 });
 
 test('analyzer: properti library ditandai tersedia; properti tak dikenal tetap tidak tersedia', () => {
-  const p = propsOf('Rudi berjalan di desa. Ada lemari dan tali.');
-  assert.deepEqual(p.map((x) => [x.name, x.available]), [['lemari', true], ['tali', false]]);
+  const p = propsOf('Rudi berjalan di desa. Ada lemari dan tongkat.');
+  assert.deepEqual(p.map((x) => [x.name, x.available]), [['lemari', true], ['tongkat', false]]);
 });
 
 test('state properti dari kata keadaan: pintu terbuka, lampu padam, ember jatuh', () => {

@@ -795,6 +795,121 @@
       "id": "PRP-0027",
       "type": "props",
       "name": "Golok"
+    },
+    {
+      "id": "PRP-0028",
+      "type": "props",
+      "name": "Lilin"
+    },
+    {
+      "id": "PRP-0029",
+      "type": "props",
+      "name": "Sesajen"
+    },
+    {
+      "id": "PRP-0030",
+      "type": "props",
+      "name": "Dupa Kemenyan"
+    },
+    {
+      "id": "PRP-0031",
+      "type": "props",
+      "name": "Keranda Jenazah"
+    },
+    {
+      "id": "PRP-0032",
+      "type": "props",
+      "name": "Peti Mati"
+    },
+    {
+      "id": "PRP-0033",
+      "type": "props",
+      "name": "Patung Batu"
+    },
+    {
+      "id": "PRP-0034",
+      "type": "props",
+      "name": "Topeng Kayu"
+    },
+    {
+      "id": "PRP-0035",
+      "type": "props",
+      "name": "Gong"
+    },
+    {
+      "id": "PRP-0036",
+      "type": "props",
+      "name": "Kentongan"
+    },
+    {
+      "id": "PRP-0037",
+      "type": "props",
+      "name": "Radio Tua"
+    },
+    {
+      "id": "PRP-0038",
+      "type": "props",
+      "name": "Jam Dinding"
+    },
+    {
+      "id": "PRP-0039",
+      "type": "props",
+      "name": "Senter"
+    },
+    {
+      "id": "PRP-0040",
+      "type": "props",
+      "name": "Payung"
+    },
+    {
+      "id": "PRP-0041",
+      "type": "props",
+      "name": "Koper Tua"
+    },
+    {
+      "id": "PRP-0042",
+      "type": "props",
+      "name": "Buku Tua"
+    },
+    {
+      "id": "PRP-0043",
+      "type": "props",
+      "name": "Tangga Kayu"
+    },
+    {
+      "id": "PRP-0044",
+      "type": "props",
+      "name": "Tali Tambang"
+    },
+    {
+      "id": "PRP-0045",
+      "type": "props",
+      "name": "Ayunan"
+    },
+    {
+      "id": "PRP-0046",
+      "type": "props",
+      "name": "Tiang Listrik"
+    },
+    {
+      "id": "PRP-0047",
+      "type": "props",
+      "name": "Perahu Kayu"
+    },
+    {
+      "id": "PRP-0048",
+      "type": "props",
+      "name": "Jaring Ikan"
+    },
+    {
+      "id": "PRP-0049",
+      "type": "props",
+      "name": "Pagar Bambu"
+    },
+    {
+      "id": "PRP-0050",
+      "type": "props",
+      "name": "Tungku Kayu"
     }
   ]
 }

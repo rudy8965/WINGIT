@@ -655,6 +655,602 @@
       "anchor_hints": [
         "tool"
       ]
+    },
+    {
+      "id": "PRP-0028",
+      "name": "Lilin",
+      "category": "lighting",
+      "files": [
+        "assets/props/PRP-0028-lilin.svg",
+        "assets/props/PRP-0028-lilin.prop.json"
+      ],
+      "prop": "assets/props/PRP-0028-lilin.prop.json",
+      "keywords": [
+        "lilin"
+      ],
+      "states": [
+        "default",
+        "unlit"
+      ],
+      "layer": "back",
+      "height": 40,
+      "lift": 0,
+      "anchor_hints": [
+        "table",
+        "lamp_table",
+        "altar"
+      ]
+    },
+    {
+      "id": "PRP-0029",
+      "name": "Sesajen",
+      "category": "ritual",
+      "files": [
+        "assets/props/PRP-0029-sesajen.svg",
+        "assets/props/PRP-0029-sesajen.prop.json"
+      ],
+      "prop": "assets/props/PRP-0029-sesajen.prop.json",
+      "keywords": [
+        "sesajen",
+        "sesaji",
+        "persembahan"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 44,
+      "lift": 0,
+      "anchor_hints": [
+        "altar",
+        "tree_left",
+        "tree_right",
+        "shrine"
+      ]
+    },
+    {
+      "id": "PRP-0030",
+      "name": "Dupa Kemenyan",
+      "category": "ritual",
+      "files": [
+        "assets/props/PRP-0030-dupa.svg",
+        "assets/props/PRP-0030-dupa.prop.json"
+      ],
+      "prop": "assets/props/PRP-0030-dupa.prop.json",
+      "keywords": [
+        "dupa",
+        "kemenyan",
+        "bakaran dupa"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 54,
+      "lift": 0,
+      "anchor_hints": [
+        "altar",
+        "table",
+        "shrine"
+      ]
+    },
+    {
+      "id": "PRP-0031",
+      "name": "Keranda Jenazah",
+      "category": "ritual",
+      "files": [
+        "assets/props/PRP-0031-keranda.svg",
+        "assets/props/PRP-0031-keranda.prop.json"
+      ],
+      "prop": "assets/props/PRP-0031-keranda.prop.json",
+      "keywords": [
+        "keranda",
+        "usungan jenazah",
+        "tandu jenazah"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 80,
+      "lift": 0,
+      "anchor_hints": [
+        "yard",
+        "graveyard",
+        "house_front"
+      ]
+    },
+    {
+      "id": "PRP-0032",
+      "name": "Peti Mati",
+      "category": "ritual",
+      "files": [
+        "assets/props/PRP-0032-peti-mati.svg",
+        "assets/props/PRP-0032-peti-mati.prop.json"
+      ],
+      "prop": "assets/props/PRP-0032-peti-mati.prop.json",
+      "keywords": [
+        "peti mati",
+        "peti jenazah",
+        "liang peti"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 56,
+      "lift": 0,
+      "anchor_hints": [
+        "yard",
+        "graveyard",
+        "altar"
+      ]
+    },
+    {
+      "id": "PRP-0033",
+      "name": "Patung Batu",
+      "category": "decoration",
+      "files": [
+        "assets/props/PRP-0033-patung-batu.svg",
+        "assets/props/PRP-0033-patung-batu.prop.json"
+      ],
+      "prop": "assets/props/PRP-0033-patung-batu.prop.json",
+      "keywords": [
+        "patung",
+        "arca",
+        "patung batu"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 150,
+      "lift": 0,
+      "anchor_hints": [
+        "shrine",
+        "temple",
+        "gate_left",
+        "graveyard"
+      ]
+    },
+    {
+      "id": "PRP-0034",
+      "name": "Topeng Kayu",
+      "category": "decoration",
+      "files": [
+        "assets/props/PRP-0034-topeng.svg",
+        "assets/props/PRP-0034-topeng.prop.json"
+      ],
+      "prop": "assets/props/PRP-0034-topeng.prop.json",
+      "keywords": [
+        "topeng",
+        "topeng kayu",
+        "topeng tua"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 56,
+      "lift": 100,
+      "anchor_hints": [
+        "wall",
+        "photo_wall",
+        "altar"
+      ]
+    },
+    {
+      "id": "PRP-0035",
+      "name": "Gong",
+      "category": "instrument",
+      "files": [
+        "assets/props/PRP-0035-gong.svg",
+        "assets/props/PRP-0035-gong.prop.json"
+      ],
+      "prop": "assets/props/PRP-0035-gong.prop.json",
+      "keywords": [
+        "gong",
+        "gamelan",
+        "gong tua"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 150,
+      "lift": 0,
+      "anchor_hints": [
+        "pavilion",
+        "shrine",
+        "house_front"
+      ]
+    },
+    {
+      "id": "PRP-0036",
+      "name": "Kentongan",
+      "category": "instrument",
+      "files": [
+        "assets/props/PRP-0036-kentongan.svg",
+        "assets/props/PRP-0036-kentongan.prop.json"
+      ],
+      "prop": "assets/props/PRP-0036-kentongan.prop.json",
+      "keywords": [
+        "kentongan",
+        "kul-kul",
+        "tong bambu"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 96,
+      "lift": 0,
+      "anchor_hints": [
+        "guard_post",
+        "pos_ronda",
+        "gate_left"
+      ]
+    },
+    {
+      "id": "PRP-0037",
+      "name": "Radio Tua",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0037-radio-tua.svg",
+        "assets/props/PRP-0037-radio-tua.prop.json"
+      ],
+      "prop": "assets/props/PRP-0037-radio-tua.prop.json",
+      "keywords": [
+        "radio",
+        "radio tua"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 40,
+      "lift": 0,
+      "anchor_hints": [
+        "table",
+        "lamp_table"
+      ]
+    },
+    {
+      "id": "PRP-0038",
+      "name": "Jam Dinding",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0038-jam-dinding.svg",
+        "assets/props/PRP-0038-jam-dinding.prop.json"
+      ],
+      "prop": "assets/props/PRP-0038-jam-dinding.prop.json",
+      "keywords": [
+        "jam dinding",
+        "jam tua",
+        "jam"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 52,
+      "lift": 120,
+      "anchor_hints": [
+        "wall",
+        "photo_wall"
+      ]
+    },
+    {
+      "id": "PRP-0039",
+      "name": "Senter",
+      "category": "lighting",
+      "files": [
+        "assets/props/PRP-0039-senter.svg",
+        "assets/props/PRP-0039-senter.prop.json"
+      ],
+      "prop": "assets/props/PRP-0039-senter.prop.json",
+      "keywords": [
+        "senter",
+        "lampu senter"
+      ],
+      "states": [
+        "default",
+        "unlit"
+      ],
+      "layer": "back",
+      "height": 30,
+      "lift": 0,
+      "anchor_hints": [
+        "table",
+        "ground"
+      ]
+    },
+    {
+      "id": "PRP-0040",
+      "name": "Payung",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0040-payung.svg",
+        "assets/props/PRP-0040-payung.prop.json"
+      ],
+      "prop": "assets/props/PRP-0040-payung.prop.json",
+      "keywords": [
+        "payung",
+        "payung hitam"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 100,
+      "lift": 0,
+      "anchor_hints": [
+        "ground",
+        "house_front"
+      ]
+    },
+    {
+      "id": "PRP-0041",
+      "name": "Koper Tua",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0041-koper.svg",
+        "assets/props/PRP-0041-koper.prop.json"
+      ],
+      "prop": "assets/props/PRP-0041-koper.prop.json",
+      "keywords": [
+        "koper",
+        "tas besar",
+        "kopor"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 46,
+      "lift": 0,
+      "anchor_hints": [
+        "ground",
+        "house_front",
+        "bed"
+      ]
+    },
+    {
+      "id": "PRP-0042",
+      "name": "Buku Tua",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0042-buku-tua.svg",
+        "assets/props/PRP-0042-buku-tua.prop.json"
+      ],
+      "prop": "assets/props/PRP-0042-buku-tua.prop.json",
+      "keywords": [
+        "buku",
+        "buku tua",
+        "kitab",
+        "catatan"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 22,
+      "lift": 0,
+      "anchor_hints": [
+        "table",
+        "lamp_table"
+      ]
+    },
+    {
+      "id": "PRP-0043",
+      "name": "Tangga Kayu",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0043-tangga.svg",
+        "assets/props/PRP-0043-tangga.prop.json"
+      ],
+      "prop": "assets/props/PRP-0043-tangga.prop.json",
+      "keywords": [
+        "tangga",
+        "tangga kayu"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 190,
+      "lift": 0,
+      "anchor_hints": [
+        "house_front",
+        "attic",
+        "wall"
+      ]
+    },
+    {
+      "id": "PRP-0044",
+      "name": "Tali Tambang",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0044-tali-tambang.svg",
+        "assets/props/PRP-0044-tali-tambang.prop.json"
+      ],
+      "prop": "assets/props/PRP-0044-tali-tambang.prop.json",
+      "keywords": [
+        "tali",
+        "tambang",
+        "tali tambang"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 120,
+      "lift": 0,
+      "anchor_hints": [
+        "tree_left",
+        "tree_right",
+        "beam",
+        "well"
+      ]
+    },
+    {
+      "id": "PRP-0045",
+      "name": "Ayunan",
+      "category": "playground",
+      "files": [
+        "assets/props/PRP-0045-ayunan.svg",
+        "assets/props/PRP-0045-ayunan.prop.json"
+      ],
+      "prop": "assets/props/PRP-0045-ayunan.prop.json",
+      "keywords": [
+        "ayunan",
+        "ayunan tua"
+      ],
+      "states": [
+        "default",
+        "swing"
+      ],
+      "layer": "back",
+      "height": 170,
+      "lift": 0,
+      "anchor_hints": [
+        "tree_left",
+        "tree_right",
+        "yard"
+      ]
+    },
+    {
+      "id": "PRP-0046",
+      "name": "Tiang Listrik",
+      "category": "infrastructure",
+      "files": [
+        "assets/props/PRP-0046-tiang-listrik.svg",
+        "assets/props/PRP-0046-tiang-listrik.prop.json"
+      ],
+      "prop": "assets/props/PRP-0046-tiang-listrik.prop.json",
+      "keywords": [
+        "tiang listrik",
+        "tiang lampu",
+        "tiang telepon"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 260,
+      "lift": 0,
+      "anchor_hints": [
+        "street_lamp",
+        "road",
+        "gate_left"
+      ]
+    },
+    {
+      "id": "PRP-0047",
+      "name": "Perahu Kayu",
+      "category": "transport",
+      "files": [
+        "assets/props/PRP-0047-perahu.svg",
+        "assets/props/PRP-0047-perahu.prop.json"
+      ],
+      "prop": "assets/props/PRP-0047-perahu.prop.json",
+      "keywords": [
+        "perahu",
+        "sampan",
+        "rakit",
+        "jukung"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 70,
+      "lift": 0,
+      "anchor_hints": [
+        "shore",
+        "lake",
+        "pier"
+      ]
+    },
+    {
+      "id": "PRP-0048",
+      "name": "Jaring Ikan",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0048-jaring-ikan.svg",
+        "assets/props/PRP-0048-jaring-ikan.prop.json"
+      ],
+      "prop": "assets/props/PRP-0048-jaring-ikan.prop.json",
+      "keywords": [
+        "jaring",
+        "jala",
+        "jaring ikan"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 90,
+      "lift": 0,
+      "anchor_hints": [
+        "shore",
+        "pier",
+        "tree_left"
+      ]
+    },
+    {
+      "id": "PRP-0049",
+      "name": "Pagar Bambu",
+      "category": "architecture",
+      "files": [
+        "assets/props/PRP-0049-pagar-bambu.svg",
+        "assets/props/PRP-0049-pagar-bambu.prop.json"
+      ],
+      "prop": "assets/props/PRP-0049-pagar-bambu.prop.json",
+      "keywords": [
+        "pagar",
+        "pagar bambu",
+        "pagar kayu"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 90,
+      "lift": 0,
+      "anchor_hints": [
+        "gate_left",
+        "gate_right",
+        "yard",
+        "house_front"
+      ]
+    },
+    {
+      "id": "PRP-0050",
+      "name": "Tungku Kayu",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0050-tungku.svg",
+        "assets/props/PRP-0050-tungku.prop.json"
+      ],
+      "prop": "assets/props/PRP-0050-tungku.prop.json",
+      "keywords": [
+        "tungku",
+        "perapian",
+        "kompor kayu"
+      ],
+      "states": [
+        "default",
+        "unlit"
+      ],
+      "layer": "back",
+      "height": 70,
+      "lift": 0,
+      "anchor_hints": [
+        "kitchen",
+        "hearth",
+        "house_front"
+      ]
     }
   ]
 }
