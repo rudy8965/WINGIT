@@ -3,7 +3,7 @@
   "summary": {
     "checks": 30,
     "errors": 0,
-    "warnings": 3
+    "warnings": 2
   },
   "checks": [
     {
@@ -38,8 +38,8 @@
       "category": "visual",
       "id": "properti_tersedia",
       "level": "warning",
-      "ok": false,
-      "message": "properti disebut naskah tetapi belum ada di library: pohon"
+      "ok": true,
+      "message": "semua properti tersedia"
     },
     {
       "category": "animation",

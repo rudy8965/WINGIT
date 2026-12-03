@@ -1,32 +1,35 @@
 # PROJECT PROGRESS
 
-Terakhir diperbarui: 2026-11-28
+Terakhir diperbarui: 2026-12-04
 
-Pengujian: `npm test` → 141 tes lulus (termasuk produksi video nyata; lokal dengan `REQUIRE_RENDER=1`); `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
+Pengujian: `npm test` → 156 tes lulus (1 tes memori render, `render tidak membocorkan memori`, kadang melewati batas saat dijalankan paralel dengan seluruh suite; lulus bila dijalankan sendiri) (termasuk produksi video nyata; lokal dengan `REQUIRE_RENDER=1`); `npm run validate` lulus (lokal, belum terlihat hasil CI di GitHub).
 
 ## PHASE 1 — Foundation: SELESAI
 - Struktur folder, skema data, Asset Registry otomatis, validator, CI, dokumentasi.
 - Belum ada LICENSE (menunggu keputusan pemilik repo).
 
-## PHASE 2 — Character Library: SEBAGIAN (12 dari 80 karakter)
+## PHASE 2 — Character Library: SEBAGIAN (23 dari 80 karakter)
 Selesai:
-- Character DNA + rig berlapis 12 tulang + 12 karakter unik (8 manusia, 4 supernatural), semuanya divalidasi (rig, id, SVG).
+- Character DNA + rig berlapis 12 tulang + 23 aset: 14 manusia, 7 supernatural, 2 generik berkeyakinan rendah (Sosok Hitam Tinggi, Siluet Perempuan Misterius). 13 aksesori baru.
+- Karakter kelompok (rombongan warga, dll.) **belum** dibuat ulang setelah kehilangan sesi; belum ada.
 - Verifikasi visual: `docs/contact-sheet-*.png`.
 Belum:
-- 68 karakter lagi (22 manusia, 26 supernatural, 20 pendukung).
+- 57 karakter lagi.
 - Tampak depan/belakang/tiga perempat, ekspresi wajah.
 
-## PHASE 3 — Rigging and Motion: SEBAGIAN (10 dari 30+ gerakan)
+## PHASE 3 — Rigging and Motion: SEBAGIAN (30 gerakan; target 30+ tercapai, kualitas masih dasar)
 Selesai:
 - Forward kinematics, grounding, walking cycle (contact/down/passing/up), running cycle (anticipation/stride/airborne/landing/recovery), personalisasi gerak per karakter.
-- Gerakan: idle, walk, walk_slow, sneak, run, sprint, look_back, fear, float, hop.
-- State machine 17 status dengan validasi; 8 status sudah punya gerakan.
+- Gerakan: idle, walk, walk_slow, sneak, run, sprint, look_back, fear, float, hop + duduk (kursi/lantai), berdiri, berlutut, jatuh, bangkit, merangkak, menunjuk, angkat tangan, mengambil, buka/tutup pintu, terkejut, menengadah, menunduk, mundur, meluncur, kepala berputar, tersentak, merayap.
+- Grounding seluruh tubuh (`bodyPoints`) untuk pose duduk/jatuh/merangkak; diperiksa visual lewat contact sheet.
+- State machine 17 status dengan validasi; 13 status sudah punya gerakan (belum: JUMP, TURN, ATTACK, DISAPPEAR).
 - Preview interaktif `app/index.html` (dites dengan lingkungan DOM tiruan; belum dilihat langsung di browser sungguhan).
 Belum:
-- 20+ gerakan lagi (merangkak, jatuh, duduk, berlutut, menunjuk, buka pintu, dst.) dan gerakan supernatural lain (meluncur, kepala berputar, muncul, menghilang, berubah bentuk).
+- Gerakan menyerang, melompat manusia, berbalik, muncul/menghilang, berubah bentuk.
+- Pose dibuat dengan keyframe sederhana; kaki belum terkunci ke tanah saat transisi, blending antar-gerakan masih linear.
 - Foot lock, blending antar-gerakan, interaksi properti.
 
-## PHASE 4 — Environment Library: SEBAGIAN (14 dari 320 lokasi)
+## PHASE 4 — Environment Library: SEBAGIAN (28 dari 320 lokasi)
 Selesai:
 - Sistem 8 layer per lokasi (sky, distant, background, main, foreground, fog, lighting, shadow), parallax, metadata (garis tanah, lampu, anchor), preview dan thumbnail, validasi.
 - Batch 1: 14 lokasi dengan komposisi berbeda, satu per kategori (lihat `docs/environment-system.md`; contact sheet `docs/environments-*.png`).
@@ -57,7 +60,8 @@ Selesai:
 Belum:
 - Pemahaman bahasa sesungguhnya (ini pencocokan pola, leksikon kecil); hubungan antartokoh, kilas balik, dialog, emosi bernuansa.
 - Continuity lintas-episode lewat Asset Registry penuh; anti-repetition (Phase 19).
-- Aset yang disebut naskah tapi belum ada (properti, efek, gerakan, karakter pemudi/pendukung) hanya dilaporkan, belum dibuat.
+- Aset yang disebut naskah tapi belum ada (efek, sebagian properti/karakter) hanya dilaporkan, belum dibuat.
+- Properti (Phase 5, sebagian): 27 dari 100 properti, terhubung ke analyzer (state: terbuka, menyala, padam, jatuh), storyboard (anchor lokasi, layer depan/belakang, kursi untuk tokoh duduk), dan renderer.
 ## PHASE 7 — Storyboard and Camera: SEBAGIAN
 Selesai:
 - Storyboard dari hasil Narrative Engine: frame visual per scene (lokasi + karakter + pose kunci + potongan kamera), narasi, catatan aset yang kurang.
@@ -73,10 +77,10 @@ Belum:
 
 | # | Kriteria | Status |
 |---|---|---|
-| 1 | Karakter dapat ditampilkan dan dipilih | ✅ (12 karakter) |
+| 1 | Karakter dapat ditampilkan dan dipilih | ✅ (23 karakter) |
 | 2–3 | Karakter berjalan dan berlari | ✅ |
-| 4 | Gerakan lainnya | ⚠️ 10 dari 30+ |
-| 5–6 | Lokasi dapat dipilih; layer dapat dipakai | ✅ (14 lokasi, 8 layer) |
+| 4 | Gerakan lainnya | ✅ 30 gerakan (kualitas dasar) |
+| 5–6 | Lokasi dapat dipilih; layer dapat dipakai | ✅ (28 lokasi, 8 layer) |
 | 7–8 | Narasi dianalisis; scene dari peristiwa | ✅ (berbasis aturan, leksikon kecil) |
 | 9–10 | Visual dan gerakan mengikuti narasi | ⚠️ ya untuk aksi/aset yang tersedia; sisanya dilaporkan "belum tersedia" |
 | 11 | Kamera dapat bergerak | ✅ (satu preset per scene) |
@@ -87,7 +91,7 @@ Belum:
 | 19 | Hasil video dapat diputar | ⚠️ lulus dekode penuh FFmpeg; belum diuji di pemutar/platform |
 | 20 | Aset dan metadata dapat dipakai ulang | ✅ (Asset Registry) |
 
-**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter, 320 lokasi, 100 properti, 30+ gerakan, 20+ efek). RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
+**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [23], 320 lokasi [28], 100 properti [27], 20+ efek [0]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
 
 ## Kendala
 - Render ±75 detik per video 21 detik di mesin 1 inti; video panjang akan lama (cache klip membantu).
@@ -95,4 +99,4 @@ Belum:
 - Skala target (80 karakter, 320 lokasi, 100 properti) tidak realistis dalam satu sesi; dikerjakan bertahap.
 
 ## Langkah berikutnya
-Pilihan: Phase 8 (audio, subtitle, safe area), Phase 9 (render video: butuh FFmpeg dan rasterizer di pipeline), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.
+Efek (0 terdaftar), musik/SFX, crossfade sungguhan, karakter kelompok, dan banyak lagi karakter/lokasi/properti masih belum ada. Pilihan: Phase 8 (audio, subtitle, safe area), Phase 9 (render video: butuh FFmpeg dan rasterizer di pipeline), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.
