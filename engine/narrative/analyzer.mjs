@@ -159,6 +159,15 @@ export function analyzeStory(text, library, options = {}) {
         mentions.push({ at: i, len: 1, info: getNamed(t, idx) });
     });
     mentions.sort((a, b) => a.at - b.at);
+    // Tokoh library yang hanya keterangan: "Mbah Karto, seorang dukun" (apositif) atau "tali pocong" (pewatas benda) bukan tokoh baru.
+    for (let k = mentions.length - 1; k >= 0; k--) {
+      const m = mentions[k];
+      if (m.info.kind !== 'library') continue;
+      const prev = mentions.find((o) => o.at + o.len <= m.at && o.info.kind === 'named' && m.at - (o.at + o.len) <= 3);
+      const apposition = prev && ['seorang', 'sang', 'si'].includes(w[m.at - 1]);
+      const modifier = X.NOUN_MODIFIED.includes(w[m.at - 1]);
+      if (apposition || modifier) { if (apposition && prev) prev.info.apposition = m.info.asset.id; mentions.splice(k, 1); }
+    }
     const mKeys = [];
     for (const m of mentions) {
       const e = ensure(m.info); m.key = e.key; if (!mKeys.includes(e.key)) mKeys.push(e.key);

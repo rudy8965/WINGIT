@@ -71,7 +71,9 @@ export const PLACE_PREFIX = ['desa', 'kampung', 'kota', 'jalan', 'sungai', 'gunu
 export const STOP_CAPS = ['tiba-tiba', 'malam', 'pagi', 'siang', 'sore', 'subuh', 'senja', 'di', 'ke', 'dari', 'pada', 'ketika', 'saat', 'lalu', 'kemudian', 'namun', 'tetapi', 'tapi',
   'setelah', 'sebelum', 'dan', 'yang', 'itu', 'ini', 'ia', 'dia', 'mereka', 'kami', 'kita', 'aku', 'saya', 'sesosok', 'sosok', 'seorang', 'sebuah', 'suara', 'angin', 'hujan', 'kabut',
   'pintu', 'tiba', 'akhirnya', 'sementara', 'semua', 'tidak', 'hari', 'tengah', 'dini', 'dengan', 'karena', 'jika', 'kalau', 'meskipun', 'sambil', 'sana', 'sini', 'tak', 'sebuah', 'cahaya', 'bulan'];
-export const HONORIFIC = { pak: 'ayah', bapak: 'ayah', om: 'ayah', bu: 'ibu', tante: 'ibu', mbak: 'ibu', mas: 'pemuda', bang: 'pemuda', kak: 'pemuda' };
+// Kata benda yang jika diikuti nama tokoh library hanya menjadi pewatas ('tali pocong', 'kain kafan'), bukan tokoh.
+export const NOUN_MODIFIED = ['tali', 'ikatan', 'kain', 'mayat', 'suara', 'bayangan', 'cerita', 'kisah', 'rumah', 'pintu', 'jendela', 'kuburan', 'makam'];
+export const HONORIFIC = { pak: 'ayah', bapak: 'ayah', om: 'ayah', bu: 'ibu', tante: 'ibu', mbak: 'ibu', mas: 'pemuda', mbah: 'kakek', eyang: 'kakek', mbok: 'ibu', nyai: 'ibu', ki: 'kakek', bang: 'pemuda', kak: 'pemuda' };
 export const LOC_SKIP_PREV = ['dari', 'balik']; // "dari kuburan", "di balik pohon beringin": asal/penghalang, bukan lokasi tokoh
 export const PLURAL = ['mereka'];
 export const IGNORE_VERBS = ['bersama', 'berbagai', 'berapa', 'mengenai', 'menjadi', 'terdengar', 'mendengar', 'tentang', 'bernama', 'berada', 'menjelang', 'menurut', 'memang', 'memiliki', 'berasal', 'terlihat', 'tampak', 'bertemu'];
