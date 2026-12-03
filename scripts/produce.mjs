@@ -63,13 +63,13 @@ export async function produce({ text, format = 'long', fps = 24, audio = null, o
     const mixed = path.join(outDir, 'video-mix.mp4'), card = endCard ? { title: endCard.title ?? 'Tamat', secs: endCard.secs ?? 4 } : null;
     await muxAudio(tools, { video: raw, audio, duration: dur, out: mixed });
     const args = ['-y', '-hide_banner', '-loglevel', 'error', '-i', mixed];
-    let fc = '[0:v]noise=alls=7:allf=t,setsar=1,format=yuv420p[v0]';
+    let fc = '[0:v]noise=alls=5:allf=t,setsar=1,format=yuv420p[v0]';
     if (card) {
       const png = path.join(outDir, 'kartu-penutup.png'); fs.writeFileSync(png, rasterize(tools, kelirEndCard({ W: fmt.w, H: fmt.h, title: card.title, note: endCard.note ?? null, handle }), fmt.w).render().asPng());
       args.push('-loop', '1', '-framerate', String(fps), '-t', String(card.secs), '-i', png, '-f', 'lavfi', '-t', String(card.secs), '-i', 'anullsrc=r=44100:cl=stereo');
       fc += `;[1:v]scale=${width ?? fmt.w}:${Math.round((width ?? fmt.w) * fmt.h / fmt.w / 2) * 2},setsar=1,format=yuv420p,fade=t=in:d=0.6[v1];[0:a]aresample=44100,aformat=channel_layouts=stereo[a0];[2:a]aformat=channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]`; total = dur + card.secs;
     } else fc += ';[0:a]anull[a];[v0]null[v]';
-    args.push('-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '20', '-r', String(fps), '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', final);
+    args.push('-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '27', '-r', String(fps), '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', final);
     await run(tools.ffmpeg, args); fs.rmSync(mixed, { force: true });
   } else await muxAudio(tools, { video: raw, audio, duration: dur, out: final });
   fs.rmSync(raw, { force: true });
