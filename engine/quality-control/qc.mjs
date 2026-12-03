@@ -56,7 +56,7 @@ export function runQC(inp) {
   const ce = validateCues(cues, style, fmt);
   add('audio_subtitle', 'cue_valid', !ce.length, ce.length ? ce.slice(0, 3).join('; ') : `${cues.length} cue, maks. 2 baris, tidak bertumpuk`);
   add('audio_subtitle', 'subtitle_sesuai_narasi', cues.map((c) => c.lines.join(' ')).join(' ').replace(/\s+/g, ' ') === text, 'teks subtitle persis sama dengan narasi');
-  add('audio_subtitle', 'subtitle_mencakup_durasi', Math.abs(cues.at(-1).end - sb.scenes.at(-1).end) < 0.02 && cues[0].start < 0.02, 'subtitle dari awal sampai akhir video');
+  add('audio_subtitle', 'subtitle_mencakup_durasi', (understandingTiming(u) === 'audio' ? cues.at(-1).end <= sb.scenes.at(-1).end + 0.02 && cues[0].start < sb.scenes[0].end : Math.abs(cues.at(-1).end - sb.scenes.at(-1).end) < 0.02 && cues[0].start < 0.02), 'subtitle dari awal sampai akhir video');
   add('audio_subtitle', 'timing_dari_audio', understandingTiming(u) === 'audio', understandingTiming(u) === 'audio' ? 'timing scene dan subtitle dari audio narasi' : 'tidak ada audio narasi: timing hanya estimasi dari jumlah kata (sinkronisasi ulang setelah audio dimasukkan)', 'warning');
 
   // ---- Safe area: ukur nyata dengan rasterizer + uji frame terkirim

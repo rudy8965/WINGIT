@@ -45,11 +45,12 @@ export const splitBeats = (t) => splitSentences(t).flatMap((s) => {
   return out;
 });
 export const splitSentences = (t) => t.replace(/\r/g, '').split(/(?<=[.!?…])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
+export const splitLines = (t) => t.replace(/\r/g, '').split(/\n+/).map((x) => x.trim()).filter(Boolean); // satu baris naskah = satu kalimat = satu bidikan
 const findByKeyword = (lib, kw) => lib.characters.find((c) => (c.keywords ?? []).includes(kw));
 
 export function analyzeStory(text, library, options = {}) {
   const warnings = [], warn = (sentence, code, message) => warnings.push({ sentence, code, message });
-  const sents = options.beats ? splitBeats(text) : splitSentences(text);
+  const sents = options.lines ? splitLines(text) : options.beats ? splitBeats(text) : splitSentences(text);
   if (!sents.length) throw new Error('Naskah kosong');
   const charTable = makeTable(library.characters.flatMap((c) => [
     ...(c.keywords ?? []).map((p) => ({ p, id: c.id, low: false })), ...(c.keywords_low ?? []).map((p) => ({ p, id: c.id, low: true }))]));
@@ -113,10 +114,12 @@ export function analyzeStory(text, library, options = {}) {
   sents.forEach((text, idx) => {
     const orig = words(text), w = orig.map((t) => t.toLowerCase());
     const flags = new Set();
+    const forced = options.line_locations?.[idx] ?? null; // penanda {LOC-xxxx} pada naskah: lokasi dipaksa dari baris ini
+    if (forced && forced !== ctx.location) { ctx.location = forced; ctx.pending = null; flags.add('location_change'); }
     if (ctx.pending) { if (ctx.pending !== ctx.location) { ctx.location = ctx.pending; flags.add('location_change'); } ctx.pending = null; }
 
     // Lokasi
-    const locsAll = matchTable(locTable, w), locs = locsAll.filter((m) => !X.LOC_SKIP_PREV.includes(w[m.i - 1]));
+    const locsAll = forced ? [] : matchTable(locTable, w), locs = locsAll.filter((m) => !X.LOC_SKIP_PREV.includes(w[m.i - 1]));
     let locSrc = ctx.location ? 'carried' : 'unresolved', locMatched = null, alternatives = [];
     if (locs.length) {
       const arrive = matchTable(arriveTable, w);
@@ -290,21 +293,24 @@ export function analyzeStory(text, library, options = {}) {
   sentenceData.forEach((s, i) => {
     const cur = groups[groups.length - 1], words = cur ? cur.sents.reduce((n, x) => n + countWords(x.text), 0) : 0;
     if (i === 0 || s.flags.length) groups.push({ reasons: i === 0 ? ['awal cerita'] : s.flags, sents: [] });
-    else if (options.beats && words >= (options.beat_words ?? 9)) groups.push({ reasons: ['beat'], sents: [] }); // scene lanjutan: lokasi sama, komposisi kamera berbeda
+    else if ((options.beats || options.lines) && words >= (options.lines ? 1 : options.beat_words ?? 9)) groups.push({ reasons: ['beat'], sents: [] }); // scene lanjutan: lokasi sama, komposisi kamera berbeda
     groups[groups.length - 1].sents.push(s);
   });
   if (!ctx.time) { warn(null, 'time_assumed', 'Waktu kejadian tidak disebut; diasumsikan malam'); }
   const sm = library.state_machine ?? null;
   let prevChars = [];
+  // Timing dari audio punya celah hening antarkalimat: scene diperpanjang sampai awal scene berikutnya (video harus menyambung dan sejajar dengan audio).
+  const sceneT = times.map((x) => ({ ...x }));
+  if (timings) groups.forEach((g, gi) => { const lastI = g.sents[g.sents.length - 1].idx; if (gi === 0) sceneT[g.sents[0].idx].start = 0; if (gi < groups.length - 1) sceneT[lastI].end = times[groups[gi + 1].sents[0].idx].start; });
   const scenes = groups.map((g, gi) => {
     const sid = `SC-${String(gi + 1).padStart(3, '0')}`, first = g.sents[0], last = g.sents[g.sents.length - 1];
-    const start = times[first.idx].start, end = times[last.idx].end;
+    const start = sceneT[first.idx].start, end = sceneT[last.idx].end;
     const chars = []; g.sents.forEach((s) => { s.mentions.forEach((k) => { if (!chars.includes(k)) chars.push(k); }); s.actions.forEach((a) => { if (!chars.includes(a.character)) chars.push(a.character); }); });
     chars.forEach((k) => { const c = cast.get(k); if (!c.scenes.includes(sid)) c.scenes.push(sid); });
     const before = prevChars; prevChars = chars;
     const actions = [], doorEvents = [];
     for (const s of g.sents) {
-      const t = times[s.idx], dur = t.end - t.start, acts = s.actions, tot = acts.reduce((x, a) => x + (a.weight ?? 1 / acts.length), 0);
+      const t = sceneT[s.idx], dur = t.end - t.start, acts = s.actions, tot = acts.reduce((x, a) => x + (a.weight ?? 1 / acts.length), 0);
       let cur = t.start;
       for (const a of acts) {
         const share = ((a.weight ?? 1 / acts.length) / tot) * dur, rec = { ...a, start: r2(cur), end: r2(cur + share) }; cur += share;
@@ -321,7 +327,7 @@ export function analyzeStory(text, library, options = {}) {
     }
     // Kamera
     const shots = [];
-    const addShot = (preset, s, reason, follow = null) => { const t = times[s.idx], p = shots[shots.length - 1]; if (p && p.preset === preset && p.follow === follow) p.end = t.end; else shots.push({ preset, start: t.start, end: t.end, follow, reason }); };
+    const addShot = (preset, s, reason, follow = null) => { const t = sceneT[s.idx], p = shots[shots.length - 1]; if (p && p.preset === preset && p.follow === follow) p.end = t.end; else shots.push({ preset, start: t.start, end: t.end, follow, reason }); };
     g.sents.forEach((s, si) => {
       const mainAct = s.actions.find((a) => !a.implied) ?? s.actions[0], motion = mainAct?.motion;
       const introLoc = si === 0 && (gi === 0 || g.reasons.includes('location_change'));
@@ -338,12 +344,12 @@ export function analyzeStory(text, library, options = {}) {
       shots[0].preset = cyc[(gi - 1) % cyc.length]; shots[0].reason = 'variasi kamera antar beat';
     }
     // Efek, properti, suara, subtitle, ketegangan
-    const sfxList = g.sents.flatMap((s) => s.sfx.map((x) => ({ cue: x.cue, direction: x.direction, start: times[s.idx].start, available: false })));
+    const sfxList = g.sents.flatMap((s) => s.sfx.map((x) => ({ cue: x.cue, direction: x.direction, start: sceneT[s.idx].start, available: false })));
     const pmap = new Map();
     g.sents.forEach((s) => s.props.forEach((p) => {
       const key = p.id ?? p.name; if (!pmap.has(key)) pmap.set(key, { name: p.name, id: p.id, staging: p.staging, first: s.idx, events: [] });
       const e = pmap.get(key); if (p.staging) e.staging = p.staging;
-      if (p.state) e.events.push({ at: times[s.idx].start, state: p.state, kind: 'word', sent: s.idx });
+      if (p.state) e.events.push({ at: sceneT[s.idx].start, state: p.state, kind: 'word', sent: s.idx });
     }));
     for (const d of doorEvents) pmap.get(d.key)?.events.push(d);
     const propList = [...pmap.values()].map((e) => {

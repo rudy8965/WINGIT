@@ -6,9 +6,10 @@ import path from 'node:path';
 const which = (n) => { const r = spawnSync('which', [n], { encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : null; };
 const FONT_CANDIDATES = ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/dejavu/DejaVuSans.ttf', '/usr/share/fonts/TTF/DejaVuSans.ttf', '/Library/Fonts/DejaVuSans.ttf'];
 
+const BUNDLED = ['CrimsonText-Regular.ttf', 'FiraSans-Medium.ttf'].map((f) => new URL(`../../assets/fonts/${f}`, import.meta.url).pathname); // gaya "kelir" (lisensi OFL, lihat assets/fonts)
 export function findFonts() {
   if (process.env.RH_FONT_FILES) return process.env.RH_FONT_FILES.split(path.delimiter).filter((f) => fs.existsSync(f));
-  return FONT_CANDIDATES.filter((f) => fs.existsSync(f));
+  return [...FONT_CANDIDATES, ...BUNDLED].filter((f) => fs.existsSync(f));
 }
 
 export async function detectTools() {

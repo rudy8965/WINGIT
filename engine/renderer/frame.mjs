@@ -7,8 +7,9 @@ import { renderProp, propStateAt } from '../props/props.mjs';
 import { lightingLayer, PARALLAX } from '../environment-animation/compose.mjs';
 import { safeRect } from '../safe-area/safe-area.mjs';
 import { cueOverlay } from '../subtitles/subtitles.mjs';
+import { KELIR, toneOf, palette, kelirTint, kelirBackdrop, kelirGround, kelirVignette, kelirHeader, kelirSubtitle } from './kelir.mjs';
 
-export const RENDER_VERSION = 5; // naikkan jika tampilan frame berubah (membatalkan cache klip)
+export const RENDER_VERSION = 6; // naikkan jika tampilan frame berubah (membatalkan cache klip)
 export const FOLLOW_PX_PER_TRAVEL = 0.35;
 const r1 = (n) => Math.round(n * 10) / 10;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -59,7 +60,7 @@ const noise = (t, i) => (Math.sin(t * 7.3 + i * 1.7) + Math.sin(t * 13.1 + i * 0
  */
 export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
   const { sb, u, assets, fmt } = ctx, s = sb.scenes[sceneIdx], us = u.scenes.find((x) => x.scene_id === s.scene_id);
-  const W = fmt.w, H = fmt.h, land = W >= H, safe = safeRect(fmt), t = s.start + tau, tU = toU(s, us, tau);
+  const kel = ctx.look === 'kelir', W = fmt.w, H = fmt.h, land = W >= H, safe = safeRect(fmt), t = s.start + tau, tU = toU(s, us, tau);
   const loc = s.location_id ? assets.locations[s.location_id] : null;
   const rects = { subtitle: null, title: null }, obstacles = [];
   let world = '';
@@ -81,6 +82,7 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
       let cx = f ? xs[chars.indexOf(f)] : xs.length && (z > 1 || !land) ? xs.reduce((n, v) => n + v, 0) / xs.length : 960;
       cx += pan[0] * e * (z > 1 ? 1 : 0.5);
       const cy = z > 1 || !land ? 640 : 540;
+      if (kel && !land) return [clamp(cx - w / 2, 0, 1920 - w), gy - KELIR.groundAt * h + pan[1] * 0.3 * e, w, h];
       return [clamp(cx - w / 2, 0, 1920 - w), clamp(cy + pan[1] * 0.5 * e - h / 2, 0, 1080 - h), w, h];
     };
     box = camAt(tau); const box0 = camAt(0), dx = box[0] - box0[0];
@@ -96,6 +98,15 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
     const flick = Math.max(0, ...(loc.meta.lights ?? []).map((l) => l.flicker ?? 0)), lightOp = 1 - flick * 0.15 * (0.5 + 0.5 * noise(t, 0));
     const fogBase = s.fog_density == null ? 0.7 : Math.min(1, s.fog_density / 0.8), fogOp = clamp(fogBase * (1 + 0.08 * Math.sin(t * 0.5)), 0, 1), fogDx = Math.sin(t * 0.3) * 30 + dx * (1 - PARALLAX.fog);
     const propSvg = (ln) => (s.props ?? []).filter((p) => p.layer === ln && assets.props?.[p.asset_id]).map((p) => renderProp(assets.props[p.asset_id], propStateAt(p, tU), { x: p.x, y: gy, scale: sc, flip: p.flip, t })).join('');
+    if (kel) {
+      const tone = toneOf(s.time_of_day ?? loc.meta.time_of_day ?? 'malam'), P = palette(tone), tint = (x, keep) => kelirTint(x, P.main, keep);
+      const interior = /dalam|rumah|ruang|kamar|dapur|balai|sekolah|rumah sakit|gua/i.test(`${loc.name ?? ''} ${loc.meta.category ?? ''}`);
+      const actorsK = kelirTint(actorSvg, '#0b0705', true);
+      world = kelirBackdrop(tone, interior, box[0] + box[2] / 2) + kelirTint(layer('distant'), P.far) + kelirTint(layer('background'), P.bg) + kelirGround(tone, gy) + tint(L.main)
+        + tint(propSvg('back'), true) + actorsK + tint(propSvg('front'), true) + kelirTint(layer('foreground'), P.fg)
+        + `<g opacity="${r1(fogOp * 0.5 * 100) / 100}" transform="translate(${r1(fogDx)} 0)">${kelirTint(L.fog, P.glow)}</g>`
+        + (s.effects ?? []).map((id) => renderEffect(id, t)).join('') + (s.dark ? '<rect x="-3000" y="-2400" width="7920" height="4800" fill="#000" fill-opacity="0.25"/>' : '');
+    } else
     world = layer('sky') + layer('distant') + layer('background') + L.main + propSvg('back') + actorSvg + propSvg('front') + layer('foreground')
       + `<g opacity="${r1(fogOp * 100) / 100}" transform="translate(${r1(fogDx)} 0)">${L.fog}</g>`
       + `<g opacity="${r1(lightOp * 100) / 100}">${inner(lightingLayer(lights, loc.meta.beams ?? []))}</g>`
@@ -107,7 +118,7 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
   if (!opts.noOverlays) {
     const fa = fadeAlpha(s, sb.scenes[sceneIdx + 1], tau, sceneIdx === 0, sceneIdx === sb.scenes.length - 1);
     if (fa > 0.004) overlay += `<rect width="${W}" height="${H}" fill="#000" fill-opacity="${r1(fa * 1000) / 1000}"/>`;
-    if (ctx.title && sceneIdx === 0 && tau > 0.4 && tau < 3.6) {
+    if (ctx.title && !kel && sceneIdx === 0 && tau > 0.4 && tau < 3.6) {
       const base = Math.round(H * (land ? 0.055 : 0.04)), al = Math.min(1, (tau - 0.4) / 0.5, (3.6 - tau) / 0.5), cx = safe.x + safe.w / 2, words = ctx.title.split(' ');
       let lines = [ctx.title];
       if (ctx.title.length * base * 0.62 > safe.w * 0.94 && words.length > 1) { const k = Math.ceil(words.length / 2); lines = [words.slice(0, k).join(' '), words.slice(k).join(' ')]; }
@@ -120,6 +131,8 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
       }).join('') + '</g>';
     }
     const cue = ctx.cues.find((c) => t >= c.start - 1e-9 && t < c.end - 1e-9);
+    if (kel) { overlay = kelirVignette(W, H, land) + kelirHeader({ W, H, series: ctx.series, handle: ctx.handle, t }) + overlay; }
+    if (kel && cue) { const o = kelirSubtitle(cue, t, fmt); rects.subtitle = o.rect; overlay += o.svg; } else
     if (cue) { const o = cueOverlay(cue, ctx.style, fmt, obstacles); rects.subtitle = o.rect; overlay += o.svg; }
     if (opts.debugSafe) overlay += `<rect x="${safe.x}" y="${safe.y}" width="${safe.w}" height="${safe.h}" fill="none" stroke="#ff3366" stroke-width="3" stroke-dasharray="14 10"/>`;
   }
