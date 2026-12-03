@@ -1,6 +1,6 @@
 // Storyboard: model, operasi penyuntingan, dan render per scene.
 // Murni, tanpa import (jalan di Node dan browser). Dependensi animasi dilewatkan lewat ctx.deps
-// = { samplePose, renderActorGroup, MOTIONS }.
+// = { samplePose, renderActorGroup, MOTIONS, renderProp }.
 export const CANVAS = { w: 1920, h: 1080 };
 const r2 = (n) => Math.round(n * 100) / 100;
 const r4 = (n) => Math.round(n * 10000) / 10000;
@@ -26,8 +26,41 @@ function recalc(scenes) {
   return scenes.map((s, i) => { const d = r4(s.duration); const o = { ...s, index: i + 1, start: r4(t), end: r4(t + d), duration: d }; t += d; return o; });
 }
 
-/** Buat storyboard dari Story Understanding Data. lib: { presets: [{id,params}], ... } */
-export function createStoryboard(u) {
+const SLOTS = [260, 1660, 440, 1480, 640, 1280, 140, 1790];
+const CHAIR = 'PRP-0004';
+
+/** Data tambahan untuk penempatan properti: petunjuk anchor tiap properti dan anchor tiap lokasi. */
+export function extrasFrom(library, assets) {
+  return { props: Object.fromEntries((library.props ?? []).map((p) => [p.id, { name: p.name, layer: p.layer, hints: p.anchor_hints ?? [] }])),
+    anchors: Object.fromEntries(Object.entries(assets.locations).map(([id, l]) => [id, l.meta.anchors ?? {}])) };
+}
+
+/** Menempatkan properti scene: anchor lokasi (anchor_hints), "di balik" → layer depan di dekat tokoh, kursi di bawah tokoh yang duduk. */
+export function placeProps(us, chars, ex, locId) {
+  if (!ex) return [];
+  const anchors = ex.anchors?.[locId] ?? {}, out = [], used = [];
+  const free = (x) => chars.every((c) => Math.abs(c.x - x) > 150) && used.every((ux) => Math.abs(ux - x) > 130);
+  const sitters = chars.filter((c) => c.motion === 'sit');
+  const explicitChair = (us.props ?? []).some((p) => p.id === CHAIR);
+  for (const p of us.props ?? []) {
+    if (!p.id || !ex.props[p.id]) continue;
+    const info = ex.props[p.id], c0 = chars[0];
+    let x, layer = info.layer, flip = false;
+    if (p.staging === 'behind' && c0) { x = c0.x + (c0.flip ? -90 : 90); layer = 'front'; }
+    else if (p.id === CHAIR && sitters.length) { x = sitters[0].x; flip = sitters[0].flip; }
+    else {
+      const hint = info.hints.find((h) => anchors[h] && free(anchors[h][0]));
+      x = hint ? anchors[hint][0] : (SLOTS.find((sx) => free(sx)) ?? SLOTS[out.length % SLOTS.length]);
+    }
+    used.push(x);
+    out.push({ key: `prop:${p.id}`, asset_id: p.id, name: p.name, x: Math.round(x), layer, flip, state: p.state ?? 'default', changes: p.changes ?? [], implied: false });
+  }
+  if (sitters.length && !explicitChair && ex.props[CHAIR]) out.push({ key: `prop:${CHAIR}:implied`, asset_id: CHAIR, name: 'Kursi (tersirat dari tokoh yang duduk)', x: Math.round(sitters[0].x), layer: 'back', flip: sitters[0].flip, state: 'default', changes: [], implied: true });
+  return out;
+}
+
+/** Buat storyboard dari Story Understanding Data. extras (opsional, dari extrasFrom) → penempatan properti. */
+export function createStoryboard(u, extras = null) {
   const scenes = u.scenes.map((s) => {
     const n = s.characters.length, xs = layout(n);
     const reveal = n === 1 && s.boundary_reasons.includes('supernatural_intro');
@@ -36,12 +69,15 @@ export function createStoryboard(u) {
     if (!s.location.id) notes.push('Lokasi belum disebut di naskah: pilih lokasi.');
     if (s.time_of_day !== 'malam' && s.time_of_day !== 'tengah-malam') notes.push(`Waktu "${s.time_of_day}": library baru punya lokasi versi malam.`);
     for (const a of s.actions) if (!a.supported) notes.push(`Gerakan "${a.label}" belum tersedia; ditampilkan idle.`);
-    for (const p of s.props) notes.push(`Properti "${p.name}" belum ada di library; tidak ditampilkan.`);
+    for (const p of s.props) if (!p.available) notes.push(`Properti "${p.name}" belum ada di library; tidak ditampilkan.`);
     for (const e of s.effects_missing) notes.push(`Efek "${e.name}" belum ada di library.`);
+    const chars = s.characters.map((c, i) => ({ key: c.key, name: c.name, asset_id: c.asset_id, x: reveal ? 1300 : xs[i], flip: reveal ? true : i > 0, motion: pickMotion(s.actions, c.key), auto_motion: pickMotion(s.actions, c.key) }));
+    const props = placeProps(s, chars, extras, s.location.id);
+    if (props.some((p) => p.implied)) notes.push('Kursi ditambahkan otomatis karena tokoh duduk; hapus atau ganti lewat naskah bila tidak diinginkan.');
     return {
       scene_id: s.scene_id, index: s.index, narration: s.narration, start: s.start, end: s.end, duration: s.duration,
       location_id: s.location.id, time_of_day: s.time_of_day, fog_density: s.environment.fog_density, dark: s.environment.dark,
-      characters: s.characters.map((c, i) => ({ key: c.key, name: c.name, asset_id: c.asset_id, x: reveal ? 1300 : xs[i], flip: reveal ? true : i > 0, motion: pickMotion(s.actions, c.key), auto_motion: pickMotion(s.actions, c.key) })),
+      characters: chars, props,
       camera: { preset: shot.preset, follow: shot.follow ?? null }, transition_in: s.transition_in, notes,
     };
   });
@@ -55,7 +91,7 @@ export function quantizeToFps(sb, fps) {
 }
 
 export function makeLib(library, MOTIONS) {
-  return { characterIds: new Set(library.characters.map((c) => c.id)), locationIds: new Set(library.environments.map((l) => l.id)),
+  return { propIds: new Set((library.props ?? []).map((p) => p.id)), characterIds: new Set(library.characters.map((c) => c.id)), locationIds: new Set(library.environments.map((l) => l.id)),
     presets: Object.fromEntries(library.camera_presets.map((p) => [p.id, p.params])), motionKeys: new Set(Object.keys(MOTIONS)) };
 }
 
@@ -72,6 +108,10 @@ export function validateStoryboard(sb, lib) {
     if (i && Math.abs(s.start - sb.scenes[i - 1].end) > 0.011) e.push(`${at}: tidak menyambung`);
     if (s.location_id !== null && !lib.locationIds.has(s.location_id)) e.push(`${at}: lokasi ${s.location_id} tidak ada`);
     if (!lib.presets[s.camera.preset]) e.push(`${at}: preset kamera ${s.camera.preset} tidak ada`);
+    for (const p of s.props ?? []) {
+      if (lib.propIds && !lib.propIds.has(p.asset_id)) e.push(`${at}: properti ${p.asset_id} tidak ada`);
+      if (!(p.x >= 0 && p.x <= CANVAS.w)) e.push(`${at}: posisi properti ${p.key} di luar kanvas`);
+    }
     for (const c of s.characters) {
       if (!lib.characterIds.has(c.asset_id)) e.push(`${at}: aset ${c.asset_id} tidak ada`);
       if (!lib.motionKeys.has(c.motion)) e.push(`${at}: motion ${c.motion} tidak ada`);
@@ -116,7 +156,7 @@ export function deleteScene(sb, i) {
 }
 
 /** Hash isi yang memengaruhi gambar. Durasi dan urutan tidak memengaruhi, jadi tidak memicu render ulang. */
-export const sceneHash = (s) => JSON.stringify([s.scene_id, s.location_id, s.fog_density, s.dark, s.characters, s.camera]);
+export const sceneHash = (s) => JSON.stringify([s.scene_id, s.location_id, s.fog_density, s.dark, s.characters, s.props ?? [], s.camera]);
 
 function cameraBox(s, ctx, actors) {
   const p = ctx.lib.presets[s.camera.preset] ?? {};
@@ -143,9 +183,10 @@ export function renderScene(s, ctx) {
       const fx = c.flip ? -1 : 1;
       return { key: c.key, x: c.x, svg: `<g transform="translate(${c.x} ${gy}) scale(${r2(sc * fx)} ${sc}) translate(0 ${-rig.metrics.restFootY})">${deps.renderActorGroup(rig, sample)}</g>` };
     });
+    const propSvg = (layerName) => (s.props ?? []).filter((p) => p.layer === layerName && assets.props?.[p.asset_id]).map((p) => deps.renderProp(assets.props[p.asset_id], p.state ?? 'default', { x: p.x, y: gy, scale: sc, flip: p.flip })).join('');
     box = cameraBox(s, ctx, actors);
     const fogOp = s.fog_density == null ? 0.7 : Math.min(1, s.fog_density / 0.8);
-    body = scope(L.sky) + scope(L.distant) + scope(L.background) + scope(L.main) + actors.map((a) => a.svg).join('') + scope(L.foreground)
+    body = scope(L.sky) + scope(L.distant) + scope(L.background) + scope(L.main) + propSvg('back') + actors.map((a) => a.svg).join('') + propSvg('front') + scope(L.foreground)
       + `<g opacity="${r2(fogOp)}">${scope(L.fog)}</g>` + scope(L.lighting) + (s.dark ? '<rect width="1920" height="1080" fill="#000" fill-opacity="0.25"/>' : '') + scope(L.shadow);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}" width="1920" height="1080">${body}</svg>`;

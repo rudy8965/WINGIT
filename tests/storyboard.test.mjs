@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { createStoryboard, makeLib, validateStoryboard, renderAll, renderScene, setLocation, setCharacterAsset, setMotion, setCamera, setDuration, moveScene, deleteScene, sceneHash } from '../engine/storyboard/storyboard.mjs';
+import { createStoryboard, extrasFrom, makeLib, validateStoryboard, renderAll, renderScene, setLocation, setCharacterAsset, setMotion, setCamera, setDuration, moveScene, deleteScene, sceneHash } from '../engine/storyboard/storyboard.mjs';
 import { loadAssets } from '../engine/storyboard/assets.mjs';
 import { loadLibrary } from '../engine/narrative/library.mjs';
 import { renderActorGroup } from '../engine/character-animation/rig.mjs';
+import { renderProp } from '../engine/props/props.mjs';
 import { samplePose, MOTIONS } from '../engine/character-animation/motion.mjs';
 import { analyzeStory } from '../engine/narrative/analyzer.mjs';
 import { buildStoryboard } from '../scripts/build-storyboard.mjs';
@@ -13,8 +14,8 @@ import { checkSvg } from '../scripts/validate.mjs';
 
 const library = loadLibrary('.'), lib = makeLib(library, MOTIONS), assets = loadAssets('.');
 const understanding = JSON.parse(fs.readFileSync('examples/rudi-desa.understanding.json', 'utf8'));
-const mkctx = () => ({ assets, deps: { samplePose, renderActorGroup, MOTIONS }, lib, cache: new Map() });
-const base = () => createStoryboard(understanding);
+const mkctx = () => ({ assets, deps: { samplePose, renderActorGroup, MOTIONS, renderProp }, lib, cache: new Map() });
+const extras = extrasFrom(library, assets), base = () => createStoryboard(understanding, extras);
 
 test('storyboard dari contoh: 4 scene valid, urutan dan durasi mengikuti hasil analisis', () => {
   const sb = base();
@@ -28,7 +29,7 @@ test('pemilihan gerakan kunci, posisi, dan kamera per scene', () => {
   assert.equal(a.characters[0].motion, 'walk'); assert.equal(c.characters[0].motion, 'sprint'); assert.equal(d.characters[0].motion, 'fear');
   assert.deepEqual([b.characters[0].x, b.characters[0].flip], [1300, true], 'sosok supernatural menghadap tokoh di luar layar');
   assert.deepEqual(a.camera, { preset: 'wide', follow: 'name:Rudi' }); assert.equal(b.camera.preset, 'reveal');
-  assert.ok(b.notes.some((n) => n.includes('pohon')));
+  const tree = b.props.find((p) => p.asset_id === 'PRP-0001'); assert.ok(tree && tree.layer === 'front', 'pohon "di balik" digambar di depan tokoh'); assert.ok(Math.abs(tree.x - b.characters[0].x) <= 100);
 });
 
 test('dua tokoh saling berhadapan dan tidak keluar kanvas', () => {

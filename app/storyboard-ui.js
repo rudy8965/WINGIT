@@ -1,8 +1,8 @@
 // UI editor storyboard (dijalankan di dalam examples/*.storyboard.html bersama engine rig + motion + storyboard).
 // Mengharapkan global: SB (storyboard awal), ASSETS, CATALOG.
 const $ = (id) => document.getElementById(id);
-const deps = { samplePose, renderActorGroup, MOTIONS };
-const LIBS = makeLib({ characters: CATALOG.characters, environments: CATALOG.locations, camera_presets: CATALOG.presets }, MOTIONS);
+const deps = { samplePose, renderActorGroup, MOTIONS, renderProp };
+const LIBS = makeLib({ props: CATALOG.props, characters: CATALOG.characters, environments: CATALOG.locations, camera_presets: CATALOG.presets }, MOTIONS);
 const ctx = { assets: ASSETS, deps, lib: LIBS, cache: new Map() };
 let sb = SB;
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -23,6 +23,7 @@ function card(s, i, frame) {
     + '<div class="row"><span>Kamera</span><select data-op="cam" data-i="' + i + '">' + options(camOpts, s.camera.preset) + '</select></div>'
     + '<div class="row"><span>Durasi (dtk)</span><input type="number" min="0.5" max="120" step="0.1" value="' + s.duration + '" data-op="dur" data-i="' + i + '"></div>'
     + chars
+    + (s.props && s.props.length ? '<div class="row"><span>Properti</span><span style="min-width:0">' + s.props.map((p) => esc(p.name) + (p.state && p.state !== 'default' ? ' (' + esc(p.state) + ')' : '') + ' @' + p.x).join(', ') + '</span></div>' : '')
     + '<div class="row"><button data-op="up" data-i="' + i + '">▲ Naik</button><button data-op="down" data-i="' + i + '">▼ Turun</button><button data-op="del" data-i="' + i + '">Hapus</button></div>'
     + (s.notes.length ? '<ul class="notes">' + s.notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '') + '</div></section>';
 }

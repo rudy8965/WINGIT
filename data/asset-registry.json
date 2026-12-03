@@ -405,6 +405,141 @@
       "id": "MOT-0030",
       "type": "motions",
       "name": "Merayap"
+    },
+    {
+      "id": "PRP-0001",
+      "type": "props",
+      "name": "Pohon"
+    },
+    {
+      "id": "PRP-0002",
+      "type": "props",
+      "name": "Pintu"
+    },
+    {
+      "id": "PRP-0003",
+      "type": "props",
+      "name": "Jendela"
+    },
+    {
+      "id": "PRP-0004",
+      "type": "props",
+      "name": "Kursi Kayu"
+    },
+    {
+      "id": "PRP-0005",
+      "type": "props",
+      "name": "Meja"
+    },
+    {
+      "id": "PRP-0006",
+      "type": "props",
+      "name": "Lemari"
+    },
+    {
+      "id": "PRP-0007",
+      "type": "props",
+      "name": "Tempat Tidur"
+    },
+    {
+      "id": "PRP-0008",
+      "type": "props",
+      "name": "Lampu Minyak"
+    },
+    {
+      "id": "PRP-0009",
+      "type": "props",
+      "name": "Lentera Berdiri"
+    },
+    {
+      "id": "PRP-0010",
+      "type": "props",
+      "name": "Obor"
+    },
+    {
+      "id": "PRP-0011",
+      "type": "props",
+      "name": "Cermin Tua"
+    },
+    {
+      "id": "PRP-0012",
+      "type": "props",
+      "name": "Sumur"
+    },
+    {
+      "id": "PRP-0013",
+      "type": "props",
+      "name": "Gentong"
+    },
+    {
+      "id": "PRP-0014",
+      "type": "props",
+      "name": "Kendi"
+    },
+    {
+      "id": "PRP-0015",
+      "type": "props",
+      "name": "Tikar"
+    },
+    {
+      "id": "PRP-0016",
+      "type": "props",
+      "name": "Peti Kayu"
+    },
+    {
+      "id": "PRP-0017",
+      "type": "props",
+      "name": "Batu Nisan"
+    },
+    {
+      "id": "PRP-0018",
+      "type": "props",
+      "name": "Boneka"
+    },
+    {
+      "id": "PRP-0019",
+      "type": "props",
+      "name": "Keris"
+    },
+    {
+      "id": "PRP-0020",
+      "type": "props",
+      "name": "Cangkul"
+    },
+    {
+      "id": "PRP-0021",
+      "type": "props",
+      "name": "Sepeda Tua"
+    },
+    {
+      "id": "PRP-0022",
+      "type": "props",
+      "name": "Gerobak"
+    },
+    {
+      "id": "PRP-0023",
+      "type": "props",
+      "name": "Kain Putih"
+    },
+    {
+      "id": "PRP-0024",
+      "type": "props",
+      "name": "Foto Keluarga"
+    },
+    {
+      "id": "PRP-0025",
+      "type": "props",
+      "name": "Ember"
+    },
+    {
+      "id": "PRP-0026",
+      "type": "props",
+      "name": "Tirai"
+    },
+    {
+      "id": "PRP-0027",
+      "type": "props",
+      "name": "Golok"
     }
   ]
 }

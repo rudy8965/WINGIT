@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { analyzeStory, splitSentences, countWords } from '../engine/narrative/analyzer.mjs';
 import { loadLibrary } from '../engine/narrative/library.mjs';
 import { generateMetadata } from '../engine/narrative/metadata.mjs';
-import { createStoryboard, makeLib, validateStoryboard, quantizeToFps } from '../engine/storyboard/storyboard.mjs';
+import { createStoryboard, extrasFrom, makeLib, validateStoryboard, quantizeToFps } from '../engine/storyboard/storyboard.mjs';
 import { loadAssets } from '../engine/storyboard/assets.mjs';
 import { getFormat, safeRect } from '../engine/safe-area/safe-area.mjs';
 import { defaultStyle, timelineCues, snapCues, toSrt } from '../engine/subtitles/subtitles.mjs';
@@ -36,7 +36,7 @@ export async function produce({ text, format = 'long', fps = 24, audio = null, o
     for (const w of al.warnings) log(`    peringatan: ${w}`);
   }
   const u = analyzeStory(text, library, opts); step('Narrative Understanding + scene breakdown', `${u.scenes.length} scene, ${u.duration} dtk, timing ${u.source.timing}`);
-  const sb = quantizeToFps(createStoryboard(u), fps), sbErr = validateStoryboard(sb, lib);
+  const sb = quantizeToFps(createStoryboard(u, extrasFrom(library, assets)), fps), sbErr = validateStoryboard(sb, lib);
   if (sbErr.length) throw new Error(`Storyboard tidak valid: ${sbErr.join('; ')}`);
   step('Storyboard', `${sb.scenes.length} scene`);
   const meta = generateMetadata(u, { format }), style = defaultStyle(fmt), cues = snapCues(timelineCues(sb, u, style, fmt), fps);

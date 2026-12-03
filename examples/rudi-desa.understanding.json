@@ -273,8 +273,11 @@
       "props": [
         {
           "name": "pohon",
-          "available": false,
-          "staging": "behind"
+          "id": "PRP-0001",
+          "available": true,
+          "staging": "behind",
+          "state": "default",
+          "changes": []
         }
       ],
       "actions": [

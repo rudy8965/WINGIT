@@ -2,11 +2,12 @@
 // kabut dan cahaya hidup, transisi, judul, subtitle). Murni terhadap masukan; tanpa I/O.
 import { samplePose } from '../character-animation/motion.mjs';
 import { poseWorld, renderActorGroup, pointOf } from '../character-animation/rig.mjs';
+import { renderProp, propStateAt } from '../props/props.mjs';
 import { lightingLayer, PARALLAX } from '../environment-animation/compose.mjs';
 import { safeRect } from '../safe-area/safe-area.mjs';
 import { cueOverlay } from '../subtitles/subtitles.mjs';
 
-export const RENDER_VERSION = 3; // naikkan jika tampilan frame berubah (membatalkan cache klip)
+export const RENDER_VERSION = 4; // naikkan jika tampilan frame berubah (membatalkan cache klip)
 export const FOLLOW_PX_PER_TRAVEL = 0.35;
 const r1 = (n) => Math.round(n * 10) / 10;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -93,7 +94,8 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
     const lights = (loc.meta.lights ?? []).map((l, i) => ({ ...l, r: l.r * (1 + (l.flicker ?? 0) * 0.1 * noise(t, i)) }));
     const flick = Math.max(0, ...(loc.meta.lights ?? []).map((l) => l.flicker ?? 0)), lightOp = 1 - flick * 0.15 * (0.5 + 0.5 * noise(t, 0));
     const fogBase = s.fog_density == null ? 0.7 : Math.min(1, s.fog_density / 0.8), fogOp = clamp(fogBase * (1 + 0.08 * Math.sin(t * 0.5)), 0, 1), fogDx = Math.sin(t * 0.3) * 30 + dx * (1 - PARALLAX.fog);
-    world = layer('sky') + layer('distant') + layer('background') + L.main + actorSvg + layer('foreground')
+    const propSvg = (ln) => (s.props ?? []).filter((p) => p.layer === ln && assets.props?.[p.asset_id]).map((p) => renderProp(assets.props[p.asset_id], propStateAt(p, tU), { x: p.x, y: gy, scale: sc, flip: p.flip, t })).join('');
+    world = layer('sky') + layer('distant') + layer('background') + L.main + propSvg('back') + actorSvg + propSvg('front') + layer('foreground')
       + `<g opacity="${r1(fogOp * 100) / 100}" transform="translate(${r1(fogDx)} 0)">${L.fog}</g>`
       + `<g opacity="${r1(lightOp * 100) / 100}">${inner(lightingLayer(lights, loc.meta.beams ?? []))}</g>`
       + (s.dark ? '<rect width="1920" height="1080" fill="#000" fill-opacity="0.25"/>' : '') + L.shadow;

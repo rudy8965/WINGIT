@@ -1,4 +1,660 @@
 {
   "schema_version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "PRP-0001",
+      "name": "Pohon",
+      "category": "nature",
+      "files": [
+        "assets/props/PRP-0001-pohon.svg",
+        "assets/props/PRP-0001-pohon.prop.json"
+      ],
+      "prop": "assets/props/PRP-0001-pohon.prop.json",
+      "keywords": [
+        "pohon",
+        "pohon besar",
+        "pohon tua",
+        "pohon beringin"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 380,
+      "lift": 0,
+      "anchor_hints": [
+        "tree_left",
+        "tree_right",
+        "beringin"
+      ]
+    },
+    {
+      "id": "PRP-0002",
+      "name": "Pintu",
+      "category": "architecture",
+      "files": [
+        "assets/props/PRP-0002-pintu.svg",
+        "assets/props/PRP-0002-pintu.prop.json"
+      ],
+      "prop": "assets/props/PRP-0002-pintu.prop.json",
+      "keywords": [
+        "pintu"
+      ],
+      "states": [
+        "default",
+        "open"
+      ],
+      "layer": "back",
+      "height": 175,
+      "lift": 0,
+      "anchor_hints": [
+        "front_door",
+        "house_door",
+        "back_door",
+        "hut_door",
+        "factory_door",
+        "shrine_door",
+        "door"
+      ]
+    },
+    {
+      "id": "PRP-0003",
+      "name": "Jendela",
+      "category": "architecture",
+      "files": [
+        "assets/props/PRP-0003-jendela.svg",
+        "assets/props/PRP-0003-jendela.prop.json"
+      ],
+      "prop": "assets/props/PRP-0003-jendela.prop.json",
+      "keywords": [
+        "jendela"
+      ],
+      "states": [
+        "default",
+        "lit"
+      ],
+      "layer": "back",
+      "height": 85,
+      "lift": 88,
+      "anchor_hints": [
+        "window"
+      ]
+    },
+    {
+      "id": "PRP-0004",
+      "name": "Kursi Kayu",
+      "category": "furniture",
+      "files": [
+        "assets/props/PRP-0004-kursi-kayu.svg",
+        "assets/props/PRP-0004-kursi-kayu.prop.json"
+      ],
+      "prop": "assets/props/PRP-0004-kursi-kayu.prop.json",
+      "keywords": [
+        "kursi",
+        "kursi kayu",
+        "bangku"
+      ],
+      "states": [
+        "default",
+        "geser"
+      ],
+      "layer": "back",
+      "height": 90,
+      "lift": 0,
+      "anchor_hints": [
+        "bench",
+        "chair"
+      ]
+    },
+    {
+      "id": "PRP-0005",
+      "name": "Meja",
+      "category": "furniture",
+      "files": [
+        "assets/props/PRP-0005-meja.svg",
+        "assets/props/PRP-0005-meja.prop.json"
+      ],
+      "prop": "assets/props/PRP-0005-meja.prop.json",
+      "keywords": [
+        "meja",
+        "meja kayu"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 58,
+      "lift": 0,
+      "anchor_hints": [
+        "table",
+        "lamp_table"
+      ]
+    },
+    {
+      "id": "PRP-0006",
+      "name": "Lemari",
+      "category": "furniture",
+      "files": [
+        "assets/props/PRP-0006-lemari.svg",
+        "assets/props/PRP-0006-lemari.prop.json"
+      ],
+      "prop": "assets/props/PRP-0006-lemari.prop.json",
+      "keywords": [
+        "lemari",
+        "lemari tua"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 175,
+      "lift": 0,
+      "anchor_hints": [
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "PRP-0007",
+      "name": "Tempat Tidur",
+      "category": "furniture",
+      "files": [
+        "assets/props/PRP-0007-tempat-tidur.svg",
+        "assets/props/PRP-0007-tempat-tidur.prop.json"
+      ],
+      "prop": "assets/props/PRP-0007-tempat-tidur.prop.json",
+      "keywords": [
+        "tempat tidur",
+        "dipan",
+        "ranjang",
+        "kasur"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 120,
+      "lift": 0,
+      "anchor_hints": [
+        "bed"
+      ]
+    },
+    {
+      "id": "PRP-0008",
+      "name": "Lampu Minyak",
+      "category": "lighting",
+      "files": [
+        "assets/props/PRP-0008-lampu-minyak.svg",
+        "assets/props/PRP-0008-lampu-minyak.prop.json"
+      ],
+      "prop": "assets/props/PRP-0008-lampu-minyak.prop.json",
+      "keywords": [
+        "lampu minyak",
+        "lampu teplok",
+        "teplok",
+        "pelita"
+      ],
+      "states": [
+        "default",
+        "unlit"
+      ],
+      "layer": "back",
+      "height": 34,
+      "lift": 0,
+      "anchor_hints": [
+        "lamp_table",
+        "table"
+      ]
+    },
+    {
+      "id": "PRP-0009",
+      "name": "Lentera Berdiri",
+      "category": "lighting",
+      "files": [
+        "assets/props/PRP-0009-lentera-berdiri.svg",
+        "assets/props/PRP-0009-lentera-berdiri.prop.json"
+      ],
+      "prop": "assets/props/PRP-0009-lentera-berdiri.prop.json",
+      "keywords": [
+        "lentera berdiri",
+        "lampu jalan",
+        "lampu taman"
+      ],
+      "states": [
+        "default",
+        "unlit"
+      ],
+      "layer": "back",
+      "height": 120,
+      "lift": 0,
+      "anchor_hints": [
+        "street_lamp"
+      ]
+    },
+    {
+      "id": "PRP-0010",
+      "name": "Obor",
+      "category": "lighting",
+      "files": [
+        "assets/props/PRP-0010-obor.svg",
+        "assets/props/PRP-0010-obor.prop.json"
+      ],
+      "prop": "assets/props/PRP-0010-obor.prop.json",
+      "keywords": [
+        "obor",
+        "api unggun"
+      ],
+      "states": [
+        "default",
+        "unlit"
+      ],
+      "layer": "back",
+      "height": 125,
+      "lift": 0,
+      "anchor_hints": [
+        "torch"
+      ]
+    },
+    {
+      "id": "PRP-0011",
+      "name": "Cermin Tua",
+      "category": "furniture",
+      "files": [
+        "assets/props/PRP-0011-cermin-tua.svg",
+        "assets/props/PRP-0011-cermin-tua.prop.json"
+      ],
+      "prop": "assets/props/PRP-0011-cermin-tua.prop.json",
+      "keywords": [
+        "cermin",
+        "cermin tua",
+        "kaca besar"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 160,
+      "lift": 0,
+      "anchor_hints": [
+        "mirror"
+      ]
+    },
+    {
+      "id": "PRP-0012",
+      "name": "Sumur",
+      "category": "structure",
+      "files": [
+        "assets/props/PRP-0012-sumur.svg",
+        "assets/props/PRP-0012-sumur.prop.json"
+      ],
+      "prop": "assets/props/PRP-0012-sumur.prop.json",
+      "keywords": [
+        "sumur",
+        "sumur tua"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 150,
+      "lift": 0,
+      "anchor_hints": [
+        "well"
+      ]
+    },
+    {
+      "id": "PRP-0013",
+      "name": "Gentong",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0013-gentong.svg",
+        "assets/props/PRP-0013-gentong.prop.json"
+      ],
+      "prop": "assets/props/PRP-0013-gentong.prop.json",
+      "keywords": [
+        "gentong",
+        "tempayan",
+        "guci"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 60,
+      "lift": 0,
+      "anchor_hints": [
+        "jar"
+      ]
+    },
+    {
+      "id": "PRP-0014",
+      "name": "Kendi",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0014-kendi.svg",
+        "assets/props/PRP-0014-kendi.prop.json"
+      ],
+      "prop": "assets/props/PRP-0014-kendi.prop.json",
+      "keywords": [
+        "kendi",
+        "teko tanah"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 32,
+      "lift": 0,
+      "anchor_hints": [
+        "table",
+        "jar"
+      ]
+    },
+    {
+      "id": "PRP-0015",
+      "name": "Tikar",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0015-tikar.svg",
+        "assets/props/PRP-0015-tikar.prop.json"
+      ],
+      "prop": "assets/props/PRP-0015-tikar.prop.json",
+      "keywords": [
+        "tikar",
+        "tikar pandan"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 8,
+      "lift": 0,
+      "anchor_hints": [
+        "mat"
+      ]
+    },
+    {
+      "id": "PRP-0016",
+      "name": "Peti Kayu",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0016-peti-kayu.svg",
+        "assets/props/PRP-0016-peti-kayu.prop.json"
+      ],
+      "prop": "assets/props/PRP-0016-peti-kayu.prop.json",
+      "keywords": [
+        "peti",
+        "peti kayu",
+        "peti tua",
+        "kotak kayu"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 50,
+      "lift": 0,
+      "anchor_hints": [
+        "chest"
+      ]
+    },
+    {
+      "id": "PRP-0017",
+      "name": "Batu Nisan",
+      "category": "cemetery",
+      "files": [
+        "assets/props/PRP-0017-batu-nisan.svg",
+        "assets/props/PRP-0017-batu-nisan.prop.json"
+      ],
+      "prop": "assets/props/PRP-0017-batu-nisan.prop.json",
+      "keywords": [
+        "nisan",
+        "batu nisan",
+        "makam kecil"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 75,
+      "lift": 0,
+      "anchor_hints": [
+        "grave_left",
+        "grave"
+      ]
+    },
+    {
+      "id": "PRP-0018",
+      "name": "Boneka",
+      "category": "toy",
+      "files": [
+        "assets/props/PRP-0018-boneka.svg",
+        "assets/props/PRP-0018-boneka.prop.json"
+      ],
+      "prop": "assets/props/PRP-0018-boneka.prop.json",
+      "keywords": [
+        "boneka",
+        "boneka kain"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 36,
+      "lift": 0,
+      "anchor_hints": [
+        "toy"
+      ]
+    },
+    {
+      "id": "PRP-0019",
+      "name": "Keris",
+      "category": "weapon",
+      "files": [
+        "assets/props/PRP-0019-keris.svg",
+        "assets/props/PRP-0019-keris.prop.json"
+      ],
+      "prop": "assets/props/PRP-0019-keris.prop.json",
+      "keywords": [
+        "keris",
+        "keris pusaka"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 44,
+      "lift": 0,
+      "anchor_hints": [
+        "altar"
+      ]
+    },
+    {
+      "id": "PRP-0020",
+      "name": "Cangkul",
+      "category": "tool",
+      "files": [
+        "assets/props/PRP-0020-cangkul.svg",
+        "assets/props/PRP-0020-cangkul.prop.json"
+      ],
+      "prop": "assets/props/PRP-0020-cangkul.prop.json",
+      "keywords": [
+        "cangkul",
+        "pacul"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 112,
+      "lift": 0,
+      "anchor_hints": [
+        "tool"
+      ]
+    },
+    {
+      "id": "PRP-0021",
+      "name": "Sepeda Tua",
+      "category": "vehicle",
+      "files": [
+        "assets/props/PRP-0021-sepeda-tua.svg",
+        "assets/props/PRP-0021-sepeda-tua.prop.json"
+      ],
+      "prop": "assets/props/PRP-0021-sepeda-tua.prop.json",
+      "keywords": [
+        "sepeda",
+        "sepeda tua",
+        "sepeda onthel"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 95,
+      "lift": 0,
+      "anchor_hints": [
+        "bike"
+      ]
+    },
+    {
+      "id": "PRP-0022",
+      "name": "Gerobak",
+      "category": "vehicle",
+      "files": [
+        "assets/props/PRP-0022-gerobak.svg",
+        "assets/props/PRP-0022-gerobak.prop.json"
+      ],
+      "prop": "assets/props/PRP-0022-gerobak.prop.json",
+      "keywords": [
+        "gerobak",
+        "gerobak kayu",
+        "pedati"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 100,
+      "lift": 0,
+      "anchor_hints": [
+        "cart"
+      ]
+    },
+    {
+      "id": "PRP-0023",
+      "name": "Kain Putih",
+      "category": "cloth",
+      "files": [
+        "assets/props/PRP-0023-kain-putih.svg",
+        "assets/props/PRP-0023-kain-putih.prop.json"
+      ],
+      "prop": "assets/props/PRP-0023-kain-putih.prop.json",
+      "keywords": [
+        "kain putih",
+        "kain kafan"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "front",
+      "height": 135,
+      "lift": 0,
+      "anchor_hints": [
+        "hanging"
+      ]
+    },
+    {
+      "id": "PRP-0024",
+      "name": "Foto Keluarga",
+      "category": "decoration",
+      "files": [
+        "assets/props/PRP-0024-foto-keluarga.svg",
+        "assets/props/PRP-0024-foto-keluarga.prop.json"
+      ],
+      "prop": "assets/props/PRP-0024-foto-keluarga.prop.json",
+      "keywords": [
+        "foto keluarga",
+        "bingkai foto"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 52,
+      "lift": 110,
+      "anchor_hints": [
+        "photo_wall"
+      ]
+    },
+    {
+      "id": "PRP-0025",
+      "name": "Ember",
+      "category": "household",
+      "files": [
+        "assets/props/PRP-0025-ember.svg",
+        "assets/props/PRP-0025-ember.prop.json"
+      ],
+      "prop": "assets/props/PRP-0025-ember.prop.json",
+      "keywords": [
+        "ember",
+        "timba"
+      ],
+      "states": [
+        "default",
+        "fallen"
+      ],
+      "layer": "back",
+      "height": 30,
+      "lift": 0,
+      "anchor_hints": [
+        "well"
+      ]
+    },
+    {
+      "id": "PRP-0026",
+      "name": "Tirai",
+      "category": "decoration",
+      "files": [
+        "assets/props/PRP-0026-tirai.svg",
+        "assets/props/PRP-0026-tirai.prop.json"
+      ],
+      "prop": "assets/props/PRP-0026-tirai.prop.json",
+      "keywords": [
+        "tirai",
+        "gorden",
+        "kelambu"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "front",
+      "height": 150,
+      "lift": 24,
+      "anchor_hints": [
+        "window"
+      ]
+    },
+    {
+      "id": "PRP-0027",
+      "name": "Golok",
+      "category": "weapon",
+      "files": [
+        "assets/props/PRP-0027-golok.svg",
+        "assets/props/PRP-0027-golok.prop.json"
+      ],
+      "prop": "assets/props/PRP-0027-golok.prop.json",
+      "keywords": [
+        "golok",
+        "parang"
+      ],
+      "states": [
+        "default"
+      ],
+      "layer": "back",
+      "height": 56,
+      "lift": 0,
+      "anchor_hints": [
+        "tool"
+      ]
+    }
+  ]
 }

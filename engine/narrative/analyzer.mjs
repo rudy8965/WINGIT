@@ -49,7 +49,9 @@ export function analyzeStory(text, library, options = {}) {
   const locTable = makeTable(library.environments.flatMap((l) => (l.keywords ?? []).map((p) => ({ p, id: l.id }))));
   const verbTable = makeTable(X.VERBS.map(([p, motion, kind, label]) => ({ p, motion, kind, label })));
   const timeTable = makeTable(X.TIMES.map(([p, v]) => ({ p, v })));
-  const propTable = makeTable(X.PROPS.map((p) => ({ p })));
+  const libProps = library.props ?? [], libPropKw = new Set(libProps.flatMap((p) => p.keywords));
+  const propTable = makeTable([...libProps.flatMap((p) => p.keywords.map((k) => ({ p: k, id: p.id }))), ...X.PROPS.filter((n) => !libPropKw.has(n)).map((p) => ({ p }))]);
+  const propById = new Map(libProps.map((p) => [p.id, p]));
   const sfxTable = makeTable(X.SFX.map(([p, cue, strong]) => ({ p, cue, strong })));
   const dirTable = makeTable(X.DIRECTIONS.map(([p, v]) => ({ p, v })));
   const arriveTable = makeTable(X.ARRIVE.map((p) => ({ p })));
@@ -166,10 +168,18 @@ export function analyzeStory(text, library, options = {}) {
     const emotions = [...new Set(w.map((t) => emoMap.get(t)).filter(Boolean))];
     const atmos = [...new Set(w.map((t) => atmo.get(t)).filter(Boolean))];
     if (atmos.includes('fog')) ctx.fogDensity = w.some((t) => X.FOG_THICK.includes(t)) ? 0.8 : w.some((t) => X.FOG_THIN.includes(t)) ? 0.3 : 0.55;
-    const props = matchTable(propTable, w).filter((m) => !taken.has(m.i)).map((m) => {
-      const name = w.slice(m.i, m.i + m.len).join(' ');
-      return { name, staging: w[m.i - 2] === 'di' && w[m.i - 1] === 'balik' ? 'behind' : null };
+    const propMatches = matchTable(propTable, w).filter((m) => !taken.has(m.i));
+    const props = propMatches.map((m) => {
+      const name = w.slice(m.i, m.i + m.len).join(' '), id = m.e.id ?? null, lp = id ? propById.get(id) : null;
+      let state = null;
+      for (let k = m.i + m.len; k < Math.min(w.length, m.i + m.len + 3); k++) {
+        if (X.BARRIERS.includes(w[k])) break;
+        const st = X.PROP_STATE_MAP[w[k]];
+        if (st) { if (lp && lp.states.includes(st)) state = st; else if (lp) warn(idx, 'prop_state_unavailable', `Properti "${lp.name}" belum punya state "${st}"; diabaikan`); break; }
+      }
+      return { name, id, state, staging: w[m.i - 2] === 'di' && w[m.i - 1] === 'balik' ? 'behind' : null };
     });
+    const propEnds = new Set(propMatches.map((m) => m.i + m.len));
     const heard = w.some((t) => X.HEARD.includes(t));
     const dirs = matchTable(dirTable, w).map((m) => m.e.v);
     const sfx = matchTable(sfxTable, w).filter((m) => heard || m.e.strong).map((m) => ({ cue: m.e.cue, direction: dirs[0] ?? null }));
@@ -180,6 +190,7 @@ export function analyzeStory(text, library, options = {}) {
       for (let k = m.i - 1; k >= Math.max(0, m.i - 3); k--) { if (X.BARRIERS.includes(w[k])) return false; if (X.NEGATION.includes(w[k]) || X.MODAL.includes(w[k])) return w[k]; }
       return false;
     };
+    verbs = verbs.filter((m) => !(propEnds.has(m.i) && ['fall', 'door_open', 'door_close'].includes(m.e.motion))); // "Ember jatuh": kejadian pada properti, bukan aksi tokoh
     verbs = verbs.filter((m) => { const b = blocked(m); if (b) warn(idx, 'action_cancelled', `"${m.matched}" tidak dijalankan karena didahului "${b}"`); return !b; });
     const has = (kinds) => verbs.some((v) => kinds.includes(v.e.kind));
     if (has(['loco', 'look', 'stop', 'float', 'jump', 'stand', 'unsupported', 'appear', 'act'])) verbs = verbs.filter((v) => v.e.kind !== 'weak');
@@ -269,7 +280,7 @@ export function analyzeStory(text, library, options = {}) {
     const chars = []; g.sents.forEach((s) => { s.mentions.forEach((k) => { if (!chars.includes(k)) chars.push(k); }); s.actions.forEach((a) => { if (!chars.includes(a.character)) chars.push(a.character); }); });
     chars.forEach((k) => { const c = cast.get(k); if (!c.scenes.includes(sid)) c.scenes.push(sid); });
     const before = prevChars; prevChars = chars;
-    const actions = [];
+    const actions = [], doorEvents = [];
     for (const s of g.sents) {
       const t = times[s.idx], dur = t.end - t.start, acts = s.actions, tot = acts.reduce((x, a) => x + (a.weight ?? 1 / acts.length), 0);
       let cur = t.start;
@@ -280,6 +291,7 @@ export function analyzeStory(text, library, options = {}) {
           if (path === null) warn(s.idx, 'no_transition', `Tidak ada jalur transisi ${a._from} → ${a.state}`);
           else rec.transition.blend = r2(path.reduce((sum, st, k) => sum + (sm.transitions.find((x) => x.from === (k ? path[k - 1] : a._from) && x.to === st)?.blend ?? 0), 0)); }
         delete rec._from;
+        if (['door_open', 'door_close'].includes(rec.motion)) { const dp = s.props.find((p) => p.id && /pintu/.test(p.name)); if (dp) doorEvents.push({ key: dp.id, at: r2(rec.start + (rec.end - rec.start) * 0.45), state: rec.motion === 'door_open' ? 'open' : 'default', kind: 'action' }); }
         const prevA = actions[actions.length - 1];
         if (prevA && !prevA.implied && !rec.implied && prevA.character === rec.character && prevA.motion === rec.motion && prevA.label === rec.label && Math.abs(prevA.end - rec.start) < 0.011) { prevA.end = rec.end; prevA.merged = (prevA.merged ?? 1) + 1; }
         else actions.push(rec);
@@ -301,7 +313,20 @@ export function analyzeStory(text, library, options = {}) {
     });
     // Efek, properti, suara, subtitle, ketegangan
     const sfxList = g.sents.flatMap((s) => s.sfx.map((x) => ({ cue: x.cue, direction: x.direction, start: times[s.idx].start, available: false })));
-    const propList = []; g.sents.forEach((s) => s.props.forEach((p) => { if (!propList.some((q) => q.name === p.name)) propList.push({ name: p.name, available: false, staging: p.staging }); }));
+    const pmap = new Map();
+    g.sents.forEach((s) => s.props.forEach((p) => {
+      const key = p.id ?? p.name; if (!pmap.has(key)) pmap.set(key, { name: p.name, id: p.id, staging: p.staging, first: s.idx, events: [] });
+      const e = pmap.get(key); if (p.staging) e.staging = p.staging;
+      if (p.state) e.events.push({ at: times[s.idx].start, state: p.state, kind: 'word', sent: s.idx });
+    }));
+    for (const d of doorEvents) pmap.get(d.key)?.events.push(d);
+    const propList = [...pmap.values()].map((e) => {
+      const evs = e.events.sort((a, b) => a.at - b.at || (a.kind === 'word' ? -1 : 1)); let initial = 'default';
+      if (evs.length && evs[0].kind === 'word' && evs[0].sent === e.first) initial = evs.shift().state;
+      const changes = []; let cur = initial;
+      for (const ev of evs) if (ev.state !== cur) { changes.push({ at: r2(ev.at), state: ev.state }); cur = ev.state; }
+      return { name: e.name, id: e.id, available: !!e.id, staging: e.staging, state: initial, changes };
+    });
     const atmos = [...new Set(g.sents.flatMap((s) => s.atmos))], fog = g.sents.map((s) => s.fog).filter((x) => x != null)[0] ?? null;
     const effectsMissing = atmos.filter((a) => ['rain', 'thunder', 'fire', 'smoke'].includes(a)).map((name) => ({ name, available: false }));
     let tension = 0.2;

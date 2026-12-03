@@ -7,6 +7,7 @@ import { validateRig } from '../engine/character-animation/rig.mjs';
 import { MOTIONS } from '../engine/character-animation/motion.mjs';
 import { validateStateMachine } from '../engine/character-animation/state-machine.mjs';
 import { validateLocationMeta } from '../engine/environment-animation/compose.mjs';
+import { validateProp } from '../engine/props/props.mjs';
 import { validateCameraPresets } from '../engine/narrative/camera-presets.mjs';
 
 export const LAYERS = ['sky', 'background', 'distant', 'main', 'foreground', 'fog', 'lighting', 'shadow'];
@@ -151,6 +152,18 @@ export function validateProject(root) {
             const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
             for (const e of validateLocationMeta(meta, it.layers)) errors.push(`${owner}: meta "${it.meta}" bermasalah: ${e}`);
             if (meta.id !== it.id) errors.push(`${owner}: id meta "${meta.id}" tidak sama dengan id lokasi`);
+          } catch { /* sudah dilaporkan oleh checkAssetFile */ }
+        }
+      }
+      if (kind === 'props' && it.prop) {
+        checkAssetFile(root, owner, it.prop, errors);
+        const pp = path.join(root, String(it.prop));
+        if (fs.existsSync(pp)) {
+          try {
+            const def = JSON.parse(fs.readFileSync(pp, 'utf8'));
+            for (const e of validateProp(def)) errors.push(`${owner}: prop "${it.prop}" rusak: ${e}`);
+            if (def.id !== it.id) errors.push(`${owner}: id prop "${def.id}" tidak sama dengan id di data/props.json`);
+            if (!Array.isArray(it.keywords) || !it.keywords.length) errors.push(`${owner}: keywords wajib ada`);
           } catch { /* sudah dilaporkan oleh checkAssetFile */ }
         }
       }

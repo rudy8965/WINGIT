@@ -75,3 +75,8 @@ export const HONORIFIC = { pak: 'ayah', bapak: 'ayah', om: 'ayah', bu: 'ibu', ta
 export const LOC_SKIP_PREV = ['dari', 'balik']; // "dari kuburan", "di balik pohon beringin": asal/penghalang, bukan lokasi tokoh
 export const PLURAL = ['mereka'];
 export const IGNORE_VERBS = ['bersama', 'berbagai', 'berapa', 'mengenai', 'menjadi', 'terdengar', 'mendengar', 'tentang', 'bernama', 'berada', 'menjelang', 'menurut', 'memang', 'memiliki', 'berasal', 'terlihat', 'tampak', 'bertemu'];
+
+// Kata keadaan properti: kata yang muncul dalam 3 token setelah nama properti mengubah state properti itu (jika propertinya punya state tsb).
+export const PROP_STATE_MAP = { terbuka: 'open', dibuka: 'open', membuka: 'open', tertutup: 'default', ditutup: 'default', menutup: 'default',
+  menyala: 'lit', dinyalakan: 'lit', bercahaya: 'lit', padam: 'unlit', mati: 'unlit', dipadamkan: 'unlit',
+  jatuh: 'fallen', terjatuh: 'fallen', terguling: 'fallen', tumpah: 'fallen', roboh: 'fallen', bergeser: 'geser', bergerak: 'geser' };
