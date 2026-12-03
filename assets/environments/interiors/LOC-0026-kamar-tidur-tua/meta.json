@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0026",
+  "name": "Kamar Tidur Tua",
+  "category": "interiors",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Kamar berdinding papan dengan dipan berkelambu, lemari kayu, jendela terbuka yang meneteskan cahaya bulan, dan lampu teplok di meja.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.5,
+      "x": 1160,
+      "y": 716,
+      "r": 420
+    }
+  ],
+  "beams": [
+    {
+      "x": 1430,
+      "top": 256,
+      "topW": 200,
+      "bottomW": 440,
+      "h": 620,
+      "color": "#8fa0b8"
+    }
+  ],
+  "fog": [
+    {
+      "y": 700,
+      "h": 200,
+      "op": 0.15
+    }
+  ],
+  "anchors": {
+    "bed": [
+      780,
+      730
+    ],
+    "window": [
+      1430,
+      450
+    ],
+    "lamp_table": [
+      1160,
+      790
+    ],
+    "wardrobe": [
+      1750,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/interiors/LOC-0026-kamar-tidur-tua/sky.svg",
+    "distant": "assets/environments/interiors/LOC-0026-kamar-tidur-tua/distant.svg",
+    "background": "assets/environments/interiors/LOC-0026-kamar-tidur-tua/background.svg",
+    "main": "assets/environments/interiors/LOC-0026-kamar-tidur-tua/main.svg",
+    "foreground": "assets/environments/interiors/LOC-0026-kamar-tidur-tua/foreground.svg",
+    "fog": "assets/environments/interiors/LOC-0026-kamar-tidur-tua/fog.svg",
+    "lighting": "assets/environments/interiors/LOC-0026-kamar-tidur-tua/lighting.svg",
+    "shadow": "assets/environments/interiors/LOC-0026-kamar-tidur-tua/shadow.svg"
+  }
+}

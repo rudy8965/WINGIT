@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0015",
+  "name": "Gerbang Desa",
+  "category": "villages",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Gapura batu berundak dengan dua lentera di batas desa, pagar bambu di kedua sisi, dan jalan tanah yang menghilang ke dalam gelap.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.35,
+      "x": 650,
+      "y": 624,
+      "r": 260
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.35,
+      "x": 1270,
+      "y": 624,
+      "r": 260
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 720,
+      "h": 260,
+      "op": 0.4
+    },
+    {
+      "y": 520,
+      "h": 160,
+      "op": 0.18
+    }
+  ],
+  "anchors": {
+    "gate_center": [
+      960,
+      880
+    ],
+    "gate_left": [
+      650,
+      880
+    ],
+    "gate_right": [
+      1270,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/villages/LOC-0015-gerbang-desa/sky.svg",
+    "distant": "assets/environments/villages/LOC-0015-gerbang-desa/distant.svg",
+    "background": "assets/environments/villages/LOC-0015-gerbang-desa/background.svg",
+    "main": "assets/environments/villages/LOC-0015-gerbang-desa/main.svg",
+    "foreground": "assets/environments/villages/LOC-0015-gerbang-desa/foreground.svg",
+    "fog": "assets/environments/villages/LOC-0015-gerbang-desa/fog.svg",
+    "lighting": "assets/environments/villages/LOC-0015-gerbang-desa/lighting.svg",
+    "shadow": "assets/environments/villages/LOC-0015-gerbang-desa/shadow.svg"
+  }
+}

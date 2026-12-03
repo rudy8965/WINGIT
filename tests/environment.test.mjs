@@ -7,11 +7,12 @@ import { KINDS, checkSvg } from '../scripts/validate.mjs';
 
 const built = LOCATIONS.map((L) => ({ L, b: buildLocation(L) }));
 
-test('batch 1: 14 lokasi, satu per kategori, id dan slug unik', () => {
-  assert.equal(LOCATIONS.length, 14);
+test('batch 1-2: 28 lokasi, dua per kategori, id dan slug unik', () => {
+  assert.equal(LOCATIONS.length, 28);
+  for (const c of KINDS.environments.categories) assert.equal(LOCATIONS.filter((l) => l.category === c).length, 2, c);
   assert.deepEqual([...new Set(LOCATIONS.map((l) => l.category))].sort(), [...KINDS.environments.categories].sort());
-  assert.equal(new Set(LOCATIONS.map((l) => l.id)).size, 14);
-  assert.equal(new Set(LOCATIONS.map((l) => l.slug)).size, 14);
+  assert.equal(new Set(LOCATIONS.map((l) => l.id)).size, 28);
+  assert.equal(new Set(LOCATIONS.map((l) => l.slug)).size, 28);
 });
 
 test('setiap lokasi punya 8 layer SVG valid, dan tiap layer berbeda isinya', () => {
@@ -26,8 +27,8 @@ test('setiap lokasi punya 8 layer SVG valid, dan tiap layer berbeda isinya', () 
 
 test('desain unik: komposisi background/main/foreground tidak ada yang sama', () => {
   const sig = new Set(built.map(({ b }) => b.layers.distant + b.layers.background + b.layers.main + b.layers.foreground));
-  assert.equal(sig.size, 14);
-  const mains = new Set(built.map(({ b }) => b.layers.main)); assert.equal(mains.size, 14);
+  assert.equal(sig.size, 28);
+  const mains = new Set(built.map(({ b }) => b.layers.main)); assert.equal(mains.size, 28);
 });
 
 test('layer main dan foreground transparan (tidak menutup seluruh kanvas); sky buram', () => {

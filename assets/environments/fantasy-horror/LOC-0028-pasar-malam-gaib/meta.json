@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0028",
+  "name": "Pasar Malam Gaib",
+  "category": "fantasy-horror",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Deretan lapak berkain dengan lentera merah dan jingga menyala tanpa penjual, tali bendera lusuh, dan kabut tebal; tak ada satu pun orang terlihat.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.5,
+      "x": 270,
+      "y": 732,
+      "r": 220
+    },
+    {
+      "color": "#c4621f",
+      "flicker": 0.5,
+      "x": 690,
+      "y": 732,
+      "r": 220
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.5,
+      "x": 1110,
+      "y": 732,
+      "r": 220
+    },
+    {
+      "color": "#c4621f",
+      "flicker": 0.5,
+      "x": 1530,
+      "y": 732,
+      "r": 220
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 640,
+      "h": 340,
+      "op": 0.55
+    },
+    {
+      "y": 420,
+      "h": 200,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "stall_1": [
+      270,
+      880
+    ],
+    "stall_2": [
+      690,
+      880
+    ],
+    "stall_3": [
+      1110,
+      880
+    ],
+    "stall_4": [
+      1530,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/fantasy-horror/LOC-0028-pasar-malam-gaib/sky.svg",
+    "distant": "assets/environments/fantasy-horror/LOC-0028-pasar-malam-gaib/distant.svg",
+    "background": "assets/environments/fantasy-horror/LOC-0028-pasar-malam-gaib/background.svg",
+    "main": "assets/environments/fantasy-horror/LOC-0028-pasar-malam-gaib/main.svg",
+    "foreground": "assets/environments/fantasy-horror/LOC-0028-pasar-malam-gaib/foreground.svg",
+    "fog": "assets/environments/fantasy-horror/LOC-0028-pasar-malam-gaib/fog.svg",
+    "lighting": "assets/environments/fantasy-horror/LOC-0028-pasar-malam-gaib/lighting.svg",
+    "shadow": "assets/environments/fantasy-horror/LOC-0028-pasar-malam-gaib/shadow.svg"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0024",
+  "name": "Lereng Gunung Gelap",
+  "category": "caves-mountains",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Jalan setapak sempit di lereng curam dengan jurang di satu sisi, batu besar berserakan, dan pohon mati di tepi tebing.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 400,
+      "y": 180,
+      "r": 420
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 300,
+      "op": 0.5
+    },
+    {
+      "y": 420,
+      "h": 220,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "trail_center": [
+      900,
+      880
+    ],
+    "cliff_edge": [
+      1280,
+      890
+    ],
+    "boulder": [
+      620,
+      868
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/caves-mountains/LOC-0024-lereng-gunung/sky.svg",
+    "distant": "assets/environments/caves-mountains/LOC-0024-lereng-gunung/distant.svg",
+    "background": "assets/environments/caves-mountains/LOC-0024-lereng-gunung/background.svg",
+    "main": "assets/environments/caves-mountains/LOC-0024-lereng-gunung/main.svg",
+    "foreground": "assets/environments/caves-mountains/LOC-0024-lereng-gunung/foreground.svg",
+    "fog": "assets/environments/caves-mountains/LOC-0024-lereng-gunung/fog.svg",
+    "lighting": "assets/environments/caves-mountains/LOC-0024-lereng-gunung/lighting.svg",
+    "shadow": "assets/environments/caves-mountains/LOC-0024-lereng-gunung/shadow.svg"
+  }
+}

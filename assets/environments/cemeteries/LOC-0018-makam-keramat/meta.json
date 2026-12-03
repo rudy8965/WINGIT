@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0018",
+  "name": "Makam Keramat di Bukit",
+  "category": "cemeteries",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Cungkup kecil beratap tumpang di puncak bukit dengan anak tangga batu, pohon kamboja, dan dupa yang masih berasap.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.3,
+      "x": 960,
+      "y": 720,
+      "r": 260
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.6,
+      "x": 960,
+      "y": 744,
+      "r": 90
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 740,
+      "h": 240,
+      "op": 0.4
+    }
+  ],
+  "anchors": {
+    "shrine_door": [
+      960,
+      796
+    ],
+    "steps_bottom": [
+      960,
+      880
+    ],
+    "grave_left": [
+      380,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/cemeteries/LOC-0018-makam-keramat/sky.svg",
+    "distant": "assets/environments/cemeteries/LOC-0018-makam-keramat/distant.svg",
+    "background": "assets/environments/cemeteries/LOC-0018-makam-keramat/background.svg",
+    "main": "assets/environments/cemeteries/LOC-0018-makam-keramat/main.svg",
+    "foreground": "assets/environments/cemeteries/LOC-0018-makam-keramat/foreground.svg",
+    "fog": "assets/environments/cemeteries/LOC-0018-makam-keramat/fog.svg",
+    "lighting": "assets/environments/cemeteries/LOC-0018-makam-keramat/lighting.svg",
+    "shadow": "assets/environments/cemeteries/LOC-0018-makam-keramat/shadow.svg"
+  }
+}

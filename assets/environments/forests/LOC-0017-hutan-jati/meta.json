@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0017",
+  "name": "Hutan Jati Berkabut",
+  "category": "forests",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Batang jati tinggi dan lurus berjajar dalam kabut, daun kering di tanah, dan balok kayu tumbang melintang di jalan setapak.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 1100,
+      "y": 150,
+      "r": 460
+    }
+  ],
+  "beams": [
+    {
+      "x": 1100,
+      "top": 130,
+      "topW": 70,
+      "bottomW": 480,
+      "h": 750
+    }
+  ],
+  "fog": [
+    {
+      "y": 560,
+      "h": 380,
+      "op": 0.55
+    },
+    {
+      "y": 260,
+      "h": 240,
+      "op": 0.3
+    }
+  ],
+  "anchors": {
+    "path_center": [
+      960,
+      880
+    ],
+    "fallen_log": [
+      950,
+      916
+    ],
+    "tree_left": [
+      170,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/forests/LOC-0017-hutan-jati/sky.svg",
+    "distant": "assets/environments/forests/LOC-0017-hutan-jati/distant.svg",
+    "background": "assets/environments/forests/LOC-0017-hutan-jati/background.svg",
+    "main": "assets/environments/forests/LOC-0017-hutan-jati/main.svg",
+    "foreground": "assets/environments/forests/LOC-0017-hutan-jati/foreground.svg",
+    "fog": "assets/environments/forests/LOC-0017-hutan-jati/fog.svg",
+    "lighting": "assets/environments/forests/LOC-0017-hutan-jati/lighting.svg",
+    "shadow": "assets/environments/forests/LOC-0017-hutan-jati/shadow.svg"
+  }
+}

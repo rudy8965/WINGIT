@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0021",
+  "name": "Kebun Karet Malam Hari",
+  "category": "plantations",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Barisan pohon karet bergaris sadapan dengan mangkuk penampung getah, jalan tanah di tengah, dan gubuk penjaga di kejauhan.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 900,
+      "y": 180,
+      "r": 420
+    }
+  ],
+  "beams": [
+    {
+      "x": 900,
+      "top": 160,
+      "topW": 60,
+      "bottomW": 440,
+      "h": 720
+    }
+  ],
+  "fog": [
+    {
+      "y": 640,
+      "h": 320,
+      "op": 0.5
+    }
+  ],
+  "anchors": {
+    "path_center": [
+      960,
+      880
+    ],
+    "row_left": [
+      420,
+      880
+    ],
+    "row_right": [
+      1520,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/plantations/LOC-0021-kebun-karet/sky.svg",
+    "distant": "assets/environments/plantations/LOC-0021-kebun-karet/distant.svg",
+    "background": "assets/environments/plantations/LOC-0021-kebun-karet/background.svg",
+    "main": "assets/environments/plantations/LOC-0021-kebun-karet/main.svg",
+    "foreground": "assets/environments/plantations/LOC-0021-kebun-karet/foreground.svg",
+    "fog": "assets/environments/plantations/LOC-0021-kebun-karet/fog.svg",
+    "lighting": "assets/environments/plantations/LOC-0021-kebun-karet/lighting.svg",
+    "shadow": "assets/environments/plantations/LOC-0021-kebun-karet/shadow.svg"
+  }
+}

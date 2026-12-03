@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0022",
+  "name": "Telaga Angker",
+  "category": "waterways",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Telaga tenang memantulkan bulan, dikelilingi alang-alang dan batu besar; sebuah perahu kecil terikat di tepinya.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 1300,
+      "y": 220,
+      "r": 440
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 260,
+      "op": 0.5
+    },
+    {
+      "y": 560,
+      "h": 140,
+      "op": 0.25
+    }
+  ],
+  "anchors": {
+    "lakeshore": [
+      960,
+      880
+    ],
+    "boat": [
+      1000,
+      870
+    ],
+    "rock_left": [
+      260,
+      840
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/waterways/LOC-0022-telaga-angker/sky.svg",
+    "distant": "assets/environments/waterways/LOC-0022-telaga-angker/distant.svg",
+    "background": "assets/environments/waterways/LOC-0022-telaga-angker/background.svg",
+    "main": "assets/environments/waterways/LOC-0022-telaga-angker/main.svg",
+    "foreground": "assets/environments/waterways/LOC-0022-telaga-angker/foreground.svg",
+    "fog": "assets/environments/waterways/LOC-0022-telaga-angker/fog.svg",
+    "lighting": "assets/environments/waterways/LOC-0022-telaga-angker/lighting.svg",
+    "shadow": "assets/environments/waterways/LOC-0022-telaga-angker/shadow.svg"
+  }
+}

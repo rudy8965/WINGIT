@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0019",
+  "name": "Pabrik Gula Terbengkalai",
+  "category": "abandoned-buildings",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Cerobong tinggi dan aula pabrik beratap bolong dengan jendela pecah; hanya satu jendela yang menyala samar. Rel lori berkarat di depannya.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.6,
+      "x": 960,
+      "y": 560,
+      "r": 190
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 280,
+      "op": 0.4
+    },
+    {
+      "y": 400,
+      "h": 150,
+      "op": 0.15
+    }
+  ],
+  "anchors": {
+    "factory_door": [
+      800,
+      880
+    ],
+    "rail_track": [
+      600,
+      888
+    ],
+    "chimney_base": [
+      1345,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/abandoned-buildings/LOC-0019-pabrik-gula/sky.svg",
+    "distant": "assets/environments/abandoned-buildings/LOC-0019-pabrik-gula/distant.svg",
+    "background": "assets/environments/abandoned-buildings/LOC-0019-pabrik-gula/background.svg",
+    "main": "assets/environments/abandoned-buildings/LOC-0019-pabrik-gula/main.svg",
+    "foreground": "assets/environments/abandoned-buildings/LOC-0019-pabrik-gula/foreground.svg",
+    "fog": "assets/environments/abandoned-buildings/LOC-0019-pabrik-gula/fog.svg",
+    "lighting": "assets/environments/abandoned-buildings/LOC-0019-pabrik-gula/lighting.svg",
+    "shadow": "assets/environments/abandoned-buildings/LOC-0019-pabrik-gula/shadow.svg"
+  }
+}

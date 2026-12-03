@@ -187,6 +187,76 @@
       "name": "Gerbang Alam Gaib"
     },
     {
+      "id": "LOC-0015",
+      "type": "environments",
+      "name": "Gerbang Desa"
+    },
+    {
+      "id": "LOC-0016",
+      "type": "environments",
+      "name": "Gubuk Reyot di Pinggir Hutan"
+    },
+    {
+      "id": "LOC-0017",
+      "type": "environments",
+      "name": "Hutan Jati Berkabut"
+    },
+    {
+      "id": "LOC-0018",
+      "type": "environments",
+      "name": "Makam Keramat di Bukit"
+    },
+    {
+      "id": "LOC-0019",
+      "type": "environments",
+      "name": "Pabrik Gula Terbengkalai"
+    },
+    {
+      "id": "LOC-0020",
+      "type": "environments",
+      "name": "Pos Ronda"
+    },
+    {
+      "id": "LOC-0021",
+      "type": "environments",
+      "name": "Kebun Karet Malam Hari"
+    },
+    {
+      "id": "LOC-0022",
+      "type": "environments",
+      "name": "Telaga Angker"
+    },
+    {
+      "id": "LOC-0023",
+      "type": "environments",
+      "name": "Candi Runtuh"
+    },
+    {
+      "id": "LOC-0024",
+      "type": "environments",
+      "name": "Lereng Gunung Gelap"
+    },
+    {
+      "id": "LOC-0025",
+      "type": "environments",
+      "name": "Pantai Karang Malam"
+    },
+    {
+      "id": "LOC-0026",
+      "type": "environments",
+      "name": "Kamar Tidur Tua"
+    },
+    {
+      "id": "LOC-0027",
+      "type": "environments",
+      "name": "Rel Kereta Sepi"
+    },
+    {
+      "id": "LOC-0028",
+      "type": "environments",
+      "name": "Pasar Malam Gaib"
+    },
+    {
       "id": "MOT-0001",
       "type": "motions",
       "name": "Idle"

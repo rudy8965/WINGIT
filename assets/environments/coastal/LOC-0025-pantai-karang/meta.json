@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0025",
+  "name": "Pantai Karang Malam",
+  "category": "coastal",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Pantai berkarang tajam dengan ombak memecah, bangkai perahu kayu setengah terkubur pasir, dan cahaya mercusuar jauh di kejauhan.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.1,
+      "x": 320,
+      "y": 440,
+      "r": 220
+    },
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 1450,
+      "y": 220,
+      "r": 380
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 690,
+      "h": 220,
+      "op": 0.4
+    }
+  ],
+  "anchors": {
+    "shore": [
+      960,
+      900
+    ],
+    "wreck": [
+      1090,
+      860
+    ],
+    "rocks": [
+      200,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/coastal/LOC-0025-pantai-karang/sky.svg",
+    "distant": "assets/environments/coastal/LOC-0025-pantai-karang/distant.svg",
+    "background": "assets/environments/coastal/LOC-0025-pantai-karang/background.svg",
+    "main": "assets/environments/coastal/LOC-0025-pantai-karang/main.svg",
+    "foreground": "assets/environments/coastal/LOC-0025-pantai-karang/foreground.svg",
+    "fog": "assets/environments/coastal/LOC-0025-pantai-karang/fog.svg",
+    "lighting": "assets/environments/coastal/LOC-0025-pantai-karang/lighting.svg",
+    "shadow": "assets/environments/coastal/LOC-0025-pantai-karang/shadow.svg"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0023",
+  "name": "Candi Runtuh",
+  "category": "spiritual-places",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Reruntuhan candi batu berundak dengan arca tanpa kepala, akar pohon menjalar di dindingnya, dan sesajen berpendar di anak tangga.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.5,
+      "x": 960,
+      "y": 814,
+      "r": 300
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 740,
+      "h": 250,
+      "op": 0.4
+    }
+  ],
+  "anchors": {
+    "altar": [
+      960,
+      580
+    ],
+    "steps_bottom": [
+      960,
+      880
+    ],
+    "statue": [
+      330,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/spiritual-places/LOC-0023-candi-runtuh/sky.svg",
+    "distant": "assets/environments/spiritual-places/LOC-0023-candi-runtuh/distant.svg",
+    "background": "assets/environments/spiritual-places/LOC-0023-candi-runtuh/background.svg",
+    "main": "assets/environments/spiritual-places/LOC-0023-candi-runtuh/main.svg",
+    "foreground": "assets/environments/spiritual-places/LOC-0023-candi-runtuh/foreground.svg",
+    "fog": "assets/environments/spiritual-places/LOC-0023-candi-runtuh/fog.svg",
+    "lighting": "assets/environments/spiritual-places/LOC-0023-candi-runtuh/lighting.svg",
+    "shadow": "assets/environments/spiritual-places/LOC-0023-candi-runtuh/shadow.svg"
+  }
+}

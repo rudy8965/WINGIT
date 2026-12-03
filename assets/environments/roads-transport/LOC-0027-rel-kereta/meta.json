@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0027",
+  "name": "Rel Kereta Sepi",
+  "category": "roads-transport",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Rel kereta lurus menembus gelap, tiang sinyal dengan lampu amber, papan nama stasiun kecil, dan tiang telegraf bergaris kabel.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#c4621f",
+      "flicker": 0.3,
+      "x": 1190,
+      "y": 540,
+      "r": 260
+    },
+    {
+      "color": "#e8a33a",
+      "flicker": 0.2,
+      "x": 1480,
+      "y": 702,
+      "r": 120
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 740,
+      "h": 240,
+      "op": 0.35
+    }
+  ],
+  "anchors": {
+    "track_center": [
+      960,
+      880
+    ],
+    "signal": [
+      1206,
+      880
+    ],
+    "station_sign": [
+      1480,
+      880
+    ]
+  },
+  "layers": {
+    "sky": "assets/environments/roads-transport/LOC-0027-rel-kereta/sky.svg",
+    "distant": "assets/environments/roads-transport/LOC-0027-rel-kereta/distant.svg",
+    "background": "assets/environments/roads-transport/LOC-0027-rel-kereta/background.svg",
+    "main": "assets/environments/roads-transport/LOC-0027-rel-kereta/main.svg",
+    "foreground": "assets/environments/roads-transport/LOC-0027-rel-kereta/foreground.svg",
+    "fog": "assets/environments/roads-transport/LOC-0027-rel-kereta/fog.svg",
+    "lighting": "assets/environments/roads-transport/LOC-0027-rel-kereta/lighting.svg",
+    "shadow": "assets/environments/roads-transport/LOC-0027-rel-kereta/shadow.svg"
+  }
+}
