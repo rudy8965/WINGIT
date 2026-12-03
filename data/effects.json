@@ -1,4 +1,159 @@
 {
   "schema_version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "FX-0001",
+      "name": "Hujan",
+      "category": "weather",
+      "slug": "hujan",
+      "keywords": [
+        "hujan",
+        "gerimis",
+        "hujan deras"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0002",
+      "name": "Petir",
+      "category": "weather",
+      "slug": "petir",
+      "keywords": [
+        "petir",
+        "kilat",
+        "guntur",
+        "halilintar"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0003",
+      "name": "Asap",
+      "category": "atmosphere",
+      "slug": "asap",
+      "keywords": [
+        "asap",
+        "mengepul",
+        "berasap"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0004",
+      "name": "Api dan Bara",
+      "category": "fire",
+      "slug": "api-dan-bara",
+      "keywords": [
+        "api",
+        "kobaran",
+        "bara",
+        "terbakar"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0005",
+      "name": "Angin dan Daun",
+      "category": "weather",
+      "slug": "angin-dan-daun",
+      "keywords": [
+        "angin",
+        "berhembus",
+        "daun berguguran",
+        "daun kering"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0006",
+      "name": "Kabut Tebal",
+      "category": "atmosphere",
+      "slug": "kabut-tebal",
+      "keywords": [
+        "kabut tebal",
+        "kabut pekat",
+        "berkabut tebal"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0007",
+      "name": "Gagak Terbang",
+      "category": "animals",
+      "slug": "gagak-terbang",
+      "keywords": [
+        "gagak",
+        "burung gagak"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0008",
+      "name": "Kelelawar",
+      "category": "animals",
+      "slug": "kelelawar",
+      "keywords": [
+        "kelelawar",
+        "kalong"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0009",
+      "name": "Kunang-kunang",
+      "category": "atmosphere",
+      "slug": "kunang-kunang",
+      "keywords": [
+        "kunang-kunang",
+        "kunang"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0010",
+      "name": "Debu Melayang",
+      "category": "atmosphere",
+      "slug": "debu-melayang",
+      "keywords": [
+        "debu",
+        "serbuk"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0011",
+      "name": "Vinyet Gelap",
+      "category": "grading",
+      "slug": "vinyet-gelap",
+      "keywords": [
+        "mencekam",
+        "suasana mencekam"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0012",
+      "name": "Lampu Berkedip",
+      "category": "grading",
+      "slug": "lampu-berkedip",
+      "keywords": [
+        "berkedip",
+        "kedip",
+        "lampu berkedip"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    }
+  ]
 }

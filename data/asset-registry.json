@@ -117,6 +117,66 @@
       "name": "Siluet Perempuan Misterius"
     },
     {
+      "id": "FX-0001",
+      "type": "effects",
+      "name": "Hujan"
+    },
+    {
+      "id": "FX-0002",
+      "type": "effects",
+      "name": "Petir"
+    },
+    {
+      "id": "FX-0003",
+      "type": "effects",
+      "name": "Asap"
+    },
+    {
+      "id": "FX-0004",
+      "type": "effects",
+      "name": "Api dan Bara"
+    },
+    {
+      "id": "FX-0005",
+      "type": "effects",
+      "name": "Angin dan Daun"
+    },
+    {
+      "id": "FX-0006",
+      "type": "effects",
+      "name": "Kabut Tebal"
+    },
+    {
+      "id": "FX-0007",
+      "type": "effects",
+      "name": "Gagak Terbang"
+    },
+    {
+      "id": "FX-0008",
+      "type": "effects",
+      "name": "Kelelawar"
+    },
+    {
+      "id": "FX-0009",
+      "type": "effects",
+      "name": "Kunang-kunang"
+    },
+    {
+      "id": "FX-0010",
+      "type": "effects",
+      "name": "Debu Melayang"
+    },
+    {
+      "id": "FX-0011",
+      "type": "effects",
+      "name": "Vinyet Gelap"
+    },
+    {
+      "id": "FX-0012",
+      "type": "effects",
+      "name": "Lampu Berkedip"
+    },
+    {
       "id": "LOC-0001",
       "type": "environments",
       "name": "Desa Terpencil"

@@ -7,6 +7,7 @@ import { validateRig } from '../engine/character-animation/rig.mjs';
 import { MOTIONS } from '../engine/character-animation/motion.mjs';
 import { validateStateMachine } from '../engine/character-animation/state-machine.mjs';
 import { validateLocationMeta } from '../engine/environment-animation/compose.mjs';
+import { validateEffect } from '../engine/effects/effects.mjs';
 import { validateProp } from '../engine/props/props.mjs';
 import { validateCameraPresets } from '../engine/narrative/camera-presets.mjs';
 
@@ -155,6 +156,7 @@ export function validateProject(root) {
           } catch { /* sudah dilaporkan oleh checkAssetFile */ }
         }
       }
+      if (kind === 'effects') for (const e of validateEffect(it.id)) errors.push(`${owner}: ${e}`);
       if (kind === 'props' && it.prop) {
         checkAssetFile(root, owner, it.prop, errors);
         const pp = path.join(root, String(it.prop));

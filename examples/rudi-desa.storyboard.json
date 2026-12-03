@@ -28,6 +28,7 @@
         }
       ],
       "props": [],
+      "effects": [],
       "camera": {
         "preset": "wide",
         "follow": "name:Rudi"
@@ -72,6 +73,7 @@
           "implied": false
         }
       ],
+      "effects": [],
       "camera": {
         "preset": "reveal",
         "follow": null
@@ -105,6 +107,7 @@
         }
       ],
       "props": [],
+      "effects": [],
       "camera": {
         "preset": "tracking",
         "follow": "name:Rudi"
@@ -138,6 +141,9 @@
         }
       ],
       "props": [],
+      "effects": [
+        "FX-0006"
+      ],
       "camera": {
         "preset": "wide",
         "follow": null

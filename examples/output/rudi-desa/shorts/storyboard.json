@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "source_duration": 21.33,
+  "scenes": [
+    {
+      "scene_id": "SC-001",
+      "index": 1,
+      "narration": [
+        "Malam itu, Rudi berjalan sendirian melewati jalan desa.",
+        "Tiba-tiba, terdengar suara dari belakang."
+      ],
+      "start": 0,
+      "end": 6.6667,
+      "duration": 6.6667,
+      "location_id": "LOC-0013",
+      "time_of_day": "malam",
+      "fog_density": null,
+      "dark": false,
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "x": 960,
+          "flip": false,
+          "motion": "walk",
+          "auto_motion": "walk"
+        }
+      ],
+      "props": [],
+      "effects": [],
+      "camera": {
+        "preset": "wide",
+        "follow": "name:Rudi"
+      },
+      "transition_in": "cut",
+      "notes": []
+    },
+    {
+      "scene_id": "SC-002",
+      "index": 2,
+      "narration": [
+        "Sesosok perempuan berdiri di balik pohon."
+      ],
+      "start": 6.6667,
+      "end": 9.7917,
+      "duration": 3.125,
+      "location_id": "LOC-0013",
+      "time_of_day": "malam",
+      "fog_density": null,
+      "dark": false,
+      "characters": [
+        {
+          "key": "CHR-0039",
+          "name": "Siluet Perempuan Misterius",
+          "asset_id": "CHR-0039",
+          "x": 1300,
+          "flip": true,
+          "motion": "idle",
+          "auto_motion": "idle"
+        }
+      ],
+      "props": [
+        {
+          "key": "prop:PRP-0001",
+          "asset_id": "PRP-0001",
+          "name": "pohon",
+          "x": 1210,
+          "layer": "front",
+          "flip": false,
+          "state": "default",
+          "changes": [],
+          "implied": false
+        }
+      ],
+      "effects": [],
+      "camera": {
+        "preset": "reveal",
+        "follow": null
+      },
+      "transition_in": "cut",
+      "notes": []
+    },
+    {
+      "scene_id": "SC-003",
+      "index": 3,
+      "narration": [
+        "Rudi langsung berlari ketakutan.",
+        "Ia berlari sekuat tenaga menuju kuburan desa."
+      ],
+      "start": 9.7917,
+      "end": 15.5834,
+      "duration": 5.7917,
+      "location_id": "LOC-0013",
+      "time_of_day": "malam",
+      "fog_density": null,
+      "dark": false,
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "x": 960,
+          "flip": false,
+          "motion": "sprint",
+          "auto_motion": "sprint"
+        }
+      ],
+      "props": [],
+      "effects": [],
+      "camera": {
+        "preset": "tracking",
+        "follow": "name:Rudi"
+      },
+      "transition_in": "cut",
+      "notes": []
+    },
+    {
+      "scene_id": "SC-004",
+      "index": 4,
+      "narration": [
+        "Di sana, kabut tebal menyelimuti nisan-nisan tua.",
+        "Rudi terdiam dan gemetar."
+      ],
+      "start": 15.5834,
+      "end": 21.3751,
+      "duration": 5.7917,
+      "location_id": "LOC-0004",
+      "time_of_day": "malam",
+      "fog_density": 0.8,
+      "dark": false,
+      "characters": [
+        {
+          "key": "name:Rudi",
+          "name": "Rudi",
+          "asset_id": "CHR-0005",
+          "x": 960,
+          "flip": false,
+          "motion": "fear",
+          "auto_motion": "fear"
+        }
+      ],
+      "props": [],
+      "effects": [
+        "FX-0006"
+      ],
+      "camera": {
+        "preset": "wide",
+        "follow": null
+      },
+      "transition_in": "fade_through_black",
+      "notes": []
+    }
+  ]
+}

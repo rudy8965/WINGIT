@@ -1,7 +1,7 @@
 // UI editor storyboard (dijalankan di dalam examples/*.storyboard.html bersama engine rig + motion + storyboard).
 // Mengharapkan global: SB (storyboard awal), ASSETS, CATALOG.
 const $ = (id) => document.getElementById(id);
-const deps = { samplePose, renderActorGroup, MOTIONS, renderProp };
+const deps = { samplePose, renderActorGroup, MOTIONS, renderProp, renderEffect };
 const LIBS = makeLib({ props: CATALOG.props, characters: CATALOG.characters, environments: CATALOG.locations, camera_presets: CATALOG.presets }, MOTIONS);
 const ctx = { assets: ASSETS, deps, lib: LIBS, cache: new Map() };
 let sb = SB;

@@ -141,9 +141,10 @@ test('ketegangan memuncak pada adegan lari/kemunculan; arc menunjuk klimaks', ()
   assert.ok(t[2] > t[0]); assert.equal(u.arc.climax_scene, 'SC-003'); assert.equal(u.arc.peak_tension, Math.max(...t));
 });
 
-test('efek yang belum ada di library dilaporkan, bukan dipalsukan', () => {
+test('efek yang ada di library dipetakan; yang belum ada dilaporkan, bukan dipalsukan', () => {
   const u = A('Hujan turun di desa. Rudi berjalan.');
-  assert.ok(u.scenes[0].effects_missing.some((e) => e.name === 'rain' && e.available === false));
+  assert.ok(u.scenes[0].effects.some((e) => e.id === 'FX-0001' && e.available));
+  assert.equal(u.scenes[0].effects_missing.length, 0);
 });
 
 test('deterministik, dapat diserialisasi, dan naskah kosong ditolak', () => {

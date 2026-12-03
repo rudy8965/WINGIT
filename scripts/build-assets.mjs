@@ -8,6 +8,7 @@ import { MOTIONS, samplePose } from '../engine/character-animation/motion.mjs';
 import { renderFrameSvg } from '../engine/character-animation/rig.mjs';
 import { buildRegistry, REGISTRY_FILE } from './validate.mjs';
 import { buildEnvironments } from './build-environments.mjs';
+import { buildEffects } from './build-effects.mjs';
 import { buildProps } from './build-props.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,6 +34,6 @@ const motions = Object.entries(MOTIONS).map(([key, m], i) => ({
 write('data/motions.json', JSON.stringify({ schema_version: 1, items: motions }, null, 2) + '\n');
 
 const envs = buildEnvironments(root);
-const props = buildProps(root);
+const props = buildProps(root), effects = buildEffects(root);
 write(REGISTRY_FILE, JSON.stringify(buildRegistry(root), null, 2) + '\n');
-console.log(`Karakter: ${characters.length}, lokasi: ${envs.length}, properti: ${props.length}, motion: ${motions.length}, registry diperbarui.`);
+console.log(`Karakter: ${characters.length}, lokasi: ${envs.length}, properti: ${props.length}, efek: ${effects.length}, motion: ${motions.length}, registry diperbarui.`);

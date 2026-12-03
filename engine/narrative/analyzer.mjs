@@ -52,6 +52,8 @@ export function analyzeStory(text, library, options = {}) {
   const libProps = library.props ?? [], libPropKw = new Set(libProps.flatMap((p) => p.keywords));
   const propTable = makeTable([...libProps.flatMap((p) => p.keywords.map((k) => ({ p: k, id: p.id }))), ...X.PROPS.filter((n) => !libPropKw.has(n)).map((p) => ({ p }))]);
   const propById = new Map(libProps.map((p) => [p.id, p]));
+  const libFx = library.effects ?? [], effTable = makeTable(libFx.flatMap((e) => (e.keywords ?? []).map((k) => ({ p: k, id: e.id })))), fxById = new Map(libFx.map((e) => [e.id, e]));
+  const ATMOS_FX = { rain: 'FX-0001', thunder: 'FX-0002', smoke: 'FX-0003', fire: 'FX-0004', wind: 'FX-0005' };
   const sfxTable = makeTable(X.SFX.map(([p, cue, strong]) => ({ p, cue, strong })));
   const dirTable = makeTable(X.DIRECTIONS.map(([p, v]) => ({ p, v })));
   const arriveTable = makeTable(X.ARRIVE.map((p) => ({ p })));
@@ -179,6 +181,8 @@ export function analyzeStory(text, library, options = {}) {
       }
       return { name, id, state, staging: w[m.i - 2] === 'di' && w[m.i - 1] === 'balik' ? 'behind' : null };
     });
+    const fx = matchTable(effTable, w).map((m) => m.e.id);
+    for (const a of atmos) if (ATMOS_FX[a] && fxById.has(ATMOS_FX[a]) && !fx.includes(ATMOS_FX[a])) fx.push(ATMOS_FX[a]);
     const propEnds = new Set(propMatches.map((m) => m.i + m.len));
     const heard = w.some((t) => X.HEARD.includes(t));
     const dirs = matchTable(dirTable, w).map((m) => m.e.v);
@@ -256,7 +260,7 @@ export function analyzeStory(text, library, options = {}) {
     const lastRef = acting.length ? acting[acting.length - 1] : (mKeys.length ? mKeys[mKeys.length - 1] : null);
     if (lastRef) ctx.lastSubject = lastRef;
     for (const k of mKeys) { const at = ctx.recent.indexOf(k); if (at >= 0) ctx.recent.splice(at, 1); ctx.recent.unshift(k); }
-    sentenceData.push({ idx, text, flags: [...flags], location: ctx.location, locSrc, locMatched, alternatives, time: ctx.time, timeMention, mentions: mKeys, actions, emotions, atmos, props, sfx, fog: atmos.includes('fog') ? ctx.fogDensity : null, tokens: w });
+    sentenceData.push({ idx, text, flags: [...flags], location: ctx.location, locSrc, locMatched, alternatives, time: ctx.time, timeMention, mentions: mKeys, actions, emotions, atmos, props, fx, sfx, fog: atmos.includes('fog') ? ctx.fogDensity : null, tokens: w });
     // Perbarui state tiap karakter (untuk transisi & deteksi lari)
     for (const a of actions) {
       const prev = ctx.state.get(a.character) ?? { state: 'IDLE', motion: 'idle' };
@@ -328,7 +332,8 @@ export function analyzeStory(text, library, options = {}) {
       return { name: e.name, id: e.id, available: !!e.id, staging: e.staging, state: initial, changes };
     });
     const atmos = [...new Set(g.sents.flatMap((s) => s.atmos))], fog = g.sents.map((s) => s.fog).filter((x) => x != null)[0] ?? null;
-    const effectsMissing = atmos.filter((a) => ['rain', 'thunder', 'fire', 'smoke'].includes(a)).map((name) => ({ name, available: false }));
+    const fxIds = [...new Set(g.sents.flatMap((s) => s.fx))], effectsList = fxIds.map((id) => ({ id, name: fxById.get(id).name, available: true }));
+    const effectsMissing = atmos.filter((a) => ['rain', 'thunder', 'fire', 'smoke'].includes(a) && !fxById.has(ATMOS_FX[a])).map((name) => ({ name, available: false }));
     let tension = 0.2;
     for (const s of g.sents) tension = Math.max(tension, 0.2 + (s.sfx.length ? 0.15 : 0) + (s.flags.includes('supernatural_intro') ? 0.3 : 0) + (s.flags.includes('flight_start') || s.actions.some((a) => ['run', 'sprint'].includes(a.motion)) ? 0.3 : 0) + (s.emotions.includes('fear') ? 0.2 : 0) + (atmos.includes('dark') || fog ? 0.1 : 0));
     const loc = first.location ? locById.get(first.location) : null;
@@ -338,7 +343,7 @@ export function analyzeStory(text, library, options = {}) {
       characters: chars.map((k) => { const c = cast.get(k); return { key: k, name: c.display, asset_id: c.asset.id, asset_name: c.asset.name, first_appearance: c.scenes[0] === sid }; }),
       offscreen_context: before.filter((k) => !chars.includes(k)),
       props: propList, actions, expressions: [...new Set(actions.filter((a) => a.emotion).map((a) => `${a.character}|${a.emotion}`))].map((x) => { const [character, emotion] = x.split('|'); return { character, emotion }; }),
-      environment: { fog_density: fog, dark: atmos.includes('dark'), atmosphere: atmos }, effects_missing: effectsMissing,
+      environment: { fog_density: fog, dark: atmos.includes('dark'), atmosphere: atmos }, effects: effectsList, effects_missing: effectsMissing,
       camera: { shots }, sound_effects: sfxList,
       subtitles: g.sents.map((s) => ({ start: times[s.idx].start, end: times[s.idx].end, text: s.text })),
       transition_in: gi === 0 ? 'cut' : g.reasons.some((r) => ['location_change', 'time_change'].includes(r)) ? 'fade_through_black' : g.reasons.includes('flight_start') || g.reasons.includes('supernatural_intro') ? 'cut' : 'crossfade',

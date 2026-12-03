@@ -77,7 +77,7 @@ export function createStoryboard(u, extras = null) {
     return {
       scene_id: s.scene_id, index: s.index, narration: s.narration, start: s.start, end: s.end, duration: s.duration,
       location_id: s.location.id, time_of_day: s.time_of_day, fog_density: s.environment.fog_density, dark: s.environment.dark,
-      characters: chars, props,
+      characters: chars, props, effects: (s.effects ?? []).map((e) => e.id),
       camera: { preset: shot.preset, follow: shot.follow ?? null }, transition_in: s.transition_in, notes,
     };
   });
@@ -156,7 +156,7 @@ export function deleteScene(sb, i) {
 }
 
 /** Hash isi yang memengaruhi gambar. Durasi dan urutan tidak memengaruhi, jadi tidak memicu render ulang. */
-export const sceneHash = (s) => JSON.stringify([s.scene_id, s.location_id, s.fog_density, s.dark, s.characters, s.props ?? [], s.camera]);
+export const sceneHash = (s) => JSON.stringify([s.scene_id, s.location_id, s.fog_density, s.dark, s.characters, s.props ?? [], s.effects ?? [], s.camera]);
 
 function cameraBox(s, ctx, actors) {
   const p = ctx.lib.presets[s.camera.preset] ?? {};
@@ -187,7 +187,7 @@ export function renderScene(s, ctx) {
     box = cameraBox(s, ctx, actors);
     const fogOp = s.fog_density == null ? 0.7 : Math.min(1, s.fog_density / 0.8);
     body = scope(L.sky) + scope(L.distant) + scope(L.background) + scope(L.main) + propSvg('back') + actors.map((a) => a.svg).join('') + propSvg('front') + scope(L.foreground)
-      + `<g opacity="${r2(fogOp)}">${scope(L.fog)}</g>` + scope(L.lighting) + (s.dark ? '<rect width="1920" height="1080" fill="#000" fill-opacity="0.25"/>' : '') + scope(L.shadow);
+      + `<g opacity="${r2(fogOp)}">${scope(L.fog)}</g>` + scope(L.lighting) + (deps.renderEffect ? (s.effects ?? []).map((id) => scope(deps.renderEffect(id, 1.0))).join('') : '') + (s.dark ? '<rect width="1920" height="1080" fill="#000" fill-opacity="0.25"/>' : '') + scope(L.shadow);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}" width="1920" height="1080">${body}</svg>`;
 }

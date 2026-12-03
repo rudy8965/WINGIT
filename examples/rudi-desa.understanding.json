@@ -192,6 +192,7 @@
         "dark": false,
         "atmosphere": []
       },
+      "effects": [],
       "effects_missing": [],
       "camera": {
         "shots": [
@@ -304,6 +305,7 @@
         "dark": false,
         "atmosphere": []
       },
+      "effects": [],
       "effects_missing": [],
       "camera": {
         "shots": [
@@ -436,6 +438,7 @@
         "dark": false,
         "atmosphere": []
       },
+      "effects": [],
       "effects_missing": [],
       "camera": {
         "shots": [
@@ -541,6 +544,13 @@
           "fog"
         ]
       },
+      "effects": [
+        {
+          "id": "FX-0006",
+          "name": "Kabut Tebal",
+          "available": true
+        }
+      ],
       "effects_missing": [],
       "camera": {
         "shots": [

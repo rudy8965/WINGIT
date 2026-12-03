@@ -37,8 +37,8 @@ Belum:
 - 306 lokasi lagi (dikerjakan per batch 10–20); tiap kategori baru punya 1 lokasi dari target 15–30.
 - PNG transparan per layer, animasi lingkungan (kabut bergerak, nyala api, pohon bergoyang), elemen interaktif (pintu, tirai).
 - Karakter belum ditempatkan di lokasi (penggabungan terjadi di Phase 7/9).
-## PHASE 5 — Props and Effects: BELUM DIMULAI (0 properti di library, 0 efek terdaftar)
-- Tiga efek lingkungan hidup sudah ada **di dalam renderer** (kabut melayang, lampu berkedip, pudar gelap) tetapi belum terdaftar sebagai aset efek; efek lain (hujan, petir, hantu muncul/menghilang, dll.) belum ada.
+## PHASE 5 — Props and Effects: SEBAGIAN (27 properti, 12 efek; target 100 dan 20+ belum tercapai)
+- 12 efek terdaftar (FX-0001..0012: hujan, petir, asap, api dan bara, angin dan daun, kabut tebal, gagak, kelelawar, kunang-kunang, debu, vinyet, lampu berkedip), terhubung ke analyzer (kata kunci/atmosfer), storyboard (`scene.effects`), renderer (RENDER_VERSION 5), validator, dan tes. Belum ada: efek hantu muncul/menghilang, cipratan, retakan, dll. Tiga efek lama berikut tetap ada **di dalam renderer** (kabut melayang, lampu berkedip, pudar gelap) tetapi belum terdaftar sebagai aset efek; efek lain (hujan, petir, hantu muncul/menghilang, dll.) belum ada.
 - Naskah yang menyebut properti (mis. "pohon") hanya dilaporkan sebagai belum tersedia.
 
 ## PHASE 8 — Audio and Subtitle: SEBAGIAN BESAR
@@ -91,7 +91,7 @@ Belum:
 | 19 | Hasil video dapat diputar | ⚠️ lulus dekode penuh FFmpeg; belum diuji di pemutar/platform |
 | 20 | Aset dan metadata dapat dipakai ulang | ✅ (Asset Registry) |
 
-**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [23], 320 lokasi [28], 100 properti [27], 20+ efek [0]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
+**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [23], 320 lokasi [28], 100 properti [27], 20+ efek [12]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
 
 ## Kendala
 - Render ±75 detik per video 21 detik di mesin 1 inti; video panjang akan lama (cache klip membantu).
@@ -99,4 +99,4 @@ Belum:
 - Skala target (80 karakter, 320 lokasi, 100 properti) tidak realistis dalam satu sesi; dikerjakan bertahap.
 
 ## Langkah berikutnya
-Efek (0 terdaftar), musik/SFX, crossfade sungguhan, karakter kelompok, dan banyak lagi karakter/lokasi/properti masih belum ada. Pilihan: Phase 8 (audio, subtitle, safe area), Phase 9 (render video: butuh FFmpeg dan rasterizer di pipeline), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.
+Efek (12 dari 20+), musik/SFX, crossfade sungguhan, karakter kelompok, dan banyak lagi karakter/lokasi/properti masih belum ada. Pilihan: Phase 8 (audio, subtitle, safe area), Phase 9 (render video: butuh FFmpeg dan rasterizer di pipeline), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.

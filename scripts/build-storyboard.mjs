@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createStoryboard, extrasFrom, makeLib, renderAll, validateStoryboard } from '../engine/storyboard/storyboard.mjs';
 import { loadAssets } from '../engine/storyboard/assets.mjs';
 import { loadLibrary } from '../engine/narrative/library.mjs';
+import { renderEffect } from '../engine/effects/effects.mjs';
 import { renderProp } from '../engine/props/props.mjs';
 import { renderActorGroup } from '../engine/character-animation/rig.mjs';
 import { samplePose, MOTIONS } from '../engine/character-animation/motion.mjs';
@@ -19,13 +20,13 @@ export function buildStoryboard(root, understanding) {
   const sb = createStoryboard(understanding, extrasFrom(library, assets));
   const errs = validateStoryboard(sb, lib);
   if (errs.length) throw new Error(`Storyboard tidak valid:\n - ${errs.join('\n - ')}`);
-  const { frames } = renderAll(sb, { assets, deps: { samplePose, renderActorGroup, MOTIONS, renderProp }, lib, cache: new Map() });
+  const { frames } = renderAll(sb, { assets, deps: { samplePose, renderActorGroup, MOTIONS, renderProp, renderEffect }, lib, cache: new Map() });
   const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
   const catalog = {
     characters: library.characters.map((c) => ({ id: c.id, name: c.name })), locations: library.environments.map((l) => ({ id: l.id, name: l.name })), props: (library.props ?? []).map((p) => ({ id: p.id, name: p.name })),
     presets: library.camera_presets.map((p) => ({ id: p.id, label: p.label, params: p.params })),
   };
-  const script = `const SB = ${safe(sb)};\nconst ASSETS = ${safe(assets)};\nconst CATALOG = ${safe(catalog)};\n${strip(read('engine/character-animation/rig.mjs'))}\n${strip(read('engine/character-animation/motion.mjs'))}\n${strip(read('engine/props/props.mjs'))}\n${strip(read('engine/storyboard/storyboard.mjs'))}\n${read('app/storyboard-ui.js')}`;
+  const script = `const SB = ${safe(sb)};\nconst ASSETS = ${safe(assets)};\nconst CATALOG = ${safe(catalog)};\n${strip(read('engine/character-animation/rig.mjs'))}\n${strip(read('engine/character-animation/motion.mjs'))}\n${strip(read('engine/props/props.mjs'))}\n${strip(read('engine/effects/effects.mjs'))}\n${strip(read('engine/storyboard/storyboard.mjs'))}\n${read('app/storyboard-ui.js')}`;
   const html = `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RH STORY — Storyboard</title>
