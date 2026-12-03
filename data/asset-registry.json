@@ -177,6 +177,51 @@
       "name": "Lampu Berkedip"
     },
     {
+      "id": "FX-0013",
+      "type": "effects",
+      "name": "Gerimis Halus"
+    },
+    {
+      "id": "FX-0014",
+      "type": "effects",
+      "name": "Cipratan Air"
+    },
+    {
+      "id": "FX-0015",
+      "type": "effects",
+      "name": "Bayangan Merayap"
+    },
+    {
+      "id": "FX-0016",
+      "type": "effects",
+      "name": "Mata Menyala"
+    },
+    {
+      "id": "FX-0017",
+      "type": "effects",
+      "name": "Napas Dingin"
+    },
+    {
+      "id": "FX-0018",
+      "type": "effects",
+      "name": "Embun Kaca"
+    },
+    {
+      "id": "FX-0019",
+      "type": "effects",
+      "name": "Percikan Api"
+    },
+    {
+      "id": "FX-0020",
+      "type": "effects",
+      "name": "Cahaya Merah Darah"
+    },
+    {
+      "id": "FX-0021",
+      "type": "effects",
+      "name": "Asap Hitam"
+    },
+    {
       "id": "LOC-0001",
       "type": "environments",
       "name": "Desa Terpencil"

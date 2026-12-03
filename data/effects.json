@@ -154,6 +154,124 @@
       ],
       "engine": "engine/effects/effects.mjs",
       "animated": true
+    },
+    {
+      "id": "FX-0013",
+      "name": "Gerimis Halus",
+      "category": "weather",
+      "slug": "gerimis-halus",
+      "keywords": [
+        "gerimis halus",
+        "rintik"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0014",
+      "name": "Cipratan Air",
+      "category": "weather",
+      "slug": "cipratan-air",
+      "keywords": [
+        "cipratan",
+        "riak",
+        "percikan air"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0015",
+      "name": "Bayangan Merayap",
+      "category": "supernatural",
+      "slug": "bayangan-merayap",
+      "keywords": [
+        "bayangan merayap",
+        "bayangan bergerak",
+        "bayangan hitam"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0016",
+      "name": "Mata Menyala",
+      "category": "supernatural",
+      "slug": "mata-menyala",
+      "keywords": [
+        "mata menyala",
+        "mata merah",
+        "mata bercahaya"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0017",
+      "name": "Napas Dingin",
+      "category": "atmosphere",
+      "slug": "nafas-dingin",
+      "keywords": [
+        "napas dingin",
+        "hawa dingin",
+        "dingin menusuk",
+        "uap napas"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0018",
+      "name": "Embun Kaca",
+      "category": "grading",
+      "slug": "embun-kaca",
+      "keywords": [
+        "embun",
+        "berembun",
+        "kabut kaca"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0019",
+      "name": "Percikan Api",
+      "category": "fire",
+      "slug": "percikan-api",
+      "keywords": [
+        "percikan api",
+        "bunga api",
+        "memercik"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0020",
+      "name": "Cahaya Merah Darah",
+      "category": "grading",
+      "slug": "gerhana-merah",
+      "keywords": [
+        "cahaya merah",
+        "langit merah",
+        "bulan darah",
+        "merah darah"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
+    },
+    {
+      "id": "FX-0021",
+      "name": "Asap Hitam",
+      "category": "supernatural",
+      "slug": "bisikan-asap-hitam",
+      "keywords": [
+        "asap hitam",
+        "kabut hitam",
+        "asap pekat"
+      ],
+      "engine": "engine/effects/effects.mjs",
+      "animated": true
     }
   ]
 }
