@@ -31,7 +31,7 @@ const CHAIR = 'PRP-0004';
 
 /** Data tambahan untuk penempatan properti: petunjuk anchor tiap properti dan anchor tiap lokasi. */
 export function extrasFrom(library, assets) {
-  return { props: Object.fromEntries((library.props ?? []).map((p) => [p.id, { name: p.name, layer: p.layer, hints: p.anchor_hints ?? [] }])),
+  return { groups: Object.fromEntries((library.characters ?? []).filter((c) => c.members).map((c) => [c.id, c.members])), props: Object.fromEntries((library.props ?? []).map((p) => [p.id, { name: p.name, layer: p.layer, hints: p.anchor_hints ?? [] }])),
     anchors: Object.fromEntries(Object.entries(assets.locations).map(([id, l]) => [id, l.meta.anchors ?? {}])) };
 }
 
@@ -59,6 +59,14 @@ export function placeProps(us, chars, ex, locId) {
   return out;
 }
 
+/** Aset kelompok → beberapa tokoh anggota (jarak 105 px, fase gerak berbeda); aset biasa → dirinya sendiri. */
+export function expandGroup(c, extras) {
+  const m = extras?.groups?.[c.asset_id];
+  if (!m) return [c];
+  const sp = 105, x0 = c.x - ((m.length - 1) * sp) / 2;
+  return m.map((id, i) => ({ ...c, key: `${c.key}#${i + 1}`, group_of: c.key, name: `${c.name} ${i + 1}`, asset_id: id, x: Math.round(Math.min(1800, Math.max(120, x0 + i * sp))), phase: Math.round(i * 0.37 * 100) / 100 }));
+}
+
 /** Buat storyboard dari Story Understanding Data. extras (opsional, dari extrasFrom) → penempatan properti. */
 export function createStoryboard(u, extras = null) {
   const scenes = u.scenes.map((s) => {
@@ -71,8 +79,9 @@ export function createStoryboard(u, extras = null) {
     for (const a of s.actions) if (!a.supported) notes.push(`Gerakan "${a.label}" belum tersedia; ditampilkan idle.`);
     for (const p of s.props) if (!p.available) notes.push(`Properti "${p.name}" belum ada di library; tidak ditampilkan.`);
     for (const e of s.effects_missing) notes.push(`Efek "${e.name}" belum ada di library.`);
-    const chars = s.characters.map((c, i) => ({ key: c.key, name: c.name, asset_id: c.asset_id, x: reveal ? 1300 : xs[i], flip: reveal ? true : i > 0, motion: pickMotion(s.actions, c.key), auto_motion: pickMotion(s.actions, c.key) }));
-    const props = placeProps(s, chars, extras, s.location.id);
+    const chars0 = s.characters.map((c, i) => ({ key: c.key, name: c.name, asset_id: c.asset_id, x: reveal ? 1300 : xs[i], flip: reveal ? true : i > 0, motion: pickMotion(s.actions, c.key), auto_motion: pickMotion(s.actions, c.key) }));
+    const chars = chars0.flatMap((c) => expandGroup(c, extras));
+    const props = placeProps(s, chars0, extras, s.location.id);
     if (props.some((p) => p.implied)) notes.push('Kursi ditambahkan otomatis karena tokoh duduk; hapus atau ganti lewat naskah bila tidak diinginkan.');
     return {
       scene_id: s.scene_id, index: s.index, narration: s.narration, start: s.start, end: s.end, duration: s.duration,

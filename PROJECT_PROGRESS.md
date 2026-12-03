@@ -11,7 +11,7 @@ Pengujian: `npm test` → 156 tes lulus (1 tes memori render, `render tidak memb
 ## PHASE 2 — Character Library: SEBAGIAN (23 dari 80 karakter)
 Selesai:
 - Character DNA + rig berlapis 12 tulang + 23 aset: 14 manusia, 7 supernatural, 2 generik berkeyakinan rendah (Sosok Hitam Tinggi, Siluet Perempuan Misterius). 13 aksesori baru.
-- Karakter kelompok (rombongan warga, dll.) **belum** dibuat ulang setelah kehilangan sesi; belum ada.
+- Karakter kelompok: 4 aset (CHR-0050..0053: rombongan warga, anak-anak bermain, rombongan pelayat, barisan pocong) dipecah menjadi anggota saat storyboard dibuat (fase gerak berbeda). Diuji end-to-end dengan naskah uji; pratinjau aset kelompok hanya menampilkan anggota pertama.
 - Verifikasi visual: `docs/contact-sheet-*.png`.
 Belum:
 - 57 karakter lagi.
@@ -77,7 +77,7 @@ Belum:
 
 | # | Kriteria | Status |
 |---|---|---|
-| 1 | Karakter dapat ditampilkan dan dipilih | ✅ (23 karakter) |
+| 1 | Karakter dapat ditampilkan dan dipilih | ✅ (53 aset karakter, 4 di antaranya kelompok) |
 | 2–3 | Karakter berjalan dan berlari | ✅ |
 | 4 | Gerakan lainnya | ✅ 30 gerakan (kualitas dasar) |
 | 5–6 | Lokasi dapat dipilih; layer dapat dipakai | ✅ (28 lokasi, 8 layer) |
@@ -91,7 +91,7 @@ Belum:
 | 19 | Hasil video dapat diputar | ⚠️ lulus dekode penuh FFmpeg; belum diuji di pemutar/platform |
 | 20 | Aset dan metadata dapat dipakai ulang | ✅ (Asset Registry) |
 
-**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [49], 320 lokasi [28], 100 properti [27], 20+ efek [21, tercapai]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
+**Kesimpulan:** semua modul ada dan terhubung, tetapi proyek belum memenuhi target kuantitatif spesifikasi (80 karakter [49 + 4 kelompok], 320 lokasi [28], 100 properti [27], 20+ efek [21, tercapai]); gerakan 30+ tercapai. RH STORY belum bisa disebut "siap digunakan" untuk cerita bebas.
 
 ## Kendala
 - Render ±75 detik per video 21 detik di mesin 1 inti; video panjang akan lama (cache klip membantu).
@@ -99,4 +99,4 @@ Belum:
 - Skala target (80 karakter, 320 lokasi, 100 properti) tidak realistis dalam satu sesi; dikerjakan bertahap.
 
 ## Langkah berikutnya
-Efek (21, target tercapai), musik/SFX, crossfade sungguhan, karakter kelompok, dan banyak lagi karakter/lokasi/properti masih belum ada. Pilihan: Phase 8 (audio, subtitle, safe area), Phase 9 (render video: butuh FFmpeg dan rasterizer di pipeline), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.
+Efek (21, target tercapai), musik/SFX, crossfade sungguhan, dan banyak lagi karakter/lokasi/properti masih belum ada. Pilihan: Phase 8 (audio, subtitle, safe area), Phase 9 (render video: butuh FFmpeg dan rasterizer di pipeline), properti dan efek (Phase 5), atau menambah aset (karakter, gerakan, lokasi) yang paling sering dilaporkan 'belum tersedia' oleh Narrative Engine. Urutan ditentukan pemilik proyek.

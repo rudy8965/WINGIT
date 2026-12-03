@@ -73,6 +73,7 @@ test('render frame menghasilkan SVG valid dan flip memantulkan karakter', () => 
 });
 
 test('tiap karakter punya desain unik (bukan variasi warna)', () => {
+  const rigs = DEFS.filter((d) => !d.members).map(buildRig); // aset kelompok memakai rig anggota pertama
   const sig = new Set(rigs.map((r) => JSON.stringify(r.draw.map((d) => d.paths.map((p) => p.d)))));
   assert.equal(sig.size, rigs.length);
   const svgs = new Set(rigs.map((r) => renderFrameSvg({ width: 300, height: 360, background: null, actors: [{ rig: r, sample: samplePose('idle', 0, r.style), x: 150 }] })));

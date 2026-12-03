@@ -163,3 +163,14 @@ test('contoh storyboard di repo tidak basi', () => {
   assert.deepEqual(JSON.parse(fs.readFileSync('examples/rudi-desa.storyboard.json', 'utf8')), sb);
   sb.scenes.forEach((s, i) => assert.equal(fs.readFileSync(`examples/rudi-desa.frames/${s.scene_id}.svg`, 'utf8'), frames[i] + '\n'));
 });
+
+test('aset kelompok dipecah menjadi anggota dengan fase gerak berbeda', async () => {
+  const { expandGroup } = await import('../engine/storyboard/storyboard.mjs');
+  const ex = { groups: { 'CHR-0050': ['CHR-0012', 'CHR-0013', 'CHR-0002'] } };
+  const out = expandGroup({ key: 'g', name: 'Warga', asset_id: 'CHR-0050', x: 960, motion: 'walk' }, ex);
+  assert.equal(out.length, 3);
+  assert.deepEqual(out.map((c) => c.asset_id), ['CHR-0012', 'CHR-0013', 'CHR-0002']);
+  assert.equal(new Set(out.map((c) => c.phase)).size, 3);
+  assert.ok(out.every((c) => c.group_of === 'g' && c.x >= 120 && c.x <= 1800));
+  assert.equal(expandGroup({ key: 'a', asset_id: 'CHR-0001', x: 5 }, ex).length, 1);
+});

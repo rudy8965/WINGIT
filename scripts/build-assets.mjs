@@ -23,7 +23,7 @@ const characters = DEFS.map((def) => {
   return {
     id: def.id, name: def.name, category: def.category, files: [`${base}.svg`, `${base}.rig.json`], rig: `${base}.rig.json`,
     views: ['side'], keywords: def.keywords, keywords_low: def.keywords_low, ciri_khas: def.ciri_khas, proportions: { ...rig.metrics, ...def.base },
-    accessories: (def.accessories ?? []).map((a) => a[0]), palette: rig.palette, motion_style: def.style, default_motion: def.default_motion, ...(def.generic ? { generic: true } : {}),
+    accessories: (def.accessories ?? []).map((a) => a[0]), palette: rig.palette, motion_style: def.style, default_motion: def.default_motion, ...(def.generic ? { generic: true } : {}), ...(def.members ? { group: true, members: def.members } : {}),
   };
 });
 write('data/characters.json', JSON.stringify({ schema_version: 1, items: characters }, null, 2) + '\n');

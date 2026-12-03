@@ -247,6 +247,26 @@
       "name": "Siluet Pria Misterius"
     },
     {
+      "id": "CHR-0050",
+      "type": "characters",
+      "name": "Rombongan Warga"
+    },
+    {
+      "id": "CHR-0051",
+      "type": "characters",
+      "name": "Anak-anak Bermain"
+    },
+    {
+      "id": "CHR-0052",
+      "type": "characters",
+      "name": "Rombongan Pelayat"
+    },
+    {
+      "id": "CHR-0053",
+      "type": "characters",
+      "name": "Barisan Pocong"
+    },
+    {
       "id": "FX-0001",
       "type": "effects",
       "name": "Hujan"

@@ -17,7 +17,7 @@ export const KINDS = {
   characters: {
     file: 'data/characters.json', prefix: 'CHR',
     required: ['id', 'name', 'category', 'files', 'rig'],
-    categories: ['human', 'supernatural', 'supporting'],
+    categories: ['human', 'supernatural', 'supporting', 'group'],
   },
   environments: {
     file: 'data/environments.json', prefix: 'LOC',

@@ -1,4 +1,5 @@
 import { DEFS_B } from './character-defs-b.mjs';
+import { GROUPS } from './character-defs-c.mjs';
 // Character DNA batch 1-2: 14 manusia + 9 supernatural (2 di antaranya generik). (Target akhir: 30 + 30 + 20.)
 // Setiap karakter punya proporsi, siluet, aksesori, dan gaya gerak sendiri.
 export const DEFS = [
@@ -101,3 +102,4 @@ export const DEFS = [
     style: { speed: 0.85, stride: 0.9, armSwing: 0.8, lean: 0, hunch: 2 } },
 ];
 DEFS.push(...DEFS_B);
+DEFS.push(...GROUPS.map((g) => ({ ...DEFS.find((d) => d.id === g.members[0]), ...g })));

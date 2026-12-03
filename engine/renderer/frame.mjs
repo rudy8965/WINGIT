@@ -24,13 +24,13 @@ export function mixSamples(a, b, w) {
 
 /** Pose satu tokoh pada waktu cerita tU (detik, waktu hasil analisis). Mengikuti linimasa aksi dengan blending. */
 export function characterSample(c, uScene, tU, rig) {
-  const style = rig.style, tScene = Math.max(0, tU - uScene.start);
+  const style = rig.style, ph = c.phase ?? 0, tScene = Math.max(0, tU - uScene.start) + ph;
   if (c.motion !== c.auto_motion) return samplePose(c.motion, tScene, style); // gerakan diubah pengguna: berulang sepanjang scene
-  const acts = uScene.actions.filter((a) => a.character === c.key).sort((a, b) => a.start - b.start);
+  const acts = uScene.actions.filter((a) => a.character === (c.group_of ?? c.key)).sort((a, b) => a.start - b.start);
   if (!acts.length) return samplePose('idle', tScene, style);
   let idx = 0; acts.forEach((a, i) => { if (a.start <= tU + 1e-9) idx = i; });
-  const cur = acts[idx], t = Math.max(0, tU - cur.start), sample = samplePose(cur.motion, t, style), bl = cur.transition?.blend ?? 0.2;
-  if (idx > 0 && bl > 0 && t < bl) return mixSamples(samplePose(acts[idx - 1].motion, tU - acts[idx - 1].start, style), sample, ease(t / bl));
+  const cur = acts[idx], t = Math.max(0, tU - cur.start), sample = samplePose(cur.motion, t + ph, style), bl = cur.transition?.blend ?? 0.2;
+  if (idx > 0 && bl > 0 && t < bl) return mixSamples(samplePose(acts[idx - 1].motion, tU - acts[idx - 1].start + ph, style), sample, ease(t / bl));
   return sample;
 }
 

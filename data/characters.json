@@ -2734,6 +2734,255 @@
       },
       "default_motion": "walk_slow",
       "generic": true
+    },
+    {
+      "id": "CHR-0050",
+      "name": "Rombongan Warga",
+      "category": "group",
+      "files": [
+        "assets/characters/groups/CHR-0050-rombongan-warga.svg",
+        "assets/characters/groups/CHR-0050-rombongan-warga.rig.json"
+      ],
+      "rig": "assets/characters/groups/CHR-0050-rombongan-warga.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "rombongan warga",
+        "warga desa",
+        "warga",
+        "kerumunan warga",
+        "penduduk desa"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Empat warga desa berjalan bersama: petani, pedagang, ibu, dan ayah.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 12,
+        "torsoLen": 49,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 13,
+        "hipW": 10,
+        "limbW": 8.5
+      },
+      "accessories": [
+        "caping",
+        "cangkul_pundak"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.9,
+        "stride": 1,
+        "armSwing": 0.6,
+        "lean": 3,
+        "hunch": 4
+      },
+      "default_motion": "walk",
+      "group": true,
+      "members": [
+        "CHR-0012",
+        "CHR-0013",
+        "CHR-0002",
+        "CHR-0001"
+      ]
+    },
+    {
+      "id": "CHR-0051",
+      "name": "Anak-anak Bermain",
+      "category": "group",
+      "files": [
+        "assets/characters/groups/CHR-0051-anak-anak-bermain.svg",
+        "assets/characters/groups/CHR-0051-anak-anak-bermain.rig.json"
+      ],
+      "rig": "assets/characters/groups/CHR-0051-anak-anak-bermain.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "anak-anak",
+        "anak-anak bermain",
+        "anak-anak desa",
+        "sekelompok anak"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Empat anak berlainan tinggi yang bergerak lincah.",
+      "proportions": {
+        "leg": 52,
+        "restFootY": 61,
+        "headR": 13,
+        "torsoLen": 30,
+        "upperArm": 19,
+        "lowerArm": 19,
+        "shoulderW": 9,
+        "hipW": 8,
+        "neckLen": 4,
+        "thigh": 26,
+        "shin": 26,
+        "waistW": 8,
+        "limbW": 6.5,
+        "footLen": 11
+      },
+      "accessories": [
+        "poni"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 1.3,
+        "stride": 0.9,
+        "armSwing": 1.2,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "walk",
+      "group": true,
+      "members": [
+        "CHR-0006",
+        "CHR-0010",
+        "CHR-0024",
+        "CHR-0025"
+      ]
+    },
+    {
+      "id": "CHR-0052",
+      "name": "Rombongan Pelayat",
+      "category": "group",
+      "files": [
+        "assets/characters/groups/CHR-0052-rombongan-pelayat.svg",
+        "assets/characters/groups/CHR-0052-rombongan-pelayat.rig.json"
+      ],
+      "rig": "assets/characters/groups/CHR-0052-rombongan-pelayat.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "rombongan pelayat",
+        "pelayat",
+        "pengantar jenazah",
+        "pelayat berduka"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Lima pelayat berpeci dan berkerudung berjalan pelan.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 12,
+        "torsoLen": 49,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 13,
+        "hipW": 10
+      },
+      "accessories": [
+        "peci",
+        "beard",
+        "sarung",
+        "tongkat"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.85,
+        "stride": 0.9,
+        "armSwing": 0.4,
+        "lean": 2,
+        "hunch": 4
+      },
+      "default_motion": "walk",
+      "group": true,
+      "members": [
+        "CHR-0015",
+        "CHR-0016",
+        "CHR-0029",
+        "CHR-0002",
+        "CHR-0026"
+      ]
+    },
+    {
+      "id": "CHR-0053",
+      "name": "Barisan Pocong",
+      "category": "group",
+      "files": [
+        "assets/characters/groups/CHR-0053-barisan-pocong.svg",
+        "assets/characters/groups/CHR-0053-barisan-pocong.rig.json"
+      ],
+      "rig": "assets/characters/groups/CHR-0053-barisan-pocong.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "barisan pocong",
+        "banyak pocong",
+        "sekawanan pocong",
+        "pocong-pocong"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Tiga pocong melompat berurutan.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 99,
+        "headR": 12.5,
+        "torsoLen": 50,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 13,
+        "hipW": 10
+      },
+      "accessories": [
+        "pocong_body",
+        "pocong_head"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 1,
+        "stride": 1,
+        "armSwing": 0,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "walk",
+      "group": true,
+      "members": [
+        "CHR-0031",
+        "CHR-0031",
+        "CHR-0031"
+      ]
     }
   ]
 }
