@@ -2,7 +2,7 @@
 const cap = (s) => s.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
 
 export function generateMetadata(u, { format = 'long' } = {}) {
-  const sup = u.characters.filter((c) => c.category === 'supernatural'), solid = sup.filter((c) => c.confidence !== 'low');
+  const sup = u.characters.filter((c) => c.category === 'supernatural'), solid = sup.filter((c) => c.confidence !== 'low' && !c.generic);
   const named = u.characters.find((c) => c.kind === 'named' && c.category === 'human') ?? u.characters.find((c) => c.category === 'human');
   const locs = u.locations.map((l) => l.name), first = locs[0] ?? null, climax = u.scenes.find((s) => s.scene_id === u.arc.climax_scene);
   const entity = solid[0]?.asset_name ?? (sup.length ? 'Sosok Misterius' : null), hero = named?.name ?? null;

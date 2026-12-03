@@ -42,6 +42,36 @@
       "name": "Penjaga Malam"
     },
     {
+      "id": "CHR-0009",
+      "type": "characters",
+      "name": "Pemudi"
+    },
+    {
+      "id": "CHR-0010",
+      "type": "characters",
+      "name": "Anak Perempuan"
+    },
+    {
+      "id": "CHR-0011",
+      "type": "characters",
+      "name": "Kepala Desa"
+    },
+    {
+      "id": "CHR-0012",
+      "type": "characters",
+      "name": "Petani"
+    },
+    {
+      "id": "CHR-0013",
+      "type": "characters",
+      "name": "Pedagang"
+    },
+    {
+      "id": "CHR-0014",
+      "type": "characters",
+      "name": "Guru"
+    },
+    {
       "id": "CHR-0031",
       "type": "characters",
       "name": "Pocong"
@@ -60,6 +90,31 @@
       "id": "CHR-0034",
       "type": "characters",
       "name": "Tuyul"
+    },
+    {
+      "id": "CHR-0035",
+      "type": "characters",
+      "name": "Sundel Bolong"
+    },
+    {
+      "id": "CHR-0036",
+      "type": "characters",
+      "name": "Wewe Gombel"
+    },
+    {
+      "id": "CHR-0037",
+      "type": "characters",
+      "name": "Hantu Tanpa Kepala"
+    },
+    {
+      "id": "CHR-0038",
+      "type": "characters",
+      "name": "Sosok Hitam Tinggi"
+    },
+    {
+      "id": "CHR-0039",
+      "type": "characters",
+      "name": "Siluet Perempuan Misterius"
     },
     {
       "id": "LOC-0001",

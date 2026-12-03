@@ -15,6 +15,7 @@
       "asset_name": "Pemuda",
       "category": "human",
       "confidence": "low",
+      "generic": false,
       "note": "nama laki-laki: dipakai Pemuda",
       "first_sentence": 0,
       "scenes": [
@@ -24,14 +25,15 @@
       ]
     },
     {
-      "key": "CHR-0032",
-      "name": "Kuntilanak",
+      "key": "CHR-0039",
+      "name": "Siluet Perempuan Misterius",
       "kind": "library",
-      "asset_id": "CHR-0032",
-      "asset_name": "Kuntilanak",
+      "asset_id": "CHR-0039",
+      "asset_name": "Siluet Perempuan Misterius",
       "category": "supernatural",
       "confidence": "low",
-      "note": "\"sesosok perempuan\" belum punya karakter sendiri di library; dipakai Kuntilanak sementara",
+      "generic": true,
+      "note": "\"sesosok perempuan\" dipakai sebagai aset generik Siluet Perempuan Misterius; identitas sosok tidak ditentukan",
       "first_sentence": 2,
       "scenes": [
         "SC-002"
@@ -258,10 +260,10 @@
       "time_source": "mentioned",
       "characters": [
         {
-          "key": "CHR-0032",
-          "name": "Kuntilanak",
-          "asset_id": "CHR-0032",
-          "asset_name": "Kuntilanak",
+          "key": "CHR-0039",
+          "name": "Siluet Perempuan Misterius",
+          "asset_id": "CHR-0039",
+          "asset_name": "Siluet Perempuan Misterius",
           "first_appearance": true
         }
       ],
@@ -277,7 +279,7 @@
       ],
       "actions": [
         {
-          "character": "CHR-0032",
+          "character": "CHR-0039",
           "motion": "idle",
           "state": "IDLE",
           "supported": true,
@@ -363,7 +365,7 @@
         }
       ],
       "offscreen_context": [
-        "CHR-0032"
+        "CHR-0039"
       ],
       "props": [],
       "actions": [
@@ -588,7 +590,7 @@
     {
       "sentence": 2,
       "code": "low_confidence_cast",
-      "message": "\"sesosok perempuan\" belum punya karakter sendiri di library; dipakai Kuntilanak sementara"
+      "message": "\"sesosok perempuan\" dipakai sebagai aset generik Siluet Perempuan Misterius; identitas sosok tidak ditentukan"
     }
   ]
 }

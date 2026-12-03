@@ -42,7 +42,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 1,
@@ -99,7 +100,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 0.95,
@@ -154,7 +156,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 0.62,
@@ -210,7 +213,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 0.6,
@@ -265,7 +269,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 1.12,
@@ -322,7 +327,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 1.3,
@@ -375,7 +381,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 0.8,
@@ -429,7 +436,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 0.9,
@@ -478,7 +486,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 1,
@@ -505,13 +514,7 @@
         "kuntilanak",
         "kunti"
       ],
-      "keywords_low": [
-        "sosok perempuan",
-        "perempuan berbaju putih",
-        "perempuan berambut panjang",
-        "wanita berbaju putih",
-        "perempuan misterius"
-      ],
+      "keywords_low": [],
       "ciri_khas": "Gaun putih panjang, rambut hitam terurai menutupi wajah, lengan terlalu panjang, melayang.",
       "proportions": {
         "leg": 84,
@@ -538,7 +541,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 0.8,
@@ -594,7 +598,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 0.8,
@@ -650,7 +655,8 @@
         "accent": "#e8a33a",
         "pale": "#cfc2a6",
         "pale2": "#a99d83",
-        "hair": "#0a0604"
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
       },
       "motion_style": {
         "speed": 1.35,
@@ -660,6 +666,630 @@
         "hunch": 0
       },
       "default_motion": "run"
+    },
+    {
+      "id": "CHR-0009",
+      "name": "Pemudi",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0009-pemudi.svg",
+        "assets/characters/humans/CHR-0009-pemudi.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0009-pemudi.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "pemudi",
+        "gadis",
+        "perempuan muda",
+        "wanita muda",
+        "gadis desa"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Rambut dikuncir ekor kuda, jarik panjang, ramping dan lincah.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 11,
+        "torsoLen": 47,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 10.5,
+        "hipW": 10,
+        "thigh": 40,
+        "shin": 40,
+        "waistW": 8,
+        "limbW": 7
+      },
+      "accessories": [
+        "ponytail",
+        "jarik"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 1.05,
+        "stride": 0.75,
+        "armSwing": 0.9,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0010",
+      "name": "Anak Perempuan",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0010-anak-perempuan.svg",
+        "assets/characters/humans/CHR-0010-anak-perempuan.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0010-anak-perempuan.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "anak perempuan",
+        "bocah perempuan",
+        "gadis kecil",
+        "anak gadis"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Tubuh mungil, rambut dikepang dua, rok pendek.",
+      "proportions": {
+        "leg": 52,
+        "restFootY": 61,
+        "headR": 13,
+        "torsoLen": 30,
+        "upperArm": 19,
+        "lowerArm": 19,
+        "shoulderW": 8.5,
+        "hipW": 8,
+        "neckLen": 4,
+        "thigh": 26,
+        "shin": 26,
+        "waistW": 8,
+        "limbW": 6,
+        "footLen": 11
+      },
+      "accessories": [
+        "braids",
+        "jarik"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 1.3,
+        "stride": 0.9,
+        "armSwing": 1.2,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "run"
+    },
+    {
+      "id": "CHR-0011",
+      "name": "Kepala Desa",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0011-kepala-desa.svg",
+        "assets/characters/humans/CHR-0011-kepala-desa.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0011-kepala-desa.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "kepala desa",
+        "pak lurah",
+        "lurah",
+        "kades"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Ikat kepala udeng, beskap resmi, sarung, postur tegap berwibawa.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 12,
+        "torsoLen": 51,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 14,
+        "hipW": 10,
+        "limbW": 8.5
+      },
+      "accessories": [
+        "sarung",
+        "beskap",
+        "udeng"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.85,
+        "stride": 0.9,
+        "armSwing": 0.6,
+        "lean": 2,
+        "hunch": 0
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0012",
+      "name": "Petani",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0012-petani.svg",
+        "assets/characters/humans/CHR-0012-petani.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0012-petani.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "petani",
+        "pak tani",
+        "buruh tani"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Caping lebar, cangkul di pundak, celana pendek lusuh.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 12,
+        "torsoLen": 49,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 13,
+        "hipW": 10,
+        "limbW": 8.5
+      },
+      "accessories": [
+        "caping",
+        "cangkul_pundak"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.9,
+        "stride": 1,
+        "armSwing": 0.6,
+        "lean": 3,
+        "hunch": 4
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0013",
+      "name": "Pedagang",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0013-pedagang.svg",
+        "assets/characters/humans/CHR-0013-pedagang.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0013-pedagang.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "pedagang",
+        "penjual keliling",
+        "tukang jamu",
+        "pedagang keliling"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Memikul dua keranjang dengan pikulan di bahu, berjalan dengan langkah pendek.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 12,
+        "torsoLen": 48,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 12,
+        "hipW": 10,
+        "limbW": 8
+      },
+      "accessories": [
+        "hair_cap",
+        "sarung",
+        "pikulan"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.85,
+        "stride": 0.75,
+        "armSwing": 0.2,
+        "lean": 4,
+        "hunch": 4
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0014",
+      "name": "Guru",
+      "category": "human",
+      "files": [
+        "assets/characters/humans/CHR-0014-guru.svg",
+        "assets/characters/humans/CHR-0014-guru.rig.json"
+      ],
+      "rig": "assets/characters/humans/CHR-0014-guru.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "guru",
+        "pak guru",
+        "bu guru",
+        "ustaz",
+        "ustad"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Berkacamata, beskap rapi, menenteng tas buku.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 11.5,
+        "torsoLen": 50,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 12,
+        "hipW": 10,
+        "waistW": 9
+      },
+      "accessories": [
+        "hair_cap",
+        "kacamata",
+        "beskap",
+        "tas_buku"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.95,
+        "stride": 0.95,
+        "armSwing": 0.8,
+        "lean": 1,
+        "hunch": 2
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0035",
+      "name": "Sundel Bolong",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0035-sundel-bolong.svg",
+        "assets/characters/supernatural/CHR-0035-sundel-bolong.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0035-sundel-bolong.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "sundel bolong"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Gaun putih, rambut hitam panjang tergerai, punggung berlubang yang berpendar.",
+      "proportions": {
+        "leg": 84,
+        "restFootY": 93,
+        "headR": 12,
+        "torsoLen": 50,
+        "upperArm": 30,
+        "lowerArm": 32,
+        "shoulderW": 11,
+        "hipW": 9,
+        "thigh": 42,
+        "shin": 42,
+        "waistW": 8.5,
+        "limbW": 6
+      },
+      "accessories": [
+        "hair_long",
+        "gown",
+        "lubang"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.8,
+        "stride": 1,
+        "armSwing": 1,
+        "lean": 0,
+        "hunch": 2
+      },
+      "default_motion": "float"
+    },
+    {
+      "id": "CHR-0036",
+      "name": "Wewe Gombel",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0036-wewe-gombel.svg",
+        "assets/characters/supernatural/CHR-0036-wewe-gombel.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0036-wewe-gombel.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "wewe gombel",
+        "wewe"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Perempuan tua sangat bungkuk berambut abu kusut, lengan panjang, mata menyala.",
+      "proportions": {
+        "leg": 76,
+        "restFootY": 85,
+        "headR": 12,
+        "torsoLen": 44,
+        "upperArm": 36,
+        "lowerArm": 38,
+        "shoulderW": 11,
+        "hipW": 10,
+        "thigh": 38,
+        "shin": 38,
+        "waistW": 9,
+        "limbW": 6.5
+      },
+      "accessories": [
+        "hair_long",
+        "gown",
+        "eye_glow",
+        "fangs"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.65,
+        "stride": 0.7,
+        "armSwing": 0.6,
+        "lean": 8,
+        "hunch": 24
+      },
+      "default_motion": "walk_slow"
+    },
+    {
+      "id": "CHR-0037",
+      "name": "Hantu Tanpa Kepala",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0037-hantu-tanpa-kepala.svg",
+        "assets/characters/supernatural/CHR-0037-hantu-tanpa-kepala.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0037-hantu-tanpa-kepala.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [
+        "hantu tanpa kepala",
+        "tanpa kepala",
+        "hantu penggal",
+        "sosok tanpa kepala"
+      ],
+      "keywords_low": [],
+      "ciri_khas": "Berbadan manusia bersarung, leher buntung, kepala dijinjing di tangan.",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 12,
+        "torsoLen": 51,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 13,
+        "hipW": 10,
+        "limbW": 8.5
+      },
+      "accessories": [
+        "sarung",
+        "stump",
+        "head_held"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.9,
+        "stride": 1,
+        "armSwing": 0.4,
+        "lean": 0,
+        "hunch": 0
+      },
+      "default_motion": "walk"
+    },
+    {
+      "id": "CHR-0038",
+      "name": "Sosok Hitam Tinggi",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0038-sosok-hitam-tinggi.svg",
+        "assets/characters/supernatural/CHR-0038-sosok-hitam-tinggi.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0038-sosok-hitam-tinggi.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [],
+      "keywords_low": [
+        "sosok hitam",
+        "sosok tinggi",
+        "bayangan hitam",
+        "makhluk hitam",
+        "sosok tinggi besar"
+      ],
+      "ciri_khas": "Bayangan hitam menjulang dengan anggota badan ramping dan mata amber; identitas tidak pasti (aset generik).",
+      "proportions": {
+        "leg": 112,
+        "restFootY": 121,
+        "headR": 11,
+        "torsoLen": 70,
+        "upperArm": 46,
+        "lowerArm": 48,
+        "shoulderW": 9,
+        "hipW": 7,
+        "neckLen": 8,
+        "thigh": 56,
+        "shin": 56,
+        "waistW": 6.5,
+        "limbW": 5,
+        "footLen": 16
+      },
+      "accessories": [
+        "eye_glow"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.7,
+        "stride": 1.2,
+        "armSwing": 0.7,
+        "lean": 4,
+        "hunch": 6
+      },
+      "default_motion": "walk_slow",
+      "generic": true
+    },
+    {
+      "id": "CHR-0039",
+      "name": "Siluet Perempuan Misterius",
+      "category": "supernatural",
+      "files": [
+        "assets/characters/supernatural/CHR-0039-siluet-perempuan-misterius.svg",
+        "assets/characters/supernatural/CHR-0039-siluet-perempuan-misterius.rig.json"
+      ],
+      "rig": "assets/characters/supernatural/CHR-0039-siluet-perempuan-misterius.rig.json",
+      "views": [
+        "side"
+      ],
+      "keywords": [],
+      "keywords_low": [
+        "sosok perempuan",
+        "perempuan berbaju putih",
+        "perempuan berambut panjang",
+        "wanita berbaju putih",
+        "perempuan misterius",
+        "siluet perempuan"
+      ],
+      "ciri_khas": "Siluet perempuan bergaun panjang dan berambut tergerai; belum tentu hantu tertentu (aset generik).",
+      "proportions": {
+        "leg": 80,
+        "restFootY": 89,
+        "headR": 11.5,
+        "torsoLen": 48,
+        "upperArm": 28,
+        "lowerArm": 28,
+        "shoulderW": 10.5,
+        "hipW": 9,
+        "thigh": 40,
+        "shin": 40,
+        "waistW": 8,
+        "limbW": 6.5
+      },
+      "accessories": [
+        "hair_long",
+        "gown"
+      ],
+      "palette": {
+        "near": "#140c07",
+        "far": "#2b190d",
+        "cloth": "#3b2412",
+        "accent": "#e8a33a",
+        "pale": "#cfc2a6",
+        "pale2": "#a99d83",
+        "hair": "#0a0604",
+        "ash": "#5d5a55"
+      },
+      "motion_style": {
+        "speed": 0.85,
+        "stride": 0.9,
+        "armSwing": 0.8,
+        "lean": 0,
+        "hunch": 2
+      },
+      "default_motion": "float",
+      "generic": true
     }
   ]
 }

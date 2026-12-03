@@ -133,7 +133,7 @@ export function analyzeStory(text, library, options = {}) {
       const nxt = orig[m.i + len];
       if (nxt && /^[A-Z][a-z]+$/.test(nxt) && !X.STOP_CAPS.includes(nxt.toLowerCase()) && !lexFirst.has(nxt.toLowerCase())) { display = `${c.name} ${nxt}`; len += 1; }
       const info = display === c.name
-        ? { key: c.id, display: c.name, kind: 'library', asset: c, confidence: m.e.low ? 'low' : 'high', note: m.e.low ? `"${w.slice(m.i, m.i + m.len).join(' ')}" belum punya karakter sendiri di library; dipakai ${c.name} sementara` : null, first: idx }
+        ? { key: c.id, display: c.name, kind: 'library', asset: c, confidence: m.e.low ? 'low' : 'high', note: m.e.low ? (c.generic ? `"${w.slice(m.i, m.i + m.len).join(' ')}" dipakai sebagai aset generik ${c.name}; identitas sosok tidak ditentukan` : `"${w.slice(m.i, m.i + m.len).join(' ')}" belum punya karakter sendiri di library; dipakai ${c.name} sementara`) : null, first: idx }
         : (namedCache.get(display) ?? (namedCache.set(display, { key: `name:${display}`, display, kind: 'named', asset: c, confidence: 'high', note: `peran ${c.name}`, first: idx }), namedCache.get(display)));
       if (m.e.low && !lowWarned.has(info.key)) { lowWarned.add(info.key); warn(idx, 'low_confidence_cast', info.note); }
       mentions.push({ at: m.i, len, info });
@@ -325,7 +325,7 @@ export function analyzeStory(text, library, options = {}) {
   return {
     schema_version: 1, generator: 'rh-story-narrative-engine/0.1 (berbasis aturan)',
     source: { sentences: sents.length, words: sents.reduce((n, s) => n + words(s).filter(isWord).length, 0), timing: timings ? 'audio' : 'estimasi' },
-    characters: [...cast.values()].map((c) => ({ key: c.key, name: c.display, kind: c.kind, asset_id: c.asset.id, asset_name: c.asset.name, category: c.asset.category, confidence: c.confidence, note: c.note, first_sentence: c.first, scenes: c.scenes })),
+    characters: [...cast.values()].map((c) => ({ key: c.key, name: c.display, kind: c.kind, asset_id: c.asset.id, asset_name: c.asset.name, category: c.asset.category, confidence: c.confidence, generic: !!c.asset.generic, note: c.note, first_sentence: c.first, scenes: c.scenes })),
     locations: locs, scenes, duration: scenes.length ? scenes[scenes.length - 1].end : 0,
     arc: { opening_scene: scenes[0].scene_id, climax_scene: peak.scene_id, peak_tension: peak.tension, ending_scene: scenes[scenes.length - 1].scene_id },
     warnings,

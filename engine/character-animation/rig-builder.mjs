@@ -6,7 +6,7 @@ const ell = (cx, cy, rx, ry) => `M${r2(cx - rx)} ${r2(cy)}A${r2(rx)} ${r2(ry)} 0
 const poly = (pts) => `M${pts.map((p) => `${r2(p[0])} ${r2(p[1])}`).join('L')}Z`;
 const capsule = (len, w0, w1) => `M${r2(-w0 / 2)} 0A${r2(w0 / 2)} ${r2(w0 / 2)} 0 0 1 ${r2(w0 / 2)} 0L${r2(w1 / 2)} ${r2(len)}A${r2(w1 / 2)} ${r2(w1 / 2)} 0 0 1 ${r2(-w1 / 2)} ${r2(len)}Z`;
 
-export const PALETTE = { near: '#140c07', far: '#2b190d', cloth: '#3b2412', accent: '#e8a33a', pale: '#cfc2a6', pale2: '#a99d83', hair: '#0a0604' };
+export const PALETTE = { near: '#140c07', far: '#2b190d', cloth: '#3b2412', accent: '#e8a33a', pale: '#cfc2a6', pale2: '#a99d83', hair: '#0a0604', ash: '#5d5a55' };
 
 const DEFAULT_BASE = { headR: 12, neckLen: 6, torsoLen: 48, thigh: 40, shin: 40, upperArm: 28, lowerArm: 28,
   shoulderW: 12, waistW: 10, hipW: 10, limbW: 8, footLen: 14 };
@@ -23,9 +23,9 @@ const ACC = {
   sanggul: ({ hr, top, cy }, p) => [{ bone: 'head', z: 24, paths: [
     { d: `M${r2(-0.82 * hr)} ${r2(cy)}Q${r2(-0.85 * hr)} ${r2(top - 0.1 * hr)} 0 ${r2(top - 0.05 * hr)}Q${r2(0.6 * hr)} ${r2(top)} ${r2(0.55 * hr)} ${r2(top + 0.6 * hr)}L${r2(-0.1 * hr)} ${r2(cy - 0.2 * hr)}Z`, fill: 'hair' },
     { d: ell(-0.8 * hr, top + 0.2 * hr, (p?.small ? 0.38 : 0.52) * hr, (p?.small ? 0.36 : 0.48) * hr), fill: 'hair' }] }],
-  hair_long: ({ hr, top, cy }, p) => { const L = p?.len ?? 110; return [{ bone: 'head', z: 26, paths: [
-    { d: `M${r2(0.45 * hr)} ${r2(top + 0.1 * hr)}Q${r2(-0.9 * hr)} ${r2(top - 0.2 * hr)} ${r2(-0.95 * hr)} ${r2(cy)}L${r2(-1.2 * hr)} ${r2(L * 0.4)}Q${r2(-1.5 * hr)} ${r2(L * 0.7)} ${r2(-0.9 * hr)} ${r2(L)}Q${r2(-0.7 * hr)} ${r2(L * 0.85)} ${r2(-0.45 * hr)} ${r2(L)}Q${r2(-0.3 * hr)} ${r2(L * 0.6)} ${r2(0.1 * hr)} ${r2(cy + 0.3 * hr)}Z`, fill: 'hair' },
-    { d: `M${r2(0.7 * hr)} ${r2(top + 0.4 * hr)}Q${r2(0.9 * hr)} ${r2(cy)} ${r2(0.5 * hr)} ${r2(cy + 0.9 * hr)}L${r2(-0.3 * hr)} ${r2(cy)}Z`, fill: 'hair' }] }]; },
+  hair_long: ({ hr, top, cy }, p) => { const L = p?.len ?? 110, hf = p?.tone ?? 'hair'; return [{ bone: 'head', z: 26, paths: [
+    { d: `M${r2(0.45 * hr)} ${r2(top + 0.1 * hr)}Q${r2(-0.9 * hr)} ${r2(top - 0.2 * hr)} ${r2(-0.95 * hr)} ${r2(cy)}L${r2(-1.2 * hr)} ${r2(L * 0.4)}Q${r2(-1.5 * hr)} ${r2(L * 0.7)} ${r2(-0.9 * hr)} ${r2(L)}Q${r2(-0.7 * hr)} ${r2(L * 0.85)} ${r2(-0.45 * hr)} ${r2(L)}Q${r2(-0.3 * hr)} ${r2(L * 0.6)} ${r2(0.1 * hr)} ${r2(cy + 0.3 * hr)}Z`, fill: hf },
+    { d: `M${r2(0.7 * hr)} ${r2(top + 0.4 * hr)}Q${r2(0.9 * hr)} ${r2(cy)} ${r2(0.5 * hr)} ${r2(cy + 0.9 * hr)}L${r2(-0.3 * hr)} ${r2(cy)}Z`, fill: hf }] }]; },
   jambul: ({ hr, top, cy }) => [{ bone: 'head', z: 24, paths: [
     { d: `M${r2(-0.5 * hr)} ${r2(top + 0.3 * hr)}Q${r2(0.1 * hr)} ${r2(top - 0.9 * hr)} ${r2(hr)} ${r2(top - 0.1 * hr)}Q${r2(0.5 * hr)} ${r2(top + 0.1 * hr)} ${r2(0.55 * hr)} ${r2(top + 0.55 * hr)}Z`, fill: 'hair' },
     { d: `M${r2(-0.85 * hr)} ${r2(cy)}Q${r2(-0.9 * hr)} ${r2(top)} ${r2(-0.1 * hr)} ${r2(top + 0.1 * hr)}L${r2(-0.2 * hr)} ${r2(cy - 0.3 * hr)}Z`, fill: 'hair' }] }],
@@ -64,12 +64,48 @@ const ACC = {
   fur_torso: (b) => { const L = [], R = [], n = 7;
     for (let i = 0; i <= n; i++) { const y = 2 - (b.torsoLen + 2) * i / n, w = b.waistW + (b.shoulderW - b.waistW) * i / n, o = i % 2 ? 5 : 2; L.push([-(w + o), y]); R.push([w + o, y]); }
     return [item('torso', 27, poly([...L, [0, -b.torsoLen - 4], ...R.reverse()]))]; },
+  ponytail: ({ hr, top, cy }) => [{ bone: 'head', z: 24, paths: [
+    { d: `M${r2(-0.9 * hr)} ${r2(cy + 0.1 * hr)}Q${r2(-hr)} ${r2(top - 0.1 * hr)} 0 ${r2(top - 0.1 * hr)}Q${r2(hr * 0.9)} ${r2(top - 0.1 * hr)} ${r2(0.85 * hr)} ${r2(cy - 0.3 * hr)}L${r2(0.1 * hr)} ${r2(cy - 0.7 * hr)}L${r2(-0.6 * hr)} ${r2(cy - 0.2 * hr)}Z`, fill: 'hair' },
+    { d: `M${r2(-0.8 * hr)} ${r2(cy - 0.5 * hr)}Q${r2(-2.0 * hr)} ${r2(cy - 0.2 * hr)} ${r2(-1.9 * hr)} ${r2(cy + 2.2 * hr)}Q${r2(-1.3 * hr)} ${r2(cy + 1.2 * hr)} ${r2(-0.6 * hr)} ${r2(cy - 0.1 * hr)}Z`, fill: 'hair' }] }],
+  braids: ({ hr, top, cy }) => [{ bone: 'head', z: 24, paths: [
+    { d: `M${r2(-0.9 * hr)} ${r2(cy + 0.1 * hr)}Q${r2(-hr)} ${r2(top - 0.1 * hr)} 0 ${r2(top - 0.1 * hr)}Q${r2(hr)} ${r2(top - 0.1 * hr)} ${r2(0.9 * hr)} ${r2(cy - 0.2 * hr)}L${r2(0.2 * hr)} ${r2(cy - 0.6 * hr)}L${r2(-0.5 * hr)} ${r2(cy - 0.2 * hr)}Z`, fill: 'hair' },
+    ...[0, 1, 2, 3].map((i) => ({ d: ell(-0.95 * hr - i * 0.06 * hr, cy + (0.7 + i * 0.75) * hr, 0.3 * hr, 0.42 * hr), fill: 'hair' }))] }],
+  udeng: ({ hr, top, cy }) => [{ bone: 'head', z: 24, paths: [
+    { d: `M${r2(-0.88 * hr)} ${r2(cy - 0.3 * hr)}L${r2(-0.9 * hr)} ${r2(top + 0.2 * hr)}L${r2(0.9 * hr)} ${r2(top + 0.2 * hr)}L${r2(0.86 * hr)} ${r2(cy - 0.3 * hr)}Z`, fill: 'near' },
+    { d: poly([[0.5 * hr, top + 0.2 * hr], [0.9 * hr, top - 0.9 * hr], [1.15 * hr, top + 0.2 * hr]]), fill: 'near' },
+    { d: poly([[-0.88 * hr, cy - 0.3 * hr], [-0.9 * hr, top + 0.2 * hr], [-0.7 * hr, top + 0.2 * hr], [-0.7 * hr, cy - 0.3 * hr]]), fill: 'accent', opacity: 0.8 }] }],
+  hair_cap: ({ hr, top, cy }) => [item('head', 24, `M${r2(-0.88 * hr)} ${r2(cy)}Q${r2(-hr)} ${r2(top - 0.2 * hr)} 0 ${r2(top - 0.2 * hr)}Q${r2(0.95 * hr)} ${r2(top - 0.2 * hr)} ${r2(0.82 * hr)} ${r2(cy - 0.45 * hr)}L${r2(-0.1 * hr)} ${r2(cy - 0.55 * hr)}Z`, 'hair')],
+  kacamata: ({ hr, cy }) => [{ bone: 'head', z: 31, paths: [
+    { d: ell(0.45 * hr, cy - 0.05 * hr, 0.32 * hr, 0.3 * hr), fill: 'pale', opacity: 0.55 }, { d: ell(-0.1 * hr, cy - 0.05 * hr, 0.26 * hr, 0.3 * hr), fill: 'pale', opacity: 0.4 },
+    { d: poly([[0.15 * hr, cy - 0.15 * hr], [0.2 * hr, cy - 0.05 * hr], [-0.05 * hr, cy - 0.05 * hr]]), fill: 'pale', opacity: 0.6 }] }],
+  veil: ({ hr, top, cy }) => [item('head', 27, `M${r2(0.2 * hr)} ${r2(top - 0.15 * hr)}Q${r2(-1.1 * hr)} ${r2(top)} ${r2(-1.25 * hr)} ${r2(cy + 0.5 * hr)}L${r2(-1.6 * hr)} ${r2(cy + 2.6 * hr)}L${r2(-0.1 * hr)} ${r2(cy + 2.4 * hr)}L${r2(0.55 * hr)} ${r2(cy + 0.4 * hr)}Q${r2(0.9 * hr)} ${r2(top + 0.3 * hr)} ${r2(0.2 * hr)} ${r2(top - 0.15 * hr)}Z`, 'cloth')],
+  beskap: (b) => { const s = b.shoulderW, tl = b.torsoLen;
+    return [{ bone: 'torso', z: 26, paths: [
+      { d: `M${r2(-b.waistW - 1.5)} 4L${r2(-s - 2)} ${r2(-tl + 6)}L${r2(-3)} ${r2(-tl + 1)}L${r2(0)} ${r2(-tl * 0.45)}L${r2(3)} ${r2(-tl + 1)}L${r2(s + 2)} ${r2(-tl + 6)}L${r2(b.waistW + 1.5)} 4Z`, fill: 'cloth' },
+      { d: poly([[-1.2, -tl + 4], [1.2, -tl + 4], [1.2, 3], [-1.2, 3]]), fill: 'accent', opacity: 0.7 }] }]; },
+  pikulan: (b) => { const s = b.shoulderW, tl = b.torsoLen, y = -tl + 5;
+    return [{ bone: 'torso', z: 38, paths: [
+      { d: poly([[-s * 4.2, y - 3], [s * 4.2, y + 3], [s * 4.2, y + 5], [-s * 4.2, y - 1]]), fill: 'near' },
+      { d: poly([[-s * 4, y], [-s * 4 - 1, y + 28], [-s * 4 + 1, y + 28]]), fill: 'near' }, { d: poly([[s * 4.2, y + 5], [s * 4.2 - 1, y + 36], [s * 4.2 + 1, y + 36]]), fill: 'near' },
+      { d: ell(-s * 4, y + 36, 16, 8), fill: 'cloth' }, { d: ell(s * 4.2, y + 44, 16, 8), fill: 'cloth' }] }]; },
+  cangkul_pundak: (b) => { const s = b.shoulderW, tl = b.torsoLen;
+    return [{ bone: 'torso', z: 37, paths: [
+      { d: poly([[-s - 10, -tl + 38], [-s - 7, -tl + 40], [s + 22, -tl - 34], [s + 19, -tl - 36]]), fill: 'near' },
+      { d: poly([[s + 14, -tl - 38], [s + 34, -tl - 28], [s + 30, -tl - 18], [s + 18, -tl - 30]]), fill: 'near' }] }]; },
+  tas_buku: (b) => { const s = b.shoulderW, tl = b.torsoLen;
+    return [{ bone: 'torso', z: 24, paths: [{ d: poly([[-s - 6, -tl + 10], [-s - 6, -tl + 30], [-s + 6, -tl + 30], [-s + 6, -tl + 10]]), fill: 'cloth' },
+      { d: poly([[-s - 6, -tl + 15], [-s + 6, -tl + 15], [-s + 6, -tl + 17], [-s - 6, -tl + 17]]), fill: 'accent', opacity: 0.7 }] }]; },
+  stump: ({ hr, cy }) => [{ bone: 'neck', z: 24, paths: [{ d: ell(0, -3, 4.5, 3), fill: 'far' }, { d: ell(0, -3.5, 2.2, 1.4), fill: 'accent', opacity: 0.55 }] }],
+  head_held: (b) => { const h = b.lowerArm + 8, hr = b.hr;
+    return [{ bone: 'armL_near', z: 36, paths: [{ d: ell(0, h + hr * 0.6, hr * 0.8, hr), fill: 'near' }, { d: ell(hr * 0.35, h + hr * 0.45, 3.4, 2.6), fill: 'accent', opacity: 0.5 }, { d: ell(hr * 0.35, h + hr * 0.45, 1.5, 1.2), fill: 'accent' }] }]; },
+  lubang: (b) => { const s = b.shoulderW, tl = b.torsoLen;
+    return [{ bone: 'torso', z: 38, paths: [{ d: ell(-s * 0.55, -tl * 0.5, 6.5, 15), fill: 'accent', opacity: 0.25 }, { d: ell(-s * 0.55, -tl * 0.5, 4.8, 12), fill: 'near' }] }]; },
   pocong_body: (b) => { const bw = b.shoulderW * 1.15, top = -b.torsoLen - b.neckLen, bot = b.thigh + b.shin + 7;
     return [{ bone: 'torso', z: 40, paths: [
       { d: `M${r2(-bw)} ${r2(top)}Q${r2(-bw * 1.2)} ${r2(bot * 0.3)} ${r2(-bw * 0.8)} ${r2(bot)}L${r2(bw * 0.8)} ${r2(bot)}Q${r2(bw * 1.2)} ${r2(bot * 0.3)} ${r2(bw)} ${r2(top)}Z`, fill: 'pale' },
       { d: poly([[-bw * 0.8, bot], [-bw * 1.2, bot + 9], [-bw * 0.4, bot + 4], [0, bot + 10], [bw * 0.4, bot + 4], [bw * 1.2, bot + 9], [bw * 0.8, bot]]), fill: 'pale' }] }]; },
-  gown: (b) => { const sW = b.shoulderW, hw = b.hipW, tl = b.torsoLen, gl = b.thigh + b.shin + 14;
-    return [item('hips', 36, `M${r2(-sW)} ${r2(-tl + 4)}Q${r2(-sW * 1.15)} ${r2(-tl * 0.3)} ${r2(-hw * 1.2)} 0L${r2(-hw * 2.3)} ${gl}Q${r2(-hw * 1.6)} ${gl - 6} ${r2(-hw * 1.1)} ${gl + 2}Q${r2(-hw * 0.4)} ${gl - 5} ${r2(hw * 0.2)} ${gl + 3}Q${r2(hw * 0.9)} ${gl - 5} ${r2(hw * 1.5)} ${gl + 1}L${r2(hw * 2.1)} ${gl}L${r2(hw * 1.2)} 0Q${r2(sW * 1.15)} ${r2(-tl * 0.3)} ${r2(sW)} ${r2(-tl + 4)}Z`, 'pale')]; },
+  gown: (b, p) => { const sW = b.shoulderW, hw = b.hipW, tl = b.torsoLen, gl = b.thigh + b.shin + 14;
+    return [item('hips', 36, `M${r2(-sW)} ${r2(-tl + 4)}Q${r2(-sW * 1.15)} ${r2(-tl * 0.3)} ${r2(-hw * 1.2)} 0L${r2(-hw * 2.3)} ${gl}Q${r2(-hw * 1.6)} ${gl - 6} ${r2(-hw * 1.1)} ${gl + 2}Q${r2(-hw * 0.4)} ${gl - 5} ${r2(hw * 0.2)} ${gl + 3}Q${r2(hw * 0.9)} ${gl - 5} ${r2(hw * 1.5)} ${gl + 1}L${r2(hw * 2.1)} ${gl}L${r2(hw * 1.2)} 0Q${r2(sW * 1.15)} ${r2(-tl * 0.3)} ${r2(sW)} ${r2(-tl + 4)}Z`, p?.tone ?? 'pale')]; },
 };
 
 export const ACCESSORY_NAMES = Object.keys(ACC);

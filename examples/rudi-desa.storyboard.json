@@ -49,9 +49,9 @@
       "dark": false,
       "characters": [
         {
-          "key": "CHR-0032",
-          "name": "Kuntilanak",
-          "asset_id": "CHR-0032",
+          "key": "CHR-0039",
+          "name": "Siluet Perempuan Misterius",
+          "asset_id": "CHR-0039",
           "x": 1300,
           "flip": true,
           "motion": "idle",

@@ -17,7 +17,7 @@ test('contoh dari spesifikasi: 4 scene sesuai peristiwa cerita', () => {
   assert.equal(u.scenes.length, 4);
   assert.deepEqual(s1.actions.map((a) => [a.motion, a.implied]), [['walk', false], ['idle', true], ['look_back', true]]);
   assert.equal(s1.location.id, 'LOC-0013'); assert.equal(s1.time_of_day, 'malam');
-  assert.deepEqual(s2.camera.shots.map((x) => x.preset), ['reveal']); assert.equal(s2.characters[0].asset_name, 'Kuntilanak');
+  assert.deepEqual(s2.camera.shots.map((x) => x.preset), ['reveal']); assert.equal(s2.characters[0].asset_name, 'Siluet Perempuan Misterius'); const sil = u.characters.find((c) => c.asset_name === 'Siluet Perempuan Misterius'); assert.equal(sil.confidence, 'low'); assert.equal(sil.generic, true);
   assert.ok(s2.props.some((p) => p.name === 'pohon' && p.staging === 'behind'));
   assert.deepEqual(s3.actions.map((a) => a.motion), ['run', 'sprint']); assert.equal(s3.actions[0].emotion, 'fear'); assert.equal(s3.actions[0].abrupt, true);
   assert.deepEqual(s3.actions[0].transition.path, ['RUN']);
@@ -163,7 +163,7 @@ test('kata kunci library: tiap aset punya kata kunci dan tidak ada yang bentrok'
   for (const [name, items] of [['karakter', lib.characters], ['lokasi', lib.environments]]) {
     const seen = new Map();
     for (const it of items) {
-      assert.ok((it.keywords ?? []).length >= 1, `${it.id} tanpa keywords`);
+      assert.ok((it.keywords ?? []).length + (it.keywords_low ?? []).length >= 1, `${it.id} tanpa keywords`);
       for (const k of [...(it.keywords ?? []), ...(it.keywords_low ?? [])]) { assert.ok(!seen.has(k), `${name}: "${k}" dipakai ${seen.get(k)} dan ${it.id}`); seen.set(k, it.id); }
     }
   }
