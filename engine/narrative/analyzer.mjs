@@ -37,12 +37,19 @@ function matchTable(table, w) {
   }
   return out;
 }
+/** Mode "beat": kalimat panjang dipecah di tanda koma / "tetapi" / "lalu" menjadi klausa (min. 4 kata per bagian) agar tiap beat cerita jadi shot sendiri. */
+export const splitBeats = (t) => splitSentences(t).flatMap((s) => {
+  const parts = s.split(/(?<=,)\s+|\s+(?=(?:tetapi|namun|lalu|kemudian|sebelum|ketika|saat|jika|karena)\s)/i);
+  const out = [];
+  for (const p of parts) { const prev = out[out.length - 1]; if (prev && (prev.trim().split(/\s+/).length < 4 || p.trim().split(/\s+/).length < 4)) out[out.length - 1] = `${prev} ${p}`; else out.push(p); }
+  return out;
+});
 export const splitSentences = (t) => t.replace(/\r/g, '').split(/(?<=[.!?…])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
 const findByKeyword = (lib, kw) => lib.characters.find((c) => (c.keywords ?? []).includes(kw));
 
 export function analyzeStory(text, library, options = {}) {
   const warnings = [], warn = (sentence, code, message) => warnings.push({ sentence, code, message });
-  const sents = splitSentences(text);
+  const sents = options.beats ? splitBeats(text) : splitSentences(text);
   if (!sents.length) throw new Error('Naskah kosong');
   const charTable = makeTable(library.characters.flatMap((c) => [
     ...(c.keywords ?? []).map((p) => ({ p, id: c.id, low: false })), ...(c.keywords_low ?? []).map((p) => ({ p, id: c.id, low: true }))]));
@@ -281,7 +288,9 @@ export function analyzeStory(text, library, options = {}) {
   // Pemecahan scene
   const groups = [];
   sentenceData.forEach((s, i) => {
+    const cur = groups[groups.length - 1], words = cur ? cur.sents.reduce((n, x) => n + countWords(x.text), 0) : 0;
     if (i === 0 || s.flags.length) groups.push({ reasons: i === 0 ? ['awal cerita'] : s.flags, sents: [] });
+    else if (options.beats && words >= (options.beat_words ?? 9)) groups.push({ reasons: ['beat'], sents: [] }); // scene lanjutan: lokasi sama, komposisi kamera berbeda
     groups[groups.length - 1].sents.push(s);
   });
   if (!ctx.time) { warn(null, 'time_assumed', 'Waktu kejadian tidak disebut; diasumsikan malam'); }
@@ -324,6 +333,10 @@ export function analyzeStory(text, library, options = {}) {
       else if (['walk', 'walk_slow', 'sneak'].includes(motion)) addShot('follow_character', s, 'karakter berjalan', mainAct.character);
       else addShot('static', s, 'adegan tenang');
     });
+    if (options.beats && shots.length === 1 && shots[0].preset === 'static' && gi > 0) { // variasi kamera antar beat tenang
+      const cyc = chars.length ? ['slow_zoom_in', 'push_in', 'static', 'slow_zoom_out', 'close_up', 'silhouette_framing'] : ['slow_zoom_in', 'pan_right', 'slow_zoom_out', 'pan_left', 'tilt_up'];
+      shots[0].preset = cyc[(gi - 1) % cyc.length]; shots[0].reason = 'variasi kamera antar beat';
+    }
     // Efek, properti, suara, subtitle, ketegangan
     const sfxList = g.sents.flatMap((s) => s.sfx.map((x) => ({ cue: x.cue, direction: x.direction, start: times[s.idx].start, available: false })));
     const pmap = new Map();

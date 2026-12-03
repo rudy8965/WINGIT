@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { analyzeStory, splitSentences, countWords } from '../engine/narrative/analyzer.mjs';
+import { analyzeStory, splitSentences, splitBeats, countWords } from '../engine/narrative/analyzer.mjs';
 import { loadLibrary } from '../engine/narrative/library.mjs';
 import { generateMetadata } from '../engine/narrative/metadata.mjs';
 import { createStoryboard, extrasFrom, makeLib, validateStoryboard, quantizeToFps } from '../engine/storyboard/storyboard.mjs';
@@ -20,7 +20,7 @@ import { MOTIONS } from '../engine/character-animation/motion.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Menjalankan seluruh alur untuk satu format. Mengembalikan ringkasan jujur; tidak melempar bila QC gagal. */
-export async function produce({ text, format = 'long', fps = 24, audio = null, outDir, cast = {}, title = null, width = null, log = console.log, tools = null }) {
+export async function produce({ text, format = 'long', fps = 24, audio = null, outDir, cast = {}, title = null, beats = true, width = null, log = console.log, tools = null }) {
   const t0 = Date.now(), fmt = getFormat(format);
   tools ??= await detectTools(); requireTools(tools);
   fs.mkdirSync(outDir, { recursive: true });
@@ -28,9 +28,9 @@ export async function produce({ text, format = 'long', fps = 24, audio = null, o
   const result = { format, outDir, steps: [], files: {} }, step = (name, info = '') => { result.steps.push(name); log(`[${result.steps.length}] ${name}${info ? ' — ' + info : ''}`); };
 
   // 1–2. Audio (opsional) → timing kalimat; analisis naskah
-  let opts = { cast }, audioInfo = { path: null };
+  let opts = { cast, beats }, audioInfo = { path: null };
   if (audio) {
-    const wav = parseWav(fs.readFileSync(audio)), seg = detectSpeech(envelope(wav)), al = alignSentences(splitSentences(text).map(countWords), seg, wav.duration);
+    const wav = parseWav(fs.readFileSync(audio)), seg = detectSpeech(envelope(wav)), al = alignSentences((beats ? splitBeats : splitSentences)(text).map(countWords), seg, wav.duration);
     opts.sentence_timings = al.timings; audioInfo = { path: audio, duration: wav.duration, method: al.method, warnings: al.warnings };
     step('Analisis audio narasi', `${wav.duration.toFixed(2)} dtk, ${seg.length} segmen suara, penyelarasan ${al.method}`);
     for (const w of al.warnings) log(`    peringatan: ${w}`);
@@ -78,7 +78,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const formats = get('--format', 'long') === 'both' ? ['long', 'shorts'] : [get('--format', 'long')], base = get('--out', 'out/produksi');
   let failed = false;
   for (const f of formats) {
-    const r = await produce({ text: fs.readFileSync(file, 'utf8'), format: f, fps: Number(get('--fps', 24)), audio: get('--audio'), outDir: formats.length > 1 ? path.join(base, f) : base, cast, title: get('--title'), width: get('--width') ? Number(get('--width')) : null });
+    const r = await produce({ text: fs.readFileSync(file, 'utf8'), format: f, fps: Number(get('--fps', 24)), audio: get('--audio'), beats: !a.includes('--no-beats'), outDir: formats.length > 1 ? path.join(base, f) : base, cast, title: get('--title'), width: get('--width') ? Number(get('--width')) : null });
     console.log('\n' + formatReport(r.qc) + `\n\nSelesai ${f} dalam ${r.seconds} dtk. Video: ${r.files.video}`);
     if (!r.passed) { failed = true; console.error(`QC ${f} GAGAL — video tidak dinyatakan siap.`); }
     else if (!r.final) console.log(`Catatan: ${f} adalah PRATINJAU resolusi rendah, bukan hasil akhir.`);

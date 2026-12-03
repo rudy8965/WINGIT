@@ -22,7 +22,7 @@ export const VERBS = [
   ['terjatuh', 'fall', 'act'], ['jatuh', 'fall', 'act'], ['tersungkur', 'fall', 'act'], ['tersandung', 'fall', 'act'], ['terpeleset', 'fall', 'act'],
   ['merangkak', 'crawl', 'act'], ['merayap', 'creep', 'act'],
   ['membuka pintu', 'door_open', 'act'], ['menutup pintu', 'door_close', 'act'], ['menutup', 'door_close', 'act'],
-  ['mengambil', 'pickup', 'act'], ['memungut', 'pickup', 'act'], ['menunjuk', 'point', 'act'], ['mengangkat tangan', 'raise_hand', 'act'],
+  ['mengambil', 'pickup', 'act'], ['melepas', 'pickup', 'act'], ['melepaskan', 'pickup', 'act'], ['menyembunyikan', 'look_down', 'act'], ['menyelipkan', 'look_down', 'act'], ['mengangguk', 'look_down', 'act'], ['mengaku', 'raise_hand', 'act'], ['menjawab', 'raise_hand', 'act'], ['menyarankan', 'point', 'act'], ['menyuruh', 'point', 'act'], ['turun ke', 'kneel', 'act'], ['memungut', 'pickup', 'act'], ['menunjuk', 'point', 'act'], ['mengangkat tangan', 'raise_hand', 'act'],
   ['terkejut', 'surprise', 'act'], ['tersentak', 'surprise', 'act'], ['kaget', 'surprise', 'act'],
   ['mendongak', 'look_up', 'act'], ['menengadah', 'look_up', 'act'], ['menunduk', 'look_down', 'act'], ['tertunduk', 'look_down', 'act'],
   ['berjalan mundur', 'walk_back', 'act'], ['mundur', 'walk_back', 'act'], ['melangkah mundur', 'walk_back', 'act'],
