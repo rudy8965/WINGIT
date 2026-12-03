@@ -64,10 +64,11 @@ test('satu aksi tidak digandakan: kata kerja lemah dibuang bila ada kata kerja u
 });
 
 test('gerakan yang belum tersedia ditandai jujur, bukan dipalsukan', () => {
-  const u = A('Rudi duduk di kursi.'), a = acts(u)[0];
-  assert.equal(a.supported, false); assert.equal(a.motion, 'idle'); assert.equal(a.label, 'sit');
+  const u = A('Pocong menyerang Rudi.'), a = acts(u)[0];
+  assert.equal(a.supported, false); assert.equal(a.motion, 'idle'); assert.equal(a.label, 'attack');
   assert.ok(u.warnings.some((w) => w.code === 'unsupported_action'));
-  assert.deepEqual(u.scenes[0].props.map((p) => [p.name, p.available]), [['kursi', false]]);
+  const v = A('Rudi duduk di kursi.');
+  assert.equal(acts(v)[0].supported, true); assert.equal(acts(v)[0].motion, 'sit');
 });
 
 test('karakter supernatural bergerak sesuai sifatnya', () => {
@@ -195,7 +196,7 @@ test('aksi identik berurutan digabung; aksi berbeda yang belum didukung tidak ik
   const u = A('Rudi berjalan. Rudi berjalan. Rudi berjalan.');
   assert.equal(acts(u).length, 1); assert.equal(acts(u)[0].merged, 3); assert.equal(acts(u)[0].end, u.duration);
   const d = A('Dukun membuka pintu lalu duduk.');
-  assert.deepEqual(acts(d).map((a) => a.label), ['door_open', 'sit']);
+  assert.deepEqual(acts(d).map((a) => a.motion), ['door_open', 'sit']);
 });
 
 test('sumber suara adalah tokoh: tokoh lain tidak bereaksi tanpa diminta naskah', () => {

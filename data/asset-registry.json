@@ -180,6 +180,106 @@
       "id": "MOT-0010",
       "type": "motions",
       "name": "Melompat (pocong)"
+    },
+    {
+      "id": "MOT-0011",
+      "type": "motions",
+      "name": "Duduk di kursi"
+    },
+    {
+      "id": "MOT-0012",
+      "type": "motions",
+      "name": "Duduk di lantai"
+    },
+    {
+      "id": "MOT-0013",
+      "type": "motions",
+      "name": "Berdiri"
+    },
+    {
+      "id": "MOT-0014",
+      "type": "motions",
+      "name": "Berlutut"
+    },
+    {
+      "id": "MOT-0015",
+      "type": "motions",
+      "name": "Jatuh"
+    },
+    {
+      "id": "MOT-0016",
+      "type": "motions",
+      "name": "Bangkit dari jatuh"
+    },
+    {
+      "id": "MOT-0017",
+      "type": "motions",
+      "name": "Merangkak"
+    },
+    {
+      "id": "MOT-0018",
+      "type": "motions",
+      "name": "Menunjuk"
+    },
+    {
+      "id": "MOT-0019",
+      "type": "motions",
+      "name": "Mengangkat tangan"
+    },
+    {
+      "id": "MOT-0020",
+      "type": "motions",
+      "name": "Mengambil benda"
+    },
+    {
+      "id": "MOT-0021",
+      "type": "motions",
+      "name": "Membuka pintu"
+    },
+    {
+      "id": "MOT-0022",
+      "type": "motions",
+      "name": "Menutup pintu"
+    },
+    {
+      "id": "MOT-0023",
+      "type": "motions",
+      "name": "Terkejut"
+    },
+    {
+      "id": "MOT-0024",
+      "type": "motions",
+      "name": "Menengadah"
+    },
+    {
+      "id": "MOT-0025",
+      "type": "motions",
+      "name": "Menunduk"
+    },
+    {
+      "id": "MOT-0026",
+      "type": "motions",
+      "name": "Mundur"
+    },
+    {
+      "id": "MOT-0027",
+      "type": "motions",
+      "name": "Meluncur"
+    },
+    {
+      "id": "MOT-0028",
+      "type": "motions",
+      "name": "Kepala berputar"
+    },
+    {
+      "id": "MOT-0029",
+      "type": "motions",
+      "name": "Tubuh tersentak-sentak"
+    },
+    {
+      "id": "MOT-0030",
+      "type": "motions",
+      "name": "Merayap"
     }
   ]
 }

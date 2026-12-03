@@ -51,10 +51,27 @@ export function groundOffset(rig, sample) {
   return restFootY(rig) - lowest(rig, solveFK(rig, sample));
 }
 
+/** Titik-titik tubuh (pinggul, lutut, kaki, siku, tangan, kepala, bahu) untuk grounding seluruh tubuh (duduk, jatuh, merangkak). */
+export function bodyPoints(rig) {
+  const m = rig.metrics, hw = m.hipW ?? 10, hr = m.headR ?? 12, ft = (rig.ground[0]?.p ?? [4, 45]);
+  return [
+    { bone: 'hips', p: [0, hw * 0.75] }, { bone: 'hips', p: [-hw, 0] }, { bone: 'hips', p: [hw, 0] },
+    ...['near', 'far'].flatMap((s) => [
+      { bone: `shin_${s}`, p: [0, 0] }, { bone: `shin_${s}`, p: [ft[0], m.leg ? m.leg / 2 + 5 : 45] },
+      { bone: `armL_${s}`, p: [0, 0] }, { bone: `armL_${s}`, p: [0, (m.lowerArm ?? 28) + 3] }, { bone: `armU_${s}`, p: [0, 0] },
+    ]),
+    ...[-1, 1].flatMap((k) => [{ bone: 'torso', p: [k * (m.shoulderW ?? 12), -(m.torsoLen ?? 48) * 0.9] }, { bone: 'torso', p: [k * (m.shoulderW ?? 12) * 0.8, -(m.torsoLen ?? 48) * 0.5] }]),
+    { bone: 'head', p: [0, -hr * 0.95 + hr] }, { bone: 'head', p: [0, -hr * 0.95 - hr] },
+  ];
+}
+// Titik kaki sesungguhnya: ujung shin (rig.ground) — digabung agar pose berdiri identik dengan mode 'fix'.
+const lowestBody = (rig, world) => Math.max(lowest(rig, world), ...bodyPoints(rig).map((g) => pointOf(world[g.bone], g.p)[1]));
+
 export function poseWorld(rig, sample = {}) {
-  const unit = rig.metrics.leg / 80;
-  const dy = (sample.ground ?? 'fix') === 'fix'
+  const unit = rig.metrics.leg / 80, mode = sample.ground ?? 'fix';
+  const dy = mode === 'fix'
     ? groundOffset(rig, sample) - (sample.air ?? 0) * unit
+    : mode === 'body' ? restFootY(rig) - lowestBody(rig, solveFK(rig, sample)) - (sample.air ?? 0) * unit
     : (sample.rootY ?? 0) * unit;
   return { world: solveFK(rig, sample, dy), dy };
 }

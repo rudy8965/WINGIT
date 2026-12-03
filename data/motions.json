@@ -144,6 +144,274 @@
         "airborne",
         "land"
       ]
+    },
+    {
+      "id": "MOT-0011",
+      "name": "Duduk di kursi",
+      "key": "sit",
+      "category": "basic",
+      "state": "SIT",
+      "loop": false,
+      "duration": 1.1,
+      "phases": [
+        "lower",
+        "seated"
+      ]
+    },
+    {
+      "id": "MOT-0012",
+      "name": "Duduk di lantai",
+      "key": "sit_floor",
+      "category": "basic",
+      "state": "SIT",
+      "loop": false,
+      "duration": 1.3,
+      "phases": [
+        "lower",
+        "seated"
+      ]
+    },
+    {
+      "id": "MOT-0013",
+      "name": "Berdiri",
+      "key": "stand_up",
+      "category": "basic",
+      "state": "STAND",
+      "loop": false,
+      "duration": 1,
+      "phases": [
+        "lean",
+        "rise",
+        "settle"
+      ]
+    },
+    {
+      "id": "MOT-0014",
+      "name": "Berlutut",
+      "key": "kneel",
+      "category": "basic",
+      "state": "SIT",
+      "loop": false,
+      "duration": 1.2,
+      "phases": [
+        "lower",
+        "kneeling"
+      ]
+    },
+    {
+      "id": "MOT-0015",
+      "name": "Jatuh",
+      "key": "fall",
+      "category": "basic",
+      "state": "FALL",
+      "loop": false,
+      "duration": 1.1,
+      "phases": [
+        "stumble",
+        "fall",
+        "impact"
+      ]
+    },
+    {
+      "id": "MOT-0016",
+      "name": "Bangkit dari jatuh",
+      "key": "get_up",
+      "category": "basic",
+      "state": "STAND",
+      "loop": false,
+      "duration": 1.8,
+      "phases": [
+        "push",
+        "rise",
+        "stand"
+      ]
+    },
+    {
+      "id": "MOT-0017",
+      "name": "Merangkak",
+      "key": "crawl",
+      "category": "basic",
+      "state": "CRAWL",
+      "loop": true,
+      "duration": 1.4,
+      "phases": [
+        "reach",
+        "pull"
+      ]
+    },
+    {
+      "id": "MOT-0018",
+      "name": "Menunjuk",
+      "key": "point",
+      "category": "basic",
+      "state": "INTERACT",
+      "loop": false,
+      "duration": 1.2,
+      "phases": [
+        "raise",
+        "hold"
+      ]
+    },
+    {
+      "id": "MOT-0019",
+      "name": "Mengangkat tangan",
+      "key": "raise_hand",
+      "category": "basic",
+      "state": "INTERACT",
+      "loop": false,
+      "duration": 1.3,
+      "phases": [
+        "raise",
+        "hold"
+      ]
+    },
+    {
+      "id": "MOT-0020",
+      "name": "Mengambil benda",
+      "key": "pickup",
+      "category": "basic",
+      "state": "INTERACT",
+      "loop": false,
+      "duration": 1.8,
+      "phases": [
+        "bend",
+        "grasp",
+        "rise"
+      ]
+    },
+    {
+      "id": "MOT-0021",
+      "name": "Membuka pintu",
+      "key": "door_open",
+      "category": "basic",
+      "state": "INTERACT",
+      "loop": false,
+      "duration": 1.6,
+      "phases": [
+        "reach",
+        "pull",
+        "release"
+      ]
+    },
+    {
+      "id": "MOT-0022",
+      "name": "Menutup pintu",
+      "key": "door_close",
+      "category": "basic",
+      "state": "INTERACT",
+      "loop": false,
+      "duration": 1.6,
+      "phases": [
+        "reach",
+        "push",
+        "release"
+      ]
+    },
+    {
+      "id": "MOT-0023",
+      "name": "Terkejut",
+      "key": "surprise",
+      "category": "basic",
+      "state": "FEAR",
+      "loop": false,
+      "duration": 0.9,
+      "phases": [
+        "startle",
+        "recoil"
+      ]
+    },
+    {
+      "id": "MOT-0024",
+      "name": "Menengadah",
+      "key": "look_up",
+      "category": "basic",
+      "state": "LOOK",
+      "loop": false,
+      "duration": 1.6,
+      "phases": [
+        "tilt",
+        "hold"
+      ]
+    },
+    {
+      "id": "MOT-0025",
+      "name": "Menunduk",
+      "key": "look_down",
+      "category": "basic",
+      "state": "LOOK",
+      "loop": false,
+      "duration": 1.6,
+      "phases": [
+        "tilt",
+        "hold"
+      ]
+    },
+    {
+      "id": "MOT-0026",
+      "name": "Mundur",
+      "key": "walk_back",
+      "category": "basic",
+      "state": "WALK",
+      "loop": true,
+      "duration": 1.3,
+      "phases": [
+        "contact",
+        "down",
+        "passing",
+        "up"
+      ]
+    },
+    {
+      "id": "MOT-0027",
+      "name": "Meluncur",
+      "key": "glide",
+      "category": "supernatural",
+      "state": "FLOAT",
+      "loop": true,
+      "duration": 3,
+      "phases": [
+        "sway-in",
+        "sway-out"
+      ]
+    },
+    {
+      "id": "MOT-0028",
+      "name": "Kepala berputar",
+      "key": "head_spin",
+      "category": "supernatural",
+      "state": "LOOK",
+      "loop": false,
+      "duration": 2.4,
+      "phases": [
+        "still",
+        "spin",
+        "settle"
+      ]
+    },
+    {
+      "id": "MOT-0029",
+      "name": "Tubuh tersentak-sentak",
+      "key": "twitch",
+      "category": "supernatural",
+      "state": "FEAR",
+      "loop": true,
+      "duration": 1.2,
+      "phases": [
+        "jerk"
+      ]
+    },
+    {
+      "id": "MOT-0030",
+      "name": "Merayap",
+      "key": "creep",
+      "category": "supernatural",
+      "state": "CRAWL",
+      "loop": true,
+      "duration": 2.2,
+      "phases": [
+        "reach",
+        "drag"
+      ]
     }
   ]
 }

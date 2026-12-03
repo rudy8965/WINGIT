@@ -90,3 +90,46 @@ test('gerakan supernatural berbeda dari manusia: melayang tanpa tumpuan, melompa
 });
 
 test('motion tidak dikenal melempar error', () => assert.throws(() => samplePose('terbang', 0)));
+
+// ---- Batch 2: 30 gerakan ----
+import { bodyPoints, poseWorld, pointOf } from '../engine/character-animation/rig.mjs';
+import fs from 'node:fs';
+const rigOf = (id) => JSON.parse(fs.readFileSync(fs.readdirSync('assets/characters/humans').map((f) => `assets/characters/humans/${f}`).find((f) => f.includes(id) && f.endsWith('.rig.json'))));
+const NEW = ['sit', 'sit_floor', 'stand_up', 'kneel', 'fall', 'get_up', 'crawl', 'point', 'raise_hand', 'pickup', 'door_open', 'door_close', 'surprise', 'look_up', 'look_down', 'walk_back', 'glide', 'head_spin', 'twitch', 'creep'];
+
+test('motion library berisi 30 gerakan, termasuk 20 gerakan batch 2', () => {
+  assert.equal(Object.keys(MOTIONS).length, 30);
+  for (const k of NEW) assert.ok(MOTIONS[k], k);
+});
+
+test('gerakan batch 2: semua sudut terhingga dan tidak ada tubuh yang menembus tanah', () => {
+  const rig = rigOf('CHR-0001');
+  for (const k of NEW) for (let i = 0; i <= 20; i++) {
+    const s = samplePose(k, (i / 20) * MOTIONS[k].duration * 0.999, rig.style);
+    for (const [b, a] of Object.entries(s.angles)) assert.ok(Number.isFinite(a), `${k} ${b}`);
+    if (s.ground === 'free') continue;
+    const { world } = poseWorld(rig, s), low = Math.max(...bodyPoints(rig).map((g) => pointOf(world[g.bone], g.p)[1]));
+    assert.ok(low <= rig.metrics.restFootY + 1.5 + (s.air ?? 0) * 0, `${k} u=${i / 20}: titik tubuh ${low.toFixed(1)} menembus tanah ${rig.metrics.restFootY}`);
+  }
+});
+
+test('duduk menurunkan pinggul; berdiri mengembalikannya; jatuh berakhir berbaring', () => {
+  const rig = rigOf('CHR-0001'), hipY = (n, t) => { const s = samplePose(n, t, rig.style); return pointOf(poseWorld(rig, s).world.hips, [0, 0])[1]; };
+  const stand = hipY('idle', 0), seated = hipY('sit', 5), up = hipY('stand_up', 5);
+  assert.ok(seated > stand + 25, 'duduk harus menurunkan pinggul');
+  assert.ok(Math.abs(up - stand) < 2, 'berdiri kembali ke tinggi semula');
+  const end = samplePose('fall', 5, rig.style), headY = pointOf(poseWorld(rig, end).world.head, [0, 0])[1];
+  assert.ok(headY > rig.metrics.restFootY - 30, 'kepala dekat tanah setelah jatuh');
+  assert.ok(Math.abs(end.angles.hips) > 80);
+});
+
+test('mundur bergerak ke belakang; merayap & merangkak bergerak maju; gerak sekali-jalan berhenti di pose akhir', () => {
+  assert.ok(samplePose('walk_back', 0.1).travel < 0);
+  assert.ok(samplePose('crawl', 0.1).travel > 0 && samplePose('creep', 0.1).travel > 0);
+  for (const k of NEW.filter((x) => !MOTIONS[x].loop)) assert.deepEqual(samplePose(k, MOTIONS[k].duration, {}).angles, samplePose(k, MOTIONS[k].duration + 5, {}).angles, k);
+});
+
+test('twitch deterministik dan tidak sama antar waktu', () => {
+  assert.deepEqual(samplePose('twitch', 0.31).angles, samplePose('twitch', 0.31).angles);
+  assert.notDeepEqual(samplePose('twitch', 0.05).angles, samplePose('twitch', 0.35).angles);
+});

@@ -4,7 +4,9 @@
 export const CANVAS = { w: 1920, h: 1080 };
 const r2 = (n) => Math.round(n * 100) / 100;
 const r4 = (n) => Math.round(n * 10000) / 10000;
-const KEY_U = { idle: 0, walk: 0.25, walk_slow: 0.4, sneak: 0.4, run: 0.35, sprint: 0.3, look_back: 0.55, fear: 0.1, float: 0.6, hop: 0.5 };
+const KEY_U = { idle: 0, walk: 0.25, walk_slow: 0.4, sneak: 0.4, run: 0.35, sprint: 0.3, look_back: 0.55, fear: 0.1, float: 0.6, hop: 0.5,
+  sit: 1, sit_floor: 1, stand_up: 1, kneel: 1, fall: 1, get_up: 0.9, crawl: 0.2, point: 0.8, raise_hand: 0.8, pickup: 0.5, door_open: 0.45, door_close: 0.6,
+  surprise: 0.25, look_up: 0.8, look_down: 0.8, walk_back: 0.25, glide: 0.25, head_spin: 0.5, twitch: 0.3, creep: 0.2 };
 
 function layout(n) {
   if (n === 1) return [960];

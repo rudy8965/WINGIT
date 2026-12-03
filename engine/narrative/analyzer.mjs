@@ -182,7 +182,7 @@ export function analyzeStory(text, library, options = {}) {
     };
     verbs = verbs.filter((m) => { const b = blocked(m); if (b) warn(idx, 'action_cancelled', `"${m.matched}" tidak dijalankan karena didahului "${b}"`); return !b; });
     const has = (kinds) => verbs.some((v) => kinds.includes(v.e.kind));
-    if (has(['loco', 'look', 'stop', 'float', 'jump', 'stand', 'unsupported', 'appear'])) verbs = verbs.filter((v) => v.e.kind !== 'weak');
+    if (has(['loco', 'look', 'stop', 'float', 'jump', 'stand', 'unsupported', 'appear', 'act'])) verbs = verbs.filter((v) => v.e.kind !== 'weak');
     if (verbs.some((v) => !['weak', 'quiet'].includes(v.e.kind))) verbs = verbs.filter((v) => v.e.kind !== 'quiet');
     if (verbs.some((v) => !['weak', 'quiet', 'emo'].includes(v.e.kind))) verbs = verbs.filter((v) => v.e.kind !== 'emo');
     const near = (m, list) => w.slice(Math.max(0, m.i - 3), m.i + m.len + 4).some((t, k, arr) => list.includes(t) || list.some((p) => p.includes(' ') && arr.slice(k, k + p.split(' ').length).join(' ') === p));
@@ -216,6 +216,8 @@ export function analyzeStory(text, library, options = {}) {
         if (v.e.kind === 'jump') { if (c.default_motion === 'hop') mo = 'hop'; else { mo = null; label = 'jump'; nt.push('gerakan melompat untuk karakter ini belum tersedia'); } }
         if (LOCO.has(mo) && (c.default_motion === 'hop' || c.default_motion === 'float')) { nt.push(`karakter supernatural bergerak dengan ${c.default_motion}`); mo = c.default_motion; }
         if (mo === 'float' && !['float'].includes(c.default_motion) && c.category !== 'supernatural') { nt.push('manusia tidak melayang; periksa naskah'); }
+        if (mo === 'stand_up' && ['fall', 'crawl', 'creep'].includes(ctx.state.get(key)?.motion)) mo = 'get_up';
+        if (mo === 'crawl' && c.category === 'supernatural') mo = 'creep';
         if (mo && !MOTIONS[mo]) { warn(idx, 'bad_motion', `motion ${mo} tidak ada`); mo = null; }
         if (!mo && v.e.kind === 'unsupported') warn(idx, 'unsupported_action', `Gerakan "${v.matched}" belum tersedia di motion library; sementara idle`);
         actions.push({ character: key, motion: mo ?? 'idle', state: mo ? MOTIONS[mo].state : 'IDLE', supported: mo !== null || v.e.kind === 'stop', label, evidence: v.matched, sentence: idx,

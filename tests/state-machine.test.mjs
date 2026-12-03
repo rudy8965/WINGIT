@@ -21,7 +21,7 @@ test('status buntu, status hilang, dan transisi ke status tak dikenal terdeteksi
 test('status yang diklaim terimplementasi harus punya motion yang cocok', () => {
   const a = sm(); a.states.find((s) => s.id === 'RUN').motion = 'walk';
   assert.ok(validateStateMachine(a).some((e) => e.includes('milik status WALK')));
-  const b = sm(); b.states.find((s) => s.id === 'SIT').motion = 'idle';
+  const b = sm(); b.states.find((s) => s.id === 'ATTACK').motion = 'idle';
   assert.ok(validateStateMachine(b).some((e) => e.includes('belum diimplementasi')));
 });
 

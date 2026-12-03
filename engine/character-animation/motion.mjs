@@ -116,6 +116,153 @@ const FNS = {
   },
 };
 
+
+// ---- Batch 2: 20 gerakan tambahan (duduk, jatuh, merangkak, interaksi, supernatural) ----
+const BASE = { torso: 0, head: 0, armU_near: 5, armU_far: 3, armL_near: -6, armL_far: -6, thigh_near: 1, thigh_far: -1, shin_near: 0, shin_far: 0 };
+const lerp = (a, b, t) => a + (b - a) * t;
+const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; }; // deterministik, -1..1
+const ph = (u, list) => (list.find(([thr]) => u < thr) ?? list[list.length - 1])[1];
+/** Interpolasi keyframe: frames = [[t, {tulang: sudut}], ...] (t naik, 0..1). Tulang yang tak disebut mengikuti BASE. */
+function K(u, frames) {
+  const x = clamp01(u);
+  let i = 0; while (i < frames.length - 2 && x > frames[i + 1][0]) i++;
+  const [t0, a] = frames[i], [t1, b] = frames[i + 1], w = t1 === t0 ? 1 : sstep(t0, t1, x);
+  const out = {};
+  for (const k of new Set([...Object.keys(BASE), ...Object.keys(a), ...Object.keys(b)])) out[k] = lerp(a[k] ?? BASE[k] ?? 0, b[k] ?? BASE[k] ?? 0, w);
+  return out;
+}
+const SIT = { thigh_near: -90, thigh_far: -88, shin_near: 90, shin_far: 90, torso: 2, armU_near: -22, armU_far: -18, armL_near: -62, armL_far: -60, head: 2 };
+const FLOOR = { thigh_near: -86, thigh_far: -84, shin_near: 6, shin_far: 14, torso: 2, armU_near: -22, armU_far: -16, armL_near: -48, armL_far: -40, head: 4 };
+const KNEEL = { thigh_near: -4, thigh_far: -2, shin_near: 88, shin_far: 90, torso: 2, armU_near: -20, armU_far: -16, armL_near: -66, armL_far: -62, head: 10 };
+const LIE = { hips: 88, torso: 0, head: -12, thigh_near: 2, thigh_far: 5, shin_near: 6, shin_far: 10, armU_near: -170, armU_far: -164, armL_near: -8, armL_far: -12 };
+const CROUCH = { torso: 38, head: -18, thigh_near: -48, thigh_far: -40, shin_near: 58, shin_far: 50, armU_near: -38, armU_far: -34, armL_near: -8, armL_far: -8 };
+
+Object.assign(MOTIONS, {
+  sit: { label: 'Duduk di kursi', category: 'basic', state: 'SIT', loop: false, duration: 1.1, phases: ['lower', 'seated'] },
+  sit_floor: { label: 'Duduk di lantai', category: 'basic', state: 'SIT', loop: false, duration: 1.3, phases: ['lower', 'seated'] },
+  stand_up: { label: 'Berdiri', category: 'basic', state: 'STAND', loop: false, duration: 1.0, phases: ['lean', 'rise', 'settle'] },
+  kneel: { label: 'Berlutut', category: 'basic', state: 'SIT', loop: false, duration: 1.2, phases: ['lower', 'kneeling'] },
+  fall: { label: 'Jatuh', category: 'basic', state: 'FALL', loop: false, duration: 1.1, phases: ['stumble', 'fall', 'impact'] },
+  get_up: { label: 'Bangkit dari jatuh', category: 'basic', state: 'STAND', loop: false, duration: 1.8, phases: ['push', 'rise', 'stand'] },
+  crawl: { label: 'Merangkak', category: 'basic', state: 'CRAWL', loop: true, duration: 1.4, phases: ['reach', 'pull'] },
+  point: { label: 'Menunjuk', category: 'basic', state: 'INTERACT', loop: false, duration: 1.2, phases: ['raise', 'hold'] },
+  raise_hand: { label: 'Mengangkat tangan', category: 'basic', state: 'INTERACT', loop: false, duration: 1.3, phases: ['raise', 'hold'] },
+  pickup: { label: 'Mengambil benda', category: 'basic', state: 'INTERACT', loop: false, duration: 1.8, phases: ['bend', 'grasp', 'rise'] },
+  door_open: { label: 'Membuka pintu', category: 'basic', state: 'INTERACT', loop: false, duration: 1.6, phases: ['reach', 'pull', 'release'] },
+  door_close: { label: 'Menutup pintu', category: 'basic', state: 'INTERACT', loop: false, duration: 1.6, phases: ['reach', 'push', 'release'] },
+  surprise: { label: 'Terkejut', category: 'basic', state: 'FEAR', loop: false, duration: 0.9, phases: ['startle', 'recoil'] },
+  look_up: { label: 'Menengadah', category: 'basic', state: 'LOOK', loop: false, duration: 1.6, phases: ['tilt', 'hold'] },
+  look_down: { label: 'Menunduk', category: 'basic', state: 'LOOK', loop: false, duration: 1.6, phases: ['tilt', 'hold'] },
+  walk_back: { label: 'Mundur', category: 'basic', state: 'WALK', loop: true, duration: 1.3, phases: WALK_PH },
+  glide: { label: 'Meluncur', category: 'supernatural', state: 'FLOAT', loop: true, duration: 3, phases: ['sway-in', 'sway-out'] },
+  head_spin: { label: 'Kepala berputar', category: 'supernatural', state: 'LOOK', loop: false, duration: 2.4, phases: ['still', 'spin', 'settle'] },
+  twitch: { label: 'Tubuh tersentak-sentak', category: 'supernatural', state: 'FEAR', loop: true, duration: 1.2, phases: ['jerk'] },
+  creep: { label: 'Merayap', category: 'supernatural', state: 'CRAWL', loop: true, duration: 2.2, phases: ['reach', 'drag'] },
+});
+
+Object.assign(FNS, {
+  sit: (u) => ({
+    angles: K(u, [[0, {}], [0.3, { ...CROUCH, torso: 18, head: -6 }], [0.7, { ...SIT, torso: 8 }], [1, SIT]]),
+    ground: 'fix', phase: ph(u, [[0.7, 'lower'], [1.01, 'seated']]), travel: 0,
+  }),
+  sit_floor: (u) => ({
+    angles: K(u, [[0, {}], [0.3, { ...CROUCH, torso: 22 }], [0.65, { ...FLOOR, torso: 14, thigh_near: -50, shin_near: 60, thigh_far: -45, shin_far: 56 }], [1, FLOOR]]),
+    ground: 'body', phase: ph(u, [[0.65, 'lower'], [1.01, 'seated']]), travel: 0,
+  }),
+  stand_up: (u) => ({
+    angles: K(u, [[0, SIT], [0.35, { ...CROUCH, torso: 26, thigh_near: -70, thigh_far: -66, shin_near: 76, shin_far: 74 }], [0.75, { torso: 8, thigh_near: -12, shin_near: 16, thigh_far: -8, shin_far: 12 }], [1, {}]]),
+    ground: 'fix', phase: ph(u, [[0.35, 'lean'], [0.75, 'rise'], [1.01, 'settle']]), travel: 0,
+  }),
+  kneel: (u) => ({
+    angles: K(u, [[0, {}], [0.4, { ...CROUCH, torso: 14, thigh_near: -35, shin_near: 80, thigh_far: -30, shin_far: 80 }], [1, KNEEL]]),
+    ground: 'fix', phase: ph(u, [[0.7, 'lower'], [1.01, 'kneeling']]), travel: 0,
+  }),
+  fall: (u) => ({
+    angles: K(u, [[0, {}], [0.25, { hips: 14, torso: 10, thigh_near: -25, thigh_far: 10, shin_near: 20, shin_far: 30, armU_near: -80, armU_far: -70, armL_near: -20, armL_far: -20 }],
+      [0.55, { hips: 55, torso: 6, thigh_near: -20, thigh_far: 15, shin_near: 40, shin_far: 35, armU_near: -100, armU_far: -95, armL_near: -10, armL_far: -10 }], [0.8, { ...LIE, hips: 86 }], [1, LIE]]),
+    ground: 'body', phase: ph(u, [[0.25, 'stumble'], [0.8, 'fall'], [1.01, 'impact']]), travel: 0,
+  }),
+  get_up: (u) => ({
+    angles: K(u, [[0, LIE], [0.3, { ...LIE, hips: 68, armU_near: -68, armU_far: -64, armL_near: -4, armL_far: -4, head: -20, thigh_near: 8, shin_near: 30 }],
+      [0.6, { hips: 36, torso: 24, head: -16, thigh_near: -60, shin_near: 92, thigh_far: -8, shin_far: 30, armU_near: -60, armU_far: -50, armL_near: -6, armL_far: -6 }],
+      [0.85, { ...CROUCH, torso: 24, thigh_near: -34, thigh_far: -30, shin_near: 44, shin_far: 40 }], [1, {}]]),
+    ground: 'body', phase: ph(u, [[0.3, 'push'], [0.75, 'rise'], [1.01, 'stand']]), travel: 0,
+  }),
+  crawl: (u) => {
+    const s = Math.sin(u * TAU), c = Math.cos(u * TAU);
+    return {
+      angles: { torso: 68, head: -42, armU_near: -66 + 22 * s, armU_far: -66 - 22 * s, armL_near: -10 - 8 * Math.max(0, c), armL_far: -10 - 8 * Math.max(0, -c),
+        thigh_near: -34 - 14 * c, thigh_far: -34 + 14 * c, shin_near: 100 - 10 * c, shin_far: 100 + 10 * c },
+      ground: 'body', phase: s >= 0 ? 'reach' : 'pull', travel: 55,
+    };
+  },
+  point: (u) => ({
+    angles: { ...K(u, [[0, {}], [0.35, { armU_near: -88, armL_near: -4, torso: 3, head: 3 }], [1, { armU_near: -86, armL_near: -3, torso: 3, head: 2 }]]) },
+    ground: 'fix', phase: ph(u, [[0.35, 'raise'], [1.01, 'hold']]), travel: 0,
+  }),
+  raise_hand: (u) => ({
+    angles: { ...K(u, [[0, {}], [0.3, { armU_near: -168, armL_near: -8, head: -3 }], [1, { armU_near: -168, armL_near: -8, head: -3 }]]), armL_near: -8 + Math.sin(u * TAU * 3) * 4 * sstep(0.3, 0.4, u) },
+    ground: 'fix', phase: ph(u, [[0.3, 'raise'], [1.01, 'hold']]), travel: 0,
+  }),
+  pickup: (u) => ({
+    angles: K(u, [[0, {}], [0.4, { torso: 40, head: -14, thigh_near: -45, shin_near: 55, thigh_far: -35, shin_far: 45, armU_near: -42, armU_far: -36, armL_near: -8, armL_far: -8 }],
+      [0.55, { torso: 42, head: -16, thigh_near: -48, shin_near: 58, thigh_far: -38, shin_far: 48, armU_near: -46, armU_far: -36, armL_near: -10, armL_far: -8 }],
+      [0.85, { torso: 8, thigh_near: -6, shin_near: 8, armU_near: -50, armL_near: -72 }], [1, { torso: 4, armU_near: -50, armL_near: -74 }]]),
+    ground: 'fix', phase: ph(u, [[0.4, 'bend'], [0.6, 'grasp'], [1.01, 'rise']]), travel: 0,
+  }),
+  door_open: (u) => ({
+    angles: K(u, [[0, {}], [0.3, { armU_near: -80, armL_near: -5, torso: 4, thigh_near: -10, thigh_far: 6 }], [0.7, { armU_near: -48, armL_near: -42, torso: -2, thigh_near: -4, thigh_far: 2 }], [1, { armU_near: -30, armL_near: -30 }]]),
+    ground: 'fix', phase: ph(u, [[0.3, 'reach'], [0.7, 'pull'], [1.01, 'release']]), travel: 0,
+  }),
+  door_close: (u) => ({
+    angles: K(u, [[0, { armU_near: -30, armL_near: -30 }], [0.3, { armU_near: -78, armL_near: -30, torso: 2 }], [0.7, { armU_near: -86, armL_near: -3, torso: 8, thigh_near: -12, thigh_far: 6 }], [1, {}]]),
+    ground: 'fix', phase: ph(u, [[0.3, 'reach'], [0.7, 'push'], [1.01, 'release']]), travel: 0,
+  }),
+  surprise: (u) => {
+    const k = sstep(0, 0.15, u), tr = Math.sin(u * TAU * 8) * 1.5 * sstep(0.15, 0.3, u);
+    return {
+      angles: { torso: -14 * k + tr, head: -6 * k, armU_near: lerp(5, -40, k), armU_far: lerp(3, -45, k), armL_near: lerp(-6, -92, k), armL_far: lerp(-6, -88, k), thigh_near: 6 * k, thigh_far: -14 * k, shin_near: 6 * k, shin_far: 20 * k },
+      ground: 'fix', air: 3 * Math.sin(Math.PI * clamp01(u / 0.3)), phase: u < 0.2 ? 'startle' : 'recoil', travel: 0,
+    };
+  },
+  look_up: (u) => ({ angles: K(u, [[0, {}], [0.4, { head: -26, torso: -3 }], [1, { head: -26, torso: -3 }]]), ground: 'fix', phase: ph(u, [[0.4, 'tilt'], [1.01, 'hold']]), travel: 0 }),
+  look_down: (u) => ({ angles: K(u, [[0, {}], [0.4, { head: 28, torso: 7 }], [1, { head: 28, torso: 7 }]]), ground: 'fix', phase: ph(u, [[0.4, 'tilt'], [1.01, 'hold']]), travel: 0 }),
+  walk_back: (u, st) => {
+    const r = locomote({ base: 'walk', ampT: 0.7, ampArm: 0.5, baseTorso: -2, baseHead: -2, travel: 45 }, u, st);
+    return { ...r, travel: -Math.abs(r.travel) };
+  },
+  glide: (u) => {
+    const s = Math.sin(u * TAU);
+    return {
+      angles: { thigh_near: 14 + s * 3, thigh_far: 10 - s * 3, shin_near: 18, shin_far: 22, torso: 12 + s * 1.5, head: -6, armU_near: 38 + s * 4, armU_far: 32 - s * 4, armL_near: -10, armL_far: -10 },
+      rootY: -(18 + 2 * s), ground: 'free', phase: s >= 0 ? 'sway-in' : 'sway-out', travel: 95,
+    };
+  },
+  head_spin: (u) => {
+    const k = sstep(0.25, 0.75, u);
+    return {
+      angles: { torso: 0, armU_near: 4, armU_far: 3, armL_near: -6, armL_far: -6, head: Math.sin(TAU * 6 * u) * 3 * (1 - k) },
+      scales: { head: [Math.cos(TAU * 2 * k), 1] }, ground: 'fix', phase: ph(u, [[0.25, 'still'], [0.75, 'spin'], [1.01, 'settle']]), travel: 0,
+    };
+  },
+  twitch: (u) => {
+    const i = Math.floor(wrap(u) * 12);
+    return {
+      angles: { torso: hash(i) * 5, head: hash(i + 17) * 12, armU_near: 5 + hash(i + 31) * 14, armU_far: 3 + hash(i + 47) * 14, armL_near: -6 + hash(i + 5) * 20, armL_far: -6 + hash(i + 9) * 20,
+        thigh_near: hash(i + 71) * 6, thigh_far: hash(i + 83) * 6, shin_near: Math.abs(hash(i + 29)) * 8, shin_far: Math.abs(hash(i + 61)) * 8 },
+      ground: 'fix', phase: 'jerk', travel: 0,
+    };
+  },
+  creep: (u) => {
+    const s = Math.sin(u * TAU), c = Math.cos(u * TAU);
+    return {
+      angles: { torso: 78, head: -56, armU_near: -98 + 24 * s, armU_far: -74 - 24 * s, armL_near: -6 - 6 * Math.max(0, c), armL_far: -6 - 6 * Math.max(0, -c),
+        thigh_near: -30 - 12 * c, thigh_far: -28 + 12 * c, shin_near: 100, shin_far: 104 },
+      ground: 'body', phase: s >= 0 ? 'reach' : 'drag', travel: 40,
+    };
+  },
+});
+
 export const DEFAULT_STYLE = { speed: 1, stride: 1, armSwing: 1, lean: 0, hunch: 0 };
 
 /** Sampel pose gerakan `name` pada waktu t (detik), dipersonalisasi oleh style karakter. */
@@ -124,7 +271,7 @@ export function samplePose(name, t, style = {}) {
   if (!m) throw new Error(`Motion tidak dikenal: ${name}`);
   const st = { ...DEFAULT_STYLE, ...style };
   const u = m.loop ? (t * st.speed) / m.duration : clamp01((t * st.speed) / m.duration);
-  const raw = MODS[name] ? locomote(MODS[name], u, st) : FNS[name](u);
+  const raw = MODS[name] ? locomote(MODS[name], u, st) : FNS[name](u, st);
   const a = { ...raw.angles };
   a.torso = (a.torso ?? 0) + st.lean + st.hunch * 0.6;
   a.neck = (a.neck ?? 0) + st.hunch * 0.5;

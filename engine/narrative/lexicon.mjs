@@ -16,12 +16,19 @@ export const VERBS = [
   ['melayang-layang', 'float', 'float'], ['melayang', 'float', 'float'], ['mengambang', 'float', 'float'], ['terbang', 'float', 'float'],
   ['melompat-lompat', 'hop', 'jump'], ['melompat', 'hop', 'jump'], ['meloncat', 'hop', 'jump'],
   ['muncul', 'idle', 'appear'], ['menampakkan diri', 'idle', 'appear'],
-  // Dikenali, tetapi gerakannya belum ada di motion library (Phase 3 lanjutan).
-  ['duduk', null, 'unsupported', 'sit'], ['terduduk', null, 'unsupported', 'sit'], ['berlutut', null, 'unsupported', 'kneel'],
-  ['jatuh', null, 'unsupported', 'fall'], ['terjatuh', null, 'unsupported', 'fall'], ['tersungkur', null, 'unsupported', 'fall'],
-  ['merangkak', null, 'unsupported', 'crawl'], ['membuka pintu', null, 'unsupported', 'door_open'], ['menutup pintu', null, 'unsupported', 'door_close'],
-  ['mengambil', null, 'unsupported', 'pickup'], ['memungut', null, 'unsupported', 'pickup'], ['menunjuk', null, 'unsupported', 'point'],
-  ['mengangkat tangan', null, 'unsupported', 'raise_hand'], ['menghilang', null, 'unsupported', 'disappear'], ['lenyap', null, 'unsupported', 'disappear'],
+  // Gerakan batch 2 (kind 'act'): duduk, jatuh, merangkak, interaksi, ekspresi.
+  ['duduk di lantai', 'sit_floor', 'act'], ['duduk bersila', 'sit_floor', 'act'], ['duduk', 'sit', 'act'], ['terduduk', 'sit', 'act'], ['berlutut', 'kneel', 'act'], ['bersimpuh', 'kneel', 'act'],
+  ['bangkit', 'stand_up', 'act'], ['bangun', 'stand_up', 'act'], ['berdiri kembali', 'stand_up', 'act'],
+  ['terjatuh', 'fall', 'act'], ['jatuh', 'fall', 'act'], ['tersungkur', 'fall', 'act'], ['tersandung', 'fall', 'act'], ['terpeleset', 'fall', 'act'],
+  ['merangkak', 'crawl', 'act'], ['merayap', 'creep', 'act'],
+  ['membuka pintu', 'door_open', 'act'], ['menutup pintu', 'door_close', 'act'], ['menutup', 'door_close', 'act'],
+  ['mengambil', 'pickup', 'act'], ['memungut', 'pickup', 'act'], ['menunjuk', 'point', 'act'], ['mengangkat tangan', 'raise_hand', 'act'],
+  ['terkejut', 'surprise', 'act'], ['tersentak', 'surprise', 'act'], ['kaget', 'surprise', 'act'],
+  ['mendongak', 'look_up', 'act'], ['menengadah', 'look_up', 'act'], ['menunduk', 'look_down', 'act'], ['tertunduk', 'look_down', 'act'],
+  ['berjalan mundur', 'walk_back', 'act'], ['mundur', 'walk_back', 'act'], ['melangkah mundur', 'walk_back', 'act'],
+  ['meluncur', 'glide', 'float'], ['kepala berputar', 'head_spin', 'act'], ['memutar kepala', 'head_spin', 'act'], ['kejang', 'twitch', 'act'], ['tersentak-sentak', 'twitch', 'act'],
+  // Dikenali, tetapi gerakannya belum ada di motion library.
+  ['menghilang', null, 'unsupported', 'disappear'], ['lenyap', null, 'unsupported', 'disappear'],
   ['menyerang', null, 'unsupported', 'attack'], ['menerkam', null, 'unsupported', 'attack'], ['memukul', null, 'unsupported', 'attack'],
 ];
 

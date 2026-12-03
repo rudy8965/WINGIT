@@ -2,49 +2,332 @@
   "schema_version": 1,
   "initial": "IDLE",
   "states": [
-    { "id": "IDLE", "motion": "idle", "implemented": true },
-    { "id": "WALK", "motion": "walk", "implemented": true },
-    { "id": "RUN", "motion": "run", "implemented": true },
-    { "id": "SPRINT", "motion": "sprint", "implemented": true },
-    { "id": "SNEAK", "motion": "sneak", "implemented": true },
-    { "id": "LOOK", "motion": "look_back", "implemented": true },
-    { "id": "FEAR", "motion": "fear", "implemented": true },
-    { "id": "FLOAT", "motion": "float", "implemented": true },
-    { "id": "CRAWL", "motion": null, "implemented": false },
-    { "id": "JUMP", "motion": null, "implemented": false },
-    { "id": "FALL", "motion": null, "implemented": false },
-    { "id": "SIT", "motion": null, "implemented": false },
-    { "id": "STAND", "motion": null, "implemented": false },
-    { "id": "TURN", "motion": null, "implemented": false },
-    { "id": "ATTACK", "motion": null, "implemented": false },
-    { "id": "INTERACT", "motion": null, "implemented": false },
-    { "id": "DISAPPEAR", "motion": null, "implemented": false }
+    {
+      "id": "IDLE",
+      "motion": "idle",
+      "implemented": true
+    },
+    {
+      "id": "WALK",
+      "motion": "walk",
+      "implemented": true
+    },
+    {
+      "id": "RUN",
+      "motion": "run",
+      "implemented": true
+    },
+    {
+      "id": "SPRINT",
+      "motion": "sprint",
+      "implemented": true
+    },
+    {
+      "id": "SNEAK",
+      "motion": "sneak",
+      "implemented": true
+    },
+    {
+      "id": "LOOK",
+      "motion": "look_back",
+      "implemented": true
+    },
+    {
+      "id": "FEAR",
+      "motion": "fear",
+      "implemented": true
+    },
+    {
+      "id": "FLOAT",
+      "motion": "float",
+      "implemented": true
+    },
+    {
+      "id": "CRAWL",
+      "motion": "crawl",
+      "implemented": true
+    },
+    {
+      "id": "JUMP",
+      "motion": null,
+      "implemented": false
+    },
+    {
+      "id": "FALL",
+      "motion": "fall",
+      "implemented": true
+    },
+    {
+      "id": "SIT",
+      "motion": "sit",
+      "implemented": true
+    },
+    {
+      "id": "STAND",
+      "motion": "stand_up",
+      "implemented": true
+    },
+    {
+      "id": "TURN",
+      "motion": null,
+      "implemented": false
+    },
+    {
+      "id": "ATTACK",
+      "motion": null,
+      "implemented": false
+    },
+    {
+      "id": "INTERACT",
+      "motion": "pickup",
+      "implemented": true
+    },
+    {
+      "id": "DISAPPEAR",
+      "motion": null,
+      "implemented": false
+    }
   ],
   "transitions": [
-    { "from": "IDLE", "to": "WALK", "blend": 0.25 }, { "from": "WALK", "to": "IDLE", "blend": 0.25 },
-    { "from": "IDLE", "to": "SNEAK", "blend": 0.3 }, { "from": "SNEAK", "to": "IDLE", "blend": 0.3 },
-    { "from": "WALK", "to": "SNEAK", "blend": 0.3 }, { "from": "SNEAK", "to": "WALK", "blend": 0.3 },
-    { "from": "WALK", "to": "RUN", "blend": 0.2 }, { "from": "RUN", "to": "WALK", "blend": 0.25 },
-    { "from": "RUN", "to": "SPRINT", "blend": 0.15 }, { "from": "SPRINT", "to": "RUN", "blend": 0.15 },
-    { "from": "IDLE", "to": "LOOK", "blend": 0.2 }, { "from": "LOOK", "to": "IDLE", "blend": 0.2 },
-    { "from": "LOOK", "to": "WALK", "blend": 0.2 }, { "from": "LOOK", "to": "RUN", "blend": 0.15 }, { "from": "LOOK", "to": "FEAR", "blend": 0.15 }, { "from": "LOOK", "to": "SNEAK", "blend": 0.25 },
-    { "from": "IDLE", "to": "FEAR", "blend": 0.15 }, { "from": "FEAR", "to": "IDLE", "blend": 0.3 },
-    { "from": "WALK", "to": "FEAR", "blend": 0.15 }, { "from": "RUN", "to": "FEAR", "blend": 0.1 },
-    { "from": "FEAR", "to": "RUN", "blend": 0.1 },
-    { "from": "IDLE", "to": "FLOAT", "blend": 0.4 }, { "from": "FLOAT", "to": "IDLE", "blend": 0.4 },
-    { "from": "FLOAT", "to": "DISAPPEAR", "blend": 0.3 }, { "from": "IDLE", "to": "DISAPPEAR", "blend": 0.3 },
-    { "from": "DISAPPEAR", "to": "IDLE", "blend": 0.1 },
-    { "from": "IDLE", "to": "SIT", "blend": 0.3 }, { "from": "SIT", "to": "STAND", "blend": 0.3 },
-    { "from": "STAND", "to": "IDLE", "blend": 0.2 },
-    { "from": "IDLE", "to": "TURN", "blend": 0.15 }, { "from": "TURN", "to": "IDLE", "blend": 0.15 },
-    { "from": "WALK", "to": "TURN", "blend": 0.15 }, { "from": "TURN", "to": "WALK", "blend": 0.15 },
-    { "from": "RUN", "to": "FALL", "blend": 0.1 }, { "from": "WALK", "to": "FALL", "blend": 0.1 },
-    { "from": "SPRINT", "to": "FALL", "blend": 0.1 }, { "from": "FALL", "to": "STAND", "blend": 0.3 },
-    { "from": "FALL", "to": "CRAWL", "blend": 0.3 }, { "from": "CRAWL", "to": "STAND", "blend": 0.3 },
-    { "from": "IDLE", "to": "CRAWL", "blend": 0.3 }, { "from": "CRAWL", "to": "IDLE", "blend": 0.3 },
-    { "from": "RUN", "to": "JUMP", "blend": 0.1 }, { "from": "JUMP", "to": "RUN", "blend": 0.1 },
-    { "from": "JUMP", "to": "FALL", "blend": 0.1 },
-    { "from": "IDLE", "to": "ATTACK", "blend": 0.1 }, { "from": "ATTACK", "to": "IDLE", "blend": 0.2 },
-    { "from": "IDLE", "to": "INTERACT", "blend": 0.2 }, { "from": "INTERACT", "to": "IDLE", "blend": 0.2 }
+    {
+      "from": "IDLE",
+      "to": "WALK",
+      "blend": 0.25
+    },
+    {
+      "from": "WALK",
+      "to": "IDLE",
+      "blend": 0.25
+    },
+    {
+      "from": "IDLE",
+      "to": "SNEAK",
+      "blend": 0.3
+    },
+    {
+      "from": "SNEAK",
+      "to": "IDLE",
+      "blend": 0.3
+    },
+    {
+      "from": "WALK",
+      "to": "SNEAK",
+      "blend": 0.3
+    },
+    {
+      "from": "SNEAK",
+      "to": "WALK",
+      "blend": 0.3
+    },
+    {
+      "from": "WALK",
+      "to": "RUN",
+      "blend": 0.2
+    },
+    {
+      "from": "RUN",
+      "to": "WALK",
+      "blend": 0.25
+    },
+    {
+      "from": "RUN",
+      "to": "SPRINT",
+      "blend": 0.15
+    },
+    {
+      "from": "SPRINT",
+      "to": "RUN",
+      "blend": 0.15
+    },
+    {
+      "from": "IDLE",
+      "to": "LOOK",
+      "blend": 0.2
+    },
+    {
+      "from": "LOOK",
+      "to": "IDLE",
+      "blend": 0.2
+    },
+    {
+      "from": "LOOK",
+      "to": "WALK",
+      "blend": 0.2
+    },
+    {
+      "from": "LOOK",
+      "to": "RUN",
+      "blend": 0.15
+    },
+    {
+      "from": "LOOK",
+      "to": "FEAR",
+      "blend": 0.15
+    },
+    {
+      "from": "LOOK",
+      "to": "SNEAK",
+      "blend": 0.25
+    },
+    {
+      "from": "IDLE",
+      "to": "FEAR",
+      "blend": 0.15
+    },
+    {
+      "from": "FEAR",
+      "to": "IDLE",
+      "blend": 0.3
+    },
+    {
+      "from": "WALK",
+      "to": "FEAR",
+      "blend": 0.15
+    },
+    {
+      "from": "RUN",
+      "to": "FEAR",
+      "blend": 0.1
+    },
+    {
+      "from": "FEAR",
+      "to": "RUN",
+      "blend": 0.1
+    },
+    {
+      "from": "IDLE",
+      "to": "FLOAT",
+      "blend": 0.4
+    },
+    {
+      "from": "FLOAT",
+      "to": "IDLE",
+      "blend": 0.4
+    },
+    {
+      "from": "FLOAT",
+      "to": "DISAPPEAR",
+      "blend": 0.3
+    },
+    {
+      "from": "IDLE",
+      "to": "DISAPPEAR",
+      "blend": 0.3
+    },
+    {
+      "from": "DISAPPEAR",
+      "to": "IDLE",
+      "blend": 0.1
+    },
+    {
+      "from": "IDLE",
+      "to": "SIT",
+      "blend": 0.3
+    },
+    {
+      "from": "SIT",
+      "to": "STAND",
+      "blend": 0.3
+    },
+    {
+      "from": "STAND",
+      "to": "IDLE",
+      "blend": 0.2
+    },
+    {
+      "from": "IDLE",
+      "to": "TURN",
+      "blend": 0.15
+    },
+    {
+      "from": "TURN",
+      "to": "IDLE",
+      "blend": 0.15
+    },
+    {
+      "from": "WALK",
+      "to": "TURN",
+      "blend": 0.15
+    },
+    {
+      "from": "TURN",
+      "to": "WALK",
+      "blend": 0.15
+    },
+    {
+      "from": "RUN",
+      "to": "FALL",
+      "blend": 0.1
+    },
+    {
+      "from": "WALK",
+      "to": "FALL",
+      "blend": 0.1
+    },
+    {
+      "from": "SPRINT",
+      "to": "FALL",
+      "blend": 0.1
+    },
+    {
+      "from": "FALL",
+      "to": "STAND",
+      "blend": 0.3
+    },
+    {
+      "from": "FALL",
+      "to": "CRAWL",
+      "blend": 0.3
+    },
+    {
+      "from": "CRAWL",
+      "to": "STAND",
+      "blend": 0.3
+    },
+    {
+      "from": "IDLE",
+      "to": "CRAWL",
+      "blend": 0.3
+    },
+    {
+      "from": "CRAWL",
+      "to": "IDLE",
+      "blend": 0.3
+    },
+    {
+      "from": "RUN",
+      "to": "JUMP",
+      "blend": 0.1
+    },
+    {
+      "from": "JUMP",
+      "to": "RUN",
+      "blend": 0.1
+    },
+    {
+      "from": "JUMP",
+      "to": "FALL",
+      "blend": 0.1
+    },
+    {
+      "from": "IDLE",
+      "to": "ATTACK",
+      "blend": 0.1
+    },
+    {
+      "from": "ATTACK",
+      "to": "IDLE",
+      "blend": 0.2
+    },
+    {
+      "from": "IDLE",
+      "to": "INTERACT",
+      "blend": 0.2
+    },
+    {
+      "from": "INTERACT",
+      "to": "IDLE",
+      "blend": 0.2
+    }
   ]
 }
