@@ -1,0 +1,29 @@
+name: Render Remotion
+on:
+  workflow_dispatch:
+    inputs:
+      composition: { description: 'ID komposisi Remotion (mis. JonoWave1, PakJono, Pintu)', required: true, default: 'JonoWave1' }
+      scale: { description: 'Skala resolusi (1 = penuh 1080x1920, 0.5 = pratinjau)', required: true, default: '1' }
+      crf: { description: 'Kualitas x264 (lebih kecil = lebih bagus)', required: true, default: '20' }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Pasang FFmpeg dan font
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Pasang dependensi Remotion
+        working-directory: remotion
+        run: npm ci
+      - name: Render
+        working-directory: remotion
+        run: |
+          CHROME=$(command -v google-chrome || command -v chromium || true)
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.composition }}.mp4" \
+            --scale="${{ inputs.scale }}" --crf="${{ inputs.crf }}" --gl=angle --concurrency=$(nproc) \
+            --browser-executable="$CHROME" --chrome-mode=chrome-for-testing
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.composition }}", path: "remotion/out/${{ inputs.composition }}.mp4", retention-days: 14 }

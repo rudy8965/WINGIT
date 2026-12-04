@@ -20,3 +20,6 @@ Pratinjau cepat: tambahkan `--scale=0.5 --frames=0-89` pada perintah render.
 
 ## Three.js (3D)
 Terpasang: `three`, `@react-three/fiber`, `@remotion/three`, `@types/three`. Pakai `<ThreeCanvas>` dari `@remotion/three` di dalam komposisi; render butuh `--gl=angle` (sudah di skrip `episode`). Contoh: `src/ThreeTest.tsx` (komposisi `ThreeTest`).
+
+## Render di GitHub Actions
+Workflow **Render Remotion** (Actions → Run workflow): isi `composition` (mis. `JonoWave1`), `scale` (1 = penuh), `crf`. Hasil = artifact berformat .mp4 (14 hari). Aset (audio di `remotion/public/`, font, timings) harus sudah ada di repositori.
