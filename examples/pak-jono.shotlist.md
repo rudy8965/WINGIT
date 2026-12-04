@@ -31,3 +31,14 @@
 | 27 | terdengar suara dari pengeras suara bus | pengeras suara | speaker langit-langit berbunyi | close speaker |
 | 28 | "Perhatian! ... kecelakaan sejak 15 tahun lalu" | bus | bus tua rusak di hutan, penumpang berdiri | jauh |
 | 29 | BERSAMBUNG... | — | layar gelap perlahan | — |
+
+## Latar tempat dan efek (dirancang dari narasi, bukan disediakan pengguna)
+
+| Bagian | Latar tempat | Efek visual |
+|---|---|---|
+| 1–4 (aturan sopir) | jalan hutan malam; kabin bus tua; deretan kursi | bulan, kabut tipis, marka melesat, lampu kabin amber berkedip |
+| 5–10 (perempuan naik) | tepi jalan hutan; pintu bus | sorot lampu bus, kabut, debu cahaya, pintu berderit membuka |
+| 11–17 (spion, suara) | kabin sopir, kaca spion | pantulan spion, riak suara dari belakang, sosok samar di tepi jalan |
+| 18–22 (ngebut, lampu mati) | kabin bus melaju | marka jalan memanjang, getar kamera, gelap total lalu lampu menyala berkedip |
+| 23–26 (wajah luka, rem) | belakang kursi sopir | napas/bisikan, tubuh terdorong saat rem, rem berdecit |
+| 27–29 (pengumuman) | langit-langit bus; bangkai bus di hutan | gelombang suara speaker, kabut tebal, layar memudar gelap |

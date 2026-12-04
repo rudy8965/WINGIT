@@ -6,3 +6,5 @@
 4. Dialog: tokoh yang berbicara terlihat; ucapan ditandai subtitle amber.
 5. Tiap shot ditulis dulu di file `*.shotlist.md` (subjek, aksi, benda, framing, gerak kamera) dan dicek terhadap naskah sebelum dirender.
 6. Pemeriksaan akhir: bandingkan tiap bingkai dengan kalimatnya; kalimat tanpa aksi harfiahnya = gagal.
+
+7. Pengguna hanya mengirim narasi dan voice over. Latar tempat, efek visual, tokoh, dan gerak dirancang dari isi narasi (lihat bagian "Latar tempat dan efek" di tiap `*.shotlist.md`), bukan diminta dari pengguna.
