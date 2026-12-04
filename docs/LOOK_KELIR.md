@@ -13,8 +13,8 @@ Yang ditiru: latar amber bercahaya per waktu (pagi/sore/malam), tokoh dan latar 
 
 Format naskah: `[NAMA] teks` = dialog; `{LOC-xxxx}` di awal baris = paksa lokasi mulai baris itu.
 
-Keterbatasan jujur:
-- Naskah `examples/angin-dari-laut-5.*` direkonstruksi dari OCR subtitle video referensi; baris yang tak terbaca dibuang (ada celah cerita, mis. sekitar detik 120, 138–142, 160–166, 172–176, 186–190, 204–212), dan label pembicara hanya ditebak dari label OCR/konteks.
-- Waktu baris dari OCR (resolusi 1 dtk), bukan dari audio.
-- Lokasi cerita (dinding papan bergaris arang, tiang tambatan berselendang putih, perahu cadik) belum ada sebagai aset khusus; dipakai lokasi terdekat di pustaka. Close-up, adegan kerumunan dan pose khusus belum direplikasi.
+Keterbatasan jujur (Desember 2026):
+- Naskah `examples/angin-dari-laut-5.*` (74 baris) dibaca ulang dari subtitle referensi dengan ketelitian ±1,5 dtk; label pembicara dan pemeran per baris ditebak dari warna teks dan gambar referensi.
+- 12 lokasi komposisi baru (LOC-0043..0054) menyerupai adegan referensi, tapi sederhana: tokoh masih berdiri kaku dengan pose generik (belum berlutut, menahan jendela, terbaring, menunjuk), tidak ada close-up tangan/kain, tikar dan lampu masih polos, tokoh Nene/Ade/Nando memakai aset generik terdekat.
+- Transisi antarscene masih dip-to-black pendek, bukan crossfade.
 - Handle watermark referensi tidak disalin; isi sendiri lewat `--handle`.
