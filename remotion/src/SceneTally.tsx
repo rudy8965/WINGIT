@@ -18,8 +18,8 @@ export const SceneTally: React.FC = () => {
         <rect width={1080} height={1200} fill="url(#gl)" />
         <g transform="translate(-60 0) scale(1.1)">{tallies}</g>
         <rect x={0} y={1190} width={1080} height={730} fill="#150d07" />
-        <Figure x={330} gy={1190} s={1.9} hair="bun" skirt accent="#e8b25c" pose={{ torso: sway, lArm: [10, 5], rArm: [-95 * point - 10, -20 * point], head: 0 }} />
-        <Figure x={760} gy={1190} s={1.9} flip hair="cap" pose={{ torso: 14 * bow + sway, head: 12 * bow, lArm: [8, 8], rArm: [-8, -6], y: 8 * bow }} />
+        <Figure x={330} gy={1190} s={2.3} kind="woman" hair="bun" skirt accent="#e8b25c" pose={{ torso: sway, lArm: [6, 8], rArm: [-100 * point - 8, -14 * point], lLeg: [2, 0], rLeg: [-2, 0] }} />
+        <Figure x={770} gy={1190} s={2.3} flip kind="man" hair="cap" pose={{ torso: 16 * bow + sway, head: 14 * bow, lArm: [6, 10], rArm: [-6, -12], y: 6 * bow, lLeg: [4 * bow, 0], rLeg: [-3, 6 * bow] }} />
       </svg>
     </AbsoluteFill>
   );
