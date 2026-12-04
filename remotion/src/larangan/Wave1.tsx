@@ -11,14 +11,14 @@ export const Frame: React.FC<{ z?: number; ox?: number; oy?: number; dx?: number
 export const useT = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(); return { f, t: f / fps }; };
 
 // Kamar Rian: dinding kayu, jendela berbulan, jam, pintu berpalang, lantai. Anak-anak = isi tambahan.
-export const Room: React.FC<{ t: number; shake?: number; bar?: number; gap?: number; children?: React.ReactNode; clockM?: number }> = ({ t, shake = 0, bar = 1, gap = 1, children, clockM = 0 }) => (<g>
+export const Room: React.FC<{ t: number; shake?: number; bar?: number; gap?: number; children?: React.ReactNode; clockM?: number; clockH?: number; noDoor?: boolean }> = ({ t, shake = 0, bar = 1, gap = 1, children, clockM = 0, clockH = 3, noDoor = false }) => (<g>
   <rect y={-600} width={W} height={H + 1200} fill="#07090b" /><g transform="translate(0 -230)">
   <WoodWall y={-600} h={FLOOR + 600} tone={0.9} /><rect width={W} height={FLOOR} fill="#0a1218" opacity={0.35} />
   <rect x={70} y={410} width={240} height={360} fill="#0b0705" /><rect x={82} y={422} width={216} height={336} fill="#25363f" /><rect x={82} y={422} width={216} height={336} fill="#bcd0d4" opacity={0.2} />
   <rect x={186} y={422} width={8} height={336} fill="#0b0705" /><rect x={82} y={586} width={216} height={8} fill="#0b0705" /><circle cx={230} cy={520} r={26} fill={C.moon} opacity={0.85} />
   <path d={`M82 758 L298 758 L560 ${FLOOR} L-60 ${FLOOR} Z`} fill="#9fb4ba" opacity={0.08} />
-  <Clock x={420} y={500} r={62} t={t} h={3} m={clockM} />
-  <DoorIn x={690} y={FLOOR - 860} w={330} h={860} bar={bar} gap={gap} shake={shake} t={t} />
+  <Clock x={420} y={500} r={62} t={t} h={clockH} m={clockM} />
+  {!noDoor && <DoorIn x={690} y={FLOOR - 860} w={330} h={860} bar={bar} gap={gap} shake={shake} t={t} />}
   <Floor y={FLOOR} />
   {children}
 </g></g>);
