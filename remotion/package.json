@@ -6,13 +6,17 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Hello out/hello.mp4 --browser-executable=${CHROME_PATH:-/usr/bin/google-chrome} --chrome-mode=chrome-for-testing",
-    "episode": "remotion render src/index.ts Episode out/episode.mp4 --browser-executable=${CHROME_PATH:-/usr/bin/google-chrome} --chrome-mode=chrome-for-testing --crf=24"
+    "episode": "remotion render src/index.ts Episode out/episode.mp4 --browser-executable=${CHROME_PATH:-/usr/bin/google-chrome} --chrome-mode=chrome-for-testing --gl=angle --crf=24"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@types/three": "^0.187.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.548"
+    "remotion": "4.0.548",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "19.3.3",

@@ -17,3 +17,6 @@ node scripts/produce.mjs naskah.txt --format shorts --fps 30 --lines --look keli
 cd remotion && npm run episode        # → remotion/out/episode.mp4
 ```
 Pratinjau cepat: tambahkan `--scale=0.5 --frames=0-89` pada perintah render.
+
+## Three.js (3D)
+Terpasang: `three`, `@react-three/fiber`, `@remotion/three`, `@types/three`. Pakai `<ThreeCanvas>` dari `@remotion/three` di dalam komposisi; render butuh `--gl=angle` (sudah di skrip `episode`). Contoh: `src/ThreeTest.tsx` (komposisi `ThreeTest`).

@@ -6,6 +6,7 @@ import { SceneTally } from './SceneTally';
 import { Wave1 } from './scenes/Wave1';
 import { BusEpisode } from './bus/BusEpisode';
 import { Pintu } from './pintu/Pintu';
+import { ThreeTest } from './ThreeTest';
 
 const empty: EpisodeData = { fps: 30, width: 1080, height: 1920, duration: 1, audio: null, series: null, handle: null, endCard: null, scenes: [], cues: [] };
 
@@ -16,6 +17,7 @@ export const Root: React.FC = () => (
     <Composition id="Wave1" component={Wave1} durationInFrames={Math.round(64.4 * 30)} fps={30} width={1080} height={1920} />
     <Composition id="PakJono" component={BusEpisode} durationInFrames={Math.round(117.49 * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Pintu" component={Pintu} durationInFrames={150} fps={30} width={1080} height={1920} />
+    <Composition id="ThreeTest" component={ThreeTest} durationInFrames={90} fps={30} width={1080} height={1920} />
     <Composition id="Episode" component={Episode} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ data: empty }}
       calculateMetadata={async () => {
         const data: EpisodeData = await (await fetch(staticFile('episode/episode.json'))).json();
