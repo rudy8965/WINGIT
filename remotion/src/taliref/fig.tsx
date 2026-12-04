@@ -13,36 +13,37 @@ export type FigProps = {
   armF?: V; armB?: V; holdF?: (h: V) => React.ReactNode; col?: string; beard?: boolean;
 };
 
+export const Fig: React.FC<FigProps> = (p) => (<g><g transform="translate(-4 -5)" opacity={0.32}><FigBody {...p} col="#f0b46a" /></g><FigBody {...p} /></g>);
 const Seg: React.FC<{ a: V; b: V; w1: number; w2: number; col: string }> = ({ a, b, w1, w2, col }) => {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
   return <path d={`M${a[0] + nx * w1 / 2} ${a[1] + ny * w1 / 2} L${b[0] + nx * w2 / 2} ${b[1] + ny * w2 / 2} L${b[0] - nx * w2 / 2} ${b[1] - ny * w2 / 2} L${a[0] - nx * w1 / 2} ${a[1] - ny * w1 / 2} Z`} fill={col} />;
 };
 const Joint: React.FC<{ p: V; r: number; col: string }> = ({ p, r, col }) => <circle cx={p[0]} cy={p[1]} r={r} fill={col} />;
 
-export const Fig: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false }) => {
+const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false }) => {
   const ph = t * walk * Math.PI * 2, br = Math.sin(t * 1.8) * 1.6, up = pose === 'kneel' ? 100 : pose === 'sit' ? 92 : 0;
   const bob = walk ? -Math.abs(Math.sin(ph)) * 7 : 0;
-  const hip: V = [0, -150 + up + bob], sh: V = [2, -262 + up + bob + br * 0.4];
+  const hip: V = [0, -154 + up + bob], sh: V = [2, -262 + up + bob + br * 0.4];
   const sway = walk ? Math.sin(ph) * 34 * stride : Math.sin(t * 1.3) * 3;
   const defF: V = [sh[0] + 8 - sway, sh[1] + 122 - Math.abs(sway) * 0.1], defB: V = [sh[0] - 6 + sway, sh[1] + 122];
   const tf = armF ?? defF, tb = armB ?? defB;
   const eF = ik(sh, tf, 68, 66, 1), eB = ik(sh, tb, 68, 66, 1);
   // kaki
   const fa: V = [stride * 48 * Math.sin(ph) + 10, -26 * Math.max(0, Math.cos(ph))], fb: V = [stride * 48 * Math.sin(ph + Math.PI) - 8, -26 * Math.max(0, Math.cos(ph + Math.PI))];
-  const kA = ik(hip, fa, 80, 80, -1), kB = ik(hip, fb, 80, 80, -1);
+  const kA = ik(hip, fa, 79, 79, -1), kB = ik(hip, fb, 79, 79, -1);
   const legs = pose === 'stand' ? (<g>
-    <Seg a={hip} b={kB} w1={34} w2={26} col={col} /><Seg a={kB} b={fb} w1={26} w2={20} col={col} /><path d={`M${fb[0] - 10} ${fb[1]} L${fb[0] + 34} ${fb[1]} L${fb[0] + 32} ${fb[1] + 2} L${fb[0] - 10} ${fb[1] + 2} Z`} fill={col} />
-    <Seg a={hip} b={kA} w1={36} w2={27} col={col} /><Seg a={kA} b={fa} w1={27} w2={20} col={col} /><path d={`M${fa[0] - 10} ${fa[1] - 2} Q${fa[0] + 40} ${fa[1] - 8} ${fa[0] + 42} ${fa[1] + 2} L${fa[0] - 10} ${fa[1] + 2} Z`} fill={col} />
+    <Seg a={hip} b={kB} w1={38} w2={28} col={col} /><Seg a={kB} b={fb} w1={26} w2={20} col={col} /><path d={`M${fb[0] - 10} ${fb[1]} L${fb[0] + 34} ${fb[1]} L${fb[0] + 32} ${fb[1] + 2} L${fb[0] - 10} ${fb[1] + 2} Z`} fill={col} />
+    <Seg a={hip} b={kA} w1={40} w2={29} col={col} /><Seg a={kA} b={fa} w1={27} w2={20} col={col} /><path d={`M${fa[0] - 10} ${fa[1] - 2} Q${fa[0] + 40} ${fa[1] - 8} ${fa[0] + 42} ${fa[1] + 2} L${fa[0] - 10} ${fa[1] + 2} Z`} fill={col} />
     {skirt !== 'none' && <path d={`M-30 ${hip[1] - 12} L30 ${hip[1] - 12} Q${46 + Math.sin(t * 1.5 + 1) * 3} ${(hip[1] + 0) / 2} ${skirt === 'long' ? 52 : 44} -34 L${skirt === 'long' ? -52 : -44} -34 Q-46 ${(hip[1] + 0) / 2} -30 ${hip[1] - 12} Z`} fill={col} />}
   </g>) : pose === 'kneel' ? (<path d="M-52 0 Q-62 -30 -24 -48 L46 -44 Q76 -26 64 0 Z" fill={col} />)
     : (<path d="M-70 0 Q-84 -28 -40 -56 L50 -56 Q90 -34 72 0 Q30 8 -30 4 Z" fill={col} />);
   const hx = 4, hy = -312 + up + bob + br * 0.5;
-  const arm = (e: V, tg: V, k: number) => (<g><Seg a={sh} b={e} w1={28 - k} w2={21 - k} col={col} /><Joint p={e} r={10.5 - k / 2} col={col} /><Seg a={e} b={tg} w1={21 - k} w2={15 - k} col={col} /><ellipse cx={tg[0] + 4} cy={tg[1] + 6} rx={11} ry={14} fill={col} /></g>);
+  const arm = (e: V, tg: V, k: number) => (<g><Seg a={sh} b={e} w1={32 - k} w2={23 - k} col={col} /><Joint p={e} r={10.5 - k / 2} col={col} /><Seg a={e} b={tg} w1={23 - k} w2={16 - k} col={col} /><ellipse cx={tg[0] + 4} cy={tg[1] + 6} rx={11} ry={14} fill={col} /></g>);
   return (<g transform={`translate(${x} ${y}) scale(${s * dir} ${s})`}>
     {legs}
     <g transform={`rotate(${lean} ${hip[0]} ${hip[1]})`}>
       {arm(eB, tb, 3)}
-      <path d={`M-19 ${sh[1] + 12} Q-30 ${(sh[1] + hip[1]) / 2} -21 ${hip[1] + 6} L21 ${hip[1] + 6} Q30 ${(sh[1] + hip[1]) / 2 - 8} 19 ${sh[1] + 10} Q0 ${sh[1] - 12} -19 ${sh[1] + 12} Z`} fill={col} />
+      <path d={`M-24 ${sh[1] + 14} Q-36 ${(sh[1] + hip[1]) / 2} -26 ${hip[1] + 8} L26 ${hip[1] + 8} Q36 ${(sh[1] + hip[1]) / 2 - 8} 24 ${sh[1] + 12} Q0 ${sh[1] - 14} -24 ${sh[1] + 14} Z`} fill={col} />
       <rect x={-6} y={hy + 20} width={22} height={30} rx={9} fill={col} />
       <g transform={`rotate(${head} ${hx} ${hy + 22})`}>
         <ellipse cx={hx} cy={hy} rx={23} ry={27} fill={col} />

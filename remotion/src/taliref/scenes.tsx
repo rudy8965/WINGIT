@@ -12,7 +12,7 @@ const FL = 1190;
 // ───────── kamar ─────────
 const Room: React.FC<{ t: number; bedX?: number; bedW?: number; pillow?: boolean; window?: boolean; children?: React.ReactNode }> = ({ t, bedX = 70, bedW = 620, pillow = true, window = true, children }) => (<g>
   <Bg gx={200} gy={640} gr={820} top="#1c0f07" mid="#7a4a22" bot="#a8703a" glow={flick(t)} />
-  <rect x={0} y={0} width={W} height={1300} fill="#000" opacity={0.08} />
+  <rect x={0} y={0} width={W} height={1300} fill="#000" opacity={0.08} />{Array.from({ length: 13 }, (_, i) => <rect key={i} x={i * 84} y={0} width={4} height={FL} fill="#000" opacity={0.1} />)}
   {window && <g><rect x={640} y={330} width={250} height={380} fill="#e2a85a" opacity={0.9} /><rect x={640} y={330} width={250} height={380} fill="none" stroke={INK} strokeWidth={14} />
     {[702, 765, 828].map(x => <rect key={x} x={x - 6} y={330} width={12} height={380} fill={INK} />)}</g>}
   <rect x={70} y={560} width={210} height={12} fill={INK} /><path d="M135 560 Q175 480 215 560 Z" fill={INK} /><rect x={170} y={470} width={10} height={16} fill={INK} /><circle cx={175} cy={540} r={46 * flick(t)} fill="#ffdb94" opacity={0.28} />
@@ -100,14 +100,14 @@ export const S5: React.FC = () => { const t = useT(); const a = t < 3.06;
 export const S6: React.FC = () => { const t = useT(); const cut = 8.2, post = t > cut + 0.5;
   const z = post ? mix(1.4, 1.5, clamp((t - cut) / 9, 0, 1)) : 1.0, dark = 0.92 * Math.sin(clamp((t - (cut - 0.7)) / 1.5, 0, 1) * Math.PI);
   const back = sm(t, 13.2, 14.2) * (1 - sm(t, 16.6, 17.4)), cloth = sm(t, 13.6, 16.2);
-  const wx = (kk: number, i: number): V => { const p0: V = [660, 520 + i * 70], p1: V = [520, 560 + i * 60], p2: V = [470, 700 - i * 30], p3: V = [330, 800 + i * 10]; const u = 1 - kk; return [u * u * u * p0[0] + 3 * u * u * kk * p1[0] + 3 * u * kk * kk * p2[0] + kk * kk * kk * p3[0], u * u * u * p0[1] + 3 * u * u * kk * p1[1] + 3 * u * kk * kk * p2[1] + kk * kk * kk * p3[1] + Math.sin(kk * 14 + t * 3) * 10]; };
+  const wx = (kk: number, i: number): V => { const p0: V = [660, 520 + i * 70], p1: V = [520, 560 + i * 60], p2: V = [640, 700 - i * 30], p3: V = [600, 800 + i * 10]; const u = 1 - kk; return [u * u * u * p0[0] + 3 * u * u * kk * p1[0] + 3 * u * kk * kk * p2[0] + kk * kk * kk * p3[0], u * u * u * p0[1] + 3 * u * u * kk * p1[1] + 3 * u * kk * kk * p2[1] + kk * kk * kk * p3[1] + Math.sin(kk * 14 + t * 3) * 10]; };
   const smell = sm(t, cut + 0.8, cut + 2);
-  return (<g><Cam z={z} ox={420} oy={860}><Room t={t} bedX={40} bedW={700}>
+  return (<g><Cam z={z} ox={560} oy={860}><Room t={t} bedX={40} bedW={700}>
     {t > cut + 0.8 && [0, 1, 2].map(i => <polyline key={i} points={Array.from({ length: 26 }, (_, j) => wx(j / 25, i).join(',')).join(' ')} fill="none" stroke="#2a1608" strokeWidth={5} opacity={0.4 * smell} strokeDasharray="22 14" strokeDashoffset={-t * 40} strokeLinecap="round" />)}
     {t > cut + 1.2 && Array.from({ length: 5 }, (_, i) => { const kk = ((t * 0.12 + i / 5) % 1), p = wx(kk, i % 3); return <g key={i} transform={`translate(${p[0]} ${p[1]}) rotate(${i * 40 + t * 30})`} opacity={Math.sin(kk * Math.PI) * smell}>{[0, 72, 144, 216, 288].map(a => <ellipse key={a} cx={0} cy={-9} rx={5} ry={9} fill="#f6e8c6" transform={`rotate(${a})`} />)}<circle r={3.5} fill="#d9a24d" /></g>; })}
     <clipPath id="wc"><rect x={640} y={330} width={250} height={380} /></clipPath>
     <g clipPath="url(#wc)">{cloth > 0 && cloth < 1 && <path d={`M${mix(930, 600, cloth)} 330 L${mix(930, 600, cloth) + 50} 330 Q${mix(930, 600, cloth) + 30 + Math.sin(t * 6) * 8} 520 ${mix(930, 600, cloth) + 54} 710 L${mix(930, 600, cloth)} 710 Q${mix(930, 600, cloth) + 20} 520 ${mix(930, 600, cloth)} 330 Z`} fill="#f4eddb" />}</g>
-    <Fig x={360} y={1120} s={1.5} dir={1} t={t} pose="sit" hat="peci" lean={back * -9 + (t > cut ? 3 : 0)} head={t < cut ? Math.sin(t * 0.9) * 3 : t < 13 ? -7 + Math.sin(t * 1.5) * 3 : back * 14 - 4} armF={[70, -150]} armB={[40, -134]} />
+    <Fig x={530} y={1120} s={1.5} dir={1} t={t} pose="sit" hat="peci" lean={back * -9 + (t > cut ? 3 : 0)} head={t < cut ? Math.sin(t * 0.9) * 3 : t < 13 ? -7 + Math.sin(t * 1.5) * 3 : back * 14 - 4} armF={[70, -150]} armB={[40, -134]} />
     <Stamp text="JAM 02.00" t={t} x={70} y={365} /></Room></Cam>
     <rect width={W} height={1300} fill="#000" opacity={dark} /></g>); };
 
