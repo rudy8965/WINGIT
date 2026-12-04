@@ -1,4 +1,5 @@
 import React from 'react';
+import { TaliRefEp } from './taliref/Ep';
 import { Composition, staticFile } from 'remotion';
 import { Hello } from './Hello';
 import { Episode, EpisodeData } from './Episode';
@@ -27,6 +28,7 @@ export const Root: React.FC = () => (
     <Composition id="LaranganWave2" component={LaranganEp} defaultProps={{ from: 9, to: 32 }} durationInFrames={Math.round((117.74 - 40.85) * 60)} fps={60} width={1080} height={1920} />
     <Composition id="LaranganFull" component={LaranganEp} defaultProps={{ from: 0, to: 32 }} durationInFrames={Math.round(117.74 * 60)} fps={60} width={1080} height={1920} />
     <Composition id="TaliPocong" component={TaliEp} durationInFrames={Math.round(88.25 * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="TaliRef" component={TaliRefEp} durationInFrames={Math.round(89.25 * 60)} fps={60} width={1080} height={1920} />
     <Composition id="Episode" component={Episode} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ data: empty }}
       calculateMetadata={async () => {
         const data: EpisodeData = await (await fetch(staticFile('episode/episode.json'))).json();

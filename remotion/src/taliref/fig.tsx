@@ -1,0 +1,89 @@
+import React from 'react';
+import { W, rnd, clamp, sm, mix, ik } from '../jono/lib';
+
+export const INK = '#150c07';
+type V = [number, number];
+
+// Siluet tokoh profil (menghadap +x; dir=-1 membalik). Koordinat lokal: kaki di (0,0), tinggi dewasa ≈ 330.
+// Setiap tokoh punya ciri pembeda: peci, sanggul, udeng (ikat kepala), kain panjang.
+export type FigProps = {
+  x: number; y: number; s?: number; dir?: 1 | -1; t?: number; walk?: number; stride?: number;
+  pose?: 'stand' | 'kneel' | 'sit'; lean?: number; head?: number;
+  hat?: 'peci' | 'udeng' | 'none'; bun?: boolean; skirt?: 'none' | 'kain' | 'long';
+  armF?: V; armB?: V; holdF?: (h: V) => React.ReactNode; col?: string; beard?: boolean;
+};
+
+const Seg: React.FC<{ a: V; b: V; w1: number; w2: number; col: string }> = ({ a, b, w1, w2, col }) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  return <path d={`M${a[0] + nx * w1 / 2} ${a[1] + ny * w1 / 2} L${b[0] + nx * w2 / 2} ${b[1] + ny * w2 / 2} L${b[0] - nx * w2 / 2} ${b[1] - ny * w2 / 2} L${a[0] - nx * w1 / 2} ${a[1] - ny * w1 / 2} Z`} fill={col} />;
+};
+const Joint: React.FC<{ p: V; r: number; col: string }> = ({ p, r, col }) => <circle cx={p[0]} cy={p[1]} r={r} fill={col} />;
+
+export const Fig: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false }) => {
+  const ph = t * walk * Math.PI * 2, br = Math.sin(t * 1.8) * 1.6, up = pose === 'kneel' ? 100 : pose === 'sit' ? 92 : 0;
+  const bob = walk ? -Math.abs(Math.sin(ph)) * 7 : 0;
+  const hip: V = [0, -150 + up + bob], sh: V = [2, -262 + up + bob + br * 0.4];
+  const sway = walk ? Math.sin(ph) * 34 * stride : Math.sin(t * 1.3) * 3;
+  const defF: V = [sh[0] + 8 - sway, sh[1] + 122 - Math.abs(sway) * 0.1], defB: V = [sh[0] - 6 + sway, sh[1] + 122];
+  const tf = armF ?? defF, tb = armB ?? defB;
+  const eF = ik(sh, tf, 68, 66, 1), eB = ik(sh, tb, 68, 66, 1);
+  // kaki
+  const fa: V = [stride * 48 * Math.sin(ph) + 10, -26 * Math.max(0, Math.cos(ph))], fb: V = [stride * 48 * Math.sin(ph + Math.PI) - 8, -26 * Math.max(0, Math.cos(ph + Math.PI))];
+  const kA = ik(hip, fa, 80, 80, -1), kB = ik(hip, fb, 80, 80, -1);
+  const legs = pose === 'stand' ? (<g>
+    <Seg a={hip} b={kB} w1={34} w2={26} col={col} /><Seg a={kB} b={fb} w1={26} w2={20} col={col} /><path d={`M${fb[0] - 10} ${fb[1]} L${fb[0] + 34} ${fb[1]} L${fb[0] + 32} ${fb[1] + 2} L${fb[0] - 10} ${fb[1] + 2} Z`} fill={col} />
+    <Seg a={hip} b={kA} w1={36} w2={27} col={col} /><Seg a={kA} b={fa} w1={27} w2={20} col={col} /><path d={`M${fa[0] - 10} ${fa[1] - 2} Q${fa[0] + 40} ${fa[1] - 8} ${fa[0] + 42} ${fa[1] + 2} L${fa[0] - 10} ${fa[1] + 2} Z`} fill={col} />
+    {skirt !== 'none' && <path d={`M-30 ${hip[1] - 12} L30 ${hip[1] - 12} Q${46 + Math.sin(t * 1.5 + 1) * 3} ${(hip[1] + 0) / 2} ${skirt === 'long' ? 52 : 44} -34 L${skirt === 'long' ? -52 : -44} -34 Q-46 ${(hip[1] + 0) / 2} -30 ${hip[1] - 12} Z`} fill={col} />}
+  </g>) : pose === 'kneel' ? (<path d="M-52 0 Q-62 -30 -24 -48 L46 -44 Q76 -26 64 0 Z" fill={col} />)
+    : (<path d="M-70 0 Q-84 -28 -40 -56 L50 -56 Q90 -34 72 0 Q30 8 -30 4 Z" fill={col} />);
+  const hx = 4, hy = -312 + up + bob + br * 0.5;
+  const arm = (e: V, tg: V, k: number) => (<g><Seg a={sh} b={e} w1={28 - k} w2={21 - k} col={col} /><Joint p={e} r={10.5 - k / 2} col={col} /><Seg a={e} b={tg} w1={21 - k} w2={15 - k} col={col} /><ellipse cx={tg[0] + 4} cy={tg[1] + 6} rx={11} ry={14} fill={col} /></g>);
+  return (<g transform={`translate(${x} ${y}) scale(${s * dir} ${s})`}>
+    {legs}
+    <g transform={`rotate(${lean} ${hip[0]} ${hip[1]})`}>
+      {arm(eB, tb, 3)}
+      <path d={`M-19 ${sh[1] + 12} Q-30 ${(sh[1] + hip[1]) / 2} -21 ${hip[1] + 6} L21 ${hip[1] + 6} Q30 ${(sh[1] + hip[1]) / 2 - 8} 19 ${sh[1] + 10} Q0 ${sh[1] - 12} -19 ${sh[1] + 12} Z`} fill={col} />
+      <rect x={-6} y={hy + 20} width={22} height={30} rx={9} fill={col} />
+      <g transform={`rotate(${head} ${hx} ${hy + 22})`}>
+        <ellipse cx={hx} cy={hy} rx={23} ry={27} fill={col} />
+        <path d={`M${hx + 18} ${hy - 6} Q${hx + 34} ${hy - 2} ${hx + 26} ${hy + 8} L${hx + 22} ${hy + 14} Z`} fill={col} />
+        {beard && <path d={`M${hx + 8} ${hy + 12} Q${hx + 26} ${hy + 20} ${hx + 18} ${hy + 46} Q${hx + 2} ${hy + 30} ${hx + 8} ${hy + 12} Z`} fill={col} />}
+        {hat === 'peci' && <path d={`M${hx - 22} ${hy - 20} L${hx - 18} ${hy - 44} L${hx + 24} ${hy - 44} L${hx + 25} ${hy - 20} Z`} fill={col} />}
+        {hat === 'udeng' && <g><path d={`M${hx - 24} ${hy - 14} Q${hx - 22} ${hy - 44} ${hx + 6} ${hy - 44} Q${hx + 28} ${hy - 42} ${hx + 26} ${hy - 16} Z`} fill={col} /><path d={`M${hx - 24} ${hy - 30} q-16 -6 -20 10 q8 8 22 4 Z`} fill={col} /></g>}
+        {bun && <circle cx={hx - 24} cy={hy - 4} r={17} fill={col} />}
+      </g>
+      {arm(eF, tf, 0)}
+      {holdF && holdF(tf)}
+    </g>
+  </g>);
+};
+
+// ───────── latar bersama ─────────
+export const Bg: React.FC<{ gx?: number; gy?: number; gr?: number; top?: string; mid?: string; bot?: string; glow?: number; h?: number }> = ({ gx = 540, gy = 700, gr = 760, top = '#2a170a', mid = '#a8662a', bot = '#dca35c', glow = 1, h = 1300 }) => (<g>
+  <defs><linearGradient id="bgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={top} /><stop offset="0.55" stopColor={mid} /><stop offset="1" stopColor={bot} /></linearGradient>
+    <radialGradient id="bgg"><stop offset="0" stopColor="#ffe0a4" stopOpacity={0.95 * glow} /><stop offset="0.45" stopColor="#f3ad5e" stopOpacity={0.4 * glow} /><stop offset="1" stopColor="#f3ad5e" stopOpacity="0" /></radialGradient></defs>
+  <rect width={W} height={h} fill="url(#bgv)" /><circle cx={gx} cy={gy} r={gr} fill="url(#bgg)" /></g>);
+
+export const Ground: React.FC<{ y: number; top?: string; bot?: string }> = ({ y, top = '#2a190c', bot = '#0b0604' }) => (<g>
+  <defs><linearGradient id="grd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={top} /><stop offset="1" stopColor={bot} /></linearGradient></defs>
+  <rect y={y} width={W} height={1400 - y} fill="url(#grd)" /><rect y={y} width={W} height={5} fill="#e0a762" opacity={0.35} /></g>);
+
+export const Banana: React.FC<{ x: number; y: number; s?: number; t: number; col?: string }> = ({ x, y, s = 1, t, col = INK }) => (<g transform={`translate(${x} ${y}) scale(${s})`}>
+  <path d="M-12 0 Q-18 -220 -8 -430 L10 -430 Q18 -220 12 0 Z" fill={col} />
+  {[-150, -118, -86, -52, -20, 14, 44, 70, 100].map((a, i) => { const ang = ((a + Math.sin(t * 0.8 + i) * 2.5) * Math.PI) / 180, L = 300 + rnd(i) * 80, tx = Math.cos(ang) * L, ty = -430 + Math.sin(ang) * L * 0.55 + (Math.abs(Math.cos(ang)) * L) * 0.25, mx = tx * 0.5, my = -430 + (ty + 430) * 0.2 - 40;
+    return <g key={i}><path d={`M0 -430 Q${mx} ${my - 26} ${tx} ${ty} Q${mx} ${my + 26} 0 -430 Z`} fill={col} /><path d={`M0 -430 Q${mx} ${my} ${tx} ${ty}`} stroke="#6a4020" strokeWidth={2} fill="none" opacity={0.45} /></g>; })}</g>);
+
+export const Palm: React.FC<{ x: number; y: number; s?: number; t: number; col?: string }> = ({ x, y, s = 1, t, col = INK }) => (<g transform={`translate(${x} ${y}) scale(${s})`}>
+  <path d="M-10 0 Q-30 -240 0 -520 L16 -520 Q-6 -240 14 0 Z" fill={col} />
+  {Array.from({ length: 9 }, (_, i) => { const a = (-170 + i * 22 + Math.sin(t * 0.9 + i) * 2) * Math.PI / 180, L = 230; const tx = 8 + Math.cos(a) * L, ty = -520 + Math.sin(a) * L * 0.7 + 60;
+    return <g key={i}><path d={`M8 -520 Q${8 + Math.cos(a) * L * 0.5} ${-520 + Math.sin(a) * L * 0.55 - 20} ${tx} ${ty}`} stroke={col} strokeWidth={6} fill="none" />
+      {Array.from({ length: 9 }, (_, j) => { const k = (j + 1) / 10, px = 8 + (tx - 8) * k, py = -520 + (ty + 520) * k - Math.sin(k * Math.PI) * 24; return <path key={j} d={`M${px} ${py} l${Math.sign(Math.cos(a)) * 10} 30`} stroke={col} strokeWidth={4} fill="none" strokeLinecap="round" />; })}</g>; })}</g>);
+
+export const Steam: React.FC<{ x: number; y: number; t: number; n?: number; op?: number; h?: number }> = ({ x, y, t, n = 3, op = 0.3, h = 160 }) => (<g opacity={op} fill="none" stroke="#f1d8a8" strokeWidth={5} strokeLinecap="round">
+  {Array.from({ length: n }, (_, i) => { const k = ((t * 0.35 + i / n) % 1), hh = h * k; return <path key={i} d={`M${x + (i - 1) * 22} ${y} q${14 * Math.sin(t * 2 + i)} ${-hh * 0.4} ${-6} ${-hh * 0.6} q${-14 * Math.cos(t * 2 + i)} ${-hh * 0.3} ${4} ${-hh * 0.4}`} opacity={Math.sin(k * Math.PI)} />; })}</g>);
+
+export const Stamp: React.FC<{ text: string; t: number; t0?: number; x?: number; y?: number }> = ({ text, t, t0 = 0.4, x = 70, y = 365 }) => {
+  const n = clamp(Math.floor((t - t0) / 0.07), 0, text.length);
+  return <text x={x} y={y} fill="#e6c590" opacity={0.78} fontFamily="Crimson" fontSize={31} letterSpacing={6}>{text.slice(0, n)}</text>;
+};
+export { rnd, clamp, sm, mix };
