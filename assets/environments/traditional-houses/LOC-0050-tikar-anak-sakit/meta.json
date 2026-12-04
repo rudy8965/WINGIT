@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0050",
+  "name": "Tikar Anak Sakit",
+  "category": "traditional-houses",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "siang",
+  "description": "Tikar anyaman persegi dilihat dari atas, tempat seorang anak terbaring, dengan bayangan tangan merawat.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.1,
+      "x": 960,
+      "y": 520,
+      "r": 600
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 200,
+      "op": 0.2
+    }
+  ],
+  "anchors": {
+    "center": [
+      900,
+      880
+    ],
+    "left": [
+      750,
+      880
+    ],
+    "right": [
+      1050,
+      880
+    ],
+    "mat": [
+      960,
+      580
+    ],
+    "pillow": [
+      420,
+      680
+    ]
+  },
+  "kelir": {
+    "interior": true
+  },
+  "layers": {
+    "sky": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/sky.svg",
+    "distant": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/distant.svg",
+    "background": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/background.svg",
+    "main": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/main.svg",
+    "foreground": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/foreground.svg",
+    "fog": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/fog.svg",
+    "lighting": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/lighting.svg",
+    "shadow": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/shadow.svg"
+  }
+}

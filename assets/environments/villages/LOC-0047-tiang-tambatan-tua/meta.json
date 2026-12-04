@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0047",
+  "name": "Tiang Tambatan Tua",
+  "category": "villages",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "sore",
+  "description": "Tiang kayu tua bercelah di ujung, selendang putih terikat dua kali dan berkibar tertiup angin pantai.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.1,
+      "x": 960,
+      "y": 560,
+      "r": 420
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 200,
+      "op": 0.2
+    }
+  ],
+  "anchors": {
+    "center": [
+      1000,
+      880
+    ],
+    "left": [
+      850,
+      880
+    ],
+    "right": [
+      1150,
+      880
+    ],
+    "pole": [
+      960,
+      880
+    ],
+    "scarf": [
+      1180,
+      500
+    ]
+  },
+  "kelir": {},
+  "layers": {
+    "sky": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/sky.svg",
+    "distant": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/distant.svg",
+    "background": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/background.svg",
+    "main": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/main.svg",
+    "foreground": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/foreground.svg",
+    "fog": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/fog.svg",
+    "lighting": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/lighting.svg",
+    "shadow": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/shadow.svg"
+  }
+}

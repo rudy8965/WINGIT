@@ -582,6 +582,66 @@
       "name": "Alam Gaib"
     },
     {
+      "id": "LOC-0043",
+      "type": "environments",
+      "name": "Tepi Pantai Pagi"
+    },
+    {
+      "id": "LOC-0044",
+      "type": "environments",
+      "name": "Perahu Cadik di Pantai"
+    },
+    {
+      "id": "LOC-0045",
+      "type": "environments",
+      "name": "Dinding Papan Garis Arang"
+    },
+    {
+      "id": "LOC-0046",
+      "type": "environments",
+      "name": "Coretan Arang (dekat)"
+    },
+    {
+      "id": "LOC-0047",
+      "type": "environments",
+      "name": "Tiang Tambatan Tua"
+    },
+    {
+      "id": "LOC-0048",
+      "type": "environments",
+      "name": "Laut Lepas Perahu Jauh"
+    },
+    {
+      "id": "LOC-0049",
+      "type": "environments",
+      "name": "Kampung Berkumpul"
+    },
+    {
+      "id": "LOC-0050",
+      "type": "environments",
+      "name": "Tikar Anak Sakit"
+    },
+    {
+      "id": "LOC-0051",
+      "type": "environments",
+      "name": "Jendela Papan Malam"
+    },
+    {
+      "id": "LOC-0052",
+      "type": "environments",
+      "name": "Kampung Malam Berbulan"
+    },
+    {
+      "id": "LOC-0053",
+      "type": "environments",
+      "name": "Jendela Diketuk"
+    },
+    {
+      "id": "LOC-0054",
+      "type": "environments",
+      "name": "Tangga Rumah dan Kopi"
+    },
+    {
       "id": "MOT-0001",
       "type": "motions",
       "name": "Idle"

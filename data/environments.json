@@ -1229,6 +1229,342 @@
         "alam kegelapan"
       ],
       "description": "Dataran hampa berkabut merah dengan pohon-pohon tak berdaun, bulan membesar, dan siluet bangunan melayang di kejauhan."
+    },
+    {
+      "id": "LOC-0043",
+      "name": "Tepi Pantai Pagi",
+      "category": "villages",
+      "layers": {
+        "sky": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/sky.svg",
+        "distant": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/distant.svg",
+        "background": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/background.svg",
+        "main": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/main.svg",
+        "foreground": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/foreground.svg",
+        "fog": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/fog.svg",
+        "lighting": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/lighting.svg",
+        "shadow": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/shadow.svg"
+      },
+      "files": [
+        "assets/environments/villages/LOC-0043-tepi-pantai-pagi/preview.svg",
+        "assets/environments/villages/LOC-0043-tepi-pantai-pagi/thumbnail.svg"
+      ],
+      "meta": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/meta.json",
+      "thumbnail": "assets/environments/villages/LOC-0043-tepi-pantai-pagi/thumbnail.svg",
+      "time": "pagi",
+      "keywords": [
+        "ujung kampung",
+        "berjalan sendirian ke ujung"
+      ],
+      "description": "Pantai berpasir dengan rumah panggung di kiri, perahu ditarik ke darat, dan laut keabuan di cakrawala."
+    },
+    {
+      "id": "LOC-0044",
+      "name": "Perahu Cadik di Pantai",
+      "category": "villages",
+      "layers": {
+        "sky": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/sky.svg",
+        "distant": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/distant.svg",
+        "background": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/background.svg",
+        "main": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/main.svg",
+        "foreground": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/foreground.svg",
+        "fog": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/fog.svg",
+        "lighting": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/lighting.svg",
+        "shadow": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/shadow.svg"
+      },
+      "files": [
+        "assets/environments/villages/LOC-0044-perahu-cadik-pantai/preview.svg",
+        "assets/environments/villages/LOC-0044-perahu-cadik-pantai/thumbnail.svg"
+      ],
+      "meta": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/meta.json",
+      "thumbnail": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/thumbnail.svg",
+      "time": "sore",
+      "keywords": [
+        "perahu cadik",
+        "menyiapkan perahu",
+        "perahu ditarik"
+      ],
+      "description": "Lambung perahu cadik besar di pasir dengan tali tertambat dan cadik panjang di sisinya."
+    },
+    {
+      "id": "LOC-0045",
+      "name": "Dinding Papan Garis Arang",
+      "category": "traditional-houses",
+      "layers": {
+        "sky": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/sky.svg",
+        "distant": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/distant.svg",
+        "background": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/background.svg",
+        "main": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/main.svg",
+        "foreground": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/foreground.svg",
+        "fog": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/fog.svg",
+        "lighting": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/lighting.svg",
+        "shadow": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/shadow.svg"
+      },
+      "files": [
+        "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/preview.svg",
+        "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/thumbnail.svg"
+      ],
+      "meta": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/meta.json",
+      "thumbnail": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/thumbnail.svg",
+      "time": "pagi",
+      "keywords": [
+        "garis arang",
+        "dinding papan penuh",
+        "dinding penuh coretan"
+      ],
+      "description": "Dinding papan penuh garis arang kecil, pintu menyala di tengah, noken tergantung dan lampu minyak di rak."
+    },
+    {
+      "id": "LOC-0046",
+      "name": "Coretan Arang (dekat)",
+      "category": "traditional-houses",
+      "layers": {
+        "sky": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/sky.svg",
+        "distant": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/distant.svg",
+        "background": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/background.svg",
+        "main": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/main.svg",
+        "foreground": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/foreground.svg",
+        "fog": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/fog.svg",
+        "lighting": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/lighting.svg",
+        "shadow": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/shadow.svg"
+      },
+      "files": [
+        "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/preview.svg",
+        "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/thumbnail.svg"
+      ],
+      "meta": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/meta.json",
+      "thumbnail": "assets/environments/traditional-houses/LOC-0046-coretan-arang-dekat/thumbnail.svg",
+      "time": "pagi",
+      "keywords": [
+        "satu garis satu sore",
+        "lima garis satu coretan",
+        "dari lantai sampai atap"
+      ],
+      "description": "Bidang dinding papan yang dipenuhi kelompok garis arang, nyaris abstrak, dengan satu kusen jendela di sisi."
+    },
+    {
+      "id": "LOC-0047",
+      "name": "Tiang Tambatan Tua",
+      "category": "villages",
+      "layers": {
+        "sky": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/sky.svg",
+        "distant": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/distant.svg",
+        "background": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/background.svg",
+        "main": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/main.svg",
+        "foreground": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/foreground.svg",
+        "fog": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/fog.svg",
+        "lighting": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/lighting.svg",
+        "shadow": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/shadow.svg"
+      },
+      "files": [
+        "assets/environments/villages/LOC-0047-tiang-tambatan-tua/preview.svg",
+        "assets/environments/villages/LOC-0047-tiang-tambatan-tua/thumbnail.svg"
+      ],
+      "meta": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/meta.json",
+      "thumbnail": "assets/environments/villages/LOC-0047-tiang-tambatan-tua/thumbnail.svg",
+      "time": "sore",
+      "keywords": [
+        "tiang tambatan",
+        "tiang tua",
+        "selendang putih"
+      ],
+      "description": "Tiang kayu tua bercelah di ujung, selendang putih terikat dua kali dan berkibar tertiup angin pantai."
+    },
+    {
+      "id": "LOC-0048",
+      "name": "Laut Lepas Perahu Jauh",
+      "category": "villages",
+      "layers": {
+        "sky": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/sky.svg",
+        "distant": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/distant.svg",
+        "background": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/background.svg",
+        "main": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/main.svg",
+        "foreground": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/foreground.svg",
+        "fog": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/fog.svg",
+        "lighting": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/lighting.svg",
+        "shadow": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/shadow.svg"
+      },
+      "files": [
+        "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/preview.svg",
+        "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/thumbnail.svg"
+      ],
+      "meta": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/meta.json",
+      "thumbnail": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/thumbnail.svg",
+      "time": "sore",
+      "keywords": [
+        "laut lepas",
+        "perahu jauh",
+        "melawan angin",
+        "seberang teluk"
+      ],
+      "description": "Cakrawala laut yang lapang, satu perahu kecil di kejauhan, dan gubuk panggung dengan satu pohon kelapa di kanan."
+    },
+    {
+      "id": "LOC-0049",
+      "name": "Kampung Berkumpul",
+      "category": "villages",
+      "layers": {
+        "sky": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/sky.svg",
+        "distant": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/distant.svg",
+        "background": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/background.svg",
+        "main": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/main.svg",
+        "foreground": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/foreground.svg",
+        "fog": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/fog.svg",
+        "lighting": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/lighting.svg",
+        "shadow": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/shadow.svg"
+      },
+      "files": [
+        "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/preview.svg",
+        "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/thumbnail.svg"
+      ],
+      "meta": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/meta.json",
+      "thumbnail": "assets/environments/villages/LOC-0049-kampung-berkumpul-siang/thumbnail.svg",
+      "time": "siang",
+      "keywords": [
+        "kampung berkumpul",
+        "warga berkumpul",
+        "kerumunan warga"
+      ],
+      "description": "Tanah lapang di tepi kampung dengan satu pohon kelapa, tiang kayu besar di kiri, dan rumah panggung jauh."
+    },
+    {
+      "id": "LOC-0050",
+      "name": "Tikar Anak Sakit",
+      "category": "traditional-houses",
+      "layers": {
+        "sky": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/sky.svg",
+        "distant": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/distant.svg",
+        "background": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/background.svg",
+        "main": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/main.svg",
+        "foreground": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/foreground.svg",
+        "fog": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/fog.svg",
+        "lighting": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/lighting.svg",
+        "shadow": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/shadow.svg"
+      },
+      "files": [
+        "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/preview.svg",
+        "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/thumbnail.svg"
+      ],
+      "meta": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/meta.json",
+      "thumbnail": "assets/environments/traditional-houses/LOC-0050-tikar-anak-sakit/thumbnail.svg",
+      "time": "siang",
+      "keywords": [
+        "anak sakit",
+        "terbaring di tikar",
+        "tikar anyaman"
+      ],
+      "description": "Tikar anyaman persegi dilihat dari atas, tempat seorang anak terbaring, dengan bayangan tangan merawat."
+    },
+    {
+      "id": "LOC-0051",
+      "name": "Jendela Papan Malam",
+      "category": "traditional-houses",
+      "layers": {
+        "sky": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/sky.svg",
+        "distant": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/distant.svg",
+        "background": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/background.svg",
+        "main": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/main.svg",
+        "foreground": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/foreground.svg",
+        "fog": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/fog.svg",
+        "lighting": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/lighting.svg",
+        "shadow": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/shadow.svg"
+      },
+      "files": [
+        "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/preview.svg",
+        "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/thumbnail.svg"
+      ],
+      "meta": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/meta.json",
+      "thumbnail": "assets/environments/traditional-houses/LOC-0051-jendela-papan-malam/thumbnail.svg",
+      "time": "malam",
+      "keywords": [
+        "jendela papan",
+        "jendela ditahan",
+        "menahan jendela"
+      ],
+      "description": "Dinding papan dengan jendela berdaun kayu, lilin kecil menyala di lantai, dan bayangan keluarga menahan daun jendela."
+    },
+    {
+      "id": "LOC-0052",
+      "name": "Kampung Malam Berbulan",
+      "category": "villages",
+      "layers": {
+        "sky": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/sky.svg",
+        "distant": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/distant.svg",
+        "background": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/background.svg",
+        "main": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/main.svg",
+        "foreground": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/foreground.svg",
+        "fog": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/fog.svg",
+        "lighting": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/lighting.svg",
+        "shadow": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/shadow.svg"
+      },
+      "files": [
+        "assets/environments/villages/LOC-0052-kampung-malam-berbulan/preview.svg",
+        "assets/environments/villages/LOC-0052-kampung-malam-berbulan/thumbnail.svg"
+      ],
+      "meta": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/meta.json",
+      "thumbnail": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/thumbnail.svg",
+      "time": "malam",
+      "keywords": [
+        "kampung malam berbulan",
+        "kampung dalam bulan",
+        "rumah-rumah panggung"
+      ],
+      "description": "Deretan rumah panggung rendah dan pohon kelapa tertiup angin di bawah bulan pucat."
+    },
+    {
+      "id": "LOC-0053",
+      "name": "Jendela Diketuk",
+      "category": "traditional-houses",
+      "layers": {
+        "sky": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/sky.svg",
+        "distant": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/distant.svg",
+        "background": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/background.svg",
+        "main": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/main.svg",
+        "foreground": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/foreground.svg",
+        "fog": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/fog.svg",
+        "lighting": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/lighting.svg",
+        "shadow": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/shadow.svg"
+      },
+      "files": [
+        "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/preview.svg",
+        "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/thumbnail.svg"
+      ],
+      "meta": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/meta.json",
+      "thumbnail": "assets/environments/traditional-houses/LOC-0053-jendela-diketuk/thumbnail.svg",
+      "time": "malam",
+      "keywords": [
+        "jendela diketuk",
+        "ketukan di jendela",
+        "papan jendela retak"
+      ],
+      "description": "Daun jendela papan yang retak berbentuk zig-zag dengan cahaya api tipis dari celahnya."
+    },
+    {
+      "id": "LOC-0054",
+      "name": "Tangga Rumah dan Kopi",
+      "category": "traditional-houses",
+      "layers": {
+        "sky": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/sky.svg",
+        "distant": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/distant.svg",
+        "background": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/background.svg",
+        "main": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/main.svg",
+        "foreground": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/foreground.svg",
+        "fog": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/fog.svg",
+        "lighting": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/lighting.svg",
+        "shadow": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/shadow.svg"
+      },
+      "files": [
+        "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/preview.svg",
+        "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/thumbnail.svg"
+      ],
+      "meta": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/meta.json",
+      "thumbnail": "assets/environments/traditional-houses/LOC-0054-tangga-rumah-kopi/thumbnail.svg",
+      "time": "malam",
+      "keywords": [
+        "membukakan pintu",
+        "memberinya kopi",
+        "tangga rumah"
+      ],
+      "description": "Tangga kayu tiga anak tangga menuju pintu, cangkir kopi di ujung tangan, dan lantai yang hangat oleh lampu."
     }
   ]
 }

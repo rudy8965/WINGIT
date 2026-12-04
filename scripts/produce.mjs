@@ -31,11 +31,11 @@ export async function produce({ text, format = 'long', fps = 24, audio = null, o
   const result = { format, outDir, steps: [], files: {} }, step = (name, info = '') => { result.steps.push(name); log(`[${result.steps.length}] ${name}${info ? ' — ' + info : ''}`); };
 
   // Penanda pembicara: "[NAMA] teks" = dialog NAMA; baris tanpa penanda = narasi. Penanda dibuang sebelum analisis.
-  const marks = [], lineLocs = []; let curLoc = null;
-  text = text.split('\n').map((l) => { const lm = /^\s*\{(LOC-\d{4})\}\s*/.exec(l); if (lm) { curLoc = lm[1]; l = l.slice(lm[0].length); } if (l.trim()) lineLocs.push(curLoc); return l; }).map((l) => { const m = /^\s*\[([^\]]+)\]\s*(.*)$/.exec(l); if (m) { marks.push({ text: m[2].trim(), speaker: m[1].trim() }); return m[2]; } return l; }).join('\n');
+  const marks = [], lineLocs = [], lineCast = []; let curLoc = null;
+  text = text.split('\n').map((l) => { const lm = /^\s*\{(LOC-\d{4})\}\s*/.exec(l); if (lm) { curLoc = lm[1]; l = l.slice(lm[0].length); } const cm = /^\s*<([^>]*)>\s*/.exec(l); let cast0 = null; if (cm) { cast0 = cm[1].trim() === '-' ? [] : cm[1].split('+').map((x) => x.trim()).filter(Boolean); l = l.slice(cm[0].length); } if (l.trim()) { lineLocs.push(curLoc); lineCast.push(cast0); } return l; }).map((l) => { const m = /^\s*\[([^\]]+)\]\s*(.*)$/.exec(l); if (m) { marks.push({ text: m[2].trim(), speaker: m[1].trim() }); return m[2]; } return l; }).join('\n');
   const splitter = lines ? splitLines : beats ? splitBeats : splitSentences;
   // 1–2. Audio (opsional) → timing kalimat; analisis naskah
-  let opts = { cast, beats, lines, ...(lines && lineLocs.some(Boolean) ? { line_locations: lineLocs.map((x, i) => (x !== lineLocs[i - 1] ? x : null)) } : {}) }, audioInfo = { path: null };
+  let opts = { cast, beats, lines, ...(lines && lineCast.some(Boolean) ? { line_cast: lineCast } : {}), ...(lines && lineLocs.some(Boolean) ? { line_locations: lineLocs.map((x, i) => (x !== lineLocs[i - 1] ? x : null)) } : {}) }, audioInfo = { path: null };
   if (audio) {
     const wav = parseWav(fs.readFileSync(audio)), seg = detectSpeech(envelope(wav)), al = alignSentences(splitter(text).map(countWords), seg, wav.duration);
     opts.sentence_timings = al.timings; audioInfo = { path: audio, duration: wav.duration, method: al.method, warnings: al.warnings };

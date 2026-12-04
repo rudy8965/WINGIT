@@ -1,74 +1,74 @@
-{LOC-0001} Pagi itu, Bapa Markus berjalan sendirian ke ujung kampung.
-{LOC-0026} Pintu rumah Mama Selfi terbuka.
-Om Dorus sedang menyiapkan perahu.
-Bapa Markus masuk. Dinding papan itu penuh garis arang kecil-kecil.
-Lima garis, satu coretan. Dari lantai sampai atap.
-Mama Selfi berdiri di belakangnya.
-Noken di bahunya.
-[MAMA SELFI] Satu garis, satu sore.
-[MAMA SELFI] Sa bukan baca angin, Markus.
-[MAMA SELFI] Sa tunggu Yonas pu perahu. Tiga puluh tahun.
-Bapa Markus tidak bisa bicara.
-Lama.
-[BAPA MARKUS] Mama Selfi... tinggal.
-[BAPA MARKUS] Kita salah.
-[MAMA SELFI] Sa su tunggu tiga puluh tahun di kampung yang usir Yonas, Markus.
-[MAMA SELFI] Cukup. Sa mau tunggu di rumah sa pu anak.
-{LOC-0011} Mereka turun ke pantai bersama.
-Di tiang tambatan tua itu, Mama Selfi mengencangkan ikatan selendang putihnya.
-Dua kali.
-[MAMA SELFI] Kalau kendur... Yonas kira su tidak ada yang tunggu.
-Bapa Markus sendiri yang mendorong perahu itu ke air.
-Melawan angin.
-Mama Selfi pergi ke kampung anaknya, di seberang teluk.
-Mama Selfi tidak menoleh.
-{LOC-0001} Siang itu, kampung berkumpul.
-Tanpa obor.
-Anak Tanta Yuli masih bernapas.
-Tapi matanya belum terbuka.
-[NANDO] Sa yang buka jendela.
-[NANDO] Nene su bilang tutup. Sa tidak dengar.
-[NANDO] Dan sa juga yang bawa pulang Mama Selfi pu kalimat.
-[NANDO] Tapi sa tidak bilang ujungnya...
-[NANDO] untuk perahu pulang.
-[NENE] Dan sa yang diam.
-[NENE] Tiga puluh tahun.
-Dia itu ada.
-Tapi kita tidak tahu dia siapa...
-{LOC-0016} [NENE] jadi kita kasih dia muka orang yang kita kenal.
-[BAPA MARKUS] Mulai malam ini, semua jendela tutup.
-[BAPA MARKUS] Kalau mau tuduh orang lagi...
-[BAPA MARKUS] tuduh sa dulu. Sa yang bawa obor.
-Malam kedelapan sampai malam ketiga belas, ketukan itu datang ke tiap rumah.
-Tiga kali lagi.
-Dan di tiap rumah, ada yang menahan jendela.
-Bapa dan anak. Ibu dan nenek.
-Satu kampung, sampai subuh.
-Malam kesebelas, di rumah Tanta Yuli, ketukan itu tidak berhenti.
-Papan jendela itu mulai retak.
-Lalu dari luar, cahaya api.
-{LOC-0011} Nando berdiri di bawah jendela itu, obor di tangannya.
-Ketukan itu berhenti.
-Nando berjaga di sana sampai subuh.
-Tanta Yuli tidak bilang apa-apa.
-Ia hanya membukakan pintu...
-dan memberinya kopi.
-Malam keempat belas, angin berbalik.
-Datang dari darat, seperti seharusnya.
-{LOC-0001} Demam turun. Anak Tanta Yuli membuka mata.
-[ADE] Kaka.
-[ADE] Angin su dari darat.
-{LOC-0016} Subuh itu, Bapa Markus membangunkan Nando.
-Untuk pertama kali sejak ibunya meninggal...
-{LOC-0011} mereka melaut berdua.
-Seminggu kemudian, Om Dorus pulang membawa pesan dari seberang teluk.
-[OM DORUS] Mama Selfi bilang... ikat dua kali.
-{LOC-0026} Sejak itu, tiap sore, Nando mengikat selendang putih di tiang tua itu.
-Sebulan kemudian, suatu malam, angin bertiup dari darat.
-Jendela tertutup. Ade, yang sudah bisa duduk lagi, berbisik di atas tikar.
-[ADE] Kaka... suanggi itu siapa?
-Nene langsung menutup mulut Ade dengan tangannya.
-[NENE] Jangan sebut-sebut dia.
-[NENE] Dia dengar... biar angin dari darat.
-Terlambat. Jendela itu diketuk.
-Tiga kali.
+{LOC-0043} <Bapa Markus> Pagi itu, Bapa Markus berjalan sendirian ke ujung kampung.
+{LOC-0045} <Mama Selfi> Pintu rumah Mama Selfi terbuka.
+{LOC-0044} <Om Dorus> Om Dorus sedang menyiapkan perahu.
+{LOC-0045} <Bapa Markus + Mama Selfi> Bapa Markus masuk. Dinding papan itu penuh garis arang kecil-kecil.
+{LOC-0046} <-> Lima garis, satu coretan. Dari lantai sampai atap.
+{LOC-0045} <Mama Selfi> Mama Selfi berdiri di belakangnya.
+<Mama Selfi> Noken di bahunya.
+<Mama Selfi + Bapa Markus> [MAMA SELFI] Satu garis, satu sore.
+<Mama Selfi + Bapa Markus> [MAMA SELFI] Sa bukan baca angin, Markus.
+<Mama Selfi + Bapa Markus> [MAMA SELFI] Sa tunggu Yonas pu perahu. Tiga puluh tahun.
+<Bapa Markus + Mama Selfi> Bapa Markus tidak bisa bicara.
+<Bapa Markus + Mama Selfi> Lama.
+<Bapa Markus + Mama Selfi> [BAPA MARKUS] Mama Selfi... tinggal.
+<Bapa Markus + Mama Selfi> [BAPA MARKUS] Kita salah.
+<Mama Selfi + Bapa Markus> [MAMA SELFI] Sa su tunggu tiga puluh tahun di kampung yang usir Yonas, Markus.
+<Mama Selfi + Bapa Markus> [MAMA SELFI] Cukup. Sa mau tunggu di rumah sa pu anak.
+{LOC-0043} <Bapa Markus + Mama Selfi> Mereka turun ke pantai bersama.
+{LOC-0047} <Mama Selfi + Bapa Markus> Di tiang tambatan tua itu, Mama Selfi mengencangkan ikatan selendang putihnya.
+<Mama Selfi> Dua kali.
+<Mama Selfi> [MAMA SELFI] Kalau kendur... Yonas kira su tidak ada yang tunggu.
+{LOC-0044} <Bapa Markus + Om Dorus> Bapa Markus sendiri yang mendorong perahu itu ke air.
+{LOC-0048} <-> Melawan angin.
+<-> Mama Selfi pergi ke kampung anaknya, di seberang teluk.
+<Mama Selfi> Mama Selfi tidak menoleh.
+{LOC-0049} <Warga> Siang itu, kampung berkumpul.
+<Warga> Tanpa obor.
+{LOC-0050} <Ade> Anak Tanta Yuli masih bernapas.
+<Ade> Tapi matanya belum terbuka.
+{LOC-0049} <Nando + Nene> [NANDO] Sa yang buka jendela.
+<Nando + Nene> [NANDO] Nene su bilang tutup. Sa tidak dengar.
+<Nando + Nene> [NANDO] Dan sa juga yang bawa pulang Mama Selfi pu kalimat.
+<Nando + Nene> [NANDO] Tapi sa tidak bilang ujungnya...
+<Nando + Nene> [NANDO] untuk perahu pulang.
+<Nene> [NENE] Dan sa yang diam.
+<Nene> [NENE] Tiga puluh tahun.
+<Nene> Dia itu ada.
+<Nene> Tapi kita tidak tahu dia siapa...
+<Nene> [NENE] jadi kita kasih dia muka orang yang kita kenal.
+<Bapa Markus + Warga> [BAPA MARKUS] Mulai malam ini, semua jendela tutup.
+<Bapa Markus + Warga> [BAPA MARKUS] Kalau mau tuduh orang lagi...
+<Bapa Markus + Warga> [BAPA MARKUS] tuduh sa dulu. Sa yang bawa obor.
+{LOC-0052} <-> Malam kedelapan sampai malam ketiga belas, ketukan itu datang ke tiap rumah.
+<-> Tiga kali lagi.
+{LOC-0051} <Nando + Nene> Dan di tiap rumah, ada yang menahan jendela.
+<Nando + Nene> Bapa dan anak. Ibu dan nenek.
+{LOC-0052} <Nando + Nene> Satu kampung, sampai subuh.
+{LOC-0051} <Nene + Ade> Malam kesebelas, di rumah Tanta Yuli, ketukan itu tidak berhenti.
+{LOC-0053} <-> Papan jendela itu mulai retak.
+<-> Lalu dari luar, cahaya api.
+<Nando> Nando berdiri di bawah jendela itu, obor di tangannya.
+<Nando> Ketukan itu berhenti.
+{LOC-0051} <Nando> Nando berjaga di sana sampai subuh.
+{LOC-0054} <Nando + Nene> Tanta Yuli tidak bilang apa-apa.
+<Nando + Nene> Ia hanya membukakan pintu...
+<Nando + Nene> dan memberinya kopi.
+{LOC-0052} <-> Malam keempat belas, angin berbalik.
+<-> Datang dari darat, seperti seharusnya.
+{LOC-0051} <Nene + Ade + Nando> Demam turun. Anak Tanta Yuli membuka mata.
+<Nene + Ade + Nando> [ADE] Kaka.
+<Nene + Ade + Nando> [ADE] Angin su dari darat.
+<Bapa Markus + Nando> Subuh itu, Bapa Markus membangunkan Nando.
+{LOC-0043} <Bapa Markus + Nando> Untuk pertama kali sejak ibunya meninggal...
+{LOC-0048} <Bapa Markus + Nando> mereka melaut berdua.
+<Om Dorus> Seminggu kemudian, Om Dorus pulang membawa pesan dari seberang teluk.
+<Om Dorus + Nando> [OM DORUS] Mama Selfi bilang... ikat dua kali.
+{LOC-0047} <Nando> Sejak itu, tiap sore, Nando mengikat selendang putih di tiang tua itu.
+{LOC-0052} <-> Sebulan kemudian, suatu malam, angin bertiup dari darat.
+{LOC-0051} <Ade + Nene> Jendela tertutup. Ade, yang sudah bisa duduk lagi, berbisik di atas tikar.
+<Ade + Nene> [ADE] Kaka... suanggi itu siapa?
+<Ade + Nene> Nene langsung menutup mulut Ade dengan tangannya.
+<Ade + Nene> [NENE] Jangan sebut-sebut dia.
+<Ade + Nene> [NENE] Dia dengar... biar angin dari darat.
+{LOC-0053} <-> Terlambat. Jendela itu diketuk.
+<-> Tiga kali.

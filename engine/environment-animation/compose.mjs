@@ -69,7 +69,7 @@ export function buildLocation(L) {
   const meta = {
     schema_version: 1, id: L.id, name: L.name, category: L.category, size: [W, H], ground_y: GY, character_scale: L.character_scale ?? 2.5,
     time: L.time ?? 'malam', description: L.desc, parallax: PARALLAX, lights: L.lights.map((l) => ({ color: C.amber, flicker: 0, ...l })),
-    beams: L.beams ?? [], fog: L.fog, anchors: L.anchors,
+    beams: L.beams ?? [], fog: L.fog, anchors: L.anchors, ...(L.kelir ? { kelir: L.kelir } : {}),
   };
   return { layers, preview: wrap(W, H), thumbnail: wrap(320, 180), meta };
 }

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0048",
+  "name": "Laut Lepas Perahu Jauh",
+  "category": "villages",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "sore",
+  "description": "Cakrawala laut yang lapang, satu perahu kecil di kejauhan, dan gubuk panggung dengan satu pohon kelapa di kanan.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.1,
+      "x": 960,
+      "y": 560,
+      "r": 420
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 200,
+      "op": 0.2
+    }
+  ],
+  "anchors": {
+    "center": [
+      800,
+      880
+    ],
+    "left": [
+      650,
+      880
+    ],
+    "right": [
+      950,
+      880
+    ],
+    "hut": [
+      1560,
+      880
+    ],
+    "boat": [
+      900,
+      650
+    ]
+  },
+  "kelir": {},
+  "layers": {
+    "sky": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/sky.svg",
+    "distant": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/distant.svg",
+    "background": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/background.svg",
+    "main": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/main.svg",
+    "foreground": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/foreground.svg",
+    "fog": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/fog.svg",
+    "lighting": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/lighting.svg",
+    "shadow": "assets/environments/villages/LOC-0048-laut-lepas-perahu-jauh/shadow.svg"
+  }
+}

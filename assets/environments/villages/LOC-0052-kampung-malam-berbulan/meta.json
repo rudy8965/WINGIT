@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0052",
+  "name": "Kampung Malam Berbulan",
+  "category": "villages",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "malam",
+  "description": "Deretan rumah panggung rendah dan pohon kelapa tertiup angin di bawah bulan pucat.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#f1e3c0",
+      "flicker": 0,
+      "x": 280,
+      "y": 360,
+      "r": 520
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 200,
+      "op": 0.2
+    }
+  ],
+  "anchors": {
+    "center": [
+      960,
+      880
+    ],
+    "left": [
+      810,
+      880
+    ],
+    "right": [
+      1110,
+      880
+    ],
+    "houses": [
+      540,
+      880
+    ],
+    "moon": [
+      280,
+      360
+    ]
+  },
+  "kelir": {},
+  "layers": {
+    "sky": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/sky.svg",
+    "distant": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/distant.svg",
+    "background": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/background.svg",
+    "main": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/main.svg",
+    "foreground": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/foreground.svg",
+    "fog": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/fog.svg",
+    "lighting": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/lighting.svg",
+    "shadow": "assets/environments/villages/LOC-0052-kampung-malam-berbulan/shadow.svg"
+  }
+}

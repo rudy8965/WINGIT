@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0044",
+  "name": "Perahu Cadik di Pantai",
+  "category": "villages",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "sore",
+  "description": "Lambung perahu cadik besar di pasir dengan tali tertambat dan cadik panjang di sisinya.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.1,
+      "x": 960,
+      "y": 560,
+      "r": 420
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 200,
+      "op": 0.2
+    }
+  ],
+  "anchors": {
+    "center": [
+      900,
+      880
+    ],
+    "left": [
+      750,
+      880
+    ],
+    "right": [
+      1050,
+      880
+    ],
+    "hull": [
+      700,
+      880
+    ],
+    "rope": [
+      1300,
+      880
+    ]
+  },
+  "kelir": {},
+  "layers": {
+    "sky": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/sky.svg",
+    "distant": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/distant.svg",
+    "background": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/background.svg",
+    "main": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/main.svg",
+    "foreground": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/foreground.svg",
+    "fog": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/fog.svg",
+    "lighting": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/lighting.svg",
+    "shadow": "assets/environments/villages/LOC-0044-perahu-cadik-pantai/shadow.svg"
+  }
+}

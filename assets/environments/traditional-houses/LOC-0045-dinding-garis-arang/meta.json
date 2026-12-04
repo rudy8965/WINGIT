@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "LOC-0045",
+  "name": "Dinding Papan Garis Arang",
+  "category": "traditional-houses",
+  "size": [
+    1920,
+    1080
+  ],
+  "ground_y": 880,
+  "character_scale": 2.5,
+  "time": "pagi",
+  "description": "Dinding papan penuh garis arang kecil, pintu menyala di tengah, noken tergantung dan lampu minyak di rak.",
+  "parallax": {
+    "sky": 0.02,
+    "distant": 0.1,
+    "background": 0.3,
+    "main": 1,
+    "foreground": 1.6,
+    "fog": 0.5,
+    "lighting": 1,
+    "shadow": 1
+  },
+  "lights": [
+    {
+      "color": "#e8a33a",
+      "flicker": 0.1,
+      "x": 970,
+      "y": 600,
+      "r": 520
+    }
+  ],
+  "beams": [],
+  "fog": [
+    {
+      "y": 700,
+      "h": 200,
+      "op": 0.2
+    }
+  ],
+  "anchors": {
+    "center": [
+      960,
+      880
+    ],
+    "left": [
+      810,
+      880
+    ],
+    "right": [
+      1110,
+      880
+    ],
+    "doorway": [
+      970,
+      880
+    ],
+    "shelf": [
+      1240,
+      440
+    ]
+  },
+  "kelir": {
+    "interior": true
+  },
+  "layers": {
+    "sky": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/sky.svg",
+    "distant": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/distant.svg",
+    "background": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/background.svg",
+    "main": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/main.svg",
+    "foreground": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/foreground.svg",
+    "fog": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/fog.svg",
+    "lighting": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/lighting.svg",
+    "shadow": "assets/environments/traditional-houses/LOC-0045-dinding-garis-arang/shadow.svg"
+  }
+}

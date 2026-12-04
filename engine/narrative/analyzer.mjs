@@ -185,6 +185,9 @@ export function analyzeStory(text, library, options = {}) {
       if (cat === 'supernatural' && !ctx.seenSuper.has(e.key)) { ctx.seenSuper.add(e.key); flags.add('supernatural_intro'); }
     }
 
+    const forcedCast = options.line_cast?.[idx]; // penanda <Nama + Nama> pada naskah: daftar tokoh di layar dipaksa ([] = tanpa tokoh)
+    if (forcedCast) { mKeys.length = 0; for (const n of forcedCast) { const e = ensure(getNamed(n, idx)); if (!mKeys.includes(e.key)) mKeys.push(e.key); } }
+
     // Emosi, atmosfer, properti, suara, arah
     const emotions = [...new Set(w.map((t) => emoMap.get(t)).filter(Boolean))];
     const atmos = [...new Set(w.map((t) => atmo.get(t)).filter(Boolean))];

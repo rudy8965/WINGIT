@@ -70,7 +70,7 @@ export function kelirHeader({ W, H, series, handle, t }) {
 
 /** Subtitle kelir: narasi krem, dialog amber, label pembicara huruf kapital berjarak di atas baris pertama. Fade 0,25 dtk. */
 export function kelirSubtitle(cue, t, fmt) {
-  const W = fmt.w, H = fmt.h, land = W >= H, size = Math.round(land ? H * 0.05 : W * 0.037), lh = size * 1.28;
+  const W = fmt.w, H = fmt.h, land = W >= H, size = Math.round(land ? H * 0.05 : W * 0.034), lh = size * 1.28;
   const fade = clamp((t - cue.start) / 0.25, 0, 1) * clamp((cue.end - t) / 0.25, 0, 1);
   if (fade <= 0.004) return { svg: '', rect: null };
   const y1 = Math.round(H * (land ? 0.87 : 0.737)), cx = W / 2, color = cue.dialog ? KELIR.amber : KELIR.cream, widest = Math.max(...cue.lines.map((l) => l.length)) * size * 0.5;
@@ -97,6 +97,6 @@ export function kelirEndCard({ W, H, title = 'Tamat', note = null, handle = null
 
 /** Gaya subtitle untuk makeCues pada mode kelir: baris lebih lebar daripada default (≈31 huruf pada 1080 px). */
 export function kelirCueStyle(base, fmt) {
-  const land = fmt.w >= fmt.h, size = Math.round(land ? fmt.h * 0.05 : fmt.w * 0.037);
-  return { ...base, size, maxWidthFrac: land ? 0.6 : 0.86 };
+  const land = fmt.w >= fmt.h, size = Math.round(land ? fmt.h * 0.05 : fmt.w * 0.034);
+  return { ...base, size, maxWidthFrac: land ? 0.6 : 0.94 };
 }

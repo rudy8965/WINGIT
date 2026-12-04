@@ -64,7 +64,8 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
   const loc = s.location_id ? assets.locations[s.location_id] : null;
   const rects = { subtitle: null, title: null }, obstacles = [];
   let world = '';
-  let box = [0, 0, land ? 1920 : 607.5, 1080];
+  const kz = kel && !land ? 1.2 : 1; // kelir vertikal: tokoh lebih besar (zoom dasar 1,2×)
+  let box = [0, 0, land ? 1920 : 607.5 / kz, 1080 / kz];
 
   if (!loc) {
     world = '<rect width="1920" height="1080" fill="#120b07"/><text x="960" y="540" fill="#e9d9bd" font-size="48" text-anchor="middle" font-family="DejaVu Sans, sans-serif">Lokasi belum dipilih</text>';
@@ -74,10 +75,14 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
     for (const a of chars) a.sample0 = characterSample(a.c, us, toU(s, us, 0), a.rig);
     const followKey = s.camera.follow ?? chars.find((a) => a.sample0.travel > 20)?.c.key ?? null;
     for (const a of chars) { a.sample = characterSample(a.c, us, tU, a.rig); a.x = a.c.x + (a.c.key === followKey ? drift(a.c, s, us, a.rig, tau) : 0); }
+    if (kel && !land && chars.length > 1) { // kelir vertikal: tokoh dirapatkan agar muat dalam bingkai sempit
+      const ord = [...chars].sort((p, q) => p.c.x - q.c.x), mean = ord.reduce((n, a) => n + a.c.x, 0) / ord.length, gap = ord.length <= 2 ? 190 : 150;
+      ord.forEach((a, i) => { a.c = { ...a.c, x: Math.round(mean + (i - (ord.length - 1) / 2) * gap) }; a.x = a.c.x; });
+    }
     const camAt = (tt) => {
       const pre = ctx.presets[s.camera.preset] ?? {}, [z0, z1] = pre.zoom ?? [1, 1], pan = pre.pan ?? [0, 0], e = s.duration > 0 ? ease(tt / s.duration) : 1;
       let z = lerp(z0, z1, e); if (followKey) z = Math.max(z, 1.12);
-      const w = (land ? 1920 : 607.5) / z, h = 1080 / z, f = chars.find((a) => a.c.key === followKey);
+      const w = (land ? 1920 : 607.5) / (z * kz), h = 1080 / (z * kz), f = chars.find((a) => a.c.key === followKey);
       const xs = chars.map((a) => (a.c.key === followKey ? a.c.x + drift(a.c, s, us, a.rig, tt) : a.c.x));
       let cx = f ? xs[chars.indexOf(f)] : xs.length && (z > 1 || !land) ? xs.reduce((n, v) => n + v, 0) / xs.length : 960;
       cx += pan[0] * e * (z > 1 ? 1 : 0.5);
@@ -99,11 +104,11 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
     const fogBase = s.fog_density == null ? 0.7 : Math.min(1, s.fog_density / 0.8), fogOp = clamp(fogBase * (1 + 0.08 * Math.sin(t * 0.5)), 0, 1), fogDx = Math.sin(t * 0.3) * 30 + dx * (1 - PARALLAX.fog);
     const propSvg = (ln) => (s.props ?? []).filter((p) => p.layer === ln && assets.props?.[p.asset_id]).map((p) => renderProp(assets.props[p.asset_id], propStateAt(p, tU), { x: p.x, y: gy, scale: sc, flip: p.flip, t })).join('');
     if (kel) {
-      const tone = toneOf(s.time_of_day ?? loc.meta.time_of_day ?? 'malam'), P = palette(tone), tint = (x, keep) => kelirTint(x, P.main, keep);
-      const interior = /dalam|rumah|ruang|kamar|dapur|balai|sekolah|rumah sakit|gua/i.test(`${loc.name ?? ''} ${loc.meta.category ?? ''}`);
+      const tone = toneOf(loc.meta.time ?? s.time_of_day ?? 'malam'), P = palette(tone), tint = (x, keep) => kelirTint(x, P.main, keep);
+      const interior = loc.meta.kelir?.interior ?? /dalam|ruang|kamar|dapur|balai|sekolah|rumah sakit|gua/i.test(`${loc.name ?? ''}`);
       const actorsK = kelirTint(actorSvg, '#0b0705', true);
-      world = kelirBackdrop(tone, interior, box[0] + box[2] / 2) + kelirTint(layer('distant'), P.far) + kelirTint(layer('background'), P.bg) + kelirGround(tone, gy) + tint(L.main)
-        + tint(propSvg('back'), true) + actorsK + tint(propSvg('front'), true) + kelirTint(layer('foreground'), P.fg)
+      world = kelirBackdrop(tone, interior, box[0] + box[2] / 2) + kelirTint(layer('distant'), P.far, true) + kelirTint(layer('background'), P.bg) + kelirGround(tone, gy) + tint(L.main)
+        + tint(propSvg('back'), true) + actorsK + tint(propSvg('front'), true) + kelirTint(layer('foreground'), P.fg, true)
         + `<g opacity="${r1(fogOp * 0.5 * 100) / 100}" transform="translate(${r1(fogDx)} 0)">${kelirTint(L.fog, P.glow)}</g>`
         + (s.effects ?? []).map((id) => renderEffect(id, t)).join('') + (s.dark ? '<rect x="-3000" y="-2400" width="7920" height="4800" fill="#000" fill-opacity="0.25"/>' : '');
     } else
