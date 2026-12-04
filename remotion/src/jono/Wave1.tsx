@@ -83,7 +83,7 @@ export const JonoWave1: React.FC<{ n?: number }> = ({ n = 10 }) => {
   const { fps } = useVideoConfig(), f = useCurrentFrame(), t = f / fps, items = timings.slice(0, n);
   const cur = items.findIndex((c, i) => t >= c.start && (t < c.end || i === items.length - 1)), c = items[Math.max(0, cur)], lf = t - c.start, dur = c.end - c.start;
   const sub = Math.min(1, lf / 0.25) * Math.min(1, (dur - lf) / 0.2 + 0.1);
-  const wrap = (s: string): string[] => { const w = s.split(' '), o: string[] = []; let x = ''; for (const a of w) { if ((x + ' ' + a).trim().length > 38 && x) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o.length > 2 ? [o.slice(0, Math.ceil(o.length / 2)).join(' '), o.slice(Math.ceil(o.length / 2)).join(' ')] : o; };
+  const wrap = (s: string): string[] => { const w = s.split(' '), o: string[] = []; let x = ''; for (const a of w) { if ((x + ' ' + a).trim().length > 44 && x) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o.length > 2 ? [o.slice(0, Math.ceil(o.length / 2)).join(' '), o.slice(Math.ceil(o.length / 2)).join(' ')] : o; };
   return (<AbsoluteFill style={{ background: '#030405' }}>
     <style>{`@font-face{font-family:'Crimson';src:url(${staticFile('fonts/CrimsonText-Regular.ttf')});}`}</style>
     {items.map((s, i) => { const from = Math.round((s.start - (i ? FADE : 0)) * fps), D = Math.round((s.end - s.start + (i ? FADE : 0)) * fps), S = SC[i];
@@ -92,8 +92,8 @@ export const JonoWave1: React.FC<{ n?: number }> = ({ n = 10 }) => {
     <Grain f={f} />
     <div style={{ position: 'absolute', top: 64, width: '100%', textAlign: 'center', fontFamily: 'Crimson', color: '#b9ab8a', fontSize: 30, letterSpacing: 7, opacity: 0.85 }}>PAK JONO · BAGIAN 1</div>
     <div style={{ position: 'absolute', top: 1380, height: 540, width: '100%', background: 'linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.75) 45%)' }} />
-    <div style={{ position: 'absolute', top: 1560, width: '100%', textAlign: 'center', opacity: sub, padding: '0 50px', boxSizing: 'border-box' }}>
-      {wrap(c.text).map((l, i) => <div key={i} style={{ fontFamily: 'Crimson', fontSize: 40, lineHeight: 1.25, color: c.k === 'd' ? C.amber : '#f1e8d0', textShadow: '0 2px 10px #000' }}>{l}</div>)}</div>
+    <div style={{ position: 'absolute', top: 1560, width: '100%', textAlign: 'center', opacity: sub, padding: '0 36px', boxSizing: 'border-box' }}>
+      {wrap(c.text).map((l, i) => <div key={i} style={{ fontFamily: 'Crimson', fontSize: 38, lineHeight: 1.25, color: c.k === 'd' ? C.amber : '#f1e8d0', textShadow: '0 2px 10px #000' }}>{l}</div>)}</div>
     <Audio src={staticFile('pakjono.wav')} endAt={Math.round(items[items.length - 1].end * fps)} />
   </AbsoluteFill>);
 };

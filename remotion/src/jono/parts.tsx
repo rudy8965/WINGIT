@@ -17,24 +17,35 @@ export const BusExt: React.FC<{ x: number; y: number; s?: number; t: number; whe
   </g>
 );
 
-// Perempuan baju putih, rambut panjang. mode: 'front' | 'side'. Origin = telapak kaki.
+// Perempuan baju putih, rambut panjang menutupi wajah. Origin = telapak kaki, tinggi ±470.
 export const Woman: React.FC<{ x: number; y: number; s?: number; t: number; wave?: number; bow?: number; face?: 'hair' | 'scar'; walk?: number; side?: boolean; flip?: boolean; c?: string }> = ({ x, y, s = 1, t, wave = 0, bow = 0, face = 'hair', walk = 0, side = false, flip = false, c = C.ghost }) => {
-  const sway = Math.sin(t * 2.2) * 3, hair = Math.sin(t * 3) * 10, step = Math.sin(t * 9) * walk;
+  const sway = Math.sin(t * 1.7) * 2.2, h1 = Math.sin(t * 2.3) * 9, h2 = Math.sin(t * 2.9 + 1) * 12, hem = Math.sin(t * 2.1) * 6;
+  const step = Math.sin(t * 8) * walk, hy = -392 + bow * 30, hx = bow * 10;
+  const hair = (k: number) => `M${-48 + k} ${hy - 20} Q${-66 + k + h1} ${hy + 140} ${-52 + k * 0.5 + h2} ${hy + 300 - k} L${-24 + k} ${hy + 296 - k * 0.6} Q${-18 + k} ${hy + 130} ${-20 + k} ${hy + 20} Z`;
+  const skirt = `M-46 -290 Q-60 -200 ${-98 + hem} -70 L${-120 + hem - step * 6} -8 Q${-70} -22 ${-30 + hem} -4 Q${10} -24 ${52 + step * 4} -2 Q${96} -20 ${122 + hem + step * 6} -10 L${100 + hem} -80 Q${64} -200 46 -290 Z`;
   return (<g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-    <g transform={`rotate(${sway * 0.4} 0 -40)`}>
+    <defs><linearGradient id="dr2" x1="0" x2="1"><stop offset="0" stopColor="#bdb8a6" /><stop offset="0.45" stopColor={c} /><stop offset="1" stopColor="#d4cfbd" /></linearGradient></defs>
+    <ellipse cx={0} cy={2} rx={130} ry={12} fill="#000" opacity={0.35} />
+    <g transform={`rotate(${sway} 0 -20)`}>
       {side ? (<>
-        <path d={`M-30 -330 Q-62 -150 -${95 + step * 6} 0 L${95 - step * 6} 0 Q56 -150 36 -330 Z`} fill={c} />
-        <path d={`M-30 -300 Q${-70 - hair} -180 ${-56 - hair * 1.4} -60 L-24 -70 Q-18 -200 -8 -300 Z`} fill="#050505" />
-        <ellipse cx={-4} cy={-370 + bow * 20} rx={36} ry={46} fill="#d6d0bd" /><path d={`M-40 -374 Q-8 -440 34 -380 Q40 -330 28 -250 L-20 -250 Q-46 -300 -40 -374 Z`} fill="#050505" />
-        <path d={`M10 -300 Q${40 + walk * 20} -220 ${24 + step * 10} -150`} stroke={c} strokeWidth={22} strokeLinecap="round" fill="none" />
+        <path d={`M-34 -300 Q-52 -170 ${-92 + step * 5} -10 L${96 - step * 5} -10 Q58 -170 40 -300 Z`} fill="url(#dr2)" />
+        <path d={`M-36 -296 Q-70 -170 ${-66 - step * 8} -40 L-30 -50 Q-20 -180 -14 -296 Z`} fill="#050505" />
+        <path d={`M-10 -300 Q${30 + walk * 16} -220 ${20 + step * 12} -140`} stroke={c} strokeWidth={22} strokeLinecap="round" fill="none" />
+        <ellipse cx={-6} cy={hy + 6} rx={34} ry={44} fill="#d2ccb8" />
+        <path d={`M-44 ${hy} Q-4 ${hy - 70} 34 ${hy - 6} Q44 ${hy + 100} 26 ${hy + 220} L-24 ${hy + 216} Q-52 ${hy + 90} -44 ${hy} Z`} fill="#050505" />
       </>) : (<>
-        <path d="M-60 -330 Q-92 -150 -116 0 L116 0 Q92 -150 60 -330 Z" fill={c} />
-        <path d={`M-60 -320 Q-32 -350 0 -350 Q32 -350 60 -320`} fill={c} />
-        <g transform={`translate(62 -312) rotate(${wave * (150 + 25 * Math.sin(t * 7))})`}><path d="M-9 0 Q16 70 9 160 L-6 160 Q-2 70 -22 8 Z" fill={c} /></g>
-        <g transform="translate(-62 -312) rotate(8)"><path d="M9 0 Q-16 70 -9 150 L6 150 Q2 70 22 8 Z" fill={c} /></g>
-        <ellipse cx={0} cy={-372 + bow * 26} rx={42} ry={52} fill={face === 'scar' ? '#cfc9b6' : '#d6d0bd'} />
-        <path d={`M-50 ${-376 + bow * 26} Q-62 -170 ${-42 + hair} -90 L${42 + hair} -90 Q64 -170 50 ${-376 + bow * 26} Q0 ${-448 + bow * 26} -50 ${-376 + bow * 26} Z`} fill="#050505" opacity={face === 'scar' ? 0.9 : 1} />
-        {face === 'scar' && <g stroke="#3a0f0f" strokeWidth={4} fill="none"><path d="M-28 -400 L-10 -352" /><path d="M20 -404 L34 -344" /><path d="M-22 -346 L14 -330" /><circle cx={-14} cy={-376} r={3.5} fill="#050505" /><circle cx={16} cy={-376} r={3.5} fill="#050505" /></g>}
+        <g transform={`translate(-58 -308) rotate(${6 + 4 * Math.sin(t * 1.4)})`}><path d="M-12 0 Q-18 70 -10 150 L8 150 Q12 70 14 4 Z" fill="url(#dr2)" /><ellipse cx={-1} cy={158} rx={9} ry={16} fill="#d2ccb8" /></g>
+        <path d={skirt} fill="url(#dr2)" />
+        {[-60, -22, 14, 52].map((fx, i) => <path key={i} d={`M${fx * 0.4} -270 Q${fx * 0.9} -160 ${fx * 1.2 + (i - 1.5) * 8} -24`} stroke="#8f8b7a" strokeWidth={3} fill="none" opacity={0.5} />)}
+        <path d="M-58 -318 Q-30 -346 0 -346 Q30 -346 58 -318 L48 -270 L-48 -270 Z" fill="url(#dr2)" />
+        <rect x={-14} y={-352} width={28} height={30} fill="#d2ccb8" />
+        <g transform={`translate(58 -308) rotate(${wave * (128 + 24 * Math.sin(t * 7))})`}><path d="M-14 4 Q-8 70 -2 90 L14 90 Q18 70 12 0 Z" fill="url(#dr2)" /><g transform={`translate(6 88) rotate(${wave * (-30 * Math.sin(t * 7 + 1))})`}><path d="M-9 0 Q-6 40 -4 70 L10 70 Q12 40 10 0 Z" fill="url(#dr2)" /><ellipse cx={3} cy={78} rx={9} ry={16} fill="#d2ccb8" /></g></g>
+        <ellipse cx={hx} cy={hy} rx={40} ry={50} fill={face === 'scar' ? '#cbc5b2' : '#d2ccb8'} />
+        {face === 'scar' && <g stroke="#3a0f0f" strokeWidth={4} fill="none"><path d={`M${hx - 24} ${hy - 22} L${hx - 8} ${hy + 24}`} /><path d={`M${hx + 20} ${hy - 26} L${hx + 32} ${hy + 30}`} /><path d={`M${hx - 20} ${hy + 22} L${hx + 14} ${hy + 40}`} /><circle cx={hx - 14} cy={hy - 2} r={3.5} fill="#050505" /><circle cx={hx + 16} cy={hy - 2} r={3.5} fill="#050505" /></g>}
+        <path d={`M${hx - 52} ${hy + 6} Q${hx - 54} ${hy - 74} ${hx} ${hy - 76} Q${hx + 54} ${hy - 74} ${hx + 52} ${hy + 6} Q${hx + 30} ${hy - 6} ${hx + 10} ${hy - 18} Q${hx - 18} ${hy - 6} ${hx - 52} ${hy + 6} Z`} fill="#050505" />
+        {face !== 'scar' && <path d={`M${hx - 40} ${hy - 6} Q${hx} ${hy + 14} ${hx + 40} ${hy - 6} L${hx + 44} ${hy + 90} Q${hx} ${hy + 80} ${hx - 44} ${hy + 90} Z`} fill="#050505" />}
+        <path d={hair(hx)} fill="#050505" /><path d={`M${48 + hx} ${hy - 20} Q${70 + hx + h2} ${hy + 140} ${54 + hx - h1} ${hy + 310} L${26 + hx} ${hy + 300} Q${20 + hx} ${hy + 130} ${20 + hx} ${hy + 20} Z`} fill="#050505" />
+        {[ -34, -10, 14, 36 ].map((k, i) => <path key={i} d={`M${hx + k} ${hy + 60} Q${hx + k + (i % 2 ? 10 : -10) + h1 * 0.6} ${hy + 160} ${hx + k + h2 * 0.5} ${hy + 250 + i * 14}`} stroke="#050505" strokeWidth={9} fill="none" strokeLinecap="round" />)}
       </>)}
     </g>
   </g>);
