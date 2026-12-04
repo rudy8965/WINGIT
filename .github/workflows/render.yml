@@ -1,0 +1,35 @@
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: 'Naskah di repo (mis. examples/angin-dari-laut-5.txt)', required: true, default: 'examples/angin-dari-laut-5.txt' }
+      format: { description: 'long | shorts', required: true, default: 'shorts' }
+      fps: { description: 'Frame per detik', required: true, default: '30' }
+      args: { description: 'Argumen produce tambahan (mis. --lines --look kelir --series "JUDUL" --end-card --timings examples/x.timings.json --audio path.wav --cast "Nama=CHR-0001")', required: false, default: '--lines --look kelir --series "ANGIN DARI LAUT · BAGIAN 5 / 5" --end-card --end-note "Bagian terakhir" --timings examples/angin-dari-laut-5.timings.json --cast "Mama Selfi=CHR-0002" --cast "Bapa Markus=CHR-0001" --cast "Nene=CHR-0029" --cast "Nando=CHR-0005" --cast "Om Dorus=CHR-0020" --cast "Ade=CHR-0006" --cast "Warga=CHR-0050"' }
+      remotion: { description: 'Rakit akhir dengan Remotion (crossfade, punch-in, overlay)', type: boolean, default: true }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Pasang FFmpeg dan font
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: npm ci
+      - name: Render klip dari naskah
+        run: node scripts/produce.mjs "${{ inputs.script }}" --format "${{ inputs.format }}" --fps "${{ inputs.fps }}" ${{ inputs.remotion && '--remotion' || '' }} --out out/produksi ${{ inputs.args }}
+      - name: Rakit dengan Remotion
+        if: ${{ inputs.remotion }}
+        working-directory: remotion
+        env: { CHROME_PATH: /usr/bin/google-chrome }
+        run: npm ci && npm run episode
+      - name: Kumpulkan hasil
+        run: |
+          mkdir -p hasil
+          cp remotion/out/episode.mp4 hasil/ 2>/dev/null || true
+          cp out/produksi/video.mp4 out/produksi/video.srt out/produksi/metadata.json out/produksi/thumbnail.* out/produksi/qc-report.json hasil/ 2>/dev/null || true
+          ls -la hasil
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: hasil/, retention-days: 14 }
