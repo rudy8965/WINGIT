@@ -9,6 +9,7 @@ import { Pintu } from './pintu/Pintu';
 import { ThreeTest } from './ThreeTest';
 import { JonoWave1 } from './jono/Wave1';
 import { LaranganWave1 } from './larangan/Wave1';
+import { LaranganEp } from './larangan/Ep';
 
 const empty: EpisodeData = { fps: 30, width: 1080, height: 1920, duration: 1, audio: null, series: null, handle: null, endCard: null, scenes: [], cues: [] };
 
@@ -22,6 +23,8 @@ export const Root: React.FC = () => (
     <Composition id="ThreeTest" component={ThreeTest} durationInFrames={90} fps={30} width={1080} height={1920} />
     <Composition id="JonoWave1" component={JonoWave1} durationInFrames={Math.round(46.48 * 60)} fps={60} width={1080} height={1920} />
     <Composition id="LaranganWave1" component={LaranganWave1} durationInFrames={Math.round(40.85 * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="LaranganWave2" component={LaranganEp} defaultProps={{ from: 9, to: 32 }} durationInFrames={Math.round((117.74 - 40.85) * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="LaranganFull" component={LaranganEp} defaultProps={{ from: 0, to: 32 }} durationInFrames={Math.round(117.74 * 60)} fps={60} width={1080} height={1920} />
     <Composition id="Episode" component={Episode} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ data: empty }}
       calculateMetadata={async () => {
         const data: EpisodeData = await (await fetch(staticFile('episode/episode.json'))).json();

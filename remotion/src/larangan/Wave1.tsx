@@ -5,13 +5,13 @@ import { C, W, H, rnd, mix, sm, clamp, Sky, Forest, Mist, Grain, VignetteSvg } f
 import { Walker } from '../pintu/Walker';
 import { WoodWall, Floor, Clock, DoorIn, BoySit, Bed, House } from './parts';
 
-const FLOOR = 1590;
-const Frame: React.FC<{ z?: number; ox?: number; oy?: number; dx?: number; dy?: number; children: React.ReactNode }> = ({ z = 1, ox = 540, oy = 1000, dx = 0, dy = 0, children }) => (
+export const FLOOR = 1590;
+export const Frame: React.FC<{ z?: number; ox?: number; oy?: number; dx?: number; dy?: number; children: React.ReactNode }> = ({ z = 1, ox = 540, oy = 1000, dx = 0, dy = 0, children }) => (
   <AbsoluteFill><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><g transform={`translate(${dx} ${dy}) translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>{children}</g></svg></AbsoluteFill>);
-const useT = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(); return { f, t: f / fps }; };
+export const useT = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(); return { f, t: f / fps }; };
 
 // Kamar Rian: dinding kayu, jendela berbulan, jam, pintu berpalang, lantai. Anak-anak = isi tambahan.
-const Room: React.FC<{ t: number; shake?: number; bar?: number; gap?: number; children?: React.ReactNode; clockM?: number }> = ({ t, shake = 0, bar = 1, gap = 1, children, clockM = 0 }) => (<g>
+export const Room: React.FC<{ t: number; shake?: number; bar?: number; gap?: number; children?: React.ReactNode; clockM?: number }> = ({ t, shake = 0, bar = 1, gap = 1, children, clockM = 0 }) => (<g>
   <rect y={-600} width={W} height={H + 1200} fill="#07090b" /><g transform="translate(0 -230)">
   <WoodWall y={-600} h={FLOOR + 600} tone={0.9} /><rect width={W} height={FLOOR} fill="#0a1218" opacity={0.35} />
   <rect x={70} y={410} width={240} height={360} fill="#0b0705" /><rect x={82} y={422} width={216} height={336} fill="#25363f" /><rect x={82} y={422} width={216} height={336} fill="#bcd0d4" opacity={0.2} />
@@ -57,8 +57,8 @@ const L7: React.FC = () => { const { t } = useT(); const close = sm(t, 1.5, 2.1)
 // L8 Siapa malam-malam begini?: Rian duduk tegak, menatap pintu.
 const L8: React.FC = () => { const { t } = useT(); return (<Frame z={1.12} ox={600} oy={1200}><Room t={t}><Bed x={-60} y={1510} t={t} /><BoySit x={470} y={1425} s={1.05} t={t} head={4 * Math.sin(t * 5)} lean={12} /></Room></Frame>); };
 
-const SC = [L0, L1, L2, L3, L4, L5, L6, L7, L8];
-const FADE = 0.2;
+export const SC = [L0, L1, L2, L3, L4, L5, L6, L7, L8];
+export const FADE = 0.2;
 export const LaranganWave1: React.FC<{ n?: number }> = ({ n = 9 }) => {
   const { fps } = useVideoConfig(), f = useCurrentFrame(), t = f / fps, items = timings.slice(0, n);
   const cur = items.findIndex((c, i) => t >= c.start && (t < c.end || i === items.length - 1)), c = items[Math.max(0, cur)], lf = t - c.start, dur = c.end - c.start;
@@ -80,4 +80,4 @@ export const LaranganWave1: React.FC<{ n?: number }> = ({ n = 9 }) => {
     <Audio src={staticFile('larangan.wav')} endAt={Math.round(items[items.length - 1].end * fps)} />
   </AbsoluteFill>);
 };
-const Fade: React.FC<{ fps: number; children: React.ReactNode }> = ({ fps, children }) => { const f = useCurrentFrame(); return <AbsoluteFill style={{ opacity: interpolate(f, [0, FADE * fps], [0, 1], { extrapolateRight: 'clamp' }) }}>{children}</AbsoluteFill>; };
+export const Fade: React.FC<{ fps: number; children: React.ReactNode }> = ({ fps, children }) => { const f = useCurrentFrame(); return <AbsoluteFill style={{ opacity: interpolate(f, [0, FADE * fps], [0, 1], { extrapolateRight: 'clamp' }) }}>{children}</AbsoluteFill>; };
