@@ -12,7 +12,7 @@ import { getFormat, safeRect } from '../engine/safe-area/safe-area.mjs';
 import { kelirCueStyle, kelirEndCard } from '../engine/renderer/kelir.mjs';
 import { defaultStyle, timelineCues, snapCues, toSrt } from '../engine/subtitles/subtitles.mjs';
 import { parseWav, envelope, detectSpeech, alignSentences } from '../engine/audio-sync/wav.mjs';
-import { renderVideo } from '../engine/renderer/render.mjs';
+import { renderVideo, clipKey } from '../engine/renderer/render.mjs';
 import { detectTools, requireTools, rasterize, muxAudio, probe, decodeCheck } from '../engine/renderer/video.mjs';
 import { makeThumbnail, THUMB_FORMATS } from '../engine/thumbnail-generator/thumbnail.mjs';
 import { spawnSync } from 'node:child_process';
@@ -23,7 +23,7 @@ const run = (cmd, args) => { const r = spawnSync(cmd, args, { encoding: 'utf8', 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Menjalankan seluruh alur untuk satu format. Mengembalikan ringkasan jujur; tidak melempar bila QC gagal. */
-export async function produce({ text, format = 'long', fps = 24, audio = null, outDir, cast = {}, title = null, beats = true, lines = false, look = null, series = null, handle = null, endCard = null, timings = null, width = null, log = console.log, tools = null }) {
+export async function produce({ text, format = 'long', fps = 24, audio = null, outDir, cast = {}, title = null, beats = true, lines = false, look = null, series = null, handle = null, endCard = null, timings = null, remotion = false, width = null, log = console.log, tools = null }) {
   const t0 = Date.now(), fmt = getFormat(format);
   tools ??= await detectTools(); requireTools(tools);
   fs.mkdirSync(outDir, { recursive: true });
@@ -54,10 +54,19 @@ export async function produce({ text, format = 'long', fps = 24, audio = null, o
 
   // 3. Render video (per scene, dengan cache klip)
   const presets = Object.fromEntries(library.camera_presets.map((p) => [p.id, p.params]));
-  const ctx = { sb, u, assets, presets, fmt, style, cues, title: title ?? meta.overlay_title, ...(look ? { look, series, handle } : {}) };
+  const ctx = { sb, u, assets, presets, fmt, style, cues, title: title ?? meta.overlay_title, ...(look ? { look, series, handle } : {}), ...(remotion ? { bare: true } : {}) };
   const raw = path.join(outDir, 'video-tanpa-audio.mp4'), final = path.join(outDir, 'video.mp4');
   const rr = await renderVideo(ctx, { tools, fps, cacheDir: path.join(outDir, 'cache'), out: raw, width, log });
   const dur = sb.scenes.at(-1).end;
+  if (remotion) { // klip tanpa overlay + episode.json → dirakit Remotion (crossfade, punch-in, subtitle, header, grain, kartu penutup)
+    const pub = path.join(ROOT, 'remotion', 'public', 'episode'); fs.rmSync(pub, { recursive: true, force: true }); fs.mkdirSync(pub, { recursive: true });
+    const scenes = sb.scenes.map((sc, i) => { const f = `clip-${i}.mp4`; fs.copyFileSync(path.join(outDir, 'cache', `clip-${clipKey(ctx, i, fps)}.mp4`), path.join(pub, f)); return { file: `episode/${f}`, start: sc.start, end: sc.end, dialog: cues.some((c) => c.dialog && (c.start + c.end) / 2 >= sc.start && (c.start + c.end) / 2 < sc.end) }; });
+    if (audio) fs.copyFileSync(audio, path.join(pub, 'audio.wav'));
+    const ep = { fps, width: fmt.w, height: fmt.h, duration: dur, audio: audio ? 'episode/audio.wav' : null, series, handle, endCard: endCard ? { title: endCard.title ?? 'Tamat', note: endCard.note ?? null, secs: endCard.secs ?? 4 } : null, scenes, cues: cues.map((c) => ({ start: c.start, end: c.end, lines: c.lines, speaker: c.speaker ?? null, dialog: !!c.dialog })) };
+    fs.writeFileSync(path.join(pub, 'episode.json'), JSON.stringify(ep)); fs.writeFileSync(path.join(outDir, 'episode.json'), JSON.stringify(ep, null, 1));
+    log(`[Remotion] episode.json + ${scenes.length} klip → remotion/public/episode (render: cd remotion && npm run episode)`);
+    return { out: outDir, remotion: true };
+  }
   let total = dur;
   if (look === 'kelir') { // butiran film halus + kartu penutup opsional (dirakit ulang dengan filter concat)
     const mixed = path.join(outDir, 'video-mix.mp4'), card = endCard ? { title: endCard.title ?? 'Tamat', secs: endCard.secs ?? 4 } : null;
@@ -102,7 +111,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const formats = get('--format', 'long') === 'both' ? ['long', 'shorts'] : [get('--format', 'long')], base = get('--out', 'out/produksi');
   let failed = false;
   for (const f of formats) {
-    const r = await produce({ text: fs.readFileSync(file, 'utf8'), format: f, fps: Number(get('--fps', 24)), audio: get('--audio'), beats: !a.includes('--no-beats'), outDir: formats.length > 1 ? path.join(base, f) : base, cast, title: get('--title'), lines: a.includes('--lines'), look: get('--look'), series: get('--series'), handle: get('--handle'), endCard: a.includes('--end-card') ? { title: get('--end-title', 'Tamat'), note: get('--end-note') } : null, timings: get('--timings') ? JSON.parse(fs.readFileSync(get('--timings'), 'utf8')) : null, width: get('--width') ? Number(get('--width')) : null });
+    const r = await produce({ text: fs.readFileSync(file, 'utf8'), format: f, fps: Number(get('--fps', 24)), audio: get('--audio'), beats: !a.includes('--no-beats'), outDir: formats.length > 1 ? path.join(base, f) : base, cast, title: get('--title'), lines: a.includes('--lines'), remotion: a.includes('--remotion'), look: get('--look'), series: get('--series'), handle: get('--handle'), endCard: a.includes('--end-card') ? { title: get('--end-title', 'Tamat'), note: get('--end-note') } : null, timings: get('--timings') ? JSON.parse(fs.readFileSync(get('--timings'), 'utf8')) : null, width: get('--width') ? Number(get('--width')) : null });
+    if (r.remotion) { console.log(`\nKlip + episode.json siap di remotion/public/episode. Render akhir: cd remotion && npm run episode`); continue; }
     console.log('\n' + formatReport(r.qc) + `\n\nSelesai ${f} dalam ${r.seconds} dtk. Video: ${r.files.video}`);
     if (!r.passed) { failed = true; console.error(`QC ${f} GAGAL — video tidak dinyatakan siap.`); }
     else if (!r.final) console.log(`Catatan: ${f} adalah PRATINJAU resolusi rendah, bukan hasil akhir.`);

@@ -136,9 +136,9 @@ export function renderFrame(ctx, sceneIdx, tau, opts = {}) {
       }).join('') + '</g>';
     }
     const cue = ctx.cues.find((c) => t >= c.start - 1e-9 && t < c.end - 1e-9);
-    if (kel) { overlay = kelirVignette(W, H, land) + kelirHeader({ W, H, series: ctx.series, handle: ctx.handle, t }) + overlay; }
-    if (kel && cue) { const o = kelirSubtitle(cue, t, fmt); rects.subtitle = o.rect; overlay += o.svg; } else
-    if (cue) { const o = cueOverlay(cue, ctx.style, fmt, obstacles); rects.subtitle = o.rect; overlay += o.svg; }
+    if (kel) { overlay = kelirVignette(W, H, land) + (ctx.bare ? '' : kelirHeader({ W, H, series: ctx.series, handle: ctx.handle, t })) + overlay; }
+    if (kel && cue && !ctx.bare) { const o = kelirSubtitle(cue, t, fmt); rects.subtitle = o.rect; overlay += o.svg; } else
+    if (cue && !kel) { const o = cueOverlay(cue, ctx.style, fmt, obstacles); rects.subtitle = o.rect; overlay += o.svg; }
     if (opts.debugSafe) overlay += `<rect x="${safe.x}" y="${safe.y}" width="${safe.w}" height="${safe.h}" fill="none" stroke="#ff3366" stroke-width="3" stroke-dasharray="14 10"/>`;
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#000"/>`

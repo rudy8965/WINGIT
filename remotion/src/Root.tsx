@@ -1,7 +1,17 @@
 import React from 'react';
-import { Composition } from 'remotion';
+import { Composition, staticFile } from 'remotion';
 import { Hello } from './Hello';
+import { Episode, EpisodeData } from './Episode';
+
+const empty: EpisodeData = { fps: 30, width: 1080, height: 1920, duration: 1, audio: null, series: null, handle: null, endCard: null, scenes: [], cues: [] };
 
 export const Root: React.FC = () => (
-  <Composition id="Hello" component={Hello} durationInFrames={90} fps={30} width={1080} height={1920} />
+  <>
+    <Composition id="Hello" component={Hello} durationInFrames={90} fps={30} width={1080} height={1920} />
+    <Composition id="Episode" component={Episode} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ data: empty }}
+      calculateMetadata={async () => {
+        const data: EpisodeData = await (await fetch(staticFile('episode/episode.json'))).json();
+        return { fps: data.fps, width: data.width, height: data.height, durationInFrames: Math.round((data.duration + (data.endCard?.secs ?? 0)) * data.fps), props: { data } };
+      }} />
+  </>
 );

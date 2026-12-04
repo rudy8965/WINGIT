@@ -18,7 +18,7 @@ export function clipKey(ctx, i, fps) {
   // titik tengah cue menentukan kepemilikan scene (perbandingan batas langsung rentan derau floating-point)
   const cues = ctx.cues.filter((c) => (c.start + c.end) / 2 >= s.start && (c.start + c.end) / 2 < s.end).map((c) => [Math.round((c.start - s.start) * fps), Math.round((c.end - s.start) * fps), c.lines, c.speaker ?? null, !!c.dialog]); // dalam indeks frame (waktu cue sudah di grid frame)
   return sha([RENDER_VERSION, fmt, fps, n.to - n.from, { ...s, start: 0, end: 0, index: 0, notes: 0, narration: 0 }, us.actions, us.start, us.end, sb.scenes[i + 1]?.transition_in ?? null,
-    i === 0, i === sb.scenes.length - 1, i === 0 ? ctx.title : null, ctx.look ?? null, ctx.series ?? null, ctx.handle ?? null, ctx.handle ? s.start : 0, cues, ctx.style, ctx.presets[s.camera.preset],
+    i === 0, i === sb.scenes.length - 1, i === 0 ? ctx.title : null, ctx.look ?? null, ctx.bare ?? null, ctx.series ?? null, ctx.handle ?? null, ctx.handle ? s.start : 0, cues, ctx.style, ctx.presets[s.camera.preset],
     loc ? sha(loc.layers) + sha(loc.meta) : null, s.characters.map((c) => sha(assets.rigs[c.asset_id])), (s.props ?? []).map((p) => sha(assets.props?.[p.asset_id] ?? null))]);
 }
 const r = (x) => Math.round(x * 1000) / 1000;
