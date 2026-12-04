@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { Figure, ease } from '../kit';
+import { ease } from '../kit';
+import { Walker } from './Walker';
 const W = 1080, H = 1920;
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 17.3) * 43758.5453; return x - Math.floor(x); };
 const WOOD = '#3b2b1d', DARK = '#0c0907', CREAM = '#ecdcb4', AMB = '#f0a647';
@@ -51,12 +52,12 @@ const Lantern: React.FC<{ x: number; y: number; f: number }> = ({ x, y, f }) => 
 export const Pintu: React.FC = () => {
   const f = useCurrentFrame(), open = ease(f, 0, 60, 0.3, 1);
   const walk = (t: number) => { const s = Math.sin(t / 8); return { lLeg: [-24 * s, 30 * Math.max(0, s)] as [number, number], rLeg: [24 * s, 30 * Math.max(0, -s)] as [number, number], lArm: [14 * s, -10] as [number, number], rArm: [60, -50] as [number, number], torso: -2, y: 3 * Math.abs(s) }; };
-  const mx = ease(f, 0, 150, 920, 640);
+  const mx = ease(f, 0, 150, 960, 760);
   return (<AbsoluteFill style={{ background: '#0b0806' }}>
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><g transform={`translate(540 700) scale(${1 + f / 1800}) translate(-540 -700)`}>
       <Wall /><Win x={20} y={560} w={170} h={250} /><Win x={880} y={520} w={180} h={260} /><Door f={f} open={open} /><Porch />
-      <Figure x={mx} gy={1262} s={1.35} kind="man" hair="cap" pose={walk(f)} flip />
-      <Lantern x={mx - 70} y={1010} f={f} /><Grass f={f} />
+      <Walker x={mx} y={1262} s={1.25} t={f / 36} fl={0.85 + 0.15 * Math.sin(f / 3) * Math.sin(f / 7)} />
+      <Grass f={f} />
     </g>
       <rect width={W} height={H} fill="url(#vg)" /><defs><radialGradient id="vg" cx="0.5" cy="0.42" r="0.75"><stop offset="0.5" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.7" /></radialGradient></defs>
       <rect width={W} height={H} fill="url(#vg)" /><rect y={1300} width={W} height={620} fill="#000" opacity={0.35} />
