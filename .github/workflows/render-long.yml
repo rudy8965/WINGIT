@@ -1,0 +1,48 @@
+name: Render Remotion Panjang
+on:
+  workflow_dispatch:
+    inputs:
+      composition: { description: 'ID komposisi (mis. RumahSari)', required: true, default: 'RumahSari' }
+      total_frames: { description: 'Jumlah frame total', required: true, default: '64200' }
+      chunk: { description: 'Frame per bagian', required: true, default: '10700' }
+      crf: { description: 'Kualitas x264', required: true, default: '18' }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - working-directory: remotion
+        run: npm ci
+      - name: Render bagian
+        working-directory: remotion
+        run: |
+          S=$(( ${{ matrix.part }} * ${{ inputs.chunk }} ))
+          E=$(( S + ${{ inputs.chunk }} - 1 )); MAX=$(( ${{ inputs.total_frames }} - 1 )); [ $E -gt $MAX ] && E=$MAX
+          if [ $S -gt $MAX ]; then echo "bagian kosong"; exit 0; fi
+          CHROME=$(command -v google-chrome || command -v chromium || true)
+          mkdir -p out
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/part${{ matrix.part }}.mp4" --frames=$S-$E \
+            --crf="${{ inputs.crf }}" --gl=angle --concurrency=$(nproc) --browser-executable="$CHROME" --chrome-mode=chrome-for-testing
+      - uses: actions/upload-artifact@v4
+        with: { name: "part${{ matrix.part }}", path: "remotion/out/part${{ matrix.part }}.mp4", retention-days: 14, if-no-files-found: ignore }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: 'part*' }
+      - name: Gabung
+        run: |
+          for f in $(ls parts/*/part*.mp4 | sort -V); do echo "file '$PWD/$f'"; done > list.txt; cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c:v copy -c:a aac -b:a 192k "${{ inputs.composition }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.composition }}-lengkap", path: "${{ inputs.composition }}.mp4", retention-days: 14 }
