@@ -132,3 +132,32 @@ export const Flames: React.FC<{ t: number; x0: number; x1: number; y: number; n?
     const fl = (k: number, col: string, op: number) => <path d={`M${bx - w * k} ${y} C${bx - w * k * 1.1} ${y - h * 0.35 * k} ${bx + sw * 0.5 - w * 0.25 * k} ${y - h * 0.62 * k} ${bx + sw} ${y - h * k} C${bx + sw * 0.4 + w * 0.3 * k} ${y - h * 0.58 * k} ${bx + w * k * 1.1} ${y - h * 0.3 * k} ${bx + w * k} ${y} Z`} fill={col} opacity={op} />;
     return <g key={i}>{fl(1, '#e8540c', 0.92)}{fl(0.72, '#ff9a1e', 0.95)}{fl(0.4, '#ffe08a', 0.95)}</g>; })}
   {Array.from({ length: 26 }, (_, i) => { const k = (t * 0.5 + rnd(i) * 3) % 1; return <circle key={i} cx={x0 + rnd(i + 9) * (x1 - x0) + Math.sin(t * 2 + i) * 24} cy={y - 60 - k * (hmax + 220)} r={2.6 * (1 - k) + 0.8} fill="#ffc060" opacity={(1 - k) * 0.9} />; })}</g>);
+
+// Hantu anak (Sari): kepala besar, kuncir dua basah, poni menutup dahi, gaun tidur pendek, memeluk boneka kain; mata cekung kecil.
+export const KidGhost: React.FC<{ x: number; y: number; s?: number; t: number; k: string }> = ({ x, y, s = 1, t, k }) => {
+  const fl = Math.sin(t * 1.1 + x * 0.01) * 5, sw = (a: number) => Math.sin(t * 1.5 + a) * 4, tilt = Math.sin(t * 0.6) * 4 + 5;
+  const rag = Array.from({ length: 9 }, (_, i) => `L${-60 + i * 15} ${-66 + (i % 2 ? 16 + rnd(i + 3) * 14 : -2 + rnd(i) * 6) + sw(i) * 0.4}`).join(' ');
+  return (<g transform={`translate(${x} ${y + fl}) scale(${s * 1.35})`} opacity={0.97}>
+    <defs><linearGradient id={`kg${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ebe8de" /><stop offset=".6" stopColor="#c0beb4" /><stop offset="1" stopColor="#8a8c9c" stopOpacity=".6" /></linearGradient>
+      <radialGradient id={`kf${k}`} cx=".5" cy=".42" r=".6"><stop offset="0" stopColor="#ece9de" /><stop offset="1" stopColor="#a9a7a2" /></radialGradient></defs>
+    <ellipse cx={0} cy={-4} rx={90} ry={16} fill="#cfe0ff" opacity={0.25} />
+    {[-1, 1].map((sd) => <path key={'lg' + sd} d={`M${sd * 14} -70 L${sd * 15} -10`} stroke="#d4d0c2" strokeWidth={9} strokeLinecap="round" />)}
+    {[-1, 1].map((sd) => <ellipse key={'ft' + sd} cx={sd * 15 + 3} cy={-4 + (sd > 0 ? 0 : -4)} rx={12} ry={5} fill="#d4d0c2" />)}
+    <path d={`M-32 -226 Q0 -238 32 -226 L58 -66 ${rag} Z`} fill={`url(#kg${k})`} />
+    {[-34, -14, 10, 32].map((fx, i) => <path key={i} d={`M${fx * 0.5} -214 Q${fx + sw(i)} -150 ${fx * 1.4} -74`} stroke="#5a5866" strokeWidth={1.8} opacity={0.3} fill="none" />)}
+    <ellipse cx={-18} cy={-130} rx={20} ry={13} fill="#6a5a48" opacity={0.2} />
+    <g transform="translate(0 -156)"><path d="M-22 22 Q-26 -10 -14 -30 L14 -30 Q26 -10 22 22 Q0 32 -22 22 Z" fill="#7a6a52" /><circle cx={0} cy={-44} r={19} fill="#8a7a5e" />
+      {[-1, 1].map((sd) => <g key={sd} transform={`translate(${sd * 7} -46)`} stroke="#120c06" strokeWidth={2.4} strokeLinecap="round"><path d="M-4 -4 L4 4 M4 -4 L-4 4" /></g>)}</g>
+    {[-1, 1].map((sd) => <path key={'ar' + sd} d={`M${sd * 30} -214 Q${sd * 52} -176 ${sd * 24} -150 Q${sd * 8} -140 ${sd * 2} -150`} stroke="#d4d0c2" strokeWidth={13} strokeLinecap="round" fill="none" />)}
+    <g transform={`rotate(${tilt} 0 -240)`}>
+      <ellipse cx={0} cy={-274} rx={56} ry={62} fill={HAIR} />
+      {[-1, 1].map((sd) => <path key={'pg' + sd} d={`M${sd * 48} -266 Q${sd * (74 + sw(sd)) } -230 ${sd * (62 + sw(sd + 2))} -170 Q${sd * 58} -140 ${sd * (66 + sw(sd))} -112`} stroke={HAIR} strokeWidth={14} strokeLinecap="round" fill="none" />)}
+      <rect x={-8} y={-236} width={16} height={22} fill="#d0ccbe" />
+      <ellipse cx={0} cy={-268} rx={40} ry={47} fill={`url(#kf${k})`} />
+      {[-1, 1].map((sd) => <g key={'ey' + sd}><ellipse cx={sd * 16} cy={-266} rx={9} ry={15} fill="#040304" /><circle cx={sd * 16 + 1} cy={-264 + Math.sin(t * 2 + sd) * 2} r={2.6} fill="#f0eee4" opacity={0.7} /></g>)}
+      <path d="M-4 -246 q4 6 8 0" stroke="#8a867a" strokeWidth={2} fill="none" /><path d="M-9 -230 q9 5 18 0" stroke="#2a1a1c" strokeWidth={3} strokeLinecap="round" fill="none" />
+      <path d={`M-46 -300 Q0 -330 46 -300 L44 -278 Q26 -296 12 -282 Q0 -296 -12 -282 Q-26 -296 -44 -278 Z`} fill={HAIR} />
+      {Array.from({ length: 6 }, (_, i) => <path key={'sb' + i} d={`M${-30 + i * 12} -296 q${sw(i) * 0.5} 26 ${(i - 2.5) * 2} 40`} stroke={HAIR} strokeWidth={3} fill="none" opacity={0.45} />)}
+    </g>
+  </g>);
+};
