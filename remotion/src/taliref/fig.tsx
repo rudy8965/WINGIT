@@ -7,7 +7,7 @@ type V = [number, number];
 // Siluet tokoh profil (menghadap +x; dir=-1 membalik). Koordinat lokal: kaki di (0,0), tinggi dewasa ≈ 330.
 // Setiap tokoh punya ciri pembeda: peci, sanggul, udeng (ikat kepala), kain panjang.
 export type FigProps = {
-  x: number; y: number; s?: number; dir?: 1 | -1; t?: number; walk?: number; stride?: number;
+  x: number; y: number; s?: number; dir?: number; t?: number; walk?: number; stride?: number;
   pose?: 'stand' | 'kneel' | 'sit'; lean?: number; head?: number;
   hat?: 'peci' | 'udeng' | 'none'; bun?: boolean; skirt?: 'none' | 'kain' | 'long';
   armF?: V; armB?: V; talk?: number; holdF?: (h: V) => React.ReactNode; col?: string; beard?: boolean;
