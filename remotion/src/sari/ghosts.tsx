@@ -3,12 +3,13 @@ import { rnd } from '../taliref/fig';
 
 const HAIR = '#070506';
 // Hantu tampak depan: gaun putih lusuh compang-camping, lengan panjang menjuntai, rambut hitam menutup wajah, melayang dalam kabut.
-export const GhostFig: React.FC<{ x: number; y: number; s?: number; t: number; kid?: boolean; reach?: boolean; k: string; tilt?: number }> = ({ x, y, s = 1, t, kid, reach, k, tilt = 0 }) => {
+export const GhostFig: React.FC<{ x: number; y: number; s?: number; t: number; kid?: boolean; reach?: boolean; k: string; tilt?: number; v?: 'tall' | 'ningsih' | 'back' }> = ({ x, y, s = 1, t, kid, reach, k, tilt = 0, v }) => {
+  const sx = v === 'tall' ? 0.84 : 1, sy = v === 'tall' ? 1.15 : 1, hl = v === 'ningsih' ? 0.62 : 1; tilt += v === 'tall' ? 13 : v === 'back' ? 8 : 0;
   const fl = Math.sin(t * 0.9 + x * 0.01) * 6, sw = (a: number) => Math.sin(t * 1.3 + a) * 5, len = kid ? 0.62 : 1, hem = kid ? -20 : -34;
   const rag = Array.from({ length: 13 }, (_, i) => { const px = -80 + i * (160 / 12); return `L${px + sw(i) * 0.6} ${hem + (i % 2 ? 22 + rnd(i + 5) * 24 : -4 + rnd(i) * 8) * (kid ? 0.7 : 1)}`; }).join(' ');
   const lift = reach ? 1 : 0;
-  return (<g transform={`translate(${x} ${y + fl}) scale(${s * len < 1 ? s : s})`} opacity={0.97}>
-    <defs><linearGradient id={`gd${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ebe8de" /><stop offset=".55" stopColor="#c4c2b8" /><stop offset="1" stopColor="#7e8196" stopOpacity=".55" /></linearGradient>
+  return (<g transform={`translate(${x} ${y + fl}) scale(${s * sx} ${s * sy})`} opacity={0.97}>
+    <defs><linearGradient id={`gd${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={v === 'ningsih' ? '#e4dfcf' : '#ebe8de'} /><stop offset=".55" stopColor={v === 'ningsih' ? '#a69e8c' : '#c4c2b8'} /><stop offset="1" stopColor={v === 'ningsih' ? '#2e261e' : '#7e8196'} stopOpacity={v === 'ningsih' ? 0.95 : 0.55} /></linearGradient>
       <linearGradient id={`gm${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#cfe0ff" stopOpacity="0" /><stop offset="1" stopColor="#cfe0ff" stopOpacity=".5" /></linearGradient></defs>
     <ellipse cx={0} cy={-6} rx={150} ry={26} fill={`url(#gm${k})`} />
     {/* lengan */}
@@ -18,14 +19,15 @@ export const GhostFig: React.FC<{ x: number; y: number; s?: number; t: number; k
     {/* gaun */}
     <path d={`M-40 -300 Q0 -318 40 -300 L${kid ? 62 : 80} ${hem} ${rag.split(' L').reverse().slice(0, 0).join('')}${rag} Z`} fill={`url(#gd${k})`} />
     {[-52, -30, -12, 8, 28, 50].map((fx, i) => <path key={i} d={`M${fx * 0.6} -280 Q${fx + sw(i)} -150 ${fx * 1.25} ${hem + 10}`} stroke="#5a5866" strokeWidth={2} opacity={0.35} fill="none" />)}
+    {v === 'ningsih' && <g stroke="#2a2218" strokeWidth={2.2} opacity={0.45} fill="none">{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${-70 + i * 17} -150 l${14} 40 l${-14} 40 l${14} 40`} />)}<path d="M-40 -296 L-26 -240 M40 -296 L26 -240" /><path d="M-34 -250 Q0 -232 34 -250" /></g>}
     {[[-30, -140, 34], [26, -90, 26], [-8, -210, 20]].map(([a, b, r], i) => <ellipse key={i} cx={a} cy={b} rx={r} ry={r * 0.6} fill="#6a5a48" opacity={0.22} />)}
     {/* rambut belakang & depan */}
     <g transform={`rotate(${tilt + Math.sin(t * 0.7) * 2.5} 0 -318)`}>
-      <ellipse cx={0} cy={-330} rx={36} ry={42} fill={HAIR} />
-      {Array.from({ length: kid ? 14 : 30 }, (_, i) => { const r = rnd(i + 11), sd = i % 2 ? 1 : -1, x0 = (r - 0.5) * 56, x1 = x0 * 1.1 + sd * (16 + r * 30) + sw(i) * 0.8, y1 = -330 + (kid ? 150 : 260) + r * 60 + Math.sin(t * 1.1 + i) * 5;
+      <ellipse cx={0} cy={-330} rx={v === 'back' ? 44 : 36} ry={v === 'back' ? 50 : 42} fill={HAIR} />{v === 'ningsih' && <g><circle cx={-22} cy={-372} r={17} fill={HAIR} />{[0, 1, 2].map((i) => <path key={i} d={`M${-26 + i * 4} -360 q${-10 + Math.sin(t * 2 + i) * 4} 16 ${-6 + i * 3} 34`} stroke={HAIR} strokeWidth={3} fill="none" />)}</g>}
+      {Array.from({ length: kid ? 14 : v === 'back' ? 44 : 30 }, (_, i) => { const r = rnd(i + 11), sd = i % 2 ? 1 : -1, x0 = (r - 0.5) * (v === 'back' ? 84 : 56), x1 = x0 * 1.1 + sd * (16 + r * 30) + sw(i) * 0.8, y1 = -330 + (kid ? 150 : 260 * hl + (v === 'back' ? 50 : 0)) + r * 60 + Math.sin(t * 1.1 + i) * 5;
         return <path key={i} d={`M${x0} -362 Q${x0 + sd * 8} -300 ${x1} ${y1}`} stroke={HAIR} strokeWidth={4 + r * 4} strokeLinecap="round" fill="none" />; })}
       {kid ? <g><ellipse cx={0} cy={-326} rx={22} ry={28} fill="#d9d4c4" /><ellipse cx={-8} cy={-330} rx={5} ry={7} fill="#050405" /><ellipse cx={9} cy={-330} rx={5} ry={7} fill="#050405" /><path d={`M-26 -356 Q0 -372 26 -356 L28 -334 Q0 -350 -28 -334 Z`} fill={HAIR} /></g>
-        : <g opacity={0.5 + 0.5 * Math.max(0, Math.sin(t * 0.8))}><rect x={-1.5} y={-336} width={3} height={22} fill="#cfcabc" opacity={0.7} /><circle cx={-1.5} cy={-326} r={1.7} fill="#fff" /></g>}
+        : v === 'back' ? <ellipse cx={34} cy={-326} rx={5} ry={12} fill="#cfcabc" opacity={0.55} /> : <g opacity={0.5 + 0.5 * Math.max(0, Math.sin(t * 0.8))}><rect x={-1.5} y={-336} width={3} height={22} fill="#cfcabc" opacity={0.7} /><circle cx={-1.5} cy={-326} r={1.7} fill="#fff" /></g>}
     </g>
   </g>);
 };

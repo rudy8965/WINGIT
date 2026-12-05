@@ -1,6 +1,7 @@
 import React from 'react';
 import { W } from '../jono/lib';
 import { rnd, clamp, sm, mix, INK, Fig, Palm, Banana } from '../taliref/fig';
+import { RoomDeco } from './decor';
 import { GhostFig, FaceScary, HoleScary, FeetPale, WallHole, Flames, KidGhost } from './ghosts';
 import { useT, FL, V, flick, Cam, Sky, Halo, Planks, Floor, Shadow, Stars, Moon, Strand, HairMass, Door, Clock, Bulb, Arcs, headPos, Bed, Window } from '../sisir/parts';
 import timings from './timings.json';
@@ -52,13 +53,13 @@ const Hall: React.FC<{ P: any; t: number; k: string; open?: number; lock?: boole
   {lampo > 0 && <Halo k={`hl${k}`} x={300} y={420} r={420} col="#ffd48a" o={lampo * 0.5} />}</g>);
 
 // ── tokoh ──
-const Person: React.FC<{ c: Cast; t: number; gt: number; P: any; cur: number; torchK: string; fear?: number }> = ({ c, t, gt, P, cur, torchK, fear = 0 }) => {
+const Person: React.FC<{ c: Cast; t: number; gt: number; P: any; cur: number; torchK: string; fear?: number; bg?: string }> = ({ c, t, gt, P, cur, torchK, fear = 0, bg }) => {
   if (c.vis && (gt < sA(c.vis[0]) || (c.vis[1] !== undefined && gt >= sA(c.vis[1])))) return null;
   const [r0, r1] = c.mv ? [sA(c.mv[0]), sA(c.mv[1])] : [0, 1];
   const u = Array.isArray(c.x) ? sm(gt, r0, r1) : 0;
-  return <PersonI c={c} t={t} gt={gt} P={P} cur={cur} torchK={torchK} u={u} fear={fear} />;
+  return <PersonI c={c} t={t} gt={gt} P={P} cur={cur} torchK={torchK} u={u} fear={fear} bg={bg} />;
 };
-const PersonI: React.FC<{ c: Cast; t: number; gt: number; P: any; cur: number; torchK: string; u: number; fear?: number }> = ({ c, t, gt, P, cur, torchK, u, fear = 0 }) => {
+const PersonI: React.FC<{ c: Cast; t: number; gt: number; P: any; cur: number; torchK: string; u: number; fear?: number; bg?: string }> = ({ c, t, gt, P, cur, torchK, u, fear = 0, bg }) => {
   const x = Array.isArray(c.x) ? mix(c.x[0], c.x[1], u) : c.x, mvg = Array.isArray(c.x) && u > 0.01 && u < 0.99 ? 1 : 0;
   const d = c.d ?? 1, y = c.y ?? FL + 8, w = c.w, pale = !c.l && (w === 'ghost' || w === 'ningsih' || w === 'sari'), s = c.s ?? (w === 'sari' ? 0.62 : w === 'wiryo' ? 0.98 : 1.04);
   const col = pale ? '#d8d2c2' : P.ink, spk = SPK[cur] === w && gt < T[cur].speech[1] + 0.3 && gt > T[cur].speech[0] - 0.1, pose = c.pose ?? 'stand';
@@ -76,8 +77,8 @@ const PersonI: React.FC<{ c: Cast; t: number; gt: number; P: any; cur: number; t
   return (<g opacity={c.o ?? 1}><Shadow x={x} y={y + 6} rx={80 * s} o={pale ? 0.2 : 0.4} />
     {c.w === 'torch' ? null : null}
     {(w === 'ghost' || w === 'ningsih') && <Halo k={`gp${torchK}`} x={x} y={y - 200} r={300} col="#cfe0ff" o={0.18} />}
-    {!c.l && (w === 'ghost' || w === 'ningsih' || w === 'sari') ? (w === 'sari' ? <KidGhost x={x} y={y + 8} s={s} t={t} k={`${w}${torchK}`} /> : <GhostFig x={x} y={y + 8} s={s * 0.95} t={t} reach={a === 'point' || a === 'reach'} k={`${w}${torchK}`} tilt={d * 2} />) :
-    <Fig x={x} y={y} s={s} dir={d} t={t + x * 0.01} walk={wlk} stride={0.8} pose={pose} col={col} talk={spk ? 1 : 0} head={c.head ?? 0} hat={w === 'wiryo' ? 'peci' : 'none'} beard={w === 'wiryo'} fear={w === 'ardi' ? fear : 0} {...(w === 'ardi' ? { outfit: 'jaket' as const, shoes: true } : {})} face={w === 'ardi' ? 'man' : w === 'wiryo' ? 'old' : w === 'vil' ? 'man' : undefined} {...(w === 'ardi' ? { hair: 'belah' as const } : w === 'vil' ? { hair: 'cepak' as const, build: 1.2 } : w === 'wiryo' ? { build: 1.05 } : {})} {...(w === 'ibu' ? { woman: true, hair: 'bun' as const, build: 1.12 } : w === 'ningsih' ? { woman: true, hair: 'braid' as const, build: 0.88 } : w === 'sari' ? { woman: true, hair: 'tail' as const, build: 0.8 } : { bun: false })} skirt={w === 'wiryo' ? 'kain' : (w === 'ghost' || w === 'ningsih' || w === 'ibu') ? 'long' : w === 'sari' ? 'kain' : 'none'} lean={w === 'wiryo' ? 5 : 0} armF={armF} armB={armB} holdF={holdF} />}
+    {!c.l && (w === 'ghost' || w === 'ningsih' || w === 'sari') ? (w === 'sari' ? <KidGhost x={x} y={y + 8} s={s} t={t} k={`${w}${torchK}`} /> : <GhostFig x={x} y={y + 8} s={s * 0.95} t={t} v={w === 'ningsih' ? 'ningsih' : bg === 'apt' ? 'back' : bg === 'yard' ? 'tall' : undefined} reach={a === 'point' || a === 'reach'} k={`${w}${torchK}`} tilt={d * 2} />) :
+    <Fig x={x} y={y} s={s} dir={d} t={t + x * 0.01} alive={1} hands rim={P.rim} rimCol={P.rimCol} walk={wlk} stride={0.8} pose={pose} col={col} talk={spk ? 1 : 0} head={c.head ?? 0} hat={w === 'wiryo' ? 'peci' : 'none'} beard={w === 'wiryo'} fear={w === 'ardi' ? fear : 0} {...(w === 'ardi' ? { outfit: 'jaket' as const, shoes: true } : {})} face={w === 'ardi' ? 'man' : w === 'wiryo' ? 'old' : w === 'vil' ? 'man' : undefined} {...(w === 'ardi' ? { hair: 'belah' as const } : w === 'vil' ? { hair: 'cepak' as const, build: 1.2 } : w === 'wiryo' ? { build: 1.05 } : {})} {...(w === 'ibu' ? { woman: true, hair: 'bun' as const, build: 1.12 } : w === 'ningsih' ? { woman: true, hair: 'braid' as const, build: 0.88 } : w === 'sari' ? { woman: true, hair: 'tail' as const, build: 0.8 } : { bun: false })} skirt={w === 'wiryo' ? 'kain' : (w === 'ghost' || w === 'ningsih' || w === 'ibu') ? 'long' : w === 'sari' ? 'kain' : 'none'} lean={w === 'wiryo' ? 5 : 0} armF={armF} armB={armB} holdF={holdF} />}
     {h === 'torch' && <TorchCone x={x + 98 * s * d} y={y - 217 * s} d={d} k={torchK} />}</g>);
 };
 const TorchCone: React.FC<{ x: number; y: number; d: number; k: string }> = ({ x, y, d, k }) => (<g><defs><linearGradient id={`tc${k}`} x1={d > 0 ? 0 : 1} y1="0" x2={d > 0 ? 1 : 0} y2="0"><stop offset="0" stopColor="#fff2c0" stopOpacity="0.8" /><stop offset="1" stopColor="#fff2c0" stopOpacity="0" /></linearGradient></defs>
@@ -164,7 +165,8 @@ export const ShotView: React.FC<{ sh: Shot; i: number; g: number; durS: number; 
   const bl = pr('blink'), bk = bl ? clamp(1 - Math.abs((gt - sA(bl[1] as number) - 0.5) / 0.35), 0, 1) : 0;
   return (<g opacity={fk}><Cam z={z} ox={o[0]} oy={o[1]} dx={sk * Math.sin(t * 70) * 9} dy={sk * Math.cos(t * 83) * 6}>
     {wide && ['letter', 'photo', 'phone', 'face', 'hole'].includes(sh.bg) ? <g transform="translate(0 130)"><Bg sh={sh} P={P} t={t} gt={gt} k={k} /></g> : <Bg sh={sh} P={P} t={t} gt={gt} k={k} />}
-    {sh.c?.map((c0, j) => { const c: Cast = Array.isArray(c0.x) && !c0.mv ? { ...c0, mv: [sh.r[0], sh.r[1] + 1] } : c0; return <Person key={j} c={c} t={t} gt={gt} P={P} cur={cur} torchK={k + j} fear={ghostFactor(sh, gt)} />; })}
+    {['room', 'hall', 'backroom', 'door'].includes(sh.bg) && <RoomDeco bg={sh.bg} t={t} wide={!!wide} seed={i} />}
+    {sh.c?.map((c0, j) => { const c: Cast = Array.isArray(c0.x) && !c0.mv ? { ...c0, mv: [sh.r[0], sh.r[1] + 1] } : c0; return <Person key={j} c={c} t={t} gt={gt} P={P} cur={cur} torchK={k + j} fear={ghostFactor(sh, gt)} bg={sh.bg} />; })}
     {vs.map((q, j) => <Arcs key={j} x={q[1] as number} y={q[2] as number} t={t} dir={q[3] as number} n={4} spd={0.7} amp={1.4} col="#fff0c4" />)}
     {ns.map((q, j) => <g key={j}>{Array.from({ length: 5 }, (_, n) => { const kk = ((t * 0.4 + n / 5) % 1); return <g key={n} transform={`translate(${(q[1] as number) + Math.sin(kk * 9 + n) * 30} ${(q[2] as number) - kk * 360}) rotate(${Math.sin(kk * 8 + n) * 16})`} opacity={Math.sin(kk * Math.PI) * 0.8}><ellipse cx={0} cy={0} rx={13} ry={9} fill="#f6e8c0" /><rect x={9} y={-44} width={4} height={44} fill="#f6e8c0" /></g>; })}</g>)}
     {(pr('tok') || []).slice(1).map((q, i) => { const a = sA(q as number) + 0.05, kk = (gt - a) / 0.7, tp = sh.bg === 'hall' ? [790, 800] : [550, 760]; return kk > 0 && kk < 1 ? <g key={i}><Arcs x={tp[0] + 150} y={tp[1]} t={kk} n={2} spd={1} col="#fff0c4" amp={1.1} o={0.7} /><Arcs x={tp[0] - 150} y={tp[1]} t={kk} dir={-1} n={2} spd={1} col="#fff0c4" amp={1.1} o={0.7} /></g> : null; })}
@@ -189,3 +191,5 @@ export const ghostFactor = (sh: Shot, t: number) => {
   }
   return g;
 };
+
+PAL.dark.rim = 0.75; PAL.dark.rimCol = '#a8c0f0'; PAL.night.rim = 0.5; PAL.night.rimCol = '#9fb4e8'; PAL.rain.rim = 0.55; PAL.rain.rimCol = '#9fb4e8';

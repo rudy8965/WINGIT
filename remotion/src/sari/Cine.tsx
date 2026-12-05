@@ -14,6 +14,7 @@ export const Cine: React.FC<{ t: number; mood: string; gh: number; W: number; H:
     <AbsoluteFill style={{ mixBlendMode: 'screen', opacity: fogOp * (0.8 + 0.2 * Math.sin(t * 0.3)), pointerEvents: 'none' }}>
       {[0, 1, 2].map((i) => <div key={i} style={{ position: 'absolute', left: ((Math.sin(t * 0.07 * (i + 1) + i * 2) * 0.5 + 0.5) * 0.9 - 0.35) * W, top: H * (0.52 + i * 0.12), width: W * 0.95, height: H * 0.34,
         background: `radial-gradient(ellipse at 50% 50%, rgba(${fogCol},0.9) 0%, rgba(${fogCol},0) 68%)`, filter: 'blur(26px)' }} />)}</AbsoluteFill>
+    {night && <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 62%, rgba(80,104,150,0.2) 0%, rgba(80,104,150,0) 62%)', mixBlendMode: 'screen' }} />}
     {tint > 0 && <AbsoluteFill style={{ background: `rgba(40,70,140,${tint})`, mixBlendMode: 'screen' }} />}
     {gh > 0 && <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 30%, rgba(0,0,0,${0.35 * gh}) 100%)` }} />}
     {dip > 0 && <AbsoluteFill style={{ background: '#000', opacity: dip }} />}
