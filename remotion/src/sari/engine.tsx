@@ -10,7 +10,7 @@ export type Cast = { w: string; x: number | [number, number]; d?: number; pose?:
 export type Prop = (string | number)[];
 export type Shot = { r: [number, number]; bg: string; m: string; c?: Cast[]; p?: Prop[]; z?: [number, number]; o?: [number, number]; hard?: boolean };
 export const SPK: Record<number, string> = { 19: 'ardi', 31: 'wiryo', 32: 'ardi', 35: 'wiryo', 38: 'wiryo', 40: 'ardi', 42: 'wiryo', 44: 'wiryo', 46: 'ardi', 48: 'wiryo', 68: 'ardi', 92: 'ardi', 94: 'wiryo', 95: 'ardi', 96: 'wiryo', 195: 'ardi', 211: 'wiryo', 224: 'ardi', 226: 'wiryo', 228: 'ardi', 230: 'wiryo', 232: 'ardi', 234: 'wiryo', 257: 'ningsih', 259: 'ardi', 186: 'sari', 193: 'sari', 197: 'sari', 201: 'sari', 263: 'sari', 294: 'sari' };
-const PAL: Record<string, any> = {
+export const PAL: Record<string, any> = {
   dusk: { a: '#2b1409', b: '#b3601f', c: '#f0b25a', w1: '#7b4a22', w2: '#6a3d1b', fl: '#4a2c14', ink: '#150c07', g1: '#1d0e06', g2: '#070302', hl1: '#5a2c10', hl2: '#2a1308', lamp: 0.8 },
   day: { a: '#8e9195', b: '#b7b8b3', c: '#cdcbc2', w1: '#8a7a60', w2: '#7a6a52', fl: '#5a4a38', ink: '#26282b', g1: '#4a4c47', g2: '#2b2d2a', hl1: '#7d8079', hl2: '#5f625b', lamp: 0 },
   night: { a: '#04070f', b: '#0f1e3a', c: '#22406a', w1: '#1f2b44', w2: '#18233a', fl: '#121a2c', ink: '#05070d', g1: '#0a1224', g2: '#03050a', hl1: '#0a1426', hl2: '#070d1a', moon: 1, lamp: 1 },
@@ -22,7 +22,7 @@ const PAL: Record<string, any> = {
 const sA = (k: number) => { const i = Math.min(T.length - 1, Math.max(0, Math.floor(k))), f = k - Math.floor(k); return T[i].start + f * (T[i].end - T[i].start); }, sB = (k: number) => T[Math.min(T.length - 1, Math.max(0, Math.floor(k)))].end;
 
 // ── latar luar ──
-const Ruin: React.FC<{ P: any; t: number; k: string; glow?: number; light?: number }> = ({ P, t, k, glow = 0, light = 0 }) => (<g>
+export const Ruin: React.FC<{ P: any; t: number; k: string; glow?: number; light?: number }> = ({ P, t, k, glow = 0, light = 0 }) => (<g>
   <Sky k={k} a={P.a} b={P.b} c={P.c} />{P.moon && <g><Stars t={t} n={34} /><Moon k={k} x={190} y={250} r={60} /></g>}
   <path d={`M-420 ${FL - 280} Q200 ${FL - 420} 420 ${FL - 300} T820 ${FL - 340} T1500 ${FL - 280} V${FL} H-420 Z`} fill={P.hl1} /><path d={`M-420 ${FL - 150} Q300 ${FL - 260} 600 ${FL - 170} T1500 ${FL - 200} V${FL} H-420 Z`} fill={P.hl2} />
   <g transform={`translate(430 ${FL - 8})`}><path d="M-330 0 L-330 -290 L330 -290 L330 0 Z" fill={P.ink} /><path d="M-390 -290 L-220 -390 L-120 -450 L-30 -440 L40 -470 L130 -452 L220 -390 L390 -290 Z" fill={P.ink} />{[[-200, -420, 50], [60, -462, 44], [200, -400, 40]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={P.a} opacity={0.9} />)}<path d="M-170 -450 L-80 -540 L90 -540 L160 -450 Z" fill={P.ink} />
