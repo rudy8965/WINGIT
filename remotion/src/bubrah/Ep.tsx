@@ -42,7 +42,7 @@ export const BubrahEp: React.FC<{ wide?: boolean }> = ({ wide = false }) => {
     <svg width={W} height={H} style={{ position: 'absolute' }}><defs><linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#090603" stopOpacity="0" /><stop offset="0.12" stopColor="#090603" stopOpacity="0.96" /><stop offset="1" stopColor="#090603" /></linearGradient></defs>
       <rect y={1200} width={W} height={H - 1200} fill="url(#bot)" /><VignetteSvg /><rect width={W} height={H} fill="#000" opacity={end} /></svg>
     </>)}
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 36%, rgba(255,176,72,${['day', 'dusk', 'warm'].includes(mood) ? 0.3 : 0.14}) 0%, rgba(255,150,40,0) 62%)`, mixBlendMode: 'screen' }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 36%, rgba(255,176,72,${['day', 'dusk', 'warm'].includes(mood) ? 0.09 : 0.04}) 0%, rgba(255,150,40,0) 62%)`, mixBlendMode: 'screen' }} />
     <Cine t={t} mood={mood} gh={gh} W={wide ? 1920 : W} H={wide ? 1080 : H} />
     {!wide && <div style={{ position: 'absolute', left: 0, right: 0, top: 1180, bottom: 0, background: 'linear-gradient(180deg, rgba(9,6,3,0) 0%, #090603 22%)' }} />}
     <Grain f={f} />

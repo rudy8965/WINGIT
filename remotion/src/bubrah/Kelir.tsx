@@ -7,9 +7,9 @@ export const KelirDefs: React.FC = () => (
     <filter id="kelirG" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
       <feColorMatrix type="matrix" values="0.3 0.55 0.15 0 0  0.3 0.55 0.15 0 0  0.3 0.55 0.15 0 0  0 0 0 1 0" />
       <feComponentTransfer>
-        <feFuncR type="table" tableValues="0.05 0.38 0.72 0.94 1" />
-        <feFuncG type="table" tableValues="0.024 0.2 0.48 0.74 0.9" />
-        <feFuncB type="table" tableValues="0.012 0.07 0.18 0.31 0.5" />
+        <feFuncR type="table" tableValues="0.01 0.38 0.72 0.94 1" />
+        <feFuncG type="table" tableValues="0.005 0.2 0.48 0.74 0.9" />
+        <feFuncB type="table" tableValues="0.002 0.07 0.18 0.31 0.5" />
       </feComponentTransfer>
     </filter>
     <filter id="kelirBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9" /></filter>
