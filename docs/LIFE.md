@@ -24,5 +24,3 @@ Batas jujur: hanya diperiksa lewat still-frame; gerak sebenarnya perlu ditonton.
 ## Variasi wanita (src/life/looks.ts, komposisi LifeCast)
 JANGAN samakan semua wanita. Preset `LOOK`: ibu (sanggul, berisi), gadis (kepang), remaja (kucir), nenek (bungkuk, sanggul kecil), modern (sebahu), hantu (rambut menutup wajah). Pakai `<Fig {...LOOK.gadis} />`; ubah `build`, `s`, `lean` untuk tokoh lain.
 
-## SFX hemat (scripts/make_sfx.py, src/life/Sfx.tsx)
-`python3 scripts/make_sfx.py` membuat langkah, jangkrik, angin, derit pintu, ketukan, guruh, detak jantung (sintesis, tanpa unduhan) di `public/sfx/`. Pakai `<Bed file="crickets" vol={LEVEL.bed} dur/>` (ambience ~14 dB di bawah suara), `<Steps hz speedAt/>` (langkah tepat saat tumit menapak, volume ikut kecepatan), `<Cue file="knock" at={detik}/>` hanya di momen penting. Aturan: suara narasi selalu dominan; efek <= 1 per adegan kecuali langkah.

@@ -4,7 +4,6 @@ import { Fig, INK } from '../taliref/fig';
 import { Sky, Village, Near, Fireflies, Birds } from './Scene';
 import { Sky2, World2, Theme } from './Scene2';
 import { Cam } from './Cam';
-import { Bed, Steps, LEVEL } from './Sfx';
 import { ease, mouthAt, strideFor, vel } from './life';
 import AMP from './demo.amp.json';
 
@@ -22,8 +21,6 @@ export const LifeDemo: React.FC<{ theme?: Theme }> = ({ theme }) => {
   const common = { y: GY, s: S, t, walk: vA > 2 ? HZ : 0, stride: strideFor(vA, HZ, S), gait: 'natural' as const, vel: vA };
   return (<AbsoluteFill style={{ background: '#1a0f08' }}>
     <Audio src={staticFile('lifedemo.wav')} />
-    <Bed file="crickets" vol={LEVEL.bed} dur={12} /><Bed file="wind" vol={LEVEL.wind} dur={12} />
-    <Steps hz={HZ} dur={12} speedAt={speed} vol={LEVEL.step} />
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
       {theme ? <Sky2 W={W} H={H} t={t} theme={theme} /> : <Sky W={W} H={H} t={t} />}
       <Cam t={t} W={W} H={H} follow={(u) => [(posA(u) + posA(u) - 120) / 2, 430]} zoom={(u) => 1 + 0.28 * ease((u - 5.4) / 2.2)} cx={0.46} cy={0.64}>
