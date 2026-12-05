@@ -36,7 +36,25 @@ export const FaceScary: React.FC<{ t: number; p: number; sml: number; k: string 
   return (<g>
     <defs><radialGradient id={`fs${k}`} cx=".5" cy=".4" r=".7"><stop offset="0" stopColor="#e3dfd2" /><stop offset=".6" stopColor="#b9b5a8" /><stop offset="1" stopColor="#5a5a66" /></radialGradient></defs>
     <path d="M120 1400 Q140 800 540 620 Q940 800 960 1400 Z" fill="#050507" />
-    <path d={`M540 500 Q380 520 360 760 Q360 960 470 1020 Q540 1060 610 1020 Q720 960 720 760 Q700 520 540 500 Z`} fill={`url(#fs${k})`} transform={`translate(${jit} 0)`} />
+    <clipPath id={`fcp${k}`}><path d="M540 500 Q380 520 360 760 Q364 950 482 1034 Q540 1090 598 1034 Q716 950 720 760 Q700 520 540 500 Z" /></clipPath>
+    <radialGradient id={`hl${k}`} cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#14141e" stopOpacity=".6" /><stop offset="1" stopColor="#14141e" stopOpacity="0" /></radialGradient>
+    <radialGradient id={`hi${k}`} cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#fbf8ec" stopOpacity=".45" /><stop offset="1" stopColor="#fbf8ec" stopOpacity="0" /></radialGradient>
+    <g transform={`translate(${jit} 0)`}>
+      <path d="M540 500 Q380 520 360 760 Q364 950 482 1034 Q540 1090 598 1034 Q716 950 720 760 Q700 520 540 500 Z" fill={`url(#fs${k})`} />
+      <g clipPath={`url(#fcp${k})`}>
+        {[[408, 700, 46, 70], [672, 700, 46, 70], [452, 890, 62, 112], [628, 890, 62, 112], [540, 1030, 90, 40], [540, 960, 70, 26]].map(([cx, cy, rx, ry], i) => <ellipse key={'h' + i} cx={cx} cy={cy} rx={rx} ry={ry} fill={`url(#hl${k})`} />)}
+        {[[456, 806, 52, 20, -24], [624, 806, 52, 20, 24], [540, 640, 70, 22, 0], [540, 905, 22, 10, 0], [540, 1008, 30, 12, 0]].map(([cx, cy, rx, ry, rot], i) => <ellipse key={'i' + i} cx={cx} cy={cy} rx={rx} ry={ry} fill={`url(#hi${k})`} transform={`rotate(${rot} ${cx} ${cy})`} />)}
+        {[[486, 770, 70, 36], [594, 770, 70, 36], [440, 960, 50, 40], [640, 972, 46, 34]].map(([cx, cy, rx, ry], i) => <ellipse key={'m' + i} cx={cx} cy={cy} rx={rx} ry={ry} fill="#5a4a6a" opacity={0.14 + 0.04 * Math.sin(t + i)} />)}
+        {Array.from({ length: 90 }, (_, i) => <circle key={'s' + i} cx={372 + rnd(i + 200) * 336} cy={520 + rnd(i + 300) * 540} r={0.8 + rnd(i + 400) * 2.2} fill="#3a3a48" opacity={0.12 + rnd(i + 500) * 0.2} />)}
+        <g opacity={0.35 + 0.65 * p} stroke="#2a2a38" strokeWidth={1.6} fill="none" strokeLinecap="round">
+          {[[470, 610, 520, 640], [600, 596, 664, 640], [405, 780, 440, 836], [676, 790, 640, 850], [500, 1000, 530, 1040], [580, 990, 556, 1036], [440, 640, 468, 676]].map(([x0, y0, x1, y1], i) => <path key={'c' + i} d={`M${x0} ${y0} q${(x1 - x0) * 0.4 + 6} ${(y1 - y0) * 0.3 - 6} ${x1 - x0} ${y1 - y0} m-8 -6 l12 14`} />)}</g>
+        <g stroke="#4f5f96" strokeWidth={2.2} fill="none" opacity={0.28 + 0.12 * Math.sin(t * 1.6)} strokeLinecap="round">
+          <path d="M392 700 q30 -20 40 10 q10 30 40 24 M688 700 q-30 -20 -40 10 q-10 30 -40 24 M430 780 q20 30 6 66 M650 780 q-20 30 -6 66 M470 600 q20 10 30 -8 M610 598 q-20 10 -30 -8" /></g>
+        <path d="M476 868 q-34 66 -10 138 M604 868 q34 66 10 138" stroke="#2a2a38" strokeWidth={7} opacity={0.26} fill="none" strokeLinecap="round" />
+        <path d="M540 790 L526 862 Q540 878 554 862 Z" fill="#20202c" opacity={0.2} /><ellipse cx={524} cy={872} rx={6} ry={9} fill="#0a0a10" opacity={0.7} /><ellipse cx={556} cy={872} rx={6} ry={9} fill="#0a0a10" opacity={0.7} />
+        <path d="M486 934 Q514 912 540 922 Q566 912 594 934 Q540 944 486 934 Z" fill="#6a5864" /><path d="M490 936 Q540 970 590 936 Q540 950 490 936 Z" fill="#7a6672" />
+        <path d="M510 922 v9 M530 920 v8 M552 920 v8 M570 924 v8 M520 946 v10 M560 946 v10" stroke="#2a2028" strokeWidth={1.4} opacity={0.55} />
+      </g></g>
     <path d="M400 800 Q420 900 470 980 M680 800 Q660 900 610 980" stroke="#3a3a46" strokeWidth={26} opacity={0.22} fill="none" />
     {[-1, 1].map((sd) => { const ev = 0.3 + 0.7 * p, rl = Math.sin(t * 0.9 + sd) * 3 * p; return (<g key={sd} transform={`translate(${540 + sd * 84 + jit} 742) scale(${sd} 1)`}>
       <path d="M-62 14 Q-4 52 56 20 Q10 70 -52 40 Z" fill="#2a2a34" opacity={0.55} />
@@ -46,8 +64,11 @@ export const FaceScary: React.FC<{ t: number; p: number; sml: number; k: string 
       <path d="M-52 -6 Q-2 -40 58 10 Q0 -14 -52 -6 Z" fill="#010102" />
       <path d={`M${20} 30 q8 ${60 + p * 90} ${-4} ${150 + p * 120}`} stroke="#050407" strokeWidth={5} fill="none" opacity={0.55 * p} strokeLinecap="round" />
     </g>); })}
-    <path d={`M${540 + jit} 790 l-12 70 q12 10 24 0 Z`} fill="#8a877c" opacity={0.5} />
-    <ellipse cx={540 + jit} cy={930 + mo * 0.18} rx={44 + sml * 14} ry={mo * 0.5 + 3} fill="#040203" /><path d={`M${490 + jit} ${930} q50 ${-6} ${100} 0`} stroke="#4a3a3a" strokeWidth={4} fill="none" opacity={1 - sml} />
+    
+    {(() => { const w = 46 + sml * 74, up = sml * 22, dn = 6 + sml * 52, x = 540 + jit, y = 934; return (<g>
+      <path d={`M${x - w} ${y - up} Q${x} ${y + dn} ${x + w} ${y - up} Q${x} ${y + 3 + sml * 14} ${x - w} ${y - up} Z`} fill="#040203" />
+      {sml > 0.15 && <path d={`M${x - w * 0.8} ${y - up * 0.7 + 3} Q${x} ${y + dn * 0.28 + 4} ${x + w * 0.8} ${y - up * 0.7 + 3}`} stroke="#d8d4c4" strokeWidth={5 + sml * 5} strokeDasharray="5 4" fill="none" opacity={0.85 * sml} />}
+      <path d={`M${x - w} ${y - up} q-10 -10 -14 -24 M${x + w} ${y - up} q10 -10 14 -24`} stroke="#2a2a38" strokeWidth={4} fill="none" opacity={0.5 * sml} /></g>); })()}
     {[-1, 1].map((sd) => <g key={sd}>{Array.from({ length: 34 }, (_, i) => { const r = rnd(i + 3 + sd * 7), cover = 1 - p * 0.85; return <path key={i} d={`M${540 + sd * (6 + r * 24)} 470 Q${540 + sd * (110 + r * 70) * (1 + p * 0.9) } 700 ${540 + sd * ((150 + r * 150) * (0.5 + 0.5 * cover) + p * 150)} ${1250 + r * 140 + Math.sin(t * 1.2 + i) * 10}`} stroke={HAIR} strokeWidth={9 + r * 5} fill="none" strokeLinecap="round" />; })}</g>)}
     {Array.from({ length: 12 }, (_, i) => { const r = rnd(i + 90), cover = 1 - p; return <path key={'f' + i} d={`M${470 + r * 140} 520 q${Math.sin(t + i) * 6} 220 ${(r - 0.5) * 30} ${430}`} stroke={HAIR} strokeWidth={5 + r * 3} fill="none" opacity={cover * 0.9} />; })}
   </g>);
