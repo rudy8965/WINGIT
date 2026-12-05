@@ -2,6 +2,7 @@ import React from 'react';
 import { W } from '../jono/lib';
 import { rnd, clamp, sm, mix, INK, Fig, Palm, Banana } from '../taliref/fig';
 import { RoomDeco } from './decor';
+import { BambuShadow, Gedhek } from './Kelir';
 import { GhostFig, FaceScary, HoleScary, FeetPale, WallHole, Flames, KidGhost } from './ghosts';
 import { useT, FL, V, flick, Cam, Sky, Halo, Planks, Floor, Shadow, Stars, Moon, Strand, HairMass, Door, Clock, Bulb, Arcs, headPos, Bed, Window } from '../sisir/parts';
 import timings from './timings.json';
@@ -131,7 +132,7 @@ const Bg: React.FC<{ sh: Shot; P: any; t: number; gt: number; k: string }> = ({ 
       return (<g><Planks c1={P.w1} c2={P.w2} seed={9} /><Floor k={k} c1={P.fl} c2="#030202" /><rect x={360} y={470} width={420} height={640} fill="#17140f" opacity={0.9} />
         {cr > 0 && Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${560 + (rnd(i) - 0.5) * 80} ${760 + (rnd(i + 2) - 0.5) * 80} l${(rnd(i + 3) - 0.5) * 300 * cr} ${(rnd(i + 5) - 0.5) * 360 * cr}`} stroke="#000" strokeWidth={4} opacity={0.8} />)}
         {pr('jejak') && Array.from({ length: 44 }, (_, i) => { const j = pr('jejak')!, r = clamp((gt - sA(j[1] as number)) / Math.max(0.1, sA(j[2] as number) - sA(j[1] as number)) * 44 - i, 0, 1); if (r <= 0) return null; const x = 380 + rnd(i * 3) * 380, y = 520 + rnd(i * 5 + 1) * 520, rot = (rnd(i + 7) - 0.5) * 70; return <g key={i} transform={`translate(${x} ${y}) rotate(${rot}) scale(${0.8 + rnd(i + 2) * 0.5})`} opacity={0.75 * r}><ellipse cx={0} cy={0} rx={22} ry={26} fill="#0a0806" />{[-18, -8, 3, 14].map((fx, q) => <rect key={q} x={fx - 3.5} y={-58 + Math.abs(q - 1.5) * 7} width={7} height={34} rx={3.5} fill="#0a0806" />)}<rect x={-36} y={-18} width={26} height={8} rx={4} transform="rotate(-35 -26 -14)" fill="#0a0806" /></g>; })}
-        {pr('tulis') && (() => { const j = pr('tulis')!, r = clamp((gt - sA(j[1] as number)) / Math.max(0.1, sA(j[2] as number) - sA(j[1] as number)), 0, 1); return <g opacity={Math.min(1, r * 4)}>{['SATU ORANG SUDAH', 'MENJADI BAGIAN', 'DARI RUMAH INI.'].map((l, q) => <text key={q} x={570} y={650 + q * 52} textAnchor="middle" fontFamily="Crimson, serif" fontWeight={700} fontSize={36} fill="#7a2418" opacity={clamp(r * 3 - q, 0, 1)} style={{ filter: 'blur(0.6px)' }}>{l}</text>)}</g>; })()}
+        {pr('tulis') && (() => { const j = pr('tulis')!, r = clamp((gt - sA(j[1] as number)) / Math.max(0.1, sA(j[2] as number) - sA(j[1] as number)), 0, 1); return <g opacity={Math.min(1, r * 4)}>{['SATU ORANG SUDAH', 'MENJADI BAGIAN', 'DARI RUMAH INI.'].map((l, q) => <text key={q} x={570} y={650 + q * 52} textAnchor="middle" fontFamily="Crimson, serif" fontWeight={700} fontSize={36} fill="#f2c28a" opacity={clamp(r * 3 - q, 0, 1)} style={{ filter: 'blur(0.6px)' }}>{l}</text>)}</g>; })()}
         {hole > 0 && <WallHole x={560} y={760} s={hole} t={t} />}
         {ev('hit').map((q, i) => { const kk = (gt - sA(q) - 0.25) / 0.6; return kk > 0 && kk < 1 ? <g key={i}>{Array.from({ length: 8 }, (_, j) => <circle key={j} cx={560 + (rnd(j + i) - 0.5) * 240 * kk} cy={760 + (rnd(j + 3) - 0.3) * 200 * kk + 80 * kk * kk} r={5 * (1 - kk)} fill="#8a8070" />)}</g> : null; })}
         <Door k={k} x={90} y={430} w={230} h={FL - 430} open={0.5} back="#1a1e2a" glow={0.9} col="#2a1a0c" /></g>); }
@@ -168,6 +169,8 @@ export const ShotView: React.FC<{ sh: Shot; i: number; g: number; durS: number; 
   return (<g opacity={fk}><Cam z={z} ox={o[0]} oy={o[1]} dx={sk * Math.sin(t * 70) * 9} dy={sk * Math.cos(t * 83) * 6}>
     {wide && ['letter', 'photo', 'phone', 'face', 'hole'].includes(sh.bg) ? <g transform="translate(0 130)"><Bg sh={sh} P={P} t={t} gt={gt} k={k} /></g> : <Bg sh={sh} P={P} t={t} gt={gt} k={k} />}
     {['room', 'hall', 'backroom', 'door'].includes(sh.bg) && <RoomDeco bg={sh.bg} t={t} wide={!!wide} seed={i} />}
+    {['room', 'hall', 'backroom', 'door'].includes(sh.bg) && <Gedhek o={0.09} />}
+    {['village', 'yard', 'house', 'room', 'door', 'backroom', 'hall', 'wiryo'].includes(sh.bg) && <BambuShadow t={t} seed={i} o={['day', 'dusk', 'warm'].includes(sh.m) ? 0.34 : 0.17} />}
     {sh.c?.map((c0, j) => { const c: Cast = Array.isArray(c0.x) && !c0.mv ? { ...c0, mv: [sh.r[0], sh.r[1] + 1] } : c0; return <Person key={j} c={c} t={t} gt={gt} P={P} cur={cur} torchK={k + j} fear={ghostFactor(sh, gt)} bg={sh.bg} />; })}
     {vs.map((q, j) => <Arcs key={j} x={q[1] as number} y={q[2] as number} t={t} dir={q[3] as number} n={4} spd={0.7} amp={1.4} col="#fff0c4" />)}
     {ns.map((q, j) => <g key={j}>{Array.from({ length: 5 }, (_, n) => { const kk = ((t * 0.4 + n / 5) % 1); return <g key={n} transform={`translate(${(q[1] as number) + Math.sin(kk * 9 + n) * 30} ${(q[2] as number) - kk * 360}) rotate(${Math.sin(kk * 8 + n) * 16})`} opacity={Math.sin(kk * Math.PI) * 0.8}><ellipse cx={0} cy={0} rx={13} ry={9} fill="#f6e8c0" /><rect x={9} y={-44} width={4} height={44} fill="#f6e8c0" /></g>; })}</g>)}
