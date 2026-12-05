@@ -1,0 +1,13 @@
+# Pustaka Gerak Hidup (`remotion/src/life/`)
+Dipakai untuk video berikutnya. Semua opsional & mundur-kompatibel (video lama tidak berubah).
+
+| Fitur | Cara pakai |
+|---|---|
+| Jalan natural | `<Fig gait="natural" walk={0.9} stride={strideFor(v,0.9,s)} …/>` — tumpu linear, ayunan + angkat, tumit→ujung kaki, pinggul bergoyang, lengan berlawanan. `strideFor` membuat kaki tidak meluncur & berhenti mulus (stride→0). |
+| Mulut sinkron suara | `python3 scripts/make_amp.py audio.wav amp.json [--start S --dur D]` → `mouth={mouthAt(AMP,t,gate)}`; `gate` 0/1 (pakai jendela bicara per kalimat dari `*.timings.json` `speech:[s,e]`). Rahang turun + celah cahaya + anggukan kecil. |
+| Rambut & kain | `hair="long"|"short"` (rantai 7 ruas, tertinggal fase, terdorong kecepatan) dan `vel={px/dtk}` (hem `skirt` terseret berlawanan arah jalan). |
+| Kamera mengikuti | `<Cam follow={(t)=>[x,y]} zoom={(t)=>z}>{(c)=> dunia}</Cam>` — lag halus, lead ke depan arah gerak, getar tangan-bebas; `c.x` untuk parallax (`translate(c.x*0.35 0)`). |
+
+Contoh lengkap: `src/life/Demo.tsx` (komposisi `LifeDemo`, 12 dtk, audio potongan sari).
+Catatan: untuk dialog panjang, hasilkan amp dari WAV penuh sekali, simpan JSON di `src/<video>/amp.json`.
+Batas jujur: hanya diperiksa lewat still-frame; gerak sebenarnya perlu ditonton.

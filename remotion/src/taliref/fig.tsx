@@ -10,31 +10,49 @@ export type FigProps = {
   x: number; y: number; s?: number; dir?: number; t?: number; walk?: number; stride?: number;
   pose?: 'stand' | 'kneel' | 'sit'; lean?: number; head?: number;
   hat?: 'peci' | 'udeng' | 'none'; bun?: boolean; skirt?: 'none' | 'kain' | 'long';
-  armF?: V; armB?: V; talk?: number; holdF?: (h: V) => React.ReactNode; col?: string; beard?: boolean;
+  armF?: V; armB?: V; talk?: number;
+  /** gerak hidup (opsional, mundur-kompatibel): gait natural, bukaan mulut 0..1, rambut, kecepatan dunia (px/dtk) */
+  gait?: 'natural'; mouth?: number; hair?: 'long' | 'short'; vel?: number;
+  holdF?: (h: V) => React.ReactNode; col?: string; beard?: boolean;
 };
 
 export const Fig: React.FC<FigProps> = (p) => (<g><g transform="translate(-4 -5)" opacity={0.32}><FigBody {...p} col="#f0b46a" /></g><FigBody {...p} /></g>);
+// rambut: rantai 7 ruas, tiap ruas tertinggal fasenya (pegas semu) + terdorong kecepatan v (lokal, +maju)
+const Hair: React.FC<{ x: number; y: number; t: number; v: number; long: boolean; col: string; bob: number }> = ({ x, y, t, v, long, col, bob }) => {
+  const n = long ? 7 : 3, L = long ? 24 : 15; let px = x, py = y, a = Math.PI * 0.58 + Math.max(-0.3, Math.min(0.9, v * 0.0016));
+  const pts: V[] = [[px, py]];
+  for (let i = 1; i <= n; i++) { const k = i / n; a += Math.sin(t * 2.3 - i * 0.7) * 0.07 * k + Math.sin(t * 5.1 - i * 1.1) * 0.025 * k - bob * 0.004 * k + (Math.PI / 2 - a + 0.0) * 0.10; px += Math.cos(a) * L; py += Math.sin(a) * L; pts.push([px, py]); }
+  return <g>{pts.slice(1).map((q, i) => <Seg key={i} a={pts[i]} b={q} w1={long ? 26 - i * 2.6 : 22 - i * 5} w2={long ? 26 - (i + 1) * 2.6 : 22 - (i + 1) * 5} col={col} />)}{pts.map((q, i) => <Joint key={i} p={q} r={(long ? 13 - i * 1.3 : 11 - i * 2.5) / 1} col={col} />)}</g>;
+};
 const Seg: React.FC<{ a: V; b: V; w1: number; w2: number; col: string }> = ({ a, b, w1, w2, col }) => {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
   return <path d={`M${a[0] + nx * w1 / 2} ${a[1] + ny * w1 / 2} L${b[0] + nx * w2 / 2} ${b[1] + ny * w2 / 2} L${b[0] - nx * w2 / 2} ${b[1] - ny * w2 / 2} L${a[0] - nx * w1 / 2} ${a[1] - ny * w1 / 2} Z`} fill={col} />;
 };
 const Joint: React.FC<{ p: V; r: number; col: string }> = ({ p, r, col }) => <circle cx={p[0]} cy={p[1]} r={r} fill={col} />;
 
-const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false, talk = 0 }) => {
+const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false, talk = 0, gait, mouth, hair, vel }) => {
+  const nat = gait === 'natural', vl = (vel ?? 0) * dir, E = (x: number) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const ph = t * walk * Math.PI * 2, br = Math.sin(t * 1.8) * 1.6, up = pose === 'kneel' ? 100 : pose === 'sit' ? 92 : 0;
-  const bob = walk ? -Math.abs(Math.sin(ph)) * 10 : 0, hsw = walk ? 0 : Math.sin(t * 0.9 + x * 0.01) * 2.5;
+  const bob = walk ? (nat ? -(0.5 - 0.5 * Math.cos(2 * ph + 0.5)) * 9 : -Math.abs(Math.sin(ph)) * 10) : 0, hsw = walk ? (nat ? Math.sin(ph - 0.6) * 3 : 0) : Math.sin(t * 0.9 + x * 0.01) * 2.5;
   const hip: V = [0, -156 + up + bob], sh: V = [2, -262 + up + bob + br * 0.4];
-  const sway = walk ? Math.sin(ph) * 42 * stride : Math.sin(t * 1.3) * 3;
-  const defF: V = [sh[0] + 8 - sway, sh[1] + 122 - Math.abs(sway) * 0.1], defB: V = [sh[0] - 6 + sway, sh[1] + 122];
+  const sway = walk ? Math.sin(nat ? ph - 0.35 : ph) * 42 * stride : Math.sin(t * 1.3) * 3;
+  const defF: V = [sh[0] + 8 - sway, sh[1] + 122 - Math.abs(sway) * (nat ? 0.28 : 0.1)], defB: V = [sh[0] - 6 + sway, sh[1] + 122 - (nat ? Math.abs(sway) * 0.28 : 0)];
   const tf: V = armF ? [armF[0] + Math.sin(t * 1.9) * 2.5, armF[1] + Math.cos(t * 2.3) * 2.5] : defF, tb: V = armB ? [armB[0] + Math.sin(t * 1.7 + 1) * 2, armB[1] + Math.cos(t * 2.1) * 2] : defB;
   const eF = ik(sh, tf, 68, 66, 1), eB = ik(sh, tb, 68, 66, 1);
   // kaki
-  const fa: V = [stride * 48 * Math.sin(ph) + 10, -(walk ? 26 : 0) * Math.max(0, Math.cos(ph))], fb: V = [stride * 48 * Math.sin(ph + Math.PI) - 8, -(walk ? 26 : 0) * Math.max(0, Math.cos(ph + Math.PI))];
+  // langkah natural: tumpu (kaki bergeser ke belakang linear) + ayun (ease, angkat) + tumit-ujung kaki
+  const stp = (u: number): [number, number, number] => { u = ((u % 1) + 1) % 1; const st = 0.58;
+    if (u < st) { const k = u / st; return [1 - 2 * k, 7 * E((k - 0.6) / 0.4), k < 0.2 ? -12 * (1 - k / 0.2) : k > 0.6 ? 30 * E((k - 0.6) / 0.4) : 0]; }
+    const k = (u - st) / (1 - st); return [-1 + 2 * E(k), Math.sin(Math.PI * Math.min(1, k * 1.08)) * 28, 30 * (1 - E(k * 1.4)) - 10 * E((k - 0.6) / 0.4)]; };
+  const sa = stp(ph / (Math.PI * 2)), sb = stp(ph / (Math.PI * 2) + 0.5);
+  const fa: V = nat && walk ? [stride * 48 * sa[0] + 10, -sa[1] * Math.min(1, stride)] : [stride * 48 * Math.sin(ph) + 10, -(walk ? 26 : 0) * Math.max(0, Math.cos(ph))], fb: V = nat && walk ? [stride * 48 * sb[0] - 8, -sb[1] * Math.min(1, stride)] : [stride * 48 * Math.sin(ph + Math.PI) - 8, -(walk ? 26 : 0) * Math.max(0, Math.cos(ph + Math.PI))];
+  const rA = nat && walk ? sa[2] * Math.min(1, stride) : 0, rB = nat && walk ? sb[2] * Math.min(1, stride) : 0;
   const kA = ik(hip, fa, 78, 78, -1), kB = ik(hip, fb, 78, 78, -1);
+  const sk = (vel !== undefined || nat) ? Math.max(-26, Math.min(26, -vl * 0.07)) + (nat && walk ? Math.sin(ph - 0.9) * 6 : 0) : 0;
   const legs = pose === 'stand' ? (<g>
-    <Seg a={hip} b={kB} w1={38} w2={28} col={col} /><Seg a={kB} b={fb} w1={26} w2={20} col={col} /><path d={`M${fb[0] - 10} ${fb[1]} L${fb[0] + 34} ${fb[1]} L${fb[0] + 32} ${fb[1] + 2} L${fb[0] - 10} ${fb[1] + 2} Z`} fill={col} />
-    <Seg a={hip} b={kA} w1={40} w2={29} col={col} /><Seg a={kA} b={fa} w1={27} w2={20} col={col} /><path d={`M${fa[0] - 10} ${fa[1] - 2} Q${fa[0] + 40} ${fa[1] - 8} ${fa[0] + 42} ${fa[1] + 2} L${fa[0] - 10} ${fa[1] + 2} Z`} fill={col} />
-    {skirt !== 'none' && <path d={`M-30 ${hip[1] - 12} L30 ${hip[1] - 12} Q${46 + Math.sin(t * 1.5 + 1) * 3} ${(hip[1] + 0) / 2} ${skirt === 'long' ? 52 : 44} -34 L${skirt === 'long' ? -52 : -44} -34 Q-46 ${(hip[1] + 0) / 2} -30 ${hip[1] - 12} Z`} fill={col} />}
+    <Seg a={hip} b={kB} w1={38} w2={28} col={col} /><Seg a={kB} b={fb} w1={26} w2={20} col={col} /><path transform={`rotate(${rB} ${fb[0]} ${fb[1]})`} d={`M${fb[0] - 10} ${fb[1]} L${fb[0] + 34} ${fb[1]} L${fb[0] + 32} ${fb[1] + 2} L${fb[0] - 10} ${fb[1] + 2} Z`} fill={col} />
+    <Seg a={hip} b={kA} w1={40} w2={29} col={col} /><Seg a={kA} b={fa} w1={27} w2={20} col={col} /><path transform={`rotate(${rA} ${fa[0]} ${fa[1]})`} d={`M${fa[0] - 10} ${fa[1] - 2} Q${fa[0] + 40} ${fa[1] - 8} ${fa[0] + 42} ${fa[1] + 2} L${fa[0] - 10} ${fa[1] + 2} Z`} fill={col} />
+    {skirt !== 'none' && <path d={`M-30 ${hip[1] - 12} L30 ${hip[1] - 12} Q${46 + Math.sin(t * 1.5 + 1) * 3} ${(hip[1] + 0) / 2} ${(skirt === 'long' ? 52 : 44) + sk} -34 L${(skirt === 'long' ? -52 : -44) + sk} -34 Q-46 ${(hip[1] + 0) / 2} -30 ${hip[1] - 12} Z`} fill={col} />}
   </g>) : pose === 'kneel' ? (<g><path d="M-52 0 Q-62 -30 -24 -48 L46 -44 Q76 -26 64 0 Z" fill={col} /><rect x={-30} y={hip[1] - 6} width={60} height={58} rx={22} fill={col} /></g>)
     : (<g><path d="M-70 0 Q-84 -28 -40 -56 L50 -56 Q90 -34 72 0 Q30 8 -30 4 Z" fill={col} /><rect x={-30} y={hip[1] - 6} width={60} height={58} rx={22} fill={col} /></g>);
   const hx = 4, hy = -312 + up + bob + br * 0.5;
@@ -45,9 +63,12 @@ const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, st
       {arm(eB, tb, 3)}
       <path d={`M-24 ${sh[1] + 14} Q-36 ${(sh[1] + hip[1]) / 2} -26 ${hip[1] + 8} L26 ${hip[1] + 8} Q36 ${(sh[1] + hip[1]) / 2 - 8} 24 ${sh[1] + 12} Q0 ${sh[1] - 14} -24 ${sh[1] + 14} Z`} fill={col} />
       <rect x={-6} y={hy + 20} width={22} height={30} rx={9} fill={col} />
-      <g transform={`rotate(${head + Math.sin(t * 0.7 + x) * 1.3 + talk * (Math.sin(t * 13) * 2.6 - 1.6)} ${hx} ${hy + 22})`}>
+      <g transform={`rotate(${head + Math.sin(t * 0.7 + x) * 1.3 + talk * (Math.sin(t * 13) * 2.6 - 1.6) - (mouth ?? 0) * 2.4 - (nat && walk ? bob * 0.12 : 0)} ${hx} ${hy + 22})`}>
+        {hair && <Hair x={hx - 16} y={hy - 8} t={t} v={vl} long={hair === 'long'} col={col} bob={bob} />}
         <ellipse cx={hx} cy={hy} rx={23} ry={27} fill={col} />
         <path d={`M${hx + 18} ${hy - 6} Q${hx + 34} ${hy - 2} ${hx + 26} ${hy + 8} L${hx + 22} ${hy + 14} Z`} fill={col} />
+        {mouth !== undefined && <g><path d={`M${hx + 21} ${hy + 11} L${hx + 33} ${hy + 10} L${hx + 27} ${hy + 11 + mouth * 10} Z`} fill="#f0b46a" opacity={0.55 * Math.min(1, mouth * 3)} />
+          <g transform={`rotate(${mouth * 17} ${hx + 2} ${hy + 10})`}><ellipse cx={hx + 12} cy={hy + 19} rx={14} ry={8.5} fill={col} /></g></g>}
         {beard && <path d={`M${hx + 8} ${hy + 12} Q${hx + 26} ${hy + 20} ${hx + 18} ${hy + 46} Q${hx + 2} ${hy + 30} ${hx + 8} ${hy + 12} Z`} fill={col} />}
         {hat === 'peci' && <path d={`M${hx - 22} ${hy - 20} L${hx - 18} ${hy - 44} L${hx + 24} ${hy - 44} L${hx + 25} ${hy - 20} Z`} fill={col} />}
         {hat === 'udeng' && <g><path d={`M${hx - 24} ${hy - 14} Q${hx - 22} ${hy - 44} ${hx + 6} ${hy - 44} Q${hx + 28} ${hy - 42} ${hx + 26} ${hy - 16} Z`} fill={col} /><path d={`M${hx - 24} ${hy - 30} q-16 -6 -20 10 q8 8 22 4 Z`} fill={col} /></g>}
