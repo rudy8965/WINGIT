@@ -23,15 +23,15 @@ export const SariEp: React.FC<{ wide?: boolean }> = ({ wide = false }) => {
   const act = SHOTS.map((sh, i) => ({ sh, i, a: SPAN[i][0], b: SPAN[i][1] })).filter(q => t >= q.a - 0.5 && t < q.b + DIS + 0.5);
   return (<AbsoluteFill style={{ background: '#030204' }}>
     <style>{`@font-face{font-family:'Crimson';src:url(${staticFile('fonts/CrimsonText-Regular.ttf')});}`}</style>
-    {wide ? (<div style={{ position: 'absolute', left: 478, top: 0, width: 964, height: 1080, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 90px, #000 874px, transparent 964px)', maskImage: 'linear-gradient(90deg, transparent 0, #000 90px, #000 874px, transparent 964px)' }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformOrigin: '0 0', transform: 'scale(0.8926) translateY(-120px)' }}>
-    <AbsoluteFill style={{ transform: `translate(${Math.sin(t * 0.27) * 5}px, ${Math.cos(t * 0.21) * 4}px) scale(1.02)` }}>
+    {wide ? (<>
+    <AbsoluteFill style={{ transform: `translate(${Math.sin(t * 0.27) * 6}px, ${Math.cos(t * 0.21) * 5}px) scale(1.02)` }}>
       {act.map(({ sh, i, a, b }) => { const d = sh.hard || i === 0 ? 0 : DIS, op = d ? Math.min(1, Math.max(0, (t - a) / d)) : 1, nextHard = SHOTS[i + 1]?.hard, ext = i < SHOTS.length - 1 && !nextHard ? DIS : 0;
-        return (<Sequence key={i} from={Math.round(a * fps)} durationInFrames={Math.round((b - a + ext) * fps)}><svg width={W} height={H} style={{ position: 'absolute', opacity: op }}><ShotView sh={sh} i={i} g={a} durS={b - a} /></svg></Sequence>); })}
-      <svg width={W} height={H} style={{ position: 'absolute', mixBlendMode: 'screen' }}><Motes t={t} /></svg></AbsoluteFill>
-    <svg width={W} height={H} style={{ position: 'absolute' }}><defs><linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#030204" stopOpacity="0" /><stop offset="0.12" stopColor="#030204" stopOpacity="0.96" /><stop offset="1" stopColor="#030204" /></linearGradient></defs>
-      <VignetteSvg /><rect width={W} height={H} fill="#000" opacity={end} /></svg>
-      </div></div>) : (<>
+        return (<Sequence key={i} from={Math.round(a * fps)} durationInFrames={Math.round((b - a + ext) * fps)}><svg width={1920} height={1080} viewBox="-420 230 1920 1080" style={{ position: 'absolute', opacity: op }}><ShotView sh={sh} i={i} g={a} durS={b - a} wide /></svg></Sequence>); })}
+      <svg width={1920} height={1080} style={{ position: 'absolute', mixBlendMode: 'screen' }}>{Array.from({ length: 60 }, (_, i) => { const y = (((Math.abs(Math.sin(i * 12.9)) * 1200 - t * (6 + (i % 7) * 2)) % 1100) + 1100) % 1100, x = Math.abs(Math.sin(i * 7.7 + 1)) * 1920 + Math.sin(t * 0.4 + i) * 20; return <circle key={i} cx={x} cy={y} r={1.4 + (i % 4)} fill="#ffe3b0" opacity={0.1 + (i % 5) * 0.05} />; })}</svg></AbsoluteFill>
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.7) 100%)' }} />
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(3,2,4,0) 72%, rgba(3,2,4,0.88) 100%)' }} />
+    <AbsoluteFill style={{ background: '#000', opacity: end }} />
+    </>) : (<>
     <AbsoluteFill style={{ transform: `translate(${Math.sin(t * 0.27) * 5}px, ${Math.cos(t * 0.21) * 4}px) scale(1.02)` }}>
       {act.map(({ sh, i, a, b }) => { const d = sh.hard || i === 0 ? 0 : DIS, op = d ? Math.min(1, Math.max(0, (t - a) / d)) : 1, nextHard = SHOTS[i + 1]?.hard, ext = i < SHOTS.length - 1 && !nextHard ? DIS : 0;
         return (<Sequence key={i} from={Math.round(a * fps)} durationInFrames={Math.round((b - a + ext) * fps)}><svg width={W} height={H} style={{ position: 'absolute', opacity: op }}><ShotView sh={sh} i={i} g={a} durS={b - a} /></svg></Sequence>); })}
@@ -40,7 +40,7 @@ export const SariEp: React.FC<{ wide?: boolean }> = ({ wide = false }) => {
       <rect y={1200} width={W} height={H - 1200} fill="url(#bot)" /><VignetteSvg /><rect width={W} height={H} fill="#000" opacity={end} /></svg>
     </>)}
     <Grain f={f} />
-    {wide ? (<div style={{ position: 'absolute', left: 0, bottom: 44, width: '100%', textAlign: 'center', opacity: sub, padding: '0 220px', boxSizing: 'border-box' }}>
+    {wide ? (<div style={{ position: 'absolute', left: 0, bottom: 44, width: '100%', textAlign: 'center', opacity: sub, padding: '0 160px', boxSizing: 'border-box' }}>
       {LABEL[ci] && <div style={{ fontFamily: 'Crimson', fontSize: 24, letterSpacing: 5, color: '#c8964f', marginBottom: 4 }}>{LABEL[ci]}</div>}
       {wrap2(clean(c.text)).map((l, i) => <div key={i} style={{ fontFamily: 'Crimson', fontSize: 40, lineHeight: 1.2, color: DIALOG.has(ci) ? '#f0b255' : '#f1e6c8', textShadow: '0 2px 12px #000, 0 0 4px #000' }}>{l}</div>)}</div>) : (<>
     <div style={{ position: 'absolute', top: 1396, width: '100%', textAlign: 'center', opacity: sub, padding: '0 56px', boxSizing: 'border-box' }}>
