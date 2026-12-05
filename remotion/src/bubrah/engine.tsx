@@ -170,7 +170,7 @@ export const ShotView: React.FC<{ sh: Shot; i: number; g: number; durS: number; 
     {wide && ['letter', 'photo', 'phone', 'face', 'hole'].includes(sh.bg) ? <g transform="translate(0 130)"><Bg sh={sh} P={P} t={t} gt={gt} k={k} /></g> : <Bg sh={sh} P={P} t={t} gt={gt} k={k} />}
     {['room', 'hall', 'backroom', 'door'].includes(sh.bg) && <RoomDeco bg={sh.bg} t={t} wide={!!wide} seed={i} />}
     {['room', 'hall', 'backroom', 'door'].includes(sh.bg) && <Gedhek o={0.09} />}
-    {['village', 'yard', 'house', 'room', 'door', 'backroom', 'hall', 'wiryo'].includes(sh.bg) && <BambuShadow t={t} seed={i} o={['day', 'dusk', 'warm'].includes(sh.m) ? 0.34 : 0.17} />}
+    {['village', 'yard', 'house', 'wiryo'].includes(sh.bg) && <BambuShadow t={t} seed={i} o={['day', 'dusk', 'warm'].includes(sh.m) ? 0.34 : 0.17} />}
     {['room', 'hall', 'backroom', 'door', 'wiryo'].includes(sh.bg) && sh.c?.filter(c0 => c0.w === 'wiryo').map((c0, j) => { const c: Cast = Array.isArray(c0.x) && !c0.mv ? { ...c0, mv: [sh.r[0], sh.r[1] + 1] } : c0; return <g key={'sh' + j} opacity={0.18} filter="url(#kelirBlur)" transform="translate(-170 -330) scale(1.38)"><Person c={c} t={t} gt={gt} P={P} cur={cur} torchK={k + 'z' + j} /></g>; })}
     {sh.c?.map((c0, j) => { const c: Cast = Array.isArray(c0.x) && !c0.mv ? { ...c0, mv: [sh.r[0], sh.r[1] + 1] } : c0; return <Person key={j} c={c} t={t} gt={gt} P={P} cur={cur} torchK={k + j} fear={ghostFactor(sh, gt)} bg={sh.bg} />; })}
     {vs.map((q, j) => <Arcs key={j} x={q[1] as number} y={q[2] as number} t={t} dir={q[3] as number} n={4} spd={0.7} amp={1.4} col="#fff0c4" />)}
