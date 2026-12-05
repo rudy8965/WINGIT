@@ -78,10 +78,24 @@ const Mud: React.FC<{ t: number; rings: number; shoe?: boolean }> = ({ t, rings,
   {[0, 1].map(i => <g key={i} opacity={clamp(rings - i * 0.5, 0, 1)}><ellipse cx={380 + i * 280} cy={1020} rx={100} ry={90} fill="#04070a" /><ellipse cx={380 + i * 280} cy={1020} rx={100} ry={90} fill="none" stroke="#1c2b31" strokeWidth={10} /><ellipse cx={380 + i * 280} cy={1015} rx={80} ry={66} fill="none" stroke="#5c7078" strokeWidth={3} opacity={0.5} /></g>)}</g>);
 const T16: React.FC = () => { const { t } = useT(); return (<Frame z={1.1}><Mud t={t} rings={sm(t, 0.2, 1.2) * 1.5} /></Frame>); };
 const T17: React.FC = () => { const { t } = useT(); return (<Frame z={1.0 + t * 0.01}><Mud t={t} rings={1.5} shoe /></Frame>); };
-// 19 sesuatu mendarat dengan kaki terikat: pocong melompat, mendarat di tanah.
-const T18: React.FC = () => { const { t } = useT(); const c = (t % 2.6) / 2.6, hop = Math.sin(clamp(c * 1.6, 0, 1) * Math.PI) * 130; return (<Frame z={1.0}><NightOut t={t} /><House x={800} y={1290} s={0.9} lit={0.2} door={0.2} t={t} /><rect y={1330} width={W} height={H - 1330} fill="#0a1013" />
-  <ellipse cx={380} cy={1560} rx={80} ry={16} fill="#04070a" /><ellipse cx={540} cy={1580} rx={80} ry={16} fill="#04070a" />
-  <Pocong x={mix(200, 560, sm(t % 2.6, 0, 2.6))} y={1580} s={1.5} t={t} hop={hop} tilt={Math.sin(c * 3) * 4} />{c > 0.62 && c < 0.8 && Array.from({ length: 8 }, (_, i) => <circle key={i} cx={mix(200, 560, sm(t % 2.6, 0, 2.6)) + (i - 4) * 18} cy={1570 - (c - 0.62) * 300 * (1 + (i % 3) * 0.4)} r={4} fill="#3a4a50" opacity={0.7} />)}<Mist t={t} y={1540} op={0.22} /></Frame>); };
+// 19 sesuatu mendarat dengan kaki terikat: pocong melompat tiga kali ke arah kamera, tiap pendaratan menekan lingkaran ke tanah basah.
+const LAND = [[330, 1400, 0.62], [610, 1500, 0.95], [470, 1640, 1.4]];
+const T18: React.FC = () => { const { t } = useT(); const P = 1.9, A = 1.25, T0 = 0.5;
+  const hopI = clamp(Math.floor((t - T0) / P), -1, 2), u = hopI < 0 ? 0 : clamp((t - T0 - hopI * P) / A, 0, 1);
+  const pa = hopI < 0 ? [140, 1330, 0.5] : hopI === 0 ? [140, 1330, 0.5] : LAND[hopI - 1], pb = hopI < 0 ? LAND[0] : LAND[hopI];
+  const air = hopI >= 0 && u < 1, e = air ? u : 1;
+  const x = mix(pa[0], pb[0], e), y = mix(pa[1], pb[1], e), sc = mix(pa[2], pb[2], e), h = air ? Math.sin(u * Math.PI) * 190 * sc : 0;
+  const since = hopI < 0 ? 9 : t - T0 - hopI * P - A, sq = since >= 0 && since < 0.35 ? 1 - Math.sin((since / 0.35) * Math.PI) * 0.09 : 1;
+  const drawn = (i: number) => (hopI > i || (hopI === i && since >= 0));
+  return (<Frame z={1.02}><NightOut t={t} /><House x={830} y={1250} s={0.7} lit={0.1} door={0.1} t={t} />
+    <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#16212a" /><stop offset="1" stopColor="#05080a" /></linearGradient></defs>
+    <rect y={1290} width={W} height={H - 1290} fill="url(#mg)" />
+    {Array.from({ length: 26 }, (_, i) => <ellipse key={i} cx={rnd(i + 3) * W} cy={1330 + rnd(i + 7) * 520} rx={30 + rnd(i) * 90} ry={4 + rnd(i + 5) * 10} fill="#7d97a6" opacity={0.07 + rnd(i + 1) * 0.06} />)}
+    {LAND.map((p, i) => drawn(i) ? (<g key={i}><ellipse cx={p[0]} cy={p[1]} rx={78 * p[2]} ry={16 * p[2]} fill="#03060809" /><ellipse cx={p[0]} cy={p[1]} rx={72 * p[2]} ry={14 * p[2]} fill="#020405" opacity={0.9} /><ellipse cx={p[0]} cy={p[1] - 2 * p[2]} rx={72 * p[2]} ry={14 * p[2]} fill="none" stroke="#9db4c0" strokeWidth={4 * p[2]} opacity={0.7} /></g>) : null)}
+    <g opacity={0.3 + 0.55 * sm(sc, 0.5, 1.2)} style={{ filter: 'brightness(0.62) saturate(0.7)' }}>
+      <g transform={`translate(${x} ${y}) scale(1 ${sq}) translate(${-x} ${-y})`}><Pocong x={x} y={y} s={sc * 1.1} t={t} hop={h} tilt={air ? (u < 0.5 ? -5 : 5) * Math.sin(u * Math.PI) : 0} /></g></g>
+    {since >= 0 && since < 0.7 && drawn(hopI) && Array.from({ length: 14 }, (_, i) => { const q = since / 0.7, a = (i / 14) * Math.PI, vx = Math.cos(a) * (60 + rnd(i) * 80), vy = -(50 + rnd(i + 3) * 120); return <circle key={i} cx={pb[0] + vx * q * pb[2]} cy={pb[1] + (vy * q + 260 * q * q) * pb[2]} r={(3 + rnd(i + 8) * 4) * pb[2]} fill="#31434d" opacity={1 - q} />; })}
+    <Mist t={t} y={1330} op={0.12} /><Mist t={t + 3} y={1560} op={0.05} /></Frame>); };
 // 20 Wahyu berlari ke kamar dan mengangkat bantal.
 const T19: React.FC = () => { const { t } = useT(); const run = clamp(t / 1.6, 0, 1), lift = sm(t, 1.9, 3.1); return (<Frame z={1.06}><Room t={t} noDoor clockH={3} clockM={0}><Bed x={-60} y={1510} t={t} /><ellipse cx={170} cy={1410} rx={90} ry={30} fill="#9a9482" transform={`rotate(${-lift * 28} 170 1420)`} />
   {t < 1.9 ? <Walker x={mix(980, 360, run)} y={FLOOR} s={1.4} t={t / 0.5} cap={false} lantern={false} flip lean={14} /> : <g><Limb pts={[[360, 1300], [300, 1380], [220, 1400 - lift * 60]]} w={30} /></g>}</Room></Frame>); };
