@@ -1,6 +1,7 @@
 import React from 'react';
 import { W } from '../jono/lib';
 import { rnd, clamp, sm, mix, INK, Fig, Palm, Banana } from '../taliref/fig';
+import { GhostFig, FaceScary, HoleScary, FeetPale, WallHole, Flames } from './ghosts';
 import { useT, FL, V, flick, Cam, Sky, Halo, Planks, Floor, Shadow, Stars, Moon, Strand, HairMass, Door, Clock, Bulb, Arcs, headPos, Bed, Window } from '../sisir/parts';
 import timings from './timings.json';
 
@@ -75,9 +76,8 @@ const PersonI: React.FC<{ c: Cast; t: number; gt: number; P: any; cur: number; t
   return (<g opacity={c.o ?? 1}><Shadow x={x} y={y + 6} rx={80 * s} o={pale ? 0.2 : 0.4} />
     {c.w === 'torch' ? null : null}
     {(w === 'ghost' || w === 'ningsih') && <Halo k={`gp${torchK}`} x={x} y={y - 200} r={300} col="#cfe0ff" o={0.18} />}
-    <Fig x={x} y={y} s={s} dir={d} t={t + x * 0.01} walk={wlk} stride={0.8} pose={pose} col={col} talk={spk ? 1 : 0} head={c.head ?? 0} hat={w === 'wiryo' || w === 'vil' ? 'peci' : 'none'} beard={w === 'wiryo'} bun={w === 'ibu'} skirt={w === 'wiryo' ? 'kain' : (w === 'ghost' || w === 'ningsih' || w === 'ibu') ? 'long' : w === 'sari' ? 'kain' : 'none'} lean={w === 'wiryo' ? 5 : 0} armF={armF} armB={armB} holdF={holdF} />
-    {(w === 'ghost' || w === 'ningsih') && <g><HairMass x={hp[0] - 6 * d} y={hp[1] - 40 * s} len={330 * s} t={t} n={26} spread={64 * s} col="#0a0706" w={5} sway={10} seed={3} op={1} />{w === 'ghost' && <ellipse cx={hp[0] + 10 * d} cy={hp[1]} rx={26 * s} ry={34 * s} fill="#0a0706" />}</g>}
-    {w === 'sari' && <HairMass x={hp[0] - 4 * d} y={hp[1] - 20 * s} len={96 * s} t={t} n={12} spread={40 * s} col="#0a0706" w={4} sway={4} seed={5} op={1} />}
+    {!c.l && (w === 'ghost' || w === 'ningsih' || w === 'sari') ? <GhostFig x={x} y={y + 8} s={s * (w === 'sari' ? 1.0 : 0.95)} t={t} kid={w === 'sari'} reach={a === 'point' || a === 'reach'} k={`${w}${torchK}`} tilt={d * 2} /> :
+    <Fig x={x} y={y} s={s} dir={d} t={t + x * 0.01} walk={wlk} stride={0.8} pose={pose} col={col} talk={spk ? 1 : 0} head={c.head ?? 0} hat={w === 'wiryo' || w === 'vil' ? 'peci' : 'none'} beard={w === 'wiryo'} face={w === 'ardi' ? 'man' : (w === 'wiryo' || w === 'vil') ? 'old' : undefined} {...(w === 'ibu' ? { woman: true, hair: 'bun' as const, build: 1.12 } : w === 'ningsih' ? { woman: true, hair: 'braid' as const, build: 0.88 } : w === 'sari' ? { woman: true, hair: 'tail' as const, build: 0.8 } : { bun: false })} skirt={w === 'wiryo' ? 'kain' : (w === 'ghost' || w === 'ningsih' || w === 'ibu') ? 'long' : w === 'sari' ? 'kain' : 'none'} lean={w === 'wiryo' ? 5 : 0} armF={armF} armB={armB} holdF={holdF} />}
     {h === 'torch' && <TorchCone x={x + 98 * s * d} y={y - 217 * s} d={d} k={torchK} />}</g>);
 };
 const TorchCone: React.FC<{ x: number; y: number; d: number; k: string }> = ({ x, y, d, k }) => (<g><defs><linearGradient id={`tc${k}`} x1={d > 0 ? 0 : 1} y1="0" x2={d > 0 ? 1 : 0} y2="0"><stop offset="0" stopColor="#fff2c0" stopOpacity="0.8" /><stop offset="1" stopColor="#fff2c0" stopOpacity="0" /></linearGradient></defs>
@@ -101,9 +101,7 @@ const PhoneScr: React.FC<{ kind: number; t: number; k: string }> = ({ kind, t, k
   <Arcs x={540} y={140} t={t} n={3} spd={0.6} col="#cfe0ff" o={0.3} /></g>);
 const Hole: React.FC<{ t: number; k: string; doll: number; cloth: number }> = ({ t, k, doll, cloth }) => (<g><Sky k={k} a="#0a0806" b="#14100c" c="#1a1510" />
   {Array.from({ length: 144 }, (_, i) => <rect key={i} x={((i % 18) - 4) * 108 - 10 + rnd(i) * 8} y={(Math.floor(i / 18)) * 190} width={104} height={186} fill={rnd(i + 4) > 0.5 ? '#2a2620' : '#24201a'} stroke="#0a0806" strokeWidth={4} />)}
-  <path d="M300 420 L520 340 L760 400 L820 640 L760 860 L520 960 L330 880 L250 650 Z" fill="#020202" /><Halo k={`ho${k}`} x={540} y={640} r={520} col="#cfe0ff" o={0.25 * flick(t, 2)} />
-  <g opacity={doll}><ellipse cx={540} cy={700} rx={74} ry={110} fill="#4a3a28" /><circle cx={540} cy={560} r={56} fill="#7a6648" /><circle cx={518} cy={550} r={6} fill="#120c06" /><circle cx={562} cy={550} r={6} fill="#120c06" /><path d="M510 590 q30 16 60 0" stroke="#120c06" strokeWidth={4} fill="none" /><circle cx={650} cy={800} r={30} fill="none" stroke="#c9a060" strokeWidth={7} /></g>
-  <path d={`M330 900 q160 -90 380 -10 l30 20 q-200 40 -420 0 Z`} fill="#d8cfa8" opacity={cloth} /></g>);
+  <HoleScary t={t} k={k} doll={doll} cloth={cloth} flick={flick(t, 2)} /></g>);
 
 // ── latar bergantian ──
 const Bg: React.FC<{ sh: Shot; P: any; t: number; gt: number; k: string }> = ({ sh, P, t, gt, k }) => {
@@ -131,7 +129,7 @@ const Bg: React.FC<{ sh: Shot; P: any; t: number; gt: number; k: string }> = ({ 
     case 'backroom': { const hk = pr('hole'), hole = hk ? sm(gt, sA(hk[1] as number), sA(hk[1] as number) + 0.5) : 0, ck = pr('crack'), cr = ck ? sm(gt, sA(ck[1] as number), sA(ck[2] as number)) : 0;
       return (<g><Planks c1={P.w1} c2={P.w2} seed={9} /><Floor k={k} c1={P.fl} c2="#030202" /><rect x={360} y={470} width={420} height={640} fill="#17140f" opacity={0.9} />
         {cr > 0 && Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${560 + (rnd(i) - 0.5) * 80} ${760 + (rnd(i + 2) - 0.5) * 80} l${(rnd(i + 3) - 0.5) * 300 * cr} ${(rnd(i + 5) - 0.5) * 360 * cr}`} stroke="#000" strokeWidth={4} opacity={0.8} />)}
-        {hole > 0 && <path d="M500 700 L580 660 L640 720 L620 820 L540 850 L486 790 Z" fill="#000" transform={`translate(560 760) scale(${hole}) translate(-560 -760)`} />}
+        {hole > 0 && <WallHole x={560} y={760} s={hole} t={t} />}
         {ev('hit').map((q, i) => { const kk = (gt - sA(q) - 0.25) / 0.6; return kk > 0 && kk < 1 ? <g key={i}>{Array.from({ length: 8 }, (_, j) => <circle key={j} cx={560 + (rnd(j + i) - 0.5) * 240 * kk} cy={760 + (rnd(j + 3) - 0.3) * 200 * kk + 80 * kk * kk} r={5 * (1 - kk)} fill="#8a8070" />)}</g> : null; })}
         <Door k={k} x={90} y={430} w={230} h={FL - 430} open={0.5} back="#1a1e2a" glow={0.9} col="#2a1a0c" /></g>); }
     case 'wiryo': return (<g><Sky k={k} a={P.a} b={P.b} c={P.c} /><Palm x={960} y={FL} s={1.6} t={t} col={P.ink} /><Banana x={80} y={FL} s={1.5} t={t} col={P.ink} /><Planks x={180} y={560} w={740} h={FL - 560} c1="#6a5a40" c2="#5a4a34" seed={11} pw={90} />
@@ -141,16 +139,13 @@ const Bg: React.FC<{ sh: Shot; P: any; t: number; gt: number; k: string }> = ({ 
     case 'apt': return (<g><Planks c1="#243044" c2="#1c2638" seed={13} /><Floor k={k} c1="#141a28" c2="#04060a" /><Window k={k} x={720} y={300} w={260} h={420} t={t} col="#2a3a60" moon /><Halo k={`ap${k}`} x={850} y={500} r={460} col="#9db8ff" o={0.22} />
       <Bed x={120} y={FL + 10} k={k} /><path d={`M150 ${FL - 128} q150 -56 360 -36 l0 44 h-360 Z`} fill="#0a0e18" /><ellipse cx={170} cy={FL - 156} rx={46} ry={34} fill="#0a0e18" /></g>);
     case 'fire': return (<g><Sky k={k} a={P.a} b={P.b} c={P.c} /><Halo k={`fr${k}`} x={540} y={FL - 280} r={900} col="#ffb050" o={0.8 * flick(t, 3)} /><rect x={-420} y={FL} width={1920} height={300} fill={P.g1} />
-      <g transform={`translate(540 ${FL})`}><path d="M-330 0 V-290 H330 V0 Z" fill={P.ink} /><path d="M-390 -290 L-120 -450 H120 L390 -290 Z" fill={P.ink} />{Array.from({ length: 14 }, (_, i) => { const x = -320 + i * 48, h = 140 + rnd(i) * 160 + Math.sin(t * 9 + i) * 28; return <path key={i} d={`M${x - 30} -20 Q${x - 16} ${-h * 0.5} ${x + Math.sin(t * 7 + i) * 18} ${-h - 140} Q${x + 24} ${-h * 0.4} ${x + 30} -20 Z`} fill={i % 2 ? '#ff8a20' : '#ffd060'} opacity={0.9} />; })}</g></g>);
+      <g transform={`translate(540 ${FL})`}><path d="M-330 0 V-290 H330 V0 Z" fill={P.ink} /><path d="M-390 -290 L-120 -450 H120 L390 -290 Z" fill={P.ink} /><Flames t={t} x0={-330} x1={330} y={-10} n={13} hmax={330} /><Flames t={t + 3} x0={-330} x1={330} y={-10} n={9} hmax={200} /></g></g>);
     case 'letter': { const a = pr('lines')!; return <Letter n={clamp((gt - sA(a[1] as number)) / Math.max(0.1, sB(a[2] as number) - sA(a[1] as number)), 0, 1) * (a[4] as number - (a[3] as number)) + (a[3] as number)} t={t} />; }
     case 'photo': { const f = pr('flip'); return <Photo P={P} t={t} k={k} back={f ? sm(gt, sA(f[1] as number), sA(f[1] as number) + 0.6) : has('back') ? 1 : 0} baby={has('baby')} neck={has('neck')} />; }
     case 'phone': return <PhoneScr kind={(pr('chat') || [0, 1])[1] as number} t={t} k={k} />;
     case 'hole': return <Hole t={t} k={k} doll={has('nodoll') ? 0 : 1} cloth={has('nocloth') ? 0 : 0.9} />;
     case 'face': { const f = pr('face')!, p = sm(gt, sA(f[1] as number), sA(f[1] as number) + (f[2] as number)), sml = sm(gt, sA((f[3] ?? 999) as number), sA((f[3] ?? 999) as number) + 1);
-      return (<g><Sky k={k} a="#04060c" b="#0a1020" c="#121c34" /><Halo k={`fc${k}`} x={540} y={620} r={700} col="#cfe0ff" o={0.22} /><path d={`M120 1400 Q140 800 540 640 Q940 800 960 1400 Z`} fill="#06070a" />
-        <ellipse cx={540} cy={760} rx={190} ry={250} fill="#d8d2c2" /><ellipse cx={540} cy={760} rx={190} ry={250} fill="#000" opacity={0.18} /><ellipse cx={470} cy={730} rx={30} ry={13} fill="#1a1612" /><ellipse cx={610} cy={730} rx={30} ry={13} fill="#1a1612" /><path d="M440 700 q30 -20 62 -4 M580 696 q32 -16 62 4" stroke="#2a2218" strokeWidth={6} fill="none" /><path d={`M470 ${880 - sml * 8} q70 ${24 + sml * 40} 140 0`} stroke="#6a4a44" strokeWidth={7} fill="none" strokeLinecap="round" />
-        {[-1, 1].map(sd => <g key={sd}>{Array.from({ length: 30 }, (_, i) => { const r = rnd(i + 3 + sd * 7); return <path key={i} d={`M${540 + sd * (10 + r * 30)} 480 Q${540 + sd * (170 + r * 80) * (1 + p * 0.7)} 700 ${540 + sd * (220 + r * 140 + p * 120)} ${1250 + r * 140 + Math.sin(t * 1.2 + i) * 10}`} stroke="#0a0706" strokeWidth={8 + r * 4} fill="none" strokeLinecap="round" />; })}</g>)}
-        <g opacity={1 - p}>{Array.from({ length: 36 }, (_, i) => { const r = rnd(i + 51); return <path key={i} d={`M${340 + r * 400} 520 Q${340 + r * 400 + Math.sin(t + i) * 12} 780 ${350 + r * 380} 1040`} stroke="#0a0706" strokeWidth={10} fill="none" />; })}</g></g>); }
+      return (<g><Sky k={k} a="#04060c" b="#0a1020" c="#121c34" /><Halo k={`fc${k}`} x={540} y={620} r={700} col="#cfe0ff" o={0.22} /><FaceScary t={t} p={p} sml={sml} k={k} /></g>); }
     case 'tree': return (<g><Sky k={k} a={P.a} b={P.b} c={P.c} /><rect x={-420} y={FL} width={1920} height={300} fill={P.g1} /><g transform={`translate(560 ${FL})`}><path d="M-60 0 Q-50 -300 -90 -520 L90 -520 Q50 -300 70 0 Z" fill={P.ink} />{[0, 1, 2, 3, 4, 5].map(i => <ellipse key={i} cx={-300 + i * 120} cy={-620 + Math.abs(i - 2.5) * 50} rx={190} ry={120} fill={P.ink} />)}{Array.from({ length: 22 }, (_, i) => <Strand key={i} x={-380 + i * 36} y={-540 + Math.abs(i - 11) * 10} len={300 + rnd(i) * 220} t={t} seed={i} col={P.ink} w={5} sway={14} op={1} />)}</g></g>);
     default: return <Sky k={k} a={P.a} b={P.b} c={P.c} />;
   }
@@ -174,7 +169,7 @@ export const ShotView: React.FC<{ sh: Shot; i: number; g: number; durS: number; 
     {ns.map((q, j) => <g key={j}>{Array.from({ length: 5 }, (_, n) => { const kk = ((t * 0.4 + n / 5) % 1); return <g key={n} transform={`translate(${(q[1] as number) + Math.sin(kk * 9 + n) * 30} ${(q[2] as number) - kk * 360}) rotate(${Math.sin(kk * 8 + n) * 16})`} opacity={Math.sin(kk * Math.PI) * 0.8}><ellipse cx={0} cy={0} rx={13} ry={9} fill="#f6e8c0" /><rect x={9} y={-44} width={4} height={44} fill="#f6e8c0" /></g>; })}</g>)}
     {(pr('tok') || []).slice(1).map((q, i) => { const a = sA(q as number) + 0.05, kk = (gt - a) / 0.7, tp = sh.bg === 'hall' ? [790, 800] : [550, 760]; return kk > 0 && kk < 1 ? <g key={i}><Arcs x={tp[0] + 150} y={tp[1]} t={kk} n={2} spd={1} col="#fff0c4" amp={1.1} o={0.7} /><Arcs x={tp[0] - 150} y={tp[1]} t={kk} dir={-1} n={2} spd={1} col="#fff0c4" amp={1.1} o={0.7} /></g> : null; })}
     {(pr('brak') || []).slice(1).map((q, i) => { const kk = (gt - sA(q as number)) / 0.5; return kk > 0 && kk < 1 ? <rect x={-420} key={i} width={1920} height={1400} fill="#fff2cf" opacity={0.25 * (1 - kk)} /> : null; })}
-    {pr('feet') && gt >= sA(pr('feet')![1] as number) && gt < sA(pr('feet')![2] as number) && <g opacity={sm(gt, sA(pr('feet')![1] as number), sA(pr('feet')![1] as number) + 0.6) * (1 - sm(gt, sA(pr('feet')![2] as number) - 0.9, sA(pr('feet')![2] as number)))}><g transform={`translate(790 ${FL - 8})`}><path d="M-60 -300 L-52 -40 H60 L68 -300 Z" fill="#cfc8b6" opacity={0.9} /><rect x={-48} y={-40} width={30} height={32} fill="#c8bfa6" /><rect x={14} y={-40} width={30} height={32} fill="#c8bfa6" /><ellipse cx={-34} cy={-4} rx={30} ry={9} fill="#d8d0bc" /><ellipse cx={30} cy={-4} rx={30} ry={9} fill="#d8d0bc" /></g></g>}
+    {pr('feet') && gt >= sA(pr('feet')![1] as number) && gt < sA(pr('feet')![2] as number) && <g opacity={sm(gt, sA(pr('feet')![1] as number), sA(pr('feet')![1] as number) + 0.6) * (1 - sm(gt, sA(pr('feet')![2] as number) - 0.9, sA(pr('feet')![2] as number)))}><FeetPale x={790} y={FL - 70} t={t} /></g>}
     {has2(sh, 'mist') && <g><rect x={-420} y={FL - 200} width={1920} height={260} fill="#cfe0ff" opacity={0.07} /></g>}
     </Cam>
     {dm > 0 && <rect x={-420} width={1920} height={1400} fill="#010103" opacity={0.86 * dm} />}
@@ -184,3 +179,13 @@ export const ShotView: React.FC<{ sh: Shot; i: number; g: number; durS: number; 
   </g>);
 };
 const has2 = (sh: Shot, n: string) => !!sh.p?.find(q => q[0] === n);
+
+// kehadiran hantu (0..1) pada waktu t untuk shot sh: naik halus saat muncul, turun saat hilang; untuk efek horor di Cine
+export const ghostFactor = (sh: Shot, t: number) => {
+  let g = sh.bg === 'face' ? 1 : 0;
+  for (const c of sh.c ?? []) if (!c.l && (c.w === 'ghost' || c.w === 'ningsih' || c.w === 'sari')) {
+    const a = c.vis ? sA(c.vis[0]) : T[sh.r[0]].start, b = c.vis && c.vis[1] != null ? sA(c.vis[1]) : T[Math.min(T.length - 1, sh.r[1])].end;
+    g = Math.max(g, Math.min(1, Math.max(0, (t - a) / 0.6)) * Math.min(1, Math.max(0, (b - t) / 0.5)));
+  }
+  return g;
+};

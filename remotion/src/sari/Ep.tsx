@@ -1,8 +1,9 @@
 import React from 'react';
+import { Cine, ghostJitter } from './Cine';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { W, H, Grain, VignetteSvg } from '../jono/lib';
 import { Motes } from '../taliref/fig';
-import { ShotView, T, SPK } from './engine';
+import { ShotView, T, SPK, ghostFactor } from './engine';
 import { SHOTS } from './shots';
 
 export const SARI_DUR = 1070.0, DIS = 0.8;
@@ -21,10 +22,11 @@ export const SariEp: React.FC<{ wide?: boolean }> = ({ wide = false }) => {
   const sub = Math.min(1, Math.max(0, (t - s0) / 0.22)) * Math.min(1, Math.max(0, (s1 - t) / 0.22)) * (t > 1068.9 ? 0 : 1);
   const end = Math.min(1, Math.max(0, (t - 1067.4) / 2.4));
   const act = SHOTS.map((sh, i) => ({ sh, i, a: SPAN[i][0], b: SPAN[i][1] })).filter(q => t >= q.a - 0.5 && t < q.b + DIS + 0.5);
+  const cs = act.filter(q => t >= q.a).slice(-1)[0]?.sh ?? act[0]?.sh, gh = cs ? ghostFactor(cs, t) : 0, mood = cs?.m ?? 'night', jx = ghostJitter(t, gh);
   return (<AbsoluteFill style={{ background: '#030204' }}>
     <style>{`@font-face{font-family:'Crimson';src:url(${staticFile('fonts/CrimsonText-Regular.ttf')});}`}</style>
     {wide ? (<>
-    <AbsoluteFill style={{ transform: `translate(${Math.sin(t * 0.27) * 6}px, ${Math.cos(t * 0.21) * 5}px) scale(1.02)` }}>
+    <AbsoluteFill style={{ transform: `translate(${Math.sin(t * 0.27) * 6 + jx}px, ${Math.cos(t * 0.21) * 5}px) scale(1.02)`, filter: 'contrast(1.07) saturate(0.9)' }}>
       {act.map(({ sh, i, a, b }) => { const d = sh.hard || i === 0 ? 0 : DIS, op = d ? Math.min(1, Math.max(0, (t - a) / d)) : 1, nextHard = SHOTS[i + 1]?.hard, ext = i < SHOTS.length - 1 && !nextHard ? DIS : 0;
         return (<Sequence key={i} from={Math.round(a * fps)} durationInFrames={Math.round((b - a + ext) * fps)}><svg width={1920} height={1080} viewBox="-420 230 1920 1080" style={{ position: 'absolute', opacity: op }}><ShotView sh={sh} i={i} g={a} durS={b - a} wide /></svg></Sequence>); })}
       <svg width={1920} height={1080} style={{ position: 'absolute', mixBlendMode: 'screen' }}>{Array.from({ length: 60 }, (_, i) => { const y = (((Math.abs(Math.sin(i * 12.9)) * 1200 - t * (6 + (i % 7) * 2)) % 1100) + 1100) % 1100, x = Math.abs(Math.sin(i * 7.7 + 1)) * 1920 + Math.sin(t * 0.4 + i) * 20; return <circle key={i} cx={x} cy={y} r={1.4 + (i % 4)} fill="#ffe3b0" opacity={0.1 + (i % 5) * 0.05} />; })}</svg></AbsoluteFill>
@@ -32,13 +34,14 @@ export const SariEp: React.FC<{ wide?: boolean }> = ({ wide = false }) => {
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(3,2,4,0) 72%, rgba(3,2,4,0.88) 100%)' }} />
     <AbsoluteFill style={{ background: '#000', opacity: end }} />
     </>) : (<>
-    <AbsoluteFill style={{ transform: `translate(${Math.sin(t * 0.27) * 5}px, ${Math.cos(t * 0.21) * 4}px) scale(1.02)` }}>
+    <AbsoluteFill style={{ transform: `translate(${Math.sin(t * 0.27) * 5 + jx}px, ${Math.cos(t * 0.21) * 4}px) scale(1.02)`, filter: 'contrast(1.07) saturate(0.9)' }}>
       {act.map(({ sh, i, a, b }) => { const d = sh.hard || i === 0 ? 0 : DIS, op = d ? Math.min(1, Math.max(0, (t - a) / d)) : 1, nextHard = SHOTS[i + 1]?.hard, ext = i < SHOTS.length - 1 && !nextHard ? DIS : 0;
         return (<Sequence key={i} from={Math.round(a * fps)} durationInFrames={Math.round((b - a + ext) * fps)}><svg width={W} height={H} style={{ position: 'absolute', opacity: op }}><ShotView sh={sh} i={i} g={a} durS={b - a} /></svg></Sequence>); })}
       <svg width={W} height={H} style={{ position: 'absolute', mixBlendMode: 'screen' }}><Motes t={t} /></svg></AbsoluteFill>
     <svg width={W} height={H} style={{ position: 'absolute' }}><defs><linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#030204" stopOpacity="0" /><stop offset="0.12" stopColor="#030204" stopOpacity="0.96" /><stop offset="1" stopColor="#030204" /></linearGradient></defs>
       <rect y={1200} width={W} height={H - 1200} fill="url(#bot)" /><VignetteSvg /><rect width={W} height={H} fill="#000" opacity={end} /></svg>
     </>)}
+    <Cine t={t} mood={mood} gh={gh} W={wide ? 1920 : W} H={wide ? 1080 : H} />
     <Grain f={f} />
     {wide ? (<div style={{ position: 'absolute', left: 0, bottom: 44, width: '100%', textAlign: 'center', opacity: sub, padding: '0 160px', boxSizing: 'border-box' }}>
       {LABEL[ci] && <div style={{ fontFamily: 'Crimson', fontSize: 24, letterSpacing: 5, color: '#c8964f', marginBottom: 4 }}>{LABEL[ci]}</div>}

@@ -12,7 +12,7 @@ export type FigProps = {
   hat?: 'peci' | 'udeng' | 'none'; bun?: boolean; skirt?: 'none' | 'kain' | 'long';
   armF?: V; armB?: V; talk?: number;
   /** gerak hidup (opsional, mundur-kompatibel): gait natural, bukaan mulut 0..1, rambut, kecepatan dunia (px/dtk) */
-  gait?: 'natural'; mouth?: number; hair?: 'long' | 'short' | 'bun' | 'braid' | 'tail' | 'bob' | 'nenek' | 'ghost'; vel?: number; woman?: boolean; build?: number;
+  gait?: 'natural'; mouth?: number; hair?: 'long' | 'short' | 'bun' | 'braid' | 'tail' | 'bob' | 'nenek' | 'ghost'; vel?: number; woman?: boolean; build?: number; face?: 'man' | 'old' | 'kid';
   holdF?: (h: V) => React.ReactNode; col?: string; beard?: boolean;
 };
 
@@ -73,7 +73,7 @@ const Seg: React.FC<{ a: V; b: V; w1: number; w2: number; col: string }> = ({ a,
 };
 const Joint: React.FC<{ p: V; r: number; col: string }> = ({ p, r, col }) => <circle cx={p[0]} cy={p[1]} r={r} fill={col} />;
 
-const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false, talk = 0, gait, mouth, hair, vel, woman, build = 1 }) => {
+const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false, talk = 0, gait, mouth, hair, vel, woman, build = 1, face }) => {
   const nat = gait === 'natural', vl = (vel ?? 0) * dir, E = (x: number) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const ph = t * walk * Math.PI * 2, br = Math.sin(t * 1.8) * 1.6, up = pose === 'kneel' ? 100 : pose === 'sit' ? 92 : 0;
   const bob = walk ? (nat ? -(0.5 - 0.5 * Math.cos(2 * ph + 0.5)) * 9 : -Math.abs(Math.sin(ph)) * 10) : 0, hsw = walk ? (nat ? Math.sin(ph - 0.6) * 3 : 0) : Math.sin(t * 0.9 + x * 0.01) * 2.5;
@@ -113,7 +113,10 @@ const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, st
         {hair === 'tail' && <Tail x={hx - 20} y={hy - 14} t={t} v={vl} col={col} bob={bob} />}
         {hair === 'bob' && <Bob x={hx} y={hy} t={t} v={vl} col={col} />}
         {(hair === 'long' || hair === 'short' || hair === 'ghost') && <Hair x={hx - 16} y={hy - 8} t={t} v={vl} long={hair !== 'short'} col={col} bob={bob} />}
-        {woman ? <g><ellipse cx={hx - 2} cy={hy - 2} rx={21} ry={25} fill={col} />
+        {face && !woman ? <g><ellipse cx={hx - 1} cy={hy - 2} rx={face === 'kid' ? 24 : 21} ry={face === 'kid' ? 27 : 25} fill={col} />
+          <path d={face === 'kid'
+            ? `M${hx + 8} ${hy - 25} Q${hx + 24} ${hy - 18} ${hx + 24} ${hy - 4} Q${hx + 24} ${hy + 2} ${hx + 27} ${hy + 6} Q${hx + 29} ${hy + 9} ${hx + 25} ${hy + 10} Q${hx + 27} ${hy + 14} ${hx + 24} ${hy + 16} Q${hx + 25} ${hy + 20} ${hx + 21} ${hy + 23} Q${hx + 20} ${hy + 29} ${hx + 12} ${hy + 30} Q${hx} ${hy + 30} ${hx - 8} ${hy + 22} L${hx - 10} ${hy - 6} Z`
+            : `M${hx + 10} ${hy - 26} Q${hx + 20} ${hy - 20} ${hx + 22} ${hy - 11} Q${hx + 25} ${hy - 5} ${hx + 22} ${hy - 1} Q${hx + 24} ${hy + 3} ${hx + (face === 'old' ? 35 : 33)} ${hy + 10} Q${hx + 28} ${hy + 12} ${hx + 24} ${hy + 12} Q${hx + 27} ${hy + 16} ${hx + 24} ${hy + 18} Q${hx + 25} ${hy + 22} ${hx + 22} ${hy + 24} Q${hx + 25} ${hy + 31} ${hx + 16} ${hy + 33} Q${hx + 4} ${hy + 35} ${hx - 8} ${hy + 24} L${hx - 10} ${hy - 6} Z`} fill={col} /></g> : woman ? <g><ellipse cx={hx - 2} cy={hy - 2} rx={21} ry={25} fill={col} />
           <path d={`M${hx + 10} ${hy - 22} Q${hx + 20} ${hy - 16} ${hx + 20} ${hy - 7} Q${hx + 20} ${hy - 2} ${hx + 22} ${hy + 1} Q${hx + 27} ${hy + 5} ${hx + 31} ${hy + 8} Q${hx + 27} ${hy + 10} ${hx + 23} ${hy + 10} Q${hx + 25} ${hy + 13} ${hx + 24} ${hy + 15} Q${hx + 22} ${hy + 16} ${hx + 22} ${hy + 17} Q${hx + 24} ${hy + 20} ${hx + 21} ${hy + 23} Q${hx + 22} ${hy + 27} ${hx + 17} ${hy + 31} Q${hx + 6} ${hy + 33} ${hx - 6} ${hy + 24} L${hx - 10} ${hy - 6} Z`} fill={col} /></g> : <g><ellipse cx={hx} cy={hy} rx={23} ry={27} fill={col} />
         <path d={`M${hx + 18} ${hy - 6} Q${hx + 34} ${hy - 2} ${hx + 26} ${hy + 8} L${hx + 22} ${hy + 14} Z`} fill={col} /></g>}
         {mouth !== undefined && <g><path d={`M${hx + 21} ${hy + 11} L${hx + 33} ${hy + 10} L${hx + 27} ${hy + 11 + mouth * 10} Z`} fill="#f0b46a" opacity={0.55 * Math.min(1, mouth * 3)} />

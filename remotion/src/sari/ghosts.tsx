@@ -1,0 +1,101 @@
+import React from 'react';
+import { rnd } from '../taliref/fig';
+
+const HAIR = '#070506';
+// Hantu tampak depan: gaun putih lusuh compang-camping, lengan panjang menjuntai, rambut hitam menutup wajah, melayang dalam kabut.
+export const GhostFig: React.FC<{ x: number; y: number; s?: number; t: number; kid?: boolean; reach?: boolean; k: string; tilt?: number }> = ({ x, y, s = 1, t, kid, reach, k, tilt = 0 }) => {
+  const fl = Math.sin(t * 0.9 + x * 0.01) * 6, sw = (a: number) => Math.sin(t * 1.3 + a) * 5, len = kid ? 0.62 : 1, hem = kid ? -20 : -34;
+  const rag = Array.from({ length: 13 }, (_, i) => { const px = -80 + i * (160 / 12); return `L${px + sw(i) * 0.6} ${hem + (i % 2 ? 22 + rnd(i + 5) * 24 : -4 + rnd(i) * 8) * (kid ? 0.7 : 1)}`; }).join(' ');
+  const lift = reach ? 1 : 0;
+  return (<g transform={`translate(${x} ${y + fl}) scale(${s * len < 1 ? s : s})`} opacity={0.97}>
+    <defs><linearGradient id={`gd${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ebe8de" /><stop offset=".55" stopColor="#c4c2b8" /><stop offset="1" stopColor="#7e8196" stopOpacity=".55" /></linearGradient>
+      <linearGradient id={`gm${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#cfe0ff" stopOpacity="0" /><stop offset="1" stopColor="#cfe0ff" stopOpacity=".5" /></linearGradient></defs>
+    <ellipse cx={0} cy={-6} rx={150} ry={26} fill={`url(#gm${k})`} />
+    {/* lengan */}
+    {[-1, 1].map((sd) => { const hx = sd * (56 + lift * 40), hy = -150 - lift * 130 + sw(sd) * 2, ex = sd * (64 + lift * 10 + sw(sd + 2)), ey = -215 - lift * 40;
+      return (<g key={sd}><path d={`M${sd * 34} -292 Q${ex} ${ey} ${hx} ${hy}`} stroke="#d4d0c2" strokeWidth={15} strokeLinecap="round" fill="none" />
+        {Array.from({ length: 5 }, (_, j) => <path key={j} d={`M${hx} ${hy} q${(j - 2) * 5 + sw(j) * 0.6} ${22 + (lift ? -44 : 0)} ${(j - 2) * 8 + sd * 2} ${(34 + j % 2 * 6) * (lift ? -1 : 1)}`} stroke="#d4d0c2" strokeWidth={3.4} strokeLinecap="round" fill="none" />)}</g>); })}
+    {/* gaun */}
+    <path d={`M-40 -300 Q0 -318 40 -300 L${kid ? 62 : 80} ${hem} ${rag.split(' L').reverse().slice(0, 0).join('')}${rag} Z`} fill={`url(#gd${k})`} />
+    {[-52, -30, -12, 8, 28, 50].map((fx, i) => <path key={i} d={`M${fx * 0.6} -280 Q${fx + sw(i)} -150 ${fx * 1.25} ${hem + 10}`} stroke="#5a5866" strokeWidth={2} opacity={0.35} fill="none" />)}
+    {[[-30, -140, 34], [26, -90, 26], [-8, -210, 20]].map(([a, b, r], i) => <ellipse key={i} cx={a} cy={b} rx={r} ry={r * 0.6} fill="#6a5a48" opacity={0.22} />)}
+    {/* rambut belakang & depan */}
+    <g transform={`rotate(${tilt + Math.sin(t * 0.7) * 2.5} 0 -318)`}>
+      <ellipse cx={0} cy={-330} rx={36} ry={42} fill={HAIR} />
+      {Array.from({ length: kid ? 14 : 30 }, (_, i) => { const r = rnd(i + 11), sd = i % 2 ? 1 : -1, x0 = (r - 0.5) * 56, x1 = x0 * 1.1 + sd * (16 + r * 30) + sw(i) * 0.8, y1 = -330 + (kid ? 150 : 260) + r * 60 + Math.sin(t * 1.1 + i) * 5;
+        return <path key={i} d={`M${x0} -362 Q${x0 + sd * 8} -300 ${x1} ${y1}`} stroke={HAIR} strokeWidth={4 + r * 4} strokeLinecap="round" fill="none" />; })}
+      {kid ? <g><ellipse cx={0} cy={-326} rx={22} ry={28} fill="#d9d4c4" /><ellipse cx={-8} cy={-330} rx={5} ry={7} fill="#050405" /><ellipse cx={9} cy={-330} rx={5} ry={7} fill="#050405" /><path d={`M-26 -356 Q0 -372 26 -356 L28 -334 Q0 -350 -28 -334 Z`} fill={HAIR} /></g>
+        : <g opacity={0.5 + 0.5 * Math.max(0, Math.sin(t * 0.8))}><rect x={-1.5} y={-336} width={3} height={22} fill="#cfcabc" opacity={0.7} /><circle cx={-1.5} cy={-326} r={1.7} fill="#fff" /></g>}
+    </g>
+  </g>);
+};
+
+// Wajah dekat: pucat, rongga mata hitam, mulut tipis yang perlahan terbuka; rambut menyibak (p) lalu mulut membuka (sml).
+export const FaceScary: React.FC<{ t: number; p: number; sml: number; k: string }> = ({ t, p, sml, k }) => {
+  const jit = Math.sin(t * 31) * 0.8 * p, mo = 10 + sml * 70;
+  return (<g>
+    <defs><radialGradient id={`fs${k}`} cx=".5" cy=".4" r=".7"><stop offset="0" stopColor="#e3dfd2" /><stop offset=".6" stopColor="#b9b5a8" /><stop offset="1" stopColor="#5a5a66" /></radialGradient></defs>
+    <path d="M120 1400 Q140 800 540 620 Q940 800 960 1400 Z" fill="#050507" />
+    <path d={`M540 500 Q380 520 360 760 Q360 960 470 1020 Q540 1060 610 1020 Q720 960 720 760 Q700 520 540 500 Z`} fill={`url(#fs${k})`} transform={`translate(${jit} 0)`} />
+    <path d="M400 800 Q420 900 470 980 M680 800 Q660 900 610 980" stroke="#3a3a46" strokeWidth={26} opacity={0.22} fill="none" />
+    {[-1, 1].map((sd) => <g key={sd} transform={`translate(${540 + sd * 82 + jit} 740)`}><ellipse cx={0} cy={0} rx={46} ry={40 + p * 6} fill="#030304" /><circle cx={sd * 4} cy={4 + Math.sin(t * 2.2) * 2} r={5 + p * 2} fill="#f2f2ea" opacity={0.35 + 0.65 * p} /></g>)}
+    <path d={`M${540 + jit} 790 l-12 70 q12 10 24 0 Z`} fill="#8a877c" opacity={0.5} />
+    <ellipse cx={540 + jit} cy={930 + mo * 0.18} rx={44 + sml * 14} ry={mo * 0.5 + 3} fill="#040203" /><path d={`M${490 + jit} ${930} q50 ${-6} ${100} 0`} stroke="#4a3a3a" strokeWidth={4} fill="none" opacity={1 - sml} />
+    {[-1, 1].map((sd) => <g key={sd}>{Array.from({ length: 34 }, (_, i) => { const r = rnd(i + 3 + sd * 7), cover = 1 - p * 0.85; return <path key={i} d={`M${540 + sd * (6 + r * 24)} 470 Q${540 + sd * (110 + r * 70) * (1 + p * 0.9) } 700 ${540 + sd * ((150 + r * 150) * (0.5 + 0.5 * cover) + p * 150)} ${1250 + r * 140 + Math.sin(t * 1.2 + i) * 10}`} stroke={HAIR} strokeWidth={9 + r * 5} fill="none" strokeLinecap="round" />; })}</g>)}
+    {Array.from({ length: 12 }, (_, i) => { const r = rnd(i + 90), cover = 1 - p; return <path key={'f' + i} d={`M${470 + r * 140} 520 q${Math.sin(t + i) * 6} 220 ${(r - 0.5) * 30} ${430}`} stroke={HAIR} strokeWidth={5 + r * 3} fill="none" opacity={cover * 0.9} />; })}
+  </g>);
+};
+
+// Lubang di dinding: tepi plester pecah bergerigi, retakan, puing; di dalam gelap dengan boneka kain berjahit.
+export const HoleScary: React.FC<{ t: number; k: string; doll: number; cloth: number; flick: number }> = ({ t, k, doll, cloth, flick }) => {
+  const N = 30, pts = Array.from({ length: N }, (_, i) => { const a = (i / N) * Math.PI * 2, r = 1 + (rnd(i + 2) - 0.5) * 0.38 + (i % 2 ? 0.06 : -0.06); return [540 + Math.cos(a) * 250 * r, 640 + Math.sin(a) * 310 * r] as [number, number]; });
+  const d = 'M' + pts.map((q) => q.join(' ')).join(' L') + ' Z';
+  return (<g>
+    <defs><radialGradient id={`hg${k}`} cx=".5" cy=".5" r=".6"><stop offset="0" stopColor="#0c0e16" /><stop offset=".7" stopColor="#020203" /><stop offset="1" stopColor="#000" /></radialGradient></defs>
+    <path d={d} fill="none" stroke="#6a6256" strokeWidth={46} strokeLinejoin="round" opacity={0.35} />
+    <path d={d} fill="none" stroke="#a89f8c" strokeWidth={10} strokeLinejoin="round" opacity={0.55} transform="translate(-4 -4)" />
+    {Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * 6.283 + 0.3, r0 = 330 + rnd(i) * 40; return <path key={i} d={`M${540 + Math.cos(a) * r0} ${640 + Math.sin(a) * r0 * 1.1} l${Math.cos(a) * (80 + rnd(i + 9) * 90)} ${Math.sin(a) * (80 + rnd(i + 4) * 90)}`} stroke="#0a0806" strokeWidth={4} opacity={0.7} />; })}
+    <path d={d} fill={`url(#hg${k})`} />
+    <ellipse cx={540} cy={640} rx={210} ry={260} fill="#9fb4e8" opacity={0.08 * flick} />
+    <g opacity={doll}><g transform={`translate(540 ${700 + Math.sin(t * 0.8) * 3}) rotate(${Math.sin(t * 0.6) * 2})`}>
+      <path d="M-62 40 Q-80 -60 -40 -110 L40 -110 Q80 -60 62 40 Q0 70 -62 40 Z" fill="#7a6a52" /><circle cx={0} cy={-170} r={58} fill="#8a7a5e" />
+      <path d="M-58 -175 Q0 -250 58 -175" fill="none" stroke="#2a2016" strokeWidth={12} />
+      {[-1, 1].map((sd) => <g key={sd} transform={`translate(${sd * 22} -176)`} stroke="#120c06" strokeWidth={5} strokeLinecap="round"><path d="M-9 -9 L9 9 M9 -9 L-9 9" /></g>)}
+      <path d="M-24 -138 L24 -138 M-18 -144 v12 M-8 -144 v12 M2 -144 v12 M12 -144 v12" stroke="#120c06" strokeWidth={3.5} />
+      <path d="M-62 -60 q-40 20 -50 70 M62 -60 q40 20 50 70" stroke="#7a6a52" strokeWidth={22} strokeLinecap="round" fill="none" />
+      <circle cx={104} cy={90} r={30} fill="none" stroke="#c9a060" strokeWidth={7} /></g></g>
+    <path d={`M330 900 q160 -90 380 -10 l30 20 q-200 40 -420 0 Z`} fill="#d8cfa8" opacity={cloth} />
+    {Array.from({ length: 16 }, (_, i) => { const q = pts[(i * 2 + 3) % N]; return <path key={'r' + i} d={`M${q[0] + (rnd(i) - 0.5) * 60} ${q[1] + 140 + rnd(i + 3) * 120} l${12 + rnd(i + 5) * 20} ${-8} l-4 ${14 + rnd(i + 8) * 14} Z`} fill="#3a342c" />; })}
+  </g>);
+};
+
+// Kaki hantu di celah pintu: kaki telanjang pucat melayang, ujung gaun compang-camping, helai rambut menjuntai.
+export const FeetPale: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (<g transform={`translate(${x} ${y - 14 + Math.sin(t * 1.4) * 4})`}>
+  <defs><linearGradient id="fpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ccc9bb" /><stop offset="1" stopColor="#a9a698" /></linearGradient></defs>
+  <path d={`M-62 -320 L-54 -90 ${Array.from({ length: 9 }, (_, i) => `L${-54 + i * 14} ${-90 + (i % 2 ? 44 : 6) + rnd(i + 2) * 14}`).join(' ')} L58 -90 L66 -320 Z`} fill="url(#fpg)" opacity={0.9} />
+  {[-1, 1].map((sd) => <g key={sd}><path d={`M${sd * 24 - 8} -60 L${sd * 26 - 5} -6 L${sd * 26 + 6} -6 L${sd * 24 + 8} -60 Z`} fill="#d6d2c4" />
+    <ellipse cx={sd * 26 + 4} cy={4} rx={20} ry={8} fill="#d6d2c4" />{[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={sd * 26 + 14 + j * 3} cy={6 + (j % 2)} r={3.2} fill="#d6d2c4" />)}
+    <ellipse cx={sd * 26} cy={7} rx={16} ry={3} fill="#3a342c" opacity={0.3} /></g>)}
+  {[-34, -12, 14, 38].map((hx, i) => <path key={i} d={`M${hx} -320 q${Math.sin(t * 1.2 + i) * 6} 80 ${(i - 1.5) * 6} ${150 + rnd(i) * 70}`} stroke={HAIR} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.9} />)}
+</g>);
+
+// Lubang di dinding kamar belakang (tampak jauh): tepi plester pecah, bagian dalam gelap, serpihan jatuh.
+export const WallHole: React.FC<{ x: number; y: number; s: number; t: number }> = ({ x, y, s, t }) => {
+  const N = 22, pts = Array.from({ length: N }, (_, i) => { const a = (i / N) * Math.PI * 2, r = 1 + (rnd(i + 7) - 0.5) * 0.42 + (i % 2 ? 0.08 : -0.08); return [Math.cos(a) * 92 * r, Math.sin(a) * 118 * r] as [number, number]; });
+  const d = 'M' + pts.map((q) => q.join(' ')).join(' L') + ' Z';
+  return (<g transform={`translate(${x} ${y}) scale(${s})`}>
+    <defs><radialGradient id="whg" cx=".5" cy=".5" r=".6"><stop offset="0" stopColor="#0a0c14" /><stop offset=".75" stopColor="#010102" /><stop offset="1" stopColor="#000" /></radialGradient></defs>
+    <path d={d} fill="none" stroke="#7a7060" strokeWidth={16} strokeLinejoin="round" opacity={0.45} />
+    <path d={d} fill="none" stroke="#b0a690" strokeWidth={3.5} strokeLinejoin="round" opacity={0.6} transform="translate(-2 -2)" />
+    <path d={d} fill="url(#whg)" />
+    <ellipse cx={0} cy={0} rx={70} ry={92} fill="#9fb4e8" opacity={0.07 + 0.03 * Math.sin(t * 3)} />
+    {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${-70 + i * 17 + rnd(i) * 10} ${128 + rnd(i + 3) * 10} l${10 + rnd(i + 4) * 14} -6 l-3 ${10 + rnd(i) * 8} Z`} fill="#3a342c" />)}
+  </g>);
+};
+
+// Api: lidah api bertingkat (luar, tengah, inti) meliuk, plus percikan membara.
+export const Flames: React.FC<{ t: number; x0: number; x1: number; y: number; n?: number; hmax?: number }> = ({ t, x0, x1, y, n = 14, hmax = 300 }) => (<g>
+  {Array.from({ length: n }, (_, i) => { const bx = x0 + (i + 0.5) * ((x1 - x0) / n), h = (hmax * 0.55 + rnd(i + 3) * hmax * 0.5) * (0.85 + 0.15 * Math.sin(t * 6 + i * 2.1)), w = (x1 - x0) / n * 0.95, sw = Math.sin(t * 5.3 + i * 1.7) * 14;
+    const fl = (k: number, col: string, op: number) => <path d={`M${bx - w * k} ${y} C${bx - w * k * 1.1} ${y - h * 0.35 * k} ${bx + sw * 0.5 - w * 0.25 * k} ${y - h * 0.62 * k} ${bx + sw} ${y - h * k} C${bx + sw * 0.4 + w * 0.3 * k} ${y - h * 0.58 * k} ${bx + w * k * 1.1} ${y - h * 0.3 * k} ${bx + w * k} ${y} Z`} fill={col} opacity={op} />;
+    return <g key={i}>{fl(1, '#e8540c', 0.92)}{fl(0.72, '#ff9a1e', 0.95)}{fl(0.4, '#ffe08a', 0.95)}</g>; })}
+  {Array.from({ length: 26 }, (_, i) => { const k = (t * 0.5 + rnd(i) * 3) % 1; return <circle key={i} cx={x0 + rnd(i + 9) * (x1 - x0) + Math.sin(t * 2 + i) * 24} cy={y - 60 - k * (hmax + 220)} r={2.6 * (1 - k) + 0.8} fill="#ffc060" opacity={(1 - k) * 0.9} />; })}</g>);
