@@ -11,3 +11,6 @@ Dipakai untuk video berikutnya. Semua opsional & mundur-kompatibel (video lama t
 Contoh lengkap: `src/life/Demo.tsx` (komposisi `LifeDemo`, 12 dtk, audio potongan sari).
 Catatan: untuk dialog panjang, hasilkan amp dari WAV penuh sekali, simpan JSON di `src/<video>/amp.json`.
 Batas jujur: hanya diperiksa lewat still-frame; gerak sebenarnya perlu ditonton.
+
+## Latar desa (src/life/Scene.tsx)
+`Sky` (langit, bulan, bintang, awan) + `Village` (gunung, rumah joglo berjendela menyala, beringin, bambu; 3 lapis parallax, perspektif udara) + `Near` (pagar, lampu minyak, pohon, rumput) + `Fireflies`, `Birds`. Pakai di dalam `<Cam>`: `<Village cx={c.x} z={c.z} gy={GY} t={t}/><Near .../>`. Objek dekat sengaja lebih terang dari INK agar tokoh tetap terbaca.
