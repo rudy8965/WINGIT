@@ -17,12 +17,24 @@ export type FigProps = {
 };
 
 export const Fig: React.FC<FigProps> = (p) => (<g><g transform="translate(-4 -5)" opacity={0.32}><FigBody {...p} col="#f0b46a" /></g><FigBody {...p} /></g>);
-// rambut: rantai 7 ruas, tiap ruas tertinggal fasenya (pegas semu) + terdorong kecepatan v (lokal, +maju)
+// rambut: beberapa helai berbentuk lancip melengkung (gelombang merambat + terdorong kecepatan v) + volume mahkota
+const lock = (x: number, y: number, len: number, w: number, ph: number, t: number, v: number, bob: number, a0: number) => {
+  const n = 9, pts: V[] = [[x, y]], ws: number[] = [w]; let a = a0 + Math.max(-0.35, Math.min(1.0, v * 0.0017)), px = x, py = y;
+  for (let i = 1; i <= n; i++) { const k = i / n; a += Math.sin(t * 1.7 - k * 3.2 + ph) * 0.10 * k + Math.sin(t * 4.3 - k * 5 + ph * 2) * 0.035 * k - bob * 0.0035 * k + (Math.PI / 2 - a) * 0.03; px += Math.cos(a) * len / n; py += Math.sin(a) * len / n; pts.push([px, py]); ws.push(w * Math.pow(1 - k, 0.75) * (1 + 0.28 * Math.sin(k * Math.PI)) + 0.6); }
+  const Ls: V[] = [], Rs: V[] = [];
+  pts.forEach((q, i) => { const p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(n, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d; Ls.push([q[0] + nx * ws[i] / 2, q[1] + ny * ws[i] / 2]); Rs.push([q[0] - nx * ws[i] / 2, q[1] - ny * ws[i] / 2]); });
+  const sm = (P: V[]) => P.map((q, i) => i === 0 ? `M${q[0]} ${q[1]}` : `Q${P[i - 1][0]} ${P[i - 1][1]} ${(P[i - 1][0] + q[0]) / 2} ${(P[i - 1][1] + q[1]) / 2}`).join(' ');
+  const Rr = [...Rs].reverse();
+  return `${sm(Ls)} L${Ls[n][0]} ${Ls[n][1]} L${Rr[0][0]} ${Rr[0][1]} ${Rr.slice(1).map((q, i) => `Q${Rr[i][0]} ${Rr[i][1]} ${(Rr[i][0] + q[0]) / 2} ${(Rr[i][1] + q[1]) / 2}`).join(' ')} Z`;
+};
 const Hair: React.FC<{ x: number; y: number; t: number; v: number; long: boolean; col: string; bob: number }> = ({ x, y, t, v, long, col, bob }) => {
-  const n = long ? 7 : 3, L = long ? 24 : 15; let px = x, py = y, a = Math.PI * 0.58 + Math.max(-0.3, Math.min(0.9, v * 0.0016));
-  const pts: V[] = [[px, py]];
-  for (let i = 1; i <= n; i++) { const k = i / n; a += Math.sin(t * 2.3 - i * 0.7) * 0.07 * k + Math.sin(t * 5.1 - i * 1.1) * 0.025 * k - bob * 0.004 * k + (Math.PI / 2 - a + 0.0) * 0.10; px += Math.cos(a) * L; py += Math.sin(a) * L; pts.push([px, py]); }
-  return <g>{pts.slice(1).map((q, i) => <Seg key={i} a={pts[i]} b={q} w1={long ? 26 - i * 2.6 : 22 - i * 5} w2={long ? 26 - (i + 1) * 2.6 : 22 - (i + 1) * 5} col={col} />)}{pts.map((q, i) => <Joint key={i} p={q} r={(long ? 13 - i * 1.3 : 11 - i * 2.5) / 1} col={col} />)}</g>;
+  const k = long ? 1 : 0.42, a0 = Math.PI * 0.6;
+  return <g fill={col}>
+    <ellipse cx={x + 14} cy={y - 8} rx={29} ry={33} />
+    <path d={lock(x - 4, y + 8, 175 * k, 34, 0, t, v, bob, a0)} />
+    <path d={lock(x + 6, y + 22, 135 * k, 26, 1.7, t, v * 0.9, bob, a0 - 0.12)} />
+    <path d={lock(x - 12, y - 2, 150 * k, 20, 3.1, t, v * 1.1, bob, a0 + 0.14)} />
+  </g>;
 };
 const Seg: React.FC<{ a: V; b: V; w1: number; w2: number; col: string }> = ({ a, b, w1, w2, col }) => {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
