@@ -20,20 +20,21 @@ export const Fig: React.FC<FigProps> = (p) => (<g><g transform="translate(-4 -5)
 // rambut: beberapa helai berbentuk lancip melengkung (gelombang merambat + terdorong kecepatan v) + volume mahkota
 const lock = (x: number, y: number, len: number, w: number, ph: number, t: number, v: number, bob: number, a0: number) => {
   const n = 9, pts: V[] = [[x, y]], ws: number[] = [w]; let a = a0 + Math.max(-0.35, Math.min(1.0, v * 0.0017)), px = x, py = y;
-  for (let i = 1; i <= n; i++) { const k = i / n; a += Math.sin(t * 1.7 - k * 3.2 + ph) * 0.10 * k + Math.sin(t * 4.3 - k * 5 + ph * 2) * 0.035 * k - bob * 0.0035 * k + (Math.PI / 2 - a) * 0.03; px += Math.cos(a) * len / n; py += Math.sin(a) * len / n; pts.push([px, py]); ws.push(w * Math.pow(1 - k, 0.75) * (1 + 0.28 * Math.sin(k * Math.PI)) + 0.6); }
+  for (let i = 1; i <= n; i++) { const k = i / n; a += Math.sin(t * 1.7 - k * 3.2 + ph) * 0.10 * k + Math.sin(t * 4.3 - k * 5 + ph * 2) * 0.035 * k - bob * 0.0035 * k + (Math.PI / 2 - a) * 0.10; px += Math.cos(a) * len / n; py += Math.sin(a) * len / n; pts.push([px, py]); ws.push(w * Math.pow(1 - k, 0.75) * (1 + 0.28 * Math.sin(k * Math.PI)) + 0.6); }
   const Ls: V[] = [], Rs: V[] = [];
   pts.forEach((q, i) => { const p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(n, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d; Ls.push([q[0] + nx * ws[i] / 2, q[1] + ny * ws[i] / 2]); Rs.push([q[0] - nx * ws[i] / 2, q[1] - ny * ws[i] / 2]); });
   const sm = (P: V[]) => P.map((q, i) => i === 0 ? `M${q[0]} ${q[1]}` : `Q${P[i - 1][0]} ${P[i - 1][1]} ${(P[i - 1][0] + q[0]) / 2} ${(P[i - 1][1] + q[1]) / 2}`).join(' ');
   const Rr = [...Rs].reverse();
-  return `${sm(Ls)} L${Ls[n][0]} ${Ls[n][1]} L${Rr[0][0]} ${Rr[0][1]} ${Rr.slice(1).map((q, i) => `Q${Rr[i][0]} ${Rr[i][1]} ${(Rr[i][0] + q[0]) / 2} ${(Rr[i][1] + q[1]) / 2}`).join(' ')} Z`;
+  const c = pts.map((q, i) => (i ? `L${q[0]} ${q[1]}` : `M${q[0]} ${q[1]}`)).join(' ');
+  return { c, d: `${sm(Ls)} L${Ls[n][0]} ${Ls[n][1]} L${Rr[0][0]} ${Rr[0][1]} ${Rr.slice(1).map((q, i) => `Q${Rr[i][0]} ${Rr[i][1]} ${(Rr[i][0] + q[0]) / 2} ${(Rr[i][1] + q[1]) / 2}`).join(' ')} Z` };
 };
 const Hair: React.FC<{ x: number; y: number; t: number; v: number; long: boolean; col: string; bob: number }> = ({ x, y, t, v, long, col, bob }) => {
-  const k = long ? 1 : 0.42, a0 = Math.PI * 0.6;
+  const k = long ? 1 : 0.42, a0 = Math.PI * 0.53;
+  const L = [lock(x - 2, y + 14, 168 * k, 40, 0, t, v, bob, a0), lock(x + 8, y + 24, 128 * k, 30, 1.7, t, v * 0.9, bob, a0 - 0.1), lock(x - 10, y + 6, 146 * k, 24, 3.1, t, v * 1.1, bob, a0 + 0.1)];
   return <g fill={col}>
-    <ellipse cx={x + 14} cy={y - 8} rx={29} ry={33} />
-    <path d={lock(x - 4, y + 8, 175 * k, 34, 0, t, v, bob, a0)} />
-    <path d={lock(x + 6, y + 22, 135 * k, 26, 1.7, t, v * 0.9, bob, a0 - 0.12)} />
-    <path d={lock(x - 12, y - 2, 150 * k, 20, 3.1, t, v * 1.1, bob, a0 + 0.14)} />
+    <ellipse cx={x + 10} cy={y - 2} rx={26} ry={30} />
+    {L.map((q, i) => <path key={i} d={q.d} />)}
+    {L.map((q, i) => <path key={'c' + i} d={q.c} fill="none" stroke="#f0b46a" strokeWidth={1.6} opacity={0.22} strokeLinecap="round" />)}
   </g>;
 };
 const Seg: React.FC<{ a: V; b: V; w1: number; w2: number; col: string }> = ({ a, b, w1, w2, col }) => {
