@@ -36,6 +36,7 @@ export const Root: React.FC = () => (
     <Composition id="TaliPocong" component={TaliEp} durationInFrames={Math.round(88.25 * 60)} fps={60} width={1080} height={1920} />
     <Composition id="TaliRef" component={TaliRefEp} durationInFrames={Math.round(89.25 * 60)} fps={60} width={1080} height={1920} />
     {(["sawah", "hutan", "makam"] as const).map((th) => <Composition key={th} id={`Life-${th}`} component={LifeDemo} defaultProps={{ theme: th }} durationInFrames={720} fps={60} width={1280} height={720} />)}
+    <Composition id="LifeMen" component={LifeCast} defaultProps={{ men: true }} durationInFrames={300} fps={60} width={1920} height={720} />
     <Composition id="LifeCast" component={LifeCast} durationInFrames={300} fps={60} width={1920} height={720} />
     <Composition id="LifeDemo" component={LifeDemo} durationInFrames={720} fps={60} width={1280} height={720} />
     <Composition id="ThumbSari" component={ThumbSari} durationInFrames={1} fps={60} width={1280} height={720} />
