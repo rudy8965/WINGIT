@@ -18,15 +18,15 @@ export type FigProps = {
 
 export const Fig: React.FC<FigProps> = (p) => (<g><g transform="translate(-4 -5)" opacity={0.32}><FigBody {...p} col="#f0b46a" /></g><FigBody {...p} /></g>);
 // rambut: beberapa helai berbentuk lancip melengkung (gelombang merambat + terdorong kecepatan v) + volume mahkota
-const lock = (x: number, y: number, len: number, w: number, ph: number, t: number, v: number, bob: number, a0: number) => {
+const lock = (x: number, y: number, len: number, w: number, ph: number, t: number, v: number, bob: number, a0: number, prof?: (k: number) => number) => {
   const n = 9, pts: V[] = [[x, y]], ws: number[] = [w]; let a = a0 + Math.max(-0.35, Math.min(1.0, v * 0.0017)), px = x, py = y;
-  for (let i = 1; i <= n; i++) { const k = i / n; a += Math.sin(t * 1.7 - k * 3.2 + ph) * 0.10 * k + Math.sin(t * 4.3 - k * 5 + ph * 2) * 0.035 * k - bob * 0.0035 * k + (Math.PI / 2 - a) * 0.10; px += Math.cos(a) * len / n; py += Math.sin(a) * len / n; pts.push([px, py]); ws.push(w * Math.pow(1 - k, 0.75) * (1 + 0.28 * Math.sin(k * Math.PI)) + 0.6); }
+  for (let i = 1; i <= n; i++) { const k = i / n; a += Math.sin(t * 1.7 - k * 3.2 + ph) * 0.10 * k + Math.sin(t * 4.3 - k * 5 + ph * 2) * 0.035 * k - bob * 0.0035 * k + (Math.PI / 2 - a) * 0.10; px += Math.cos(a) * len / n; py += Math.sin(a) * len / n; pts.push([px, py]); ws.push(prof ? w * prof(k) : w * Math.pow(1 - k, 0.75) * (1 + 0.28 * Math.sin(k * Math.PI)) + 0.6); }
   const Ls: V[] = [], Rs: V[] = [];
   pts.forEach((q, i) => { const p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(n, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d; Ls.push([q[0] + nx * ws[i] / 2, q[1] + ny * ws[i] / 2]); Rs.push([q[0] - nx * ws[i] / 2, q[1] - ny * ws[i] / 2]); });
   const sm = (P: V[]) => P.map((q, i) => i === 0 ? `M${q[0]} ${q[1]}` : `Q${P[i - 1][0]} ${P[i - 1][1]} ${(P[i - 1][0] + q[0]) / 2} ${(P[i - 1][1] + q[1]) / 2}`).join(' ');
   const Rr = [...Rs].reverse();
   const c = pts.map((q, i) => (i ? `L${q[0]} ${q[1]}` : `M${q[0]} ${q[1]}`)).join(' ');
-  return { c, d: `${sm(Ls)} L${Ls[n][0]} ${Ls[n][1]} L${Rr[0][0]} ${Rr[0][1]} ${Rr.slice(1).map((q, i) => `Q${Rr[i][0]} ${Rr[i][1]} ${(Rr[i][0] + q[0]) / 2} ${(Rr[i][1] + q[1]) / 2}`).join(' ')} Z` };
+  return { c, d: `${sm(Ls)} L${Ls[n][0]} ${Ls[n][1]} L${Rr[0][0]} ${Rr[0][1]} ${Rr.slice(1).map((q, i) => `Q${Rr[i][0]} ${Rr[i][1]} ${(Rr[i][0] + q[0]) / 2} ${(Rr[i][1] + q[1]) / 2}`).join(' ')} Z`, end: pts[n], wEnd: ws[n] };
 };
 const Hair: React.FC<{ x: number; y: number; t: number; v: number; long: boolean; col: string; bob: number }> = ({ x, y, t, v, long, col, bob }) => {
   const k = long ? 1 : 0.42, a0 = Math.PI * 0.53;
@@ -57,8 +57,9 @@ const Braid: React.FC<{ x: number; y: number; t: number; v: number; col: string;
 };
 // kucir: ekor kuda dari mahkota belakang
 const Tail: React.FC<{ x: number; y: number; t: number; v: number; col: string; bob: number }> = ({ x, y, t, v, col, bob }) => {
-  const q = lock(x, y, 135, 28, 0.8, t, v, bob, Math.PI * 0.9), q2 = lock(x + 2, y + 4, 105, 18, 2.4, t, v * 1.1, bob, Math.PI * 0.84);
-  return <g fill={col}><ellipse cx={x + 22} cy={y + 12} rx={25} ry={28} /><path d={q.d} /><path d={q2.d} /><path d={q.c} fill="none" stroke="#f0b46a" strokeWidth={1.5} opacity={0.22} /><circle cx={x} cy={y} r={6} fill="#c84a4a" opacity={0.85} /></g>;
+  const pf = (k: number) => 0.42 + 0.78 * Math.sin(Math.PI * Math.min(1, k * 0.92)), q = lock(x + 2, y + 2, 104, 30, 0.8, t, v, bob, Math.PI * 0.93, pf), q2 = lock(x + 4, y + 8, 78, 20, 2.4, t, v * 1.1, bob, Math.PI * 0.85, pf);
+  return <g fill={col}><ellipse cx={x + 20} cy={y + 14} rx={23} ry={27} /><path d={q.d} /><circle cx={q.end[0]} cy={q.end[1]} r={q.wEnd / 2} /><path d={q2.d} /><circle cx={q2.end[0]} cy={q2.end[1]} r={q2.wEnd / 2} />
+    <path d={q.c} fill="none" stroke="#f0b46a" strokeWidth={1.5} opacity={0.22} /><ellipse cx={x + 1} cy={y + 2} rx={8} ry={11} /><rect x={x - 3} y={y - 6} width={8} height={16} rx={3} fill="#c84a4a" opacity={0.85} /></g>;
 };
 // rambut sebahu (bob) berayun
 const Bob: React.FC<{ x: number; y: number; t: number; v: number; col: string }> = ({ x, y, t, v, col }) => { const sw = Math.sin(t * 1.8) * 2 + Math.max(-6, Math.min(10, v * 0.02));
