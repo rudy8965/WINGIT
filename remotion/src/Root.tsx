@@ -1,6 +1,6 @@
 import React from 'react';
 import { TaliRefEp } from './taliref/Ep';
-import { SariEp, SARI_DUR } from './sari/Ep';
+import { SariEp, SariEpWide, SARI_DUR } from './sari/Ep';
 import { SisirEp, SISIR_DUR } from './sisir/Ep';
 import { SiulEp, SIUL_DUR } from './siul/Ep';
 import { Composition, staticFile } from 'remotion';
@@ -32,6 +32,7 @@ export const Root: React.FC = () => (
     <Composition id="LaranganFull" component={LaranganEp} defaultProps={{ from: 0, to: 32 }} durationInFrames={Math.round(117.74 * 60)} fps={60} width={1080} height={1920} />
     <Composition id="TaliPocong" component={TaliEp} durationInFrames={Math.round(88.25 * 60)} fps={60} width={1080} height={1920} />
     <Composition id="TaliRef" component={TaliRefEp} durationInFrames={Math.round(89.25 * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="RumahSari169" component={SariEpWide} durationInFrames={Math.round(SARI_DUR * 60)} fps={60} width={1920} height={1080} />
     <Composition id="RumahSari" component={SariEp} durationInFrames={Math.round(SARI_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="SisirTengahMalam" component={SisirEp} durationInFrames={Math.round(SISIR_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="SiulBersiul" component={SiulEp} durationInFrames={Math.round(SIUL_DUR * 60)} fps={60} width={1080} height={1920} />
