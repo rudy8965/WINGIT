@@ -56,7 +56,7 @@ export const FaceScary: React.FC<{ t: number; p: number; sml: number; k: string 
         <path d="M510 922 v9 M530 920 v8 M552 920 v8 M570 924 v8 M520 946 v10 M560 946 v10" stroke="#2a2028" strokeWidth={1.4} opacity={0.55} />
       </g></g>
     <path d="M400 800 Q420 900 470 980 M680 800 Q660 900 610 980" stroke="#3a3a46" strokeWidth={26} opacity={0.22} fill="none" />
-    {[-1, 1].map((sd) => { const ev = 0.3 + 0.7 * p, rl = Math.sin(t * 0.9 + sd) * 3 * p; return (<g key={sd} transform={`translate(${540 + sd * 84 + jit} 742) scale(${sd} 1)`}>
+    {[-1, 1].map((sd) => { const ev = 0.3 + 0.7 * p, rl = Math.sin(t * 0.9 + sd) * 3 * p; return (<g key={sd} transform={`translate(${540 + sd * 84 + jit} 742) scale(${sd} ${1 - sml * 0.24})`}>
       <path d="M-62 14 Q-4 52 56 20 Q10 70 -52 40 Z" fill="#2a2a34" opacity={0.55} />
       <path d="M-50 -6 Q-2 -34 54 8 Q4 34 -50 -6 Z" fill="#050407" />
       <g opacity={ev}><path d="M-42 -3 Q-2 -24 46 8 Q4 26 -42 -3 Z" fill="#c9c6bb" /><circle cx={4 + rl} cy={4} r={12} fill="#3a3a44" /><circle cx={4 + rl} cy={4} r={4.5} fill="#000" /><circle cx={0 + rl} cy={0} r={1.8} fill="#fff" opacity={0.85} />
@@ -65,10 +65,15 @@ export const FaceScary: React.FC<{ t: number; p: number; sml: number; k: string 
       <path d={`M${20} 30 q8 ${60 + p * 90} ${-4} ${150 + p * 120}`} stroke="#050407" strokeWidth={5} fill="none" opacity={0.55 * p} strokeLinecap="round" />
     </g>); })}
     
-    {(() => { const w = 46 + sml * 74, up = sml * 22, dn = 6 + sml * 52, x = 540 + jit, y = 934; return (<g>
-      <path d={`M${x - w} ${y - up} Q${x} ${y + dn} ${x + w} ${y - up} Q${x} ${y + 3 + sml * 14} ${x - w} ${y - up} Z`} fill="#040203" />
-      {sml > 0.15 && <path d={`M${x - w * 0.8} ${y - up * 0.7 + 3} Q${x} ${y + dn * 0.28 + 4} ${x + w * 0.8} ${y - up * 0.7 + 3}`} stroke="#d8d4c4" strokeWidth={5 + sml * 5} strokeDasharray="5 4" fill="none" opacity={0.85 * sml} />}
-      <path d={`M${x - w} ${y - up} q-10 -10 -14 -24 M${x + w} ${y - up} q10 -10 14 -24`} stroke="#2a2a38" strokeWidth={4} fill="none" opacity={0.5 * sml} /></g>); })()}
+    {(() => { const w = 46 + sml * 82, up = sml * 28, dn = 6 + sml * 46, x = 540 + jit, y = 934, uy = (u: number, c: number) => (1 - u) * (1 - u) * (y - up) + 2 * u * (1 - u) * c + u * u * (y - up), cu = y + 3 + sml * 14, cl = y + dn;
+      const teeth = (c: number, n: number, dir: number, sd: number) => Array.from({ length: n }, (_, i) => { const u = (i + 0.5) / n, tx = x - w + u * 2 * w, ty = uy(u, c), h = (5 + rnd(i + sd) * 12) * sml * (1 - Math.abs(u - 0.5) * 0.8), tw = 5 + rnd(i + sd + 9) * 5, sk = (rnd(i + sd + 4) - 0.5) * 6;
+        return <path key={sd + '_' + i} d={`M${tx - tw / 2} ${ty} L${tx + tw / 2} ${ty} L${tx + tw / 2 + sk} ${ty + dir * h} L${tx - tw / 2 + sk} ${ty + dir * h * 0.9} Z`} fill={rnd(i + sd + 2) > 0.7 ? '#bdb59a' : '#e2ddc8'} stroke="#1a1010" strokeWidth={0.8} />; });
+      return (<g>
+        {[-1, 1].map((sd) => <g key={sd}><ellipse cx={x + sd * w * 0.92} cy={y - up - 30} rx={42} ry={28} fill={`url(#hi${k})`} opacity={sml} /><path d={`M${x + sd * w} ${y - up} q${sd * 22} -12 ${sd * 26} -46 M${x + sd * (w + 6)} ${y - up + 4} q${sd * 30} -6 ${sd * 38} -34`} stroke="#22222e" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.5 * sml} />
+          <path d={`M${x + sd * w} ${y - up} l${sd * 18} ${-4} m${-sd * 10} 8 l${sd * 16} 6`} stroke="#4a2a2e" strokeWidth={2} opacity={0.6 * sml} /></g>)}
+        <path d={`M${x - w} ${y - up} Q${x} ${cl} ${x + w} ${y - up} Q${x} ${cu} ${x - w} ${y - up} Z`} fill="#040203" />
+        {sml > 0.1 && <g>{teeth(cu, 15, 1, 3)}{teeth(cl, 11, -1, 40)}</g>}
+      </g>); })()}
     {[-1, 1].map((sd) => <g key={sd}>{Array.from({ length: 34 }, (_, i) => { const r = rnd(i + 3 + sd * 7), cover = 1 - p * 0.85; return <path key={i} d={`M${540 + sd * (6 + r * 24)} 470 Q${540 + sd * (110 + r * 70) * (1 + p * 0.9) } 700 ${540 + sd * ((150 + r * 150) * (0.5 + 0.5 * cover) + p * 150)} ${1250 + r * 140 + Math.sin(t * 1.2 + i) * 10}`} stroke={HAIR} strokeWidth={9 + r * 5} fill="none" strokeLinecap="round" />; })}</g>)}
     {Array.from({ length: 12 }, (_, i) => { const r = rnd(i + 90), cover = 1 - p; return <path key={'f' + i} d={`M${470 + r * 140} 520 q${Math.sin(t + i) * 6} 220 ${(r - 0.5) * 30} ${430}`} stroke={HAIR} strokeWidth={5 + r * 3} fill="none" opacity={cover * 0.9} />; })}
   </g>);
