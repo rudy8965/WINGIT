@@ -32,5 +32,5 @@ export const BambuShadow: React.FC<{ t: number; o?: number; seed?: number }> = (
 
 // kisi anyaman dinding (gedhek) tipis
 export const Gedhek: React.FC<{ o?: number }> = ({ o = 0.1 }) => (
-  <g opacity={o} stroke="#000" strokeWidth={3}>{Array.from({ length: 18 }, (_, i) => <line key={'v' + i} x1={-420 + i * 110} y1={0} x2={-420 + i * 110} y2={1300} />)}{Array.from({ length: 12 }, (_, i) => <line key={'h' + i} x1={-420} y1={i * 110} x2={1500} y2={i * 110} />)}</g>
+  <g opacity={o} stroke="#000" strokeWidth={3}>{Array.from({ length: 11 }, (_, i) => <line key={'v' + i} x1={-420 + i * 190} y1={0} x2={-420 + i * 190} y2={1300} />)}{Array.from({ length: 7 }, (_, i) => <line key={'h' + i} x1={-420} y1={i * 190} x2={1500} y2={i * 190} />)}</g>
 );

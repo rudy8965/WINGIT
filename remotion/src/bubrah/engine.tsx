@@ -171,6 +171,7 @@ export const ShotView: React.FC<{ sh: Shot; i: number; g: number; durS: number; 
     {['room', 'hall', 'backroom', 'door'].includes(sh.bg) && <RoomDeco bg={sh.bg} t={t} wide={!!wide} seed={i} />}
     {['room', 'hall', 'backroom', 'door'].includes(sh.bg) && <Gedhek o={0.09} />}
     {['village', 'yard', 'house', 'room', 'door', 'backroom', 'hall', 'wiryo'].includes(sh.bg) && <BambuShadow t={t} seed={i} o={['day', 'dusk', 'warm'].includes(sh.m) ? 0.34 : 0.17} />}
+    {['room', 'hall', 'backroom', 'door', 'wiryo'].includes(sh.bg) && sh.c?.filter(c0 => c0.w === 'wiryo').map((c0, j) => { const c: Cast = Array.isArray(c0.x) && !c0.mv ? { ...c0, mv: [sh.r[0], sh.r[1] + 1] } : c0; return <g key={'sh' + j} opacity={0.18} filter="url(#kelirBlur)" transform="translate(-170 -330) scale(1.38)"><Person c={c} t={t} gt={gt} P={P} cur={cur} torchK={k + 'z' + j} /></g>; })}
     {sh.c?.map((c0, j) => { const c: Cast = Array.isArray(c0.x) && !c0.mv ? { ...c0, mv: [sh.r[0], sh.r[1] + 1] } : c0; return <Person key={j} c={c} t={t} gt={gt} P={P} cur={cur} torchK={k + j} fear={ghostFactor(sh, gt)} bg={sh.bg} />; })}
     {vs.map((q, j) => <Arcs key={j} x={q[1] as number} y={q[2] as number} t={t} dir={q[3] as number} n={4} spd={0.7} amp={1.4} col="#fff0c4" />)}
     {ns.map((q, j) => <g key={j}>{Array.from({ length: 5 }, (_, n) => { const kk = ((t * 0.4 + n / 5) % 1); return <g key={n} transform={`translate(${(q[1] as number) + Math.sin(kk * 9 + n) * 30} ${(q[2] as number) - kk * 360}) rotate(${Math.sin(kk * 8 + n) * 16})`} opacity={Math.sin(kk * Math.PI) * 0.8}><ellipse cx={0} cy={0} rx={13} ry={9} fill="#f6e8c0" /><rect x={9} y={-44} width={4} height={44} fill="#f6e8c0" /></g>; })}</g>)}
@@ -199,3 +200,11 @@ export const ghostFactor = (sh: Shot, t: number) => {
 };
 
 PAL.dark.rim = 0.75; PAL.dark.rimCol = '#a8c0f0'; PAL.night.rim = 0.5; PAL.night.rimCol = '#9fb4e8'; PAL.rain.rim = 0.55; PAL.rain.rimCol = '#9fb4e8';
+
+// Palet kelir: dinding terang (jadi amber bercahaya setelah gradasi), tanah dan tokoh gelap pekat.
+Object.assign(PAL.dusk, { a: '#b07838', b: '#e0a85e', c: '#f4c47e', w1: '#d49a54', w2: '#c58c48', fl: '#5a3a1c', ink: '#0a0604', g1: '#2a190c', g2: '#120a05', rim: 0.2, rimCol: '#ffd08a' });
+Object.assign(PAL.warm, { a: '#b07838', b: '#e0a85e', c: '#f4c47e', w1: '#d49a54', w2: '#c58c48', fl: '#5a3a1c', ink: '#0a0604', g1: '#2a190c', g2: '#120a05', rim: 0.2, rimCol: '#ffd08a' });
+Object.assign(PAL.day, { a: '#d8d3c4', b: '#e6e1d2', c: '#efe9da', w1: '#cfc6b0', w2: '#c2b9a2', fl: '#6a5d48', ink: '#0c0a08', g1: '#3a3228', g2: '#1a1612', rim: 0.15, rimCol: '#fff0d0' });
+Object.assign(PAL.night, { a: '#3a2a1a', b: '#6a4a2a', c: '#8a6038', w1: '#9a6a38', w2: '#8a5c30', fl: '#2a1c10', ink: '#060403', g1: '#1a110a', g2: '#0a0603', rim: 0.2, rimCol: '#ffc880' });
+Object.assign(PAL.rain, { a: '#2a1e12', b: '#4a3420', c: '#6a4a2a', w1: '#7a5430', w2: '#6a4828', fl: '#20150c', ink: '#050302', g1: '#140d07', g2: '#080503', rim: 0.2, rimCol: '#ffc880' });
+Object.assign(PAL.dark, { a: '#2a1c10', b: '#44301c', c: '#5e4426', w1: '#6a4a2a', w2: '#5a3e22', fl: '#1a1109', ink: '#030201', g1: '#0e0904', g2: '#060402', rim: 0.25, rimCol: '#ffc880' });

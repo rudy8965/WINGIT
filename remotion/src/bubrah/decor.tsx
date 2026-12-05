@@ -12,8 +12,8 @@ export const RoomDeco: React.FC<{ bg: string; t: number; wide: boolean; seed: nu
   const col = '#0b0907', rim = '#8f8470';
   return (<g pointerEvents="none">
     {/* noda & rembesan */}
-    {Array.from({ length: 5 }, (_, i) => <ellipse key={i} cx={x0 + R(i) * W} cy={y0 + 140 + R(i + 5) * 380} rx={60 + R(i + 9) * 110} ry={40 + R(i + 3) * 80} fill="#000" opacity={0.1 + R(i + 7) * 0.1} />)}
-    {[0, 1].map((i) => { const lx = x0 + 220 + R(i + 20) * (W - 440); return <path key={'lk' + i} d={`M${lx} ${y0} q${6 + R(i) * 8} 200 ${-4} ${FL - y0 - 180}`} stroke="#000" strokeWidth={14 + R(i + 2) * 12} opacity={0.14} fill="none" strokeLinecap="round" />; })}
+    {Array.from({ length: 5 }, (_, i) => <ellipse key={i} cx={x0 + R(i) * W} cy={y0 + 140 + R(i + 5) * 380} rx={60 + R(i + 9) * 110} ry={40 + R(i + 3) * 80} fill="#000" opacity={0.025 + R(i + 7) * 0.025} />)}
+    {[0, 1].map((i) => { const lx = x0 + 220 + R(i + 20) * (W - 440); return <path key={'lk' + i} d={`M${lx} ${y0} q${6 + R(i) * 8} 200 ${-4} ${FL - y0 - 180}`} stroke="#000" strokeWidth={14 + R(i + 2) * 12} opacity={0.05} fill="none" strokeLinecap="round" />; })}
     {/* cat mengelupas di pojok */}
     {[[x0, y0], [x1, y0]].map(([cx, cy], i) => <path key={'pl' + i} d={`M${cx} ${cy} L${cx + (i ? -1 : 1) * (120 + R(i + 30) * 80)} ${cy} Q${cx + (i ? -1 : 1) * 80} ${cy + 60} ${cx + (i ? -1 : 1) * (40 + R(i) * 40)} ${cy + 130 + R(i + 4) * 40} L${cx} ${cy + 90} Z`} fill="#8a7e68" opacity={0.08} />)}
     <Web x={x0} y={y0} sx={1} sy={1} r={150 + R(1) * 60} /><Web x={x1} y={y0} sx={-1} sy={1} r={120 + R(2) * 80} />
