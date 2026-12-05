@@ -1,4 +1,5 @@
 import React from 'react';
+import { SariSfx } from './Sfx';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { W, H, Grain, VignetteSvg } from '../jono/lib';
 import { Motes } from '../taliref/fig';
@@ -48,6 +49,7 @@ export const SariEp: React.FC<{ wide?: boolean }> = ({ wide = false }) => {
       {wrap(clean(c.text)).map((l, i) => <div key={i} style={{ fontFamily: 'Crimson', fontSize: 44, lineHeight: 1.22, color: DIALOG.has(ci) ? '#f0b255' : '#f1e6c8', textShadow: '0 2px 10px #000' }}>{l}</div>)}</div>
     </>)}
     <Audio src={staticFile('sari.wav')} />
+    <SariSfx />
   </AbsoluteFill>);
 };
 

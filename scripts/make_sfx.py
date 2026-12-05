@@ -39,4 +39,14 @@ t = tt(1.0); hb = np.zeros_like(t)
 for s0, a in ((0.02, 1), (0.30, 0.7)):
     i = int(s0*SR); m = tt(0.2); hb[i:i+len(m)] += np.sin(2*np.pi*52*m)*np.exp(-m*20)*a
 save('heartbeat', hb)
+# hujan (loop), ketukan tunggal, benda jatuh, palu, gembok, klik saklar
+n = rng.standard_normal(int(12*SR)); r = hp(lp(n, 7000), 900)*(0.85+0.15*lp(rng.standard_normal(len(n)), 3)*8); save('rain', r)
+m = tt(0.2); save('tok1', np.sin(2*np.pi*140*m)*np.exp(-m*38) + lp(rng.standard_normal(len(m)), 2200)*np.exp(-m*52)*0.6)
+m = tt(0.7); save('thud', np.sin(2*np.pi*48*m)*np.exp(-m*9) + lp(rng.standard_normal(len(m)), 500)*np.exp(-m*14)*0.7 + lp(rng.standard_normal(len(m)), 3000)*np.exp(-m*40)*0.3)
+m = tt(0.35); save('hammer', np.sin(2*np.pi*95*m)*np.exp(-m*22) + lp(rng.standard_normal(len(m)), 4000)*np.exp(-m*45)*0.8 + np.sin(2*np.pi*1300*m)*np.exp(-m*60)*0.2)
+m = tt(0.9); g = np.zeros_like(m)
+for s0 in (0.02, 0.17, 0.33, 0.62):
+    i = int(s0*SR); q = tt(0.08); g[i:i+len(q)] += np.sin(2*np.pi*(2300+s0*900)*q)*np.exp(-q*70)*0.7 + hp(rng.standard_normal(len(q)), 1500)*np.exp(-q*80)*0.4
+save('lock', g)
+m = tt(0.06); save('click', hp(rng.standard_normal(len(m)), 1000)*np.exp(-m*90) + np.sin(2*np.pi*900*m)*np.exp(-m*120)*0.5)
 print('ok', sorted(os.listdir(out)))

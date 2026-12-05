@@ -5,7 +5,7 @@ import { Audio, Sequence, staticFile, useVideoConfig } from 'remotion';
 export const LEVEL = { bed: 0.09, wind: 0.07, step: 0.22, hit: 0.35 };
 
 /** Ambience berulang dengan fade in/out. */
-export const Bed: React.FC<{ file: 'crickets' | 'wind'; vol: number; dur: number; fade?: number }> = ({ file, vol, dur, fade = 1.5 }) => {
+export const Bed: React.FC<{ file: 'crickets' | 'wind' | 'rain'; vol: number; dur: number; fade?: number }> = ({ file, vol, dur, fade = 1.5 }) => {
   const { fps } = useVideoConfig();
   return <Audio src={staticFile(`sfx/${file}.wav`)} loop volume={(f) => { const t = f / fps; return vol * Math.min(1, t / fade, Math.max(0, (dur - t) / fade)); }} />;
 };
