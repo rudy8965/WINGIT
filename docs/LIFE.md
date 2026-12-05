@@ -14,3 +14,6 @@ Batas jujur: hanya diperiksa lewat still-frame; gerak sebenarnya perlu ditonton.
 
 ## Latar desa (src/life/Scene.tsx)
 `Sky` (langit, bulan, bintang, awan) + `Village` (gunung, rumah joglo berjendela menyala, beringin, bambu; 3 lapis parallax, perspektif udara) + `Near` (pagar, lampu minyak, pohon, rumput) + `Fireflies`, `Birds`. Pakai di dalam `<Cam>`: `<Village cx={c.x} z={c.z} gy={GY} t={t}/><Near .../>`. Objek dekat sengaja lebih terang dari INK agar tokoh tetap terbaca.
+
+## Tema latar lain (src/life/Scene2.tsx)
+`<Sky2 theme/>` + `<World2 theme cx z gy t/>` untuk `sawah` (senja, petak padi, dangau, orang-orangan), `hutan` (kabut, batang, bambu, kunang-kunang), `makam` (bulan, pohon mati, nisan, cungkup, gagak, lilin). Komposisi cek: `Life-sawah`, `Life-hutan`, `Life-makam`.

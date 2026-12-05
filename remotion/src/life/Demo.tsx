@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Fig, INK } from '../taliref/fig';
 import { Sky, Village, Near, Fireflies, Birds } from './Scene';
+import { Sky2, World2, Theme } from './Scene2';
 import { Cam } from './Cam';
 import { ease, mouthAt, strideFor, vel } from './life';
 import AMP from './demo.amp.json';
@@ -12,7 +13,7 @@ const TAB: number[] = (() => { const a = [300]; for (let i = 1; i <= 1000; i++) 
 const posA = (t: number) => TAB[Math.min(TAB.length - 1, Math.max(0, Math.round(t * 60)))];
 const win = (t: number, w: [number, number][]) => Math.max(...w.map(([a, b]) => ease((t - a) / 0.08) * (1 - ease((t - b) / 0.12))));
 
-export const LifeDemo: React.FC = () => {
+export const LifeDemo: React.FC<{ theme?: Theme }> = ({ theme }) => {
   const f = useCurrentFrame(), { width: W, height: H, fps } = useVideoConfig(), t = f / fps;
   const vA = speed(t), xA = posA(t), xB = posA(t) - 120;
   const gA = win(t, [[0.39, 1.87], [9.26, 11.2]]), gB = win(t, [[2.67, 4.71]]);
@@ -21,10 +22,10 @@ export const LifeDemo: React.FC = () => {
   return (<AbsoluteFill style={{ background: '#1a0f08' }}>
     <Audio src={staticFile('lifedemo.wav')} />
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
-      <Sky W={W} H={H} t={t} />
+      {theme ? <Sky2 W={W} H={H} t={t} theme={theme} /> : <Sky W={W} H={H} t={t} />}
       <Cam t={t} W={W} H={H} follow={(u) => [(posA(u) + posA(u) - 120) / 2, 430]} zoom={(u) => 1 + 0.28 * ease((u - 5.4) / 2.2)} cx={0.46} cy={0.64}>
         {(c) => (<g>
-          <Village cx={c.x} z={c.z} gy={GY} t={t} /><Near cx={c.x} z={c.z} gy={GY} t={t} /><Fireflies t={t} cx={c.x} y={GY} />
+          {theme ? <World2 cx={c.x} z={c.z} gy={GY} t={t} theme={theme} /> : <g><Village cx={c.x} z={c.z} gy={GY} t={t} /><Near cx={c.x} z={c.z} gy={GY} t={t} /><Fireflies t={t} cx={c.x} y={GY} /></g>}
           <Fig x={xB} dir={1} {...common} hair="long" skirt="kain" bun={false} mouth={mB} col={INK} />
           <Fig x={xA} dir={1} {...common} hat="peci" mouth={mA} col={INK} />
         </g>)}
