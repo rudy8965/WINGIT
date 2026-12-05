@@ -1,6 +1,7 @@
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { W } from '../jono/lib';
+import amp from './amp.json';
 import { rnd, clamp, sm, mix, INK, Fig, Bg, Ground, Banana, Palm, Steam, Stamp } from './fig';
 
 const useT = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(); return f / fps; };
@@ -8,6 +9,8 @@ type V = [number, number];
 const Cam: React.FC<{ z?: number; ox?: number; oy?: number; dx?: number; dy?: number; children: React.ReactNode }> = ({ z = 1, ox = 540, oy = 900, dx = 0, dy = 0, children }) => (<g transform={`translate(${ox} ${oy}) scale(${z}) translate(${-ox + dx} ${-oy + dy})`}>{children}</g>);
 const flick = (t: number) => 1 + Math.sin(t * 13.1) * 0.035 + Math.sin(t * 31.7) * 0.025;
 const FL = 1190;
+const A = (sec: number) => (amp as number[])[Math.min(amp.length - 1, Math.max(0, Math.round(sec * 60)))] || 0;
+type P = { g?: number };
 
 // ───────── kamar ─────────
 const Room: React.FC<{ t: number; bedX?: number; bedW?: number; pillow?: boolean; window?: boolean; children?: React.ReactNode }> = ({ t, bedX = 70, bedW = 620, pillow = true, window = true, children }) => (<g>
@@ -88,13 +91,13 @@ export const S4: React.FC = () => { const t = useT(); const hand = sm(t, 1.4, 2.
     <Fig x={640} y={FL + 10} s={1.12} dir={-1} t={t} bun skirt="long" head={t > 2.4 ? 8 : 0} armF={[mix(24, 100, hand), mix(-150, -196, hand)]} holdF={h => <rect x={h[0] - 2} y={h[1] - 22} width={34} height={44} fill="#f1e6c6" opacity={t >= 2.3 ? 1 : 0} />} /></Cam>); };
 
 // 5. dialog di teras
-export const S5: React.FC = () => { const t = useT(); const a = t < 3.06;
+export const S5: React.FC<P> = ({ g: g0 = 0 }) => { const t = useT(), tk = A(g0 + t); const a = t < 3.06;
   return (<Cam z={1.05} ox={540} oy={900}><Bg gx={540} gy={780} gr={700} top="#150a05" mid="#80501f" bot="#c98a46" glow={flick(t)} />
     <rect x={0} y={0} width={W} height={150} fill={INK} /><rect x={0} y={150} width={34} height={1100} fill={INK} /><rect x={1046} y={150} width={34} height={1100} fill={INK} />
     <line x1={540} y1={150} x2={540} y2={330} stroke={INK} strokeWidth={5} /><path d="M520 340 Q540 300 560 340 L554 372 L526 372 Z" fill={INK} /><circle cx={540} cy={360} r={64 * flick(t)} fill="#ffe0a4" opacity={0.35} />
     <Ground y={FL} />
-    <Fig x={300} y={FL} s={1.2} dir={1} t={t} walk={0} head={a ? Math.sin(t * 2) * 2 : 4} armF={a ? [78 + Math.sin(t * 3) * 14, -250 + Math.sin(t * 2.2) * 38] : [40, -180]} />
-    <Fig x={780} y={FL} s={1.2} dir={-1} t={t} hat="peci" head={a ? 0 : 6} lean={a ? 0 : -2} armF={a ? undefined : [60 + Math.sin(t * 2.5) * 8, -198 + Math.sin(t * 2) * 16]} /></Cam>); };
+    <Fig x={300} y={FL} s={1.2} dir={1} t={t} walk={0} talk={a ? tk : 0} head={a ? Math.sin(t * 2) * 2 : 4} armF={a ? [78 + Math.sin(t * 3) * 14, -250 + Math.sin(t * 2.2) * 38] : [40, -180]} />
+    <Fig x={780} y={FL} s={1.2} dir={-1} t={t} hat="peci" talk={a ? 0 : tk} head={a ? 0 : 6} lean={a ? 0 : -2} armF={a ? undefined : [60 + Math.sin(t * 2.5) * 8, -198 + Math.sin(t * 2) * 16]} /></Cam>); };
 
 // 6. kamar jam 2: bau, lalu suara kain diseret
 export const S6: React.FC = () => { const t = useT(); const cut = 8.2, post = t > cut + 0.5;
@@ -124,21 +127,21 @@ export const S7: React.FC = () => { const t = useT(); const wx = mix(-60, 400, t
 
 // ───────── Mbah Karto ─────────
 const Incense: React.FC<{ x: number; y: number; s?: number; t: number; h?: number }> = ({ x, y, s = 1, t, h = 470 }) => (<g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-34 0 L-20 -30 L20 -30 L34 0 Z" fill={INK} /><path d={`M0 -30 ${Array.from({ length: 24 }, (_, i) => `L${Math.sin(i * 0.6 + t * 1.4) * (3 + i * 0.5)} ${-30 - (i / 23) * h}`).join(' ')}`} stroke="#3a2210" strokeWidth={7} fill="none" opacity={0.55} strokeLinecap="round" /></g>);
-const Mbah = (t: number, g: number) => [
-  <Fig key="w" x={300} y={FL + 10} s={1.5} dir={1} t={t} pose="kneel" hat="peci" head={g === 1 ? Math.sin(t * 2) * 2 : g === 2 ? 5 : 0} armF={g === 0 ? [80 + Math.sin(t * 2.6) * 14, -150 + Math.sin(t * 2.6) * 44] : g === 2 ? [86, -168 + Math.sin(t * 3) * 36] : [42, -110]} armB={[30, -92]} />,
-  <Fig key="m" x={800} y={FL + 10} s={1.55} dir={-1} t={t} pose="kneel" hat="udeng" beard head={g === 0 ? 6 : 0} armF={g === 1 ? [112, -146] : [44, -108]} armB={[28, -92]} />];
-export const S8: React.FC = () => { const t = useT(); const g = t < 5.9 ? 0 : t < 8.1 ? 1 : 2;
+const Mbah = (t: number, g: number, tk: number) => [
+  <Fig key="w" x={300} y={FL + 10} s={1.5} dir={1} t={t} pose="kneel" hat="peci" talk={g === 0 || g === 2 ? tk : 0} head={g === 1 ? Math.sin(t * 2) * 2 : g === 2 ? 5 : 0} armF={g === 0 ? [80 + Math.sin(t * 2.6) * 14, -150 + Math.sin(t * 2.6) * 44] : g === 2 ? [86, -168 + Math.sin(t * 3) * 36] : [42, -110]} armB={[30, -92]} />,
+  <Fig key="m" x={800} y={FL + 10} s={1.55} dir={-1} t={t} pose="kneel" hat="udeng" beard talk={g === 1 ? tk : 0} head={g === 0 ? 6 : 0} armF={g === 1 ? [112, -146] : [44, -108]} armB={[28, -92]} />];
+export const S8: React.FC<P> = ({ g: g0 = 0 }) => { const t = useT(), tk = A(g0 + t); const g = t < 5.9 ? 0 : t < 8.1 ? 1 : 2;
   return (<Cam z={1 + t * 0.004} ox={540} oy={950}><Bg gx={540} gy={740} gr={760} top="#180c06" mid="#965c28" bot="#cf9850" glow={flick(t)} />
     <rect x={0} y={190} width={W} height={20} fill={INK} />{[150, 235].map(x => <g key={x}><line x1={x} y1={210} x2={x} y2={262} stroke={INK} strokeWidth={4} /><ellipse cx={x} cy={276} rx={10} ry={16} fill={INK} /></g>)}
     <rect x={970} y={210} width={110} height={1000} fill={INK} /><Ground y={FL} />
-    <Incense x={540} y={FL + 2} t={t} />{Mbah(t, g)}</Cam>); };
+    <Incense x={540} y={FL + 2} t={t} />{Mbah(t, g, tk)}</Cam>); };
 
 // 9. Mbah menegur: dekat
-export const S9: React.FC = () => { const t = useT(); const a = t < 2.3, b = t < 4.7;
+export const S9: React.FC<P> = ({ g: g0 = 0 }) => { const t = useT(), tk = A(g0 + t); const a = t < 2.3, b = t < 4.7;
   const arm: V = a ? [mix(30, 44, sm(t, 0, 0.5)), mix(-90, -150, sm(t, 0, 0.6)) - 100 + Math.sin(t * 3) * 14] : b ? [mix(60, 160, sm(t, 2.3, 2.9)), -150 + Math.sin(t * 5) * 5] : [150, -112 + Math.sin(t * 2) * 8];
   return (<Cam z={1 + t * 0.012} ox={520} oy={820}><Bg gx={520} gy={700} gr={800} top="#170b05" mid="#90561f" bot="#c98c45" glow={flick(t)} />
     <Ground y={FL} /><Incense x={900} y={FL + 2} t={t} h={600} />
-    <Fig x={420} y={FL + 20} s={2.7} dir={1} t={t} pose="kneel" hat="udeng" beard lean={t > 4.7 ? sm(t, 4.7, 5.6) * 10 : 0} head={t > 4.7 ? 6 : 0} armF={arm} armB={[26, -96]} /></Cam>); };
+    <Fig x={420} y={FL + 20} s={2.7} dir={1} t={t} pose="kneel" hat="udeng" beard talk={tk} lean={t > 4.7 ? sm(t, 4.7, 5.6) * 10 : 0} head={t > 4.7 ? 6 : 0} armF={arm} armB={[26, -96]} /></Cam>); };
 
 // 10. Wahyu pulang, tanah basah di depan pintu
 export const S10: React.FC = () => { const t = useT(); const wx = t < 3.0 ? mix(-80, 400, sm(t, 0, 3.0) * 0.6 + (t / 3.0) * 0.4) : 400, walking = t < 3.0, ring = sm(t, 3.7, 4.8);
@@ -174,6 +177,6 @@ export const S13: React.FC = () => { const t = useT(); const out = sm(t, 1.6, 3.
     <BigArm sh={[1380, 430]} hand={[770 + Math.sin(t * 1.4) * 3, 820]} /></Room></Cam>
     <rect width={W} height={1300} fill="#000" opacity={out} /></g>); };
 
-export const SCENES = [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13];
+export const SCENES: React.FC<P>[] = [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13];
 // [mulai(s), selesai(s)] dari WAV pengguna
 export const SPAN: [number, number][] = [[0, 2.82], [2.82, 9.83], [9.83, 16.23], [16.23, 20.36], [20.36, 26.5], [26.5, 44.04], [44.04, 49.14], [49.14, 59.57], [59.57, 67.24], [67.24, 72.1], [72.1, 81.9], [81.9, 85.0], [85.0, 89.25]];
