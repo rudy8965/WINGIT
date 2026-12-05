@@ -17,3 +17,6 @@ Batas jujur: hanya diperiksa lewat still-frame; gerak sebenarnya perlu ditonton.
 
 ## Tema latar lain (src/life/Scene2.tsx)
 `<Sky2 theme/>` + `<World2 theme cx z gy t/>` untuk `sawah` (senja, petak padi, dangau, orang-orangan), `hutan` (kabut, batang, bambu, kunang-kunang), `makam` (bulan, pohon mati, nisan, cungkup, gagak, lilin). Komposisi cek: `Life-sawah`, `Life-hutan`, `Life-makam`.
+
+## Tokoh wanita
+`<Fig woman hair="bun" skirt="long" .../>`: pinggang ramping, kebaya, kain sempit, profil wajah halus, sanggul + tusuk konde + anak rambut tertiup kecepatan (`hair="long"` tetap ada untuk rambut terurai).

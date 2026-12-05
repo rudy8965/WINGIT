@@ -26,7 +26,7 @@ export const LifeDemo: React.FC<{ theme?: Theme }> = ({ theme }) => {
       <Cam t={t} W={W} H={H} follow={(u) => [(posA(u) + posA(u) - 120) / 2, 430]} zoom={(u) => 1 + 0.28 * ease((u - 5.4) / 2.2)} cx={0.46} cy={0.64}>
         {(c) => (<g>
           {theme ? <World2 cx={c.x} z={c.z} gy={GY} t={t} theme={theme} /> : <g><Village cx={c.x} z={c.z} gy={GY} t={t} /><Near cx={c.x} z={c.z} gy={GY} t={t} /><Fireflies t={t} cx={c.x} y={GY} /></g>}
-          <Fig x={xB} dir={1} {...common} hair="long" skirt="kain" bun={false} mouth={mB} col={INK} />
+          <Fig x={xB} dir={1} {...common} woman hair="bun" skirt="long" mouth={mB} col={INK} />
           <Fig x={xA} dir={1} {...common} hat="peci" mouth={mA} col={INK} />
         </g>)}
       </Cam>
