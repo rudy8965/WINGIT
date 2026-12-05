@@ -20,3 +20,6 @@ Batas jujur: hanya diperiksa lewat still-frame; gerak sebenarnya perlu ditonton.
 
 ## Tokoh wanita
 `<Fig woman hair="bun" skirt="long" .../>`: pinggang ramping, kebaya, kain sempit, profil wajah halus, sanggul + tusuk konde + anak rambut tertiup kecepatan (`hair="long"` tetap ada untuk rambut terurai).
+
+## Variasi wanita (src/life/looks.ts, komposisi LifeCast)
+JANGAN samakan semua wanita. Preset `LOOK`: ibu (sanggul, berisi), gadis (kepang), remaja (kucir), nenek (bungkuk, sanggul kecil), modern (sebahu), hantu (rambut menutup wajah). Pakai `<Fig {...LOOK.gadis} />`; ubah `build`, `s`, `lean` untuk tokoh lain.

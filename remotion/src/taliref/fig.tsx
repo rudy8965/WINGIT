@@ -12,7 +12,7 @@ export type FigProps = {
   hat?: 'peci' | 'udeng' | 'none'; bun?: boolean; skirt?: 'none' | 'kain' | 'long';
   armF?: V; armB?: V; talk?: number;
   /** gerak hidup (opsional, mundur-kompatibel): gait natural, bukaan mulut 0..1, rambut, kecepatan dunia (px/dtk) */
-  gait?: 'natural'; mouth?: number; hair?: 'long' | 'short' | 'bun'; vel?: number; woman?: boolean;
+  gait?: 'natural'; mouth?: number; hair?: 'long' | 'short' | 'bun' | 'braid' | 'tail' | 'bob' | 'nenek' | 'ghost'; vel?: number; woman?: boolean; build?: number;
   holdF?: (h: V) => React.ReactNode; col?: string; beard?: boolean;
 };
 
@@ -38,9 +38,9 @@ const Hair: React.FC<{ x: number; y: number; t: number; v: number; long: boolean
   </g>;
 };
 // sanggul Jawa: konde bulat + simpul, tusuk konde, anak rambut tipis di tengkuk
-const Bun: React.FC<{ x: number; y: number; t: number; v: number; col: string }> = ({ x, y, t, v, col }) => {
+const Bun: React.FC<{ x: number; y: number; t: number; v: number; col: string; small?: boolean }> = ({ x, y, t, v, col, small }) => {
   const w = Math.max(-1, Math.min(1, v * 0.004));
-  return <g>
+  return <g transform={small ? `translate(${x + 6} ${y + 16}) scale(0.62) translate(${-x} ${-y})` : undefined}>
     <ellipse cx={x} cy={y + 2} rx={21} ry={19} fill={col} /><ellipse cx={x - 10} cy={y + 12} rx={12} ry={10} fill={col} />
     <path d={`M${x + 12} ${y - 14} Q${x + 14} ${y - 6} ${x + 8} ${y + 4} Q${x} ${y + 2} ${x + 6} ${y - 12} Z`} fill={col} />
     <path d={`M${x - 26} ${y - 14} L${x - 6} ${y - 2}`} stroke="#f0b46a" strokeWidth={2.4} opacity={0.6} strokeLinecap="round" /><circle cx={x - 27} cy={y - 15} r={3} fill="#f0b46a" opacity={0.7} />
@@ -48,13 +48,31 @@ const Bun: React.FC<{ x: number; y: number; t: number; v: number; col: string }>
     {[0, 1, 2].map((i) => <path key={i} d={`M${x + 4 - i * 3} ${y + 22 + i * 2} q${-6 - w * 20 + Math.sin(t * 2.2 + i) * 3} ${10} ${-12 - w * 34 + Math.sin(t * 3 + i * 2) * 4} ${22 + i * 4}`} stroke={col} strokeWidth={2.4} fill="none" strokeLinecap="round" />)}
   </g>;
 };
+// kepang: rantai elips berselang-seling yang berayun seperti bandul
+const Braid: React.FC<{ x: number; y: number; t: number; v: number; col: string; bob: number }> = ({ x, y, t, v, col, bob }) => {
+  let a = Math.PI * 0.56 + Math.max(-0.2, Math.min(0.9, v * 0.0016)), px = x, py = y; const o: React.ReactNode[] = [];
+  for (let i = 0; i < 13; i++) { const k = i / 13; a += Math.sin(t * 2.0 - k * 3 + 1) * 0.045 - bob * 0.003 * k + (Math.PI / 2 - a) * 0.08; px += Math.cos(a) * 13; py += Math.sin(a) * 13;
+    const r = 11 - k * 5; o.push(<ellipse key={i} cx={px + (i % 2 ? 3 : -3)} cy={py} rx={r} ry={9 - k * 2} fill={col} transform={`rotate(${(a * 180) / Math.PI - 90} ${px} ${py})`} />); }
+  return <g><ellipse cx={x + 6} cy={y - 10} rx={24} ry={28} fill={col} />{o}<circle cx={px} cy={py + 8} r={5} fill="#c84a4a" opacity={0.85} /><path d={`M${px} ${py + 8} l-4 18 M${px} ${py + 8} l5 16`} stroke={col} strokeWidth={4} /></g>;
+};
+// kucir: ekor kuda dari mahkota belakang
+const Tail: React.FC<{ x: number; y: number; t: number; v: number; col: string; bob: number }> = ({ x, y, t, v, col, bob }) => {
+  const q = lock(x, y, 135, 28, 0.8, t, v, bob, Math.PI * 0.9), q2 = lock(x + 2, y + 4, 105, 18, 2.4, t, v * 1.1, bob, Math.PI * 0.84);
+  return <g fill={col}><ellipse cx={x + 22} cy={y + 12} rx={25} ry={28} /><path d={q.d} /><path d={q2.d} /><path d={q.c} fill="none" stroke="#f0b46a" strokeWidth={1.5} opacity={0.22} /><circle cx={x} cy={y} r={6} fill="#c84a4a" opacity={0.85} /></g>;
+};
+// rambut sebahu (bob) berayun
+const Bob: React.FC<{ x: number; y: number; t: number; v: number; col: string }> = ({ x, y, t, v, col }) => { const sw = Math.sin(t * 1.8) * 2 + Math.max(-6, Math.min(10, v * 0.02));
+  return <path fill={col} d={`M${x + 14} ${y - 27} Q${x - 30} ${y - 36} ${x - 32} ${y + 6} Q${x - 34 - sw} ${y + 32} ${x - 22 - sw * 1.4} ${y + 40} Q${x - 4} ${y + 44} ${x + 2} ${y + 30} L${x + 6} ${y + 6} Z`} />; };
+// hantu: helai panjang menutupi wajah
+const GhostFront: React.FC<{ x: number; y: number; t: number; col: string }> = ({ x, y, t, col }) => (<g fill={col}>
+  {[0, 1, 2, 3, 4].map((i) => { const q = lock(x + 20 - i * 7, y - 26 + (i % 2) * 3, 200 - i * 14, 15, i * 1.3, t, 0, 0, Math.PI * 0.5 + (i - 2) * 0.03); return <g key={i}><path d={q.d} /><path d={q.c} fill="none" stroke="#f0b46a" strokeWidth={1.2} opacity={0.18} /></g>; })}</g>);
 const Seg: React.FC<{ a: V; b: V; w1: number; w2: number; col: string }> = ({ a, b, w1, w2, col }) => {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
   return <path d={`M${a[0] + nx * w1 / 2} ${a[1] + ny * w1 / 2} L${b[0] + nx * w2 / 2} ${b[1] + ny * w2 / 2} L${b[0] - nx * w2 / 2} ${b[1] - ny * w2 / 2} L${a[0] - nx * w1 / 2} ${a[1] - ny * w1 / 2} Z`} fill={col} />;
 };
 const Joint: React.FC<{ p: V; r: number; col: string }> = ({ p, r, col }) => <circle cx={p[0]} cy={p[1]} r={r} fill={col} />;
 
-const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false, talk = 0, gait, mouth, hair, vel, woman }) => {
+const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, stride = 1, pose = 'stand', lean = 0, head = 0, hat = 'none', bun = false, skirt = 'none', armF, armB, holdF, col = INK, beard = false, talk = 0, gait, mouth, hair, vel, woman, build = 1 }) => {
   const nat = gait === 'natural', vl = (vel ?? 0) * dir, E = (x: number) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const ph = t * walk * Math.PI * 2, br = Math.sin(t * 1.8) * 1.6, up = pose === 'kneel' ? 100 : pose === 'sit' ? 92 : 0;
   const bob = walk ? (nat ? -(0.5 - 0.5 * Math.cos(2 * ph + 0.5)) * 9 : -Math.abs(Math.sin(ph)) * 10) : 0, hsw = walk ? (nat ? Math.sin(ph - 0.6) * 3 : 0) : Math.sin(t * 0.9 + x * 0.01) * 2.5;
@@ -76,7 +94,7 @@ const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, st
   const legs = pose === 'stand' ? (<g>
     <Seg a={hip} b={kB} w1={38} w2={28} col={col} /><Seg a={kB} b={fb} w1={26} w2={20} col={col} /><path transform={`rotate(${rB} ${fb[0]} ${fb[1]})`} d={`M${fb[0] - 10} ${fb[1]} L${fb[0] + 34} ${fb[1]} L${fb[0] + 32} ${fb[1] + 2} L${fb[0] - 10} ${fb[1] + 2} Z`} fill={col} />
     <Seg a={hip} b={kA} w1={40} w2={29} col={col} /><Seg a={kA} b={fa} w1={27} w2={20} col={col} /><path transform={`rotate(${rA} ${fa[0]} ${fa[1]})`} d={`M${fa[0] - 10} ${fa[1] - 2} Q${fa[0] + 40} ${fa[1] - 8} ${fa[0] + 42} ${fa[1] + 2} L${fa[0] - 10} ${fa[1] + 2} Z`} fill={col} />
-    {skirt !== 'none' && woman && <path d={`M-27 ${hip[1] - 14} L29 ${hip[1] - 14} Q37 ${(hip[1] - 30) / 2} ${(skirt === 'long' ? 40 : 35) + sk} -26 Q${sk * 0.6} -18 ${(skirt === 'long' ? -40 : -35) + sk} -26 Q-37 ${(hip[1] - 30) / 2} -27 ${hip[1] - 14} Z`} fill={col} />}
+    {skirt !== 'none' && woman && <path transform={`scale(${build} 1)`} d={`M-27 ${hip[1] - 14} L29 ${hip[1] - 14} Q37 ${(hip[1] - 30) / 2} ${(skirt === 'long' ? 40 : 35) + sk} -26 Q${sk * 0.6} -18 ${(skirt === 'long' ? -40 : -35) + sk} -26 Q-37 ${(hip[1] - 30) / 2} -27 ${hip[1] - 14} Z`} fill={col} />}
     {skirt !== 'none' && !woman && <path d={`M-30 ${hip[1] - 12} L30 ${hip[1] - 12} Q${46 + Math.sin(t * 1.5 + 1) * 3} ${(hip[1] + 0) / 2} ${(skirt === 'long' ? 52 : 44) + sk} -34 L${(skirt === 'long' ? -52 : -44) + sk} -34 Q-46 ${(hip[1] + 0) / 2} -30 ${hip[1] - 12} Z`} fill={col} />}
   </g>) : pose === 'kneel' ? (<g><path d="M-52 0 Q-62 -30 -24 -48 L46 -44 Q76 -26 64 0 Z" fill={col} /><rect x={-30} y={hip[1] - 6} width={60} height={58} rx={22} fill={col} /></g>)
     : (<g><path d="M-70 0 Q-84 -28 -40 -56 L50 -56 Q90 -34 72 0 Q30 8 -30 4 Z" fill={col} /><rect x={-30} y={hip[1] - 6} width={60} height={58} rx={22} fill={col} /></g>);
@@ -86,16 +104,20 @@ const FigBody: React.FC<FigProps> = ({ x, y, s = 1, dir = 1, t = 0, walk = 0, st
     {legs}
     <g transform={`translate(${hsw} 0) rotate(${lean + (walk ? 3 : 0)} ${hip[0]} ${hip[1]})`}>
       {arm(eB, tb, woman ? 7 : 3)}
-      {woman ? <path d={`M-21 ${sh[1] + 14} Q-25 ${sh[1] + 60} -17 ${hip[1] - 54} Q-28 ${hip[1] - 20} -27 ${hip[1] + 8} L27 ${hip[1] + 8} Q27 ${hip[1] - 20} 18 ${hip[1] - 54} Q35 ${sh[1] + 58} 21 ${sh[1] + 12} Q0 ${sh[1] - 12} -21 ${sh[1] + 14} Z`} fill={col} /> : <path d={`M-24 ${sh[1] + 14} Q-36 ${(sh[1] + hip[1]) / 2} -26 ${hip[1] + 8} L26 ${hip[1] + 8} Q36 ${(sh[1] + hip[1]) / 2 - 8} 24 ${sh[1] + 12} Q0 ${sh[1] - 14} -24 ${sh[1] + 14} Z`} fill={col} />}
+      {woman ? <path transform={`scale(${build} 1)`} d={`M-21 ${sh[1] + 14} Q-25 ${sh[1] + 60} -17 ${hip[1] - 54} Q-28 ${hip[1] - 20} -27 ${hip[1] + 8} L27 ${hip[1] + 8} Q27 ${hip[1] - 20} 18 ${hip[1] - 54} Q35 ${sh[1] + 58} 21 ${sh[1] + 12} Q0 ${sh[1] - 12} -21 ${sh[1] + 14} Z`} fill={col} /> : <path d={`M-24 ${sh[1] + 14} Q-36 ${(sh[1] + hip[1]) / 2} -26 ${hip[1] + 8} L26 ${hip[1] + 8} Q36 ${(sh[1] + hip[1]) / 2 - 8} 24 ${sh[1] + 12} Q0 ${sh[1] - 14} -24 ${sh[1] + 14} Z`} fill={col} />}
       <rect x={woman ? -2 : -6} y={hy + 20} width={woman ? 16 : 22} height={30} rx={8} fill={col} />
       <g transform={`rotate(${head + Math.sin(t * 0.7 + x) * 1.3 + talk * (Math.sin(t * 13) * 2.6 - 1.6) - (mouth ?? 0) * 2.4 - (nat && walk ? bob * 0.12 : 0)} ${hx} ${hy + 22})`}>
-        {hair === 'bun' && <Bun x={hx - 20} y={hy - 4} t={t} v={vl} col={col} />}
-        {hair && hair !== 'bun' && <Hair x={hx - 16} y={hy - 8} t={t} v={vl} long={hair === 'long'} col={col} bob={bob} />}
+        {(hair === 'bun' || hair === 'nenek') && <Bun x={hx - 20} y={hy - 4} t={t} v={vl} col={col} small={hair === 'nenek'} />}
+        {hair === 'braid' && <Braid x={hx - 14} y={hy + 2} t={t} v={vl} col={col} bob={bob} />}
+        {hair === 'tail' && <Tail x={hx - 20} y={hy - 14} t={t} v={vl} col={col} bob={bob} />}
+        {hair === 'bob' && <Bob x={hx} y={hy} t={t} v={vl} col={col} />}
+        {(hair === 'long' || hair === 'short' || hair === 'ghost') && <Hair x={hx - 16} y={hy - 8} t={t} v={vl} long={hair !== 'short'} col={col} bob={bob} />}
         {woman ? <g><ellipse cx={hx - 2} cy={hy - 2} rx={21} ry={25} fill={col} />
           <path d={`M${hx + 10} ${hy - 22} Q${hx + 20} ${hy - 16} ${hx + 20} ${hy - 7} Q${hx + 20} ${hy - 2} ${hx + 22} ${hy + 1} Q${hx + 27} ${hy + 5} ${hx + 31} ${hy + 8} Q${hx + 27} ${hy + 10} ${hx + 23} ${hy + 10} Q${hx + 25} ${hy + 13} ${hx + 24} ${hy + 15} Q${hx + 22} ${hy + 16} ${hx + 22} ${hy + 17} Q${hx + 24} ${hy + 20} ${hx + 21} ${hy + 23} Q${hx + 22} ${hy + 27} ${hx + 17} ${hy + 31} Q${hx + 6} ${hy + 33} ${hx - 6} ${hy + 24} L${hx - 10} ${hy - 6} Z`} fill={col} /></g> : <g><ellipse cx={hx} cy={hy} rx={23} ry={27} fill={col} />
         <path d={`M${hx + 18} ${hy - 6} Q${hx + 34} ${hy - 2} ${hx + 26} ${hy + 8} L${hx + 22} ${hy + 14} Z`} fill={col} /></g>}
         {mouth !== undefined && <g><path d={`M${hx + 21} ${hy + 11} L${hx + 33} ${hy + 10} L${hx + 27} ${hy + 11 + mouth * 10} Z`} fill="#f0b46a" opacity={0.55 * Math.min(1, mouth * 3)} />
           <g transform={`rotate(${mouth * 17} ${hx + 2} ${hy + 10})`}><ellipse cx={hx + 12} cy={hy + 19} rx={14} ry={8.5} fill={col} /></g></g>}
+        {hair === 'ghost' && <GhostFront x={hx} y={hy} t={t} col={col} />}
         {beard && <path d={`M${hx + 8} ${hy + 12} Q${hx + 26} ${hy + 20} ${hx + 18} ${hy + 46} Q${hx + 2} ${hy + 30} ${hx + 8} ${hy + 12} Z`} fill={col} />}
         {hat === 'peci' && <path d={`M${hx - 22} ${hy - 20} L${hx - 18} ${hy - 44} L${hx + 24} ${hy - 44} L${hx + 25} ${hy - 20} Z`} fill={col} />}
         {hat === 'udeng' && <g><path d={`M${hx - 24} ${hy - 14} Q${hx - 22} ${hy - 44} ${hx + 6} ${hy - 44} Q${hx + 28} ${hy - 42} ${hx + 26} ${hy - 16} Z`} fill={col} /><path d={`M${hx - 24} ${hy - 30} q-16 -6 -20 10 q8 8 22 4 Z`} fill={col} /></g>}

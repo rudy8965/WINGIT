@@ -2,6 +2,7 @@ import React from 'react';
 import { TaliRefEp } from './taliref/Ep';
 import { ThumbSari } from './sari/Thumb';
 import { LifeDemo } from './life/Demo';
+import { LifeCast } from './life/Cast';
 import { SariEp, SariEpWide, SARI_DUR } from './sari/Ep';
 import { SisirEp, SISIR_DUR } from './sisir/Ep';
 import { SiulEp, SIUL_DUR } from './siul/Ep';
@@ -35,6 +36,7 @@ export const Root: React.FC = () => (
     <Composition id="TaliPocong" component={TaliEp} durationInFrames={Math.round(88.25 * 60)} fps={60} width={1080} height={1920} />
     <Composition id="TaliRef" component={TaliRefEp} durationInFrames={Math.round(89.25 * 60)} fps={60} width={1080} height={1920} />
     {(["sawah", "hutan", "makam"] as const).map((th) => <Composition key={th} id={`Life-${th}`} component={LifeDemo} defaultProps={{ theme: th }} durationInFrames={720} fps={60} width={1280} height={720} />)}
+    <Composition id="LifeCast" component={LifeCast} durationInFrames={300} fps={60} width={1920} height={720} />
     <Composition id="LifeDemo" component={LifeDemo} durationInFrames={720} fps={60} width={1280} height={720} />
     <Composition id="ThumbSari" component={ThumbSari} durationInFrames={1} fps={60} width={1280} height={720} />
     <Composition id="RumahSari169" component={SariEpWide} durationInFrames={Math.round(SARI_DUR * 60)} fps={60} width={1920} height={1080} />
