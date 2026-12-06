@@ -3,6 +3,7 @@ import { Fig } from '../taliref/fig';
 import { L, W, H, SC, R, Finish, Grove, Grass, Motes, Beringin, Rumah, Lampu, Bale, Rak, Kotak, Bangku, PintuKusen, AtapDalam, LantaiDalam, DindingAnyam, Retak, Lubang, Serpih, Telapak, Tulisan } from './art';
 
 export type Opt = Record<string, any>;
+import { TPalu, TLampu, TGagang } from './tutup';
 export type CastItem = { k: 'wiryo' | 'duduk' | 'nenek' | 'hantu'; x: number; y: number; s?: number; [key: string]: any };
 const INK = '#050302';
 
@@ -131,8 +132,8 @@ export const SAtas: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const tr =
   {Array.from({ length: 12 }, (_, i) => <g key={i}><rect x={i * 90} y={0} width={90} height={SC} fill={i % 2 ? '#40260f' : '#34200d'} /><line x1={i * 90} y1={0} x2={i * 90} y2={SC} stroke="#150a04" strokeWidth={5} />{Array.from({ length: 5 }, (_, q) => <line key={q} x1={i * 90 + 14 + q * 15} y1={R(i, q) * SC} x2={i * 90 + 16 + q * 15} y2={R(i, q) * SC + 90 + R(q, i) * 160} stroke="#27160a" strokeWidth={2} opacity={0.6} />)}<line x1={i * 90} y1={300 + R(i, 9) * 700} x2={i * 90 + 90} y2={300 + R(i, 9) * 700} stroke="#150a04" strokeWidth={4} /></g>)}
   <circle cx={540} cy={620} r={620} fill="url(#kglow)" opacity={0.55} style={{ mixBlendMode: 'screen' }} /><rect width={100} height={SC} fill="#140a04" /><rect x={W - 100} width={100} height={SC} fill="#140a04" /><rect x={96} width={8} height={SC} fill="#7a5028" opacity={0.6} /><rect x={W - 104} width={8} height={SC} fill="#7a5028" opacity={0.6} />
   {Array.from({ length: n }, (_, i) => { const q = i / (n - 1), px = 330 + q * 300 + (i % 2 ? 36 : -36) + Math.sin(q * 5) * 40, py = 1230 - q * 840; return i < Math.floor(n * tr) ? <ellipse key={i} cx={px} cy={py} rx={22} ry={46} transform={`rotate(${(i % 2 ? 8 : -8)} ${px} ${py})`} fill="#0a0604" opacity={0.85} /> : null; })}
-  {o.walk != null && <g transform={`translate(${wx} ${wy2}) scale(1.6)`}><path d="M10 -20 L-170 -420 L230 -420 Z" fill="#ffe9a8" opacity={0.2} style={{ mixBlendMode: 'screen' }} /><ellipse cx={0} cy={0} rx={74} ry={30} fill={INK} /><circle cx={0} cy={-6} r={27} fill={INK} /><rect x={-22} y={-26} width={44} height={14} rx={6} fill="#1a1008" /><ellipse cx={-6} cy={-24} rx={22} ry={8} fill="#0a0604" /><path d="M60 -6 L96 -60" stroke={INK} strokeWidth={16} strokeLinecap="round" /><circle cx={98} cy={-66} r={14} fill="#fff0c0" /></g>}
+  {o.walk != null && <g transform={`translate(${wx} ${wy2}) scale(2.5)`}><path d="M10 -20 L-170 -420 L230 -420 Z" fill="#ffe9a8" opacity={0.2} style={{ mixBlendMode: 'screen' }} /><ellipse cx={0} cy={0} rx={74} ry={30} fill={INK} /><circle cx={0} cy={-6} r={27} fill={INK} /><rect x={-22} y={-26} width={44} height={14} rx={6} fill="#1a1008" /><ellipse cx={-6} cy={-24} rx={22} ry={8} fill="#0a0604" /><path d="M60 -6 L96 -60" stroke={INK} strokeWidth={16} strokeLinecap="round" /><circle cx={98} cy={-66} r={14} fill="#fff0c0" /></g>}
   <Motes t={t} n={12} /></g>); };
 export const SWajah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => <Wajah t={t} sml={o.sml ?? 0.5} />;
 
-export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamar, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah, atas: SAtas };
+export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamar, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah, atas: SAtas, tpalu: TPalu, tlampu: TLampu, tgagang: TGagang };
