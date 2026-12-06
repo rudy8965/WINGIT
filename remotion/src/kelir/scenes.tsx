@@ -1,6 +1,6 @@
 import React from 'react';
 import { Fig } from '../taliref/fig';
-import { W, H, SC, R, Finish, Grove, Grass, Motes, Beringin, Rumah, Lampu, Bale, Rak, Kotak, Bangku, PintuKusen, AtapDalam, LantaiDalam, DindingAnyam, Retak, Lubang, Serpih, Telapak, Tulisan } from './art';
+import { L, W, H, SC, R, Finish, Grove, Grass, Motes, Beringin, Rumah, Lampu, Bale, Rak, Kotak, Bangku, PintuKusen, AtapDalam, LantaiDalam, DindingAnyam, Retak, Lubang, Serpih, Telapak, Tulisan } from './art';
 
 export type Opt = Record<string, any>;
 export type CastItem = { k: 'wiryo' | 'duduk' | 'nenek' | 'hantu'; x: number; y: number; s?: number; [key: string]: any };
@@ -68,45 +68,45 @@ const Langit: React.FC<{ k: 'D' | 'M' | 'N'; t: number; sun?: boolean; moon?: bo
   {moon && <g><circle cx={200} cy={250} r={150} fill="#ffe0a0" opacity={0.18} /><circle cx={200} cy={250} r={58} fill="#f6e2b0" /><circle cx={182} cy={236} r={10} fill="#d8c08a" opacity={0.6} /></g>}
   {Array.from({ length: k === 'N' ? 40 : 0 }, (_, i) => <circle key={i} cx={R(i, 2) * W} cy={R(i, 3) * 700} r={1.2 + R(i) * 1.6} fill="#fff1d0" opacity={0.3 + 0.4 * Math.abs(Math.sin(t * 0.7 + i))} />)}</g>);
 const Bukit: React.FC<{ y: number; col: string; op?: number; seed: number }> = ({ y, col, op = 1, seed }) => (<path d={`M0 ${SC} L0 ${y} ${Array.from({ length: 13 }, (_, i) => `L${i * 90} ${y - 30 - R(seed, i) * 90}`).join(' ')} L${W} ${y} L${W} ${SC} Z`} fill={col} opacity={op} />);
-const Tanah: React.FC<{ y: number; seed?: number }> = ({ y, seed = 1 }) => (<g><rect y={y} width={W} height={SC - y} fill="#0c0905" /><ellipse cx={540} cy={y + 4} rx={620} ry={28} fill="#e6dcc4" opacity={0.2} /><Grass y={y} seed={seed} /></g>);
+const Tanah: React.FC<{ y: number; seed?: number }> = ({ y, seed = 1 }) => (<g><rect y={y} width={W} height={SC - y} fill="#0c0905" /><ellipse cx={540} cy={y + 4} rx={620} ry={28} fill="#e6dcc4" opacity={0.2} /><L k="near"><Grass y={y} seed={seed} /></L></g>);
 
-export const SDesa: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><Langit k="D" t={t} sun />
-  <Bukit y={880} col="#7a5424" op={0.55} seed={3} /><Grove n={20} seed={5} w={[14, 22]} col="#6a4a24" op={0.45} blur="url(#kb7)" top={[300, 460]} bot={960} t={t} /><rect y={760} width={W} height={260} fill="url(#kfog)" opacity={0.7} />
-  <Bukit y={1000} col="#3a2410" op={0.8} seed={9} />
-  {[[120, 1010, 0.34], [920, 1004, 0.3], [700, 1020, 0.26]].map(([x, y, s], i) => <Rumah key={i} x={x} y={y} s={s} col="#2a1a0c" />)}
-  <Rumah x={420} y={1090} s={o.big ? 1.0 : 0.62} col="#0b0805" t={t} /><Beringin x={880} y={1130} s={1.1} /><Tanah y={1120} /><Motes t={t} n={16} y0={300} y1={1000} /></g>);
-export const SRumahLuar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><Langit k={o.night ? 'N' : 'D'} t={t} sun={!o.night} moon={o.night} />
-  <Bukit y={900} col={o.night ? '#2a1a0c' : '#7a5424'} op={0.5} seed={4} /><rect y={800} width={W} height={260} fill="url(#kfog)" opacity={0.5} />
+export const SDesa: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><Langit k="D" t={t} sun />
+  <Bukit y={880} col="#7a5424" op={0.55} seed={3} /><Grove n={20} seed={5} w={[14, 22]} col="#6a4a24" op={0.45} blur="url(#kb7)" top={[300, 460]} bot={960} t={t} /><rect y={760} width={W} height={260} fill="url(#kfog)" opacity={0.7} /></L>
+  <L k="back"><Bukit y={1000} col="#3a2410" op={0.8} seed={9} />
+  {[[120, 1010, 0.34], [920, 1004, 0.3], [700, 1020, 0.26]].map(([x, y, s], i) => <Rumah key={i} x={x} y={y} s={s} col="#2a1a0c" />)}</L>
+  <Rumah x={420} y={1090} s={o.big ? 1.0 : 0.62} col="#0b0805" t={t} /><Beringin x={880} y={1130} s={1.1} /><Tanah y={1120} /><L k="near"><Motes t={t} n={16} y0={300} y1={1000} /></L></g>);
+export const SRumahLuar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><Langit k={o.night ? 'N' : 'D'} t={t} sun={!o.night} moon={o.night} />
+  <Bukit y={900} col={o.night ? '#2a1a0c' : '#7a5424'} op={0.5} seed={4} /><rect y={800} width={W} height={260} fill="url(#kfog)" opacity={0.5} /></L>
   <Rumah x={540} y={1150} s={o.s ?? 1.5} col="#0b0805" lit={o.lit} rubble={o.rubble} roof={o.roof ?? 0} t={t} />
-  <Beringin x={1010} y={1180} s={0.9} /><Tanah y={1150} seed={2} /><Motes t={t} n={14} y0={300} y1={1000} /></g>);
-export const SHalaman: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><Langit k="N" t={t} moon />
-  <Grove n={18} seed={21} w={[14, 22]} col="#3a2814" op={0.5} blur="url(#kb7)" top={[250, 420]} bot={1100} t={t} /><rect y={760} width={W} height={300} fill="url(#kfog)" opacity={0.6} />
+  <Beringin x={1010} y={1180} s={0.9} /><Tanah y={1150} seed={2} /><L k="near"><Motes t={t} n={14} y0={300} y1={1000} /></L></g>);
+export const SHalaman: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><Langit k="N" t={t} moon />
+  <Grove n={18} seed={21} w={[14, 22]} col="#3a2814" op={0.5} blur="url(#kb7)" top={[250, 420]} bot={1100} t={t} /><rect y={760} width={W} height={300} fill="url(#kfog)" opacity={0.6} /></L>
   <Rumah x={300} y={1100} s={0.7} col="#0b0805" lit={o.lit} /><Beringin x={820} y={1160} s={1.2} /><Tanah y={1140} seed={4} />
-  <rect y={980} width={W} height={200} fill="url(#kfog)" opacity={0.55} /><Motes t={t} n={20} y0={300} y1={1000} /></g>);
-export const SPintu: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><rect width={W} height={SC} fill="#2a1a0c" /><rect width={W} height={SC} fill="url(#kweave)" opacity={0.8} />
-  {Array.from({ length: 12 }, (_, i) => <rect key={i} x={i * 92} y={0} width={4} height={SC} fill="#000" opacity={0.35} />)}
+  <L k="near"><rect y={980} width={W} height={200} fill="url(#kfog)" opacity={0.55} /><Motes t={t} n={20} y0={300} y1={1000} /></L></g>);
+export const SPintu: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><rect width={W} height={SC} fill="#2a1a0c" /><rect width={W} height={SC} fill="url(#kweave)" opacity={0.8} />
+  {Array.from({ length: 12 }, (_, i) => <rect key={i} x={i * 92} y={0} width={4} height={SC} fill="#000" opacity={0.35} />)}</L>
   <rect x={190} y={190} width={700} height={1000} fill="#140b05" /><rect x={230} y={230} width={620} height={920} fill="#1e1209" />
   <g stroke="#3a2412" strokeWidth={6} fill="none"><rect x={260} y={260} width={560} height={380} /><rect x={260} y={680} width={560} height={440} /></g>
   <path d="M540 190 V1190" stroke="#050302" strokeWidth={10} />
   <g transform={`translate(540 190)`}><rect x={-20} y={0} width={40} height={1000} fill="#ffcf7a" opacity={Math.min(0.95, (o.open ?? 0) * 1.6)} /></g>
   <circle cx={500} cy={720} r={20} fill="#8a6a3a" opacity={0.7} /><circle cx={580} cy={720} r={20} fill="#8a6a3a" opacity={0.7} />
   <Retak cx={820} cy={300} k={0.5} n={7} /></g>);
-export const SKamar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><DindingAnyam /><AtapDalam />
+export const SKamar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><DindingAnyam /><AtapDalam /></L>
   <PintuKusen x={150} y={300} w={430} h={806} open={o.open ?? 0.4} lit={o.doorLit ?? true} t={t} />
   <LantaiDalam y={1106} />{(o.doorLit ?? true) && <polygon points="150,1106 580,1106 800,1290 -60,1290" fill="url(#kbeam)" />}
-  {o.bale && <Bale x={o.baleX ?? 770} y={1140} w={o.baleW ?? 560} mound={o.mound} />}{o.rak && <Rak x={o.rakX ?? 930} y={1130} s={1.2} />}{o.kotak && <><Kotak x={90} y={1150} s={1} /><Kotak x={210} y={1160} s={0.8} /></>}
+  {o.bale && <Bale x={o.baleX ?? 770} y={1140} w={o.baleW ?? 560} mound={o.mound} />}{o.rak && <Rak x={o.rakX ?? 930} y={1130} s={1.2} />}{o.kotak && <L k="near"><Kotak x={90} y={1150} s={1} /><Kotak x={210} y={1160} s={0.8} /></L>}
   {o.lampu && <Lampu x={o.lampuX ?? 940} y={1130} t={t} on s={0.9} />}{o.bangku && <Bangku x={760} y={1130} />}
   {o.retak && <Retak cx={820} cy={560} k={0.6} n={8} />}</g>);
-export const SLorong: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><rect width={W} height={SC} fill="#1a0e06" />
+export const SLorong: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><rect width={W} height={SC} fill="#1a0e06" />
   <polygon points="0,0 1080,0 700,520 380,520" fill="#2a1608" /><polygon points="0,0 380,520 380,860 0,1290" fill="#4a2a10" /><polygon points="1080,0 700,520 700,860 1080,1290" fill="#3a200c" /><polygon points="0,1290 380,860 700,860 1080,1290" fill="url(#kflr)" />
-  <rect x={380} y={520} width={320} height={340} fill="#e9a850" opacity={o.end ?? 0.7} />
+  <rect x={380} y={520} width={320} height={340} fill="#e9a850" opacity={o.end ?? 0.7} /></L>
   {Array.from({ length: 9 }, (_, i) => { const q = (i + 1) / 10; return <g key={i}><line x1={380 * q} y1={520 * q} x2={1080 - 380 * q} y2={520 * q} stroke="#0a0502" strokeWidth={14 * (1 - q) + 3} opacity={0.75} /><line x1={380 * q} y1={1290 - 430 * q} x2={700 + (1 - q) * 380} y2={1290 - 430 * q} stroke="#0a0502" strokeWidth={3} opacity={0.5} /></g>; })}
   {[[0.12, 0.34], [0.45, 0.62], [0.74, 0.86]].map(([a, b], i) => <g key={i}><polygon points={`${380 * a},${520 * a + 40} ${380 * b},${520 * b + 40} ${380 * b},${860 * b + 120} ${380 * a},${860 * a + 100}`} fill="#0c0603" opacity={0.55} /><polygon points={`${1080 - 380 * a},${520 * a + 40} ${1080 - 380 * b},${520 * b + 40} ${1080 - 380 * b},${860 * b + 120} ${1080 - 380 * a},${860 * a + 100}`} fill="#0c0603" opacity={0.55} /></g>)}
   <circle cx={540} cy={690} r={300} fill="url(#kglow)" opacity={0.6} style={{ mixBlendMode: 'screen' }} /><path d="M380 860 L700 860 L1000 1290 L80 1290 Z" fill="#e9a850" opacity={0.12 * (o.end ?? 0.7)} />
   <rect x={0} y={0} width={W} height={SC} fill="#050302" opacity={0.18} />
   <g opacity={0.5} stroke="#000" strokeWidth={4}>{[0.2, 0.5, 0.8].map((q) => <line key={q} x1={380 * q} y1={520 + 340 * q} x2={0} y2={q * 1290} />)}</g>
-  {[[60, 300, 160, 700], [900, 330, 150, 640]].map(([x, y, w, h], i) => <PintuKusen key={i} x={x} y={y} w={w} h={h} open={0.1} lit={false} />)}
-  <rect x={0} y={0} width={W} height={SC} fill="url(#kweave)" opacity={0.5} /><Motes t={t} n={14} y0={300} y1={1100} /></g>);
+  <L k="near">{[[60, 300, 160, 700], [900, 330, 150, 640]].map(([x, y, w, h], i) => <PintuKusen key={i} x={x} y={y} w={w} h={h} open={0.1} lit={false} />)}</L>
+  <rect x={0} y={0} width={W} height={SC} fill="url(#kweave)" opacity={0.5} /><L k="near"><Motes t={t} n={14} y0={300} y1={1100} /></L></g>);
 const Lemari: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (<g transform={`translate(${x} ${y}) scale(${s})`}>
   <rect x={-130} y={-470} width={260} height={440} fill="#070402" /><rect x={-146} y={-492} width={292} height={28} fill="#050302" /><rect x={-138} y={-508} width={276} height={18} fill="#070402" /><path d="M-60 -508 Q0 -548 60 -508 Z" fill="#050302" />
   <rect x={-116} y={-440} width={106} height={330} fill="#0d0805" stroke="#3a2412" strokeWidth={3} /><rect x={10} y={-440} width={106} height={330} fill="#0d0805" stroke="#3a2412" strokeWidth={3} />
@@ -114,19 +114,19 @@ const Lemari: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 })
   <path d="M-63 -400 q-18 30 0 60 q18 -30 0 -60 M63 -400 q-18 30 0 60 q18 -30 0 -60" stroke="#3a2412" strokeWidth={2.5} fill="none" />
   <circle cx={-18} cy={-270} r={7} fill="#7a5a30" /><circle cx={18} cy={-270} r={7} fill="#7a5a30" /><rect x={-118} y={-110} width={236} height={78} fill="#050302" /><rect x={-122} y={-30} width={22} height={30} fill="#050302" /><rect x={100} y={-30} width={22} height={30} fill="#050302" />
   <rect x={124} y={-470} width={6} height={440} fill="#4a2e14" opacity={0.5} /></g>);
-export const SBelakang: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const hit = 0.5 + 0.5 * Math.sin(t * 1.1); return (<g><DindingAnyam gx={0} /><rect width={W} height={SC} fill="#2a1204" opacity={0.2} /><AtapDalam /><LantaiDalam y={1106} />
+export const SBelakang: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const hit = 0.5 + 0.5 * Math.sin(t * 1.1); return (<g><L k="far"><DindingAnyam gx={0} /><rect width={W} height={SC} fill="#2a1204" opacity={0.2} /><AtapDalam /></L><LantaiDalam y={1106} />
   <PintuKusen x={40} y={420} w={200} h={686} open={0.2} lit={false} />
   {o.furn && <Lemari x={o.retak != null ? 1000 : 860} y={1112} s={o.retak != null ? 0.9 : 1.12} />}
-  {o.kotak && <><Kotak x={900} y={1160} s={1.1} /><Kotak x={760} y={1170} s={0.8} /></>}
+  {o.kotak && <L k="near"><Kotak x={900} y={1160} s={1.1} /><Kotak x={760} y={1170} s={0.8} /></L>}
   {o.retak != null && <Retak cx={o.cx ?? 560} cy={o.cy ?? 760} k={o.retak} n={11} />}{o.lubang && <Lubang cx={o.cx ?? 560} cy={o.cy ?? 760} s={o.lubang} />}
   {o.hit && <Serpih cx={o.cx ?? 560} cy={o.cy ?? 760} dy={hit * 24} n={o.hit} />}{o.jejak != null && <Telapak n={44} seed={7} reveal={o.jejak} />}{o.tulisan != null && <Tulisan reveal={o.tulisan} />}</g>); };
-export const SPagi: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><rect width={W} height={SC} fill="#f0d9a4" /><rect width={W} height={SC} fill="url(#kskyD)" opacity={0.55} />
-  <Grove n={24} seed={31} w={[14, 24]} col="#9a6e34" op={0.4} blur="url(#kb7)" top={[0, 120]} bot={1060} t={t} /><rect y={700} width={W} height={400} fill="url(#kfog)" />
-  <Rumah x={540} y={1130} s={0.78} col="#2a2218" t={t} /><Tanah y={1120} seed={6} /><Motes t={t} n={10} /></g>);
-export const SBambuMalam: React.FC<{ t: number; o: Opt }> = ({ t }) => (<g><rect width={W} height={SC} fill="url(#kskyM)" />
-  <Grove n={26} seed={11} w={[16, 26]} col="#6e6454" op={0.5} blur="url(#kb7)" top={[-40, 120]} bot={1130} t={t} /><rect y={780} width={W} height={300} fill="url(#kfog)" />
-  <Grove n={15} seed={41} w={[30, 46]} col="#3a3228" op={0.78} blur="url(#kb2)" top={[-80, 60]} bot={1160} t={t} /><rect y={900} width={W} height={260} fill="url(#kfog)" opacity={0.7} />
-  <Grove n={6} seed={77} w={[44, 70]} col="#0d0a07" op={1} top={[-100, 0]} bot={1240} t={t} /><Tanah y={1120} /><Motes t={t} n={26} /></g>);
+export const SPagi: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><rect width={W} height={SC} fill="#f0d9a4" /><rect width={W} height={SC} fill="url(#kskyD)" opacity={0.55} />
+  <Grove n={24} seed={31} w={[14, 24]} col="#9a6e34" op={0.4} blur="url(#kb7)" top={[0, 120]} bot={1060} t={t} /><rect y={700} width={W} height={400} fill="url(#kfog)" /></L>
+  <Rumah x={540} y={1130} s={0.78} col="#2a2218" t={t} /><Tanah y={1120} seed={6} /><L k="near"><Motes t={t} n={10} /></L></g>);
+export const SBambuMalam: React.FC<{ t: number; o: Opt }> = ({ t }) => (<g><L k="far"><rect width={W} height={SC} fill="url(#kskyM)" />
+  <Grove n={26} seed={11} w={[16, 26]} col="#6e6454" op={0.5} blur="url(#kb7)" top={[-40, 120]} bot={1130} t={t} /><rect y={780} width={W} height={300} fill="url(#kfog)" /></L><L k="back">
+  <Grove n={15} seed={41} w={[30, 46]} col="#3a3228" op={0.78} blur="url(#kb2)" top={[-80, 60]} bot={1160} t={t} /><rect y={900} width={W} height={260} fill="url(#kfog)" opacity={0.7} /></L>
+  <Tanah y={1120} /><L k="near"><Grove n={6} seed={77} w={[44, 70]} col="#0d0a07" op={1} top={[-100, 0]} bot={1240} t={t} /><Motes t={t} n={26} /></L></g>);
 export const SAtas: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const tr = o.trail ?? 0, wk = o.walk ?? 0, n = 14, wx = 380 + 260 * wk, wy2 = 1180 - 880 * wk; return (<g><rect width={W} height={SC} fill="#3a2210" />
   {Array.from({ length: 12 }, (_, i) => <g key={i}><rect x={i * 90} y={0} width={90} height={SC} fill={i % 2 ? '#40260f' : '#34200d'} /><line x1={i * 90} y1={0} x2={i * 90} y2={SC} stroke="#150a04" strokeWidth={5} />{Array.from({ length: 5 }, (_, q) => <line key={q} x1={i * 90 + 14 + q * 15} y1={R(i, q) * SC} x2={i * 90 + 16 + q * 15} y2={R(i, q) * SC + 90 + R(q, i) * 160} stroke="#27160a" strokeWidth={2} opacity={0.6} />)}<line x1={i * 90} y1={300 + R(i, 9) * 700} x2={i * 90 + 90} y2={300 + R(i, 9) * 700} stroke="#150a04" strokeWidth={4} /></g>)}
   <circle cx={540} cy={620} r={620} fill="url(#kglow)" opacity={0.55} style={{ mixBlendMode: 'screen' }} /><rect width={100} height={SC} fill="#140a04" /><rect x={W - 100} width={100} height={SC} fill="#140a04" /><rect x={96} width={8} height={SC} fill="#7a5028" opacity={0.6} /><rect x={W - 104} width={8} height={SC} fill="#7a5028" opacity={0.6} />

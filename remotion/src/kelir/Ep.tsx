@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import timings from '../bubrah/timings.json';
-import { W, H, SC, KDefs, Finish, R } from './art';
+import { W, H, SC, KDefs, Finish, R, LayerCtx } from './art';
 import { SCENES, Wiryo, Duduk, Nenek, Hantu, CastItem } from './scenes';
 import { KS, KShot } from './kshots';
 
@@ -9,6 +9,7 @@ export const KEL_DUR = 242.49, DIS = 0.45;
 type TT = { k: number; start: number; end: number; text: string; speech: [number, number] };
 const T = timings as TT[];
 const INT = new Set(['kamar', 'belakang']);
+const EXT = new Set(['desa', 'luar', 'halaman', 'pagi', 'bambu']);
 const DIALOG = new Set<number>([17, 27, 34, 41, 44, 51]);
 const LABEL: Record<number, string> = { 17: 'SUARA', 27: 'PEREMPUAN TUA', 34: 'WIRYO', 41: 'PEREMPUAN TUA', 44: 'PEREMPUAN TUA', 51: 'TULISAN' };
 const wrap = (s: string): string[] => { const w = s.split(' '), o: string[] = []; let x = ''; for (const a of w) { if ((x + ' ' + a).trim().length > 36 && x) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o; };
@@ -33,11 +34,11 @@ const Cast: React.FC<{ c: CastItem; t: number; p: number }> = ({ c, t, p }) => {
 };
 
 const KShotView: React.FC<{ sh: KShot; t: number; g: number; dur: number }> = ({ sh, t, g, dur }) => {
-  const p = cl((t - g) / Math.max(0.1, dur)), zz = sh.z ?? [1, 1.05], dz = Math.max(-0.013 * dur, Math.min(0.013 * dur, zz[1] - zz[0])), pe = p * p * (3 - 2 * p), z = zz[0] + dz * (0.5 * p + 0.5 * pe), ox = sh.ox ?? 540, oy = sh.oy ?? 700;
+  const p = cl((t - g) / Math.max(0.1, dur)), zz = sh.z ?? [1, 1.05], dz = Math.max(-0.013 * dur, Math.min(0.013 * dur, zz[1] - zz[0])), pe = p * p * (3 - 2 * p), z = zz[0] + dz * (0.5 * p + 0.5 * pe), ox = sh.ox ?? 540, oy = sh.oy ?? 700, pan: [number, number] = sh.pan ?? (EXT.has(sh.sc) ? [(sh.r[0] % 2 ? -1 : 1) * Math.min(26, Math.abs(dz) * 540 * 0.85), 0] : [0, 0]);
   const Sc = SCENES[sh.sc], o = resolveOpts(sh.o ?? {}, t), dim = sh.dim ? cl((t - sA(sh.dim)) / 1.2) : 0;
   return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}><KDefs />
-    <g transform={`translate(${(sh.pan?.[0] ?? 0) * pe} ${(sh.pan?.[1] ?? 0) * pe}) translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
-      <Sc t={t} o={o} />
+    <g transform={`translate(${pan[0] * pe} ${pan[1] * pe}) translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
+      <LayerCtx.Provider value={{ z, ox, oy, px: pan[0] * pe, py: pan[1] * pe, sm: z }}><Sc t={t} o={o} /></LayerCtx.Provider>
       {(sh.lum ?? 0) > 0 && <rect x={-200} y={-200} width={W + 400} height={SC + 400} fill="#080402" opacity={sh.lum} />}
       {o.lampu && (sh.lum ?? 0) > 0.2 && <circle cx={940} cy={830} r={360} fill="url(#kglow)" opacity={0.55} style={{ mixBlendMode: 'screen' }} />}
       {INT.has(sh.sc) && sh.c?.map((c, i) => { const tc = sh.c?.find((q) => q.torch), cxn = Array.isArray(c.x) ? c.x[0] + (c.x[1] - c.x[0]) * p : c.x, tx = tc ? (Array.isArray(tc.x) ? tc.x[0] + (tc.x[1] - tc.x[0]) * p : tc.x) + (tc.dir ?? 1) * 98 * (tc.s ?? 1) : o.lampu ? 940 : sh.sc === 'kamar' ? 180 : 150, dx = c.torch ? -(c.dir ?? 1) * 46 : Math.max(-130, Math.min(130, (cxn - tx) * 0.22)); return <g key={'sh' + i} transform={`translate(${dx} -4) scale(1.02)`} opacity={0.26}><Cast c={{ ...c, s: (c.s ?? 1) * 1.4 }} t={t} p={p} /></g>; })}
