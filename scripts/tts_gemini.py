@@ -48,7 +48,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('narasi'); ap.add_argument('out')
     ap.add_argument('--voice', default='Kore'); ap.add_argument('--model', default='gemini-3.1-flash-tts-preview')
-    ap.add_argument('--style', default='Bacakan dengan nada bercerita horor yang tenang, pelan, dan menegangkan dalam bahasa Indonesia')
+    ap.add_argument('--style', default='Bacakan dalam bahasa Indonesia dengan tempo bicara normal-cepat seperti pendongeng horor, suara rendah dan tenang, jangan lambat')
     ap.add_argument('--gap', type=float, default=0.45, help='jeda antar kalimat (detik)')
     a = ap.parse_args()
     key = os.environ.get('GEMINI_API_KEY')
