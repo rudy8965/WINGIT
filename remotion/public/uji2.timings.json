@@ -1,0 +1,22 @@
+[
+ {
+  "k": 0,
+  "start": 0.0,
+  "end": 6.879,
+  "text": "Malam itu Dimas berjalan sendirian melewati rumah tua.",
+  "speech": [
+   0.0,
+   6.429
+  ]
+ },
+ {
+  "k": 1,
+  "start": 6.879,
+  "end": 13.484,
+  "text": "Tiba-tiba terdengar suara seseorang memanggil namanya dari belakang.",
+  "speech": [
+   6.879,
+   13.034
+  ]
+ }
+]
