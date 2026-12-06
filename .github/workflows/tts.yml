@@ -4,8 +4,8 @@ on:
     inputs:
       narasi: { description: 'Berkas narasi di repo (mis. docs/narasi/proyek.txt)', required: true }
       nama: { description: 'Nama keluaran tanpa ekstensi (mis. proyek)', required: true }
-      voice: { description: 'Nama suara Gemini', default: 'Kore' }
-      model: { description: 'Model TTS', default: 'gemini-3.1-flash-tts-preview' }
+      model: { description: 'Model Gemini TTS', default: 'gemini-3.1-flash-tts-preview' }
+      speed: { description: 'Pengali tempo global (1.0 normal)', default: '1.0' }
 permissions:
   contents: write
 jobs:
@@ -13,13 +13,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: .tts_cache, key: tts-cache-${{ github.run_id }}, restore-keys: 'tts-cache-' }
+      - run: sudo apt-get install -y ffmpeg >/dev/null && pip install edge-tts >/dev/null
       - name: Buat voice over
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/tts_gemini.py "${{ inputs.narasi }}" "remotion/public/${{ inputs.nama }}.wav" --voice "${{ inputs.voice }}" --model "${{ inputs.model }}"
+        run: python3 scripts/vo_engine.py "${{ inputs.narasi }}" "remotion/public/vo/${{ inputs.nama }}" --model "${{ inputs.model }}" --speed "${{ inputs.speed }}"
       - name: Simpan ke repo
         run: |
+          rm -rf remotion/public/vo/${{ inputs.nama }}/audio_segments
+          cp remotion/public/vo/${{ inputs.nama }}/voiceover.wav remotion/public/${{ inputs.nama }}.wav
+          cp remotion/public/vo/${{ inputs.nama }}/timings.json remotion/public/${{ inputs.nama }}.timings.json
           git config user.name "tts-bot"; git config user.email "tts-bot@users.noreply.github.com"
-          git add "remotion/public/${{ inputs.nama }}.wav" "remotion/public/${{ inputs.nama }}.timings.json"
-          git commit -m "Voice over ${{ inputs.nama }} (Gemini TTS)"
+          git add remotion/public/vo/${{ inputs.nama }} remotion/public/${{ inputs.nama }}.wav remotion/public/${{ inputs.nama }}.timings.json
+          git commit -m "Voice over ${{ inputs.nama }}"
           git pull --rebase -q origin main && git push origin HEAD:main

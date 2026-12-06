@@ -1,0 +1,29 @@
+{
+  "_catatan": "voice_id = nama suara prebuilt Gemini TTS. Karakter suara di bawah adalah PILIHAN awal berdasarkan deskripsi suara di dokumentasi Gemini, belum didengar semuanya; ganti sesuka hati. Gemini tidak mengunci identitas suara antar-episode selain lewat voice_id + instruksi yang sama.",
+  "narrator": "ZEPHYR",
+  "profiles": {
+    "ZEPHYR":     { "character_name": "Zephyr (narator)", "voice_provider": "gemini", "voice_id": "Zephyr", "edge_voice": "id-ID-GadisNeural", "voice_description": "Perempuan dewasa, lembut, jernih, hangat tapi sedikit dingin, airy", "speaking_style": "pendongeng misteri, intonasi alami, tidak datar", "default_emotion": "MYSTERIOUS", "speed": 1.0, "fx": "" },
+    "DIMAS":      { "character_name": "Dimas", "voice_provider": "gemini", "voice_id": "Orus", "edge_voice": "id-ID-ArdiNeural", "voice_description": "Pria muda, jelas, tegas", "speaking_style": "natural, bisa takut/gugup/panik", "default_emotion": "NEUTRAL", "speed": 1.0, "fx": "" },
+    "MELATI":     { "character_name": "Melati", "voice_provider": "gemini", "voice_id": "Leda", "edge_voice": "id-ID-GadisNeural", "voice_description": "Perempuan muda, lembut", "speaking_style": "cemas, takut, menangis", "default_emotion": "NEUTRAL", "speed": 1.0, "fx": "" },
+    "PAK WARDI":  { "character_name": "Pak Wardi", "voice_provider": "gemini", "voice_id": "Algenib", "edge_voice": "id-ID-ArdiNeural", "voice_description": "Pria tua, berat, sedikit serak", "speaking_style": "tenang, serius, penuh peringatan", "default_emotion": "SUSPENSE", "speed": 0.95, "fx": "" },
+    "KIKO":       { "character_name": "Kiko", "voice_provider": "gemini", "voice_id": "Puck", "edge_voice": "id-ID-ArdiNeural", "voice_description": "Suara tersendiri; atur usia/karakter di sini", "speaking_style": "lincah", "default_emotion": "NEUTRAL", "speed": 1.05, "fx": "" },
+    "GONDRONG":   { "character_name": "Gondrong", "voice_provider": "gemini", "voice_id": "Fenrir", "edge_voice": "id-ID-ArdiNeural", "voice_description": "Pria dewasa, khas, beda dari Dimas", "speaking_style": "kasar, santai", "default_emotion": "NEUTRAL", "speed": 1.0, "fx": "" },
+    "POCONG":     { "character_name": "Pocong", "voice_provider": "gemini", "voice_id": "Charon", "edge_voice": "id-ID-ArdiNeural", "voice_description": "Horor rendah, dingin", "speaking_style": "berbisik dingin, memanjangkan vokal", "default_emotion": "WHISPER", "speed": 0.9, "fx": "pocong" },
+    "WIRYO":      { "character_name": "Wiryo", "voice_provider": "gemini", "voice_id": "Orus", "edge_voice": "id-ID-ArdiNeural", "voice_description": "Pria dewasa, mulai takut", "speaking_style": "natural", "default_emotion": "NEUTRAL", "speed": 1.0, "fx": "" },
+    "NENEK":      { "character_name": "Perempuan tua", "voice_provider": "gemini", "voice_id": "Gacrux", "edge_voice": "id-ID-GadisNeural", "voice_description": "Perempuan tua, dingin", "speaking_style": "berbisik, datar menyeramkan", "default_emotion": "WHISPER", "speed": 0.9, "fx": "pocong" }
+  },
+  "emosi": {
+    "MYSTERIOUS": "dengan suara lembut, perlahan, penuh rasa ingin tahu",
+    "SUSPENSE": "dengan tempo terkontrol, tegang, ada jeda sebelum informasi penting",
+    "FEAR": "dengan suara bergetar karena takut, napas tertahan",
+    "WHISPER": "dengan berbisik dingin dan pelan",
+    "SHOCK": "dengan terkejut, tiba-tiba, napas tersentak",
+    "SAD": "dengan lembut, tenang, dan menyentuh",
+    "ANGRY": "dengan marah, tegas, nada tinggi",
+    "CRYING": "dengan menangis terisak, suara bergetar",
+    "LAUGHING": "sambil tertawa kecil",
+    "PANIC": "dengan panik, cepat, terengah-engah",
+    "NEUTRAL": "dengan natural, jelas, dan nyaman didengar",
+    "HORROR": "dengan suara rendah, dingin, dan intens"
+  }
+}
