@@ -13,14 +13,18 @@ export const Wiryo: React.FC<{ x: number; y: number; s?: number; dir?: number; t
   {lantern && <g transform={`translate(${dir * 58 * s} ${-110 * s})`}><circle cx={0} cy={0} r={70} fill="url(#kglow)" /><rect x={-9} y={-12} width={18} height={26} rx={3} fill="#ffcf7a" opacity={0.9} /><rect x={-11} y={-14} width={22} height={4} fill={INK} /><rect x={-11} y={12} width={22} height={4} fill={INK} /><path d="M-9 -12V14M9 -12V14M0 -12V14" stroke={INK} strokeWidth={1.4} /></g>}
 </g>);
 
-export const Duduk: React.FC<{ x: number; y: number; s?: number; flip?: boolean; lean?: number; t?: number }> = ({ x, y, s = 1.12, flip, lean = 0, t = 0 }) => (<g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} fill={INK}>
+export const Duduk: React.FC<{ x: number; y: number; s?: number; flip?: boolean; lean?: number; t?: number }> = ({ x, y, s = 1.12, flip, lean = 0, t = 0 }) => { const br = Math.sin(t * 1.3); return (<g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} fill={INK}>
   <rect x={-92} y={0} width={190} height={22} rx={5} /><rect x={-76} y={20} width={14} height={146} /><rect x={66} y={20} width={14} height={146} /><rect x={-76} y={96} width={156} height={8} />
-  <g transform={`rotate(${lean + Math.sin(t * 1.3) * 0.7} 0 0) translate(0 ${Math.sin(t * 1.3) * 1.5})`}>
-    <path d="M52 2 Q70 -40 60 -140 Q50 -250 12 -296 Q-4 -310 -18 -296 L-30 -270 Q-48 -250 -52 -190 L-60 -110 Q-56 -50 -40 2 Z" />
-    <path d="M-30 -250 Q-70 -190 -130 -150 L-176 -122 Q-196 -120 -192 -136 L-132 -184 Q-70 -230 -40 -280 Z" /><ellipse cx={-188} cy={-128} rx={20} ry={13} />
-    <path d="M-34 -286 L-30 -326 L0 -326 L6 -286 Z" /><ellipse cx={-22} cy={-348} rx={27} ry={33} /><path d="M-47 -352 L-64 -337 L-48 -331 Z" /><path d="M-44 -326 Q-42 -294 -22 -288 Q-4 -296 0 -326 Z" />
-    <path d="M-52 -366 L-49 -398 Q-22 -412 8 -398 L8 -366 Q-22 -374 -52 -366 Z" /><path d="M-52 -368 L-70 -356 L-52 -352 Z" /></g>
-  <path d="M-34 -8 L-196 -36 Q-214 -30 -214 -10 L-210 14 L-190 16 L-40 28 Z" /><path d="M-196 -36 L-170 -30 L-160 150 L-196 156 L-236 164 Q-246 150 -226 146 L-200 140 Z" /></g>);
+  <g stroke={INK} strokeLinecap="round" strokeLinejoin="round" fill="none"><path d="M34 -28 L-160 -34" strokeWidth={56} /><path d="M-160 -34 L-176 134" strokeWidth={42} /><path d="M20 -30 L-150 -22 L-160 128" strokeWidth={34} opacity={0.9} /></g>
+  <path d="M-216 156 Q-214 126 -188 124 L-150 126 Q-146 150 -150 160 Z" />
+  <g transform={`rotate(${-3 + lean + br * 0.6} 10 -10) translate(0 ${br * 1.2})`}>
+    <path d="M60 -6 Q70 -90 56 -160 Q50 -218 30 -252 Q8 -270 -14 -258 Q-38 -240 -40 -190 Q-48 -110 -40 -10 Z" />
+    <path d="M-24 -262 Q-30 -240 -22 -228 L12 -230 Q18 -250 14 -266 Z" />
+    <path d="M-16 -274 L-12 -300 L12 -300 L16 -272 Z" />
+    <g transform="translate(-4 -290) scale(1.16) translate(4 290)"><ellipse cx={-4} cy={-326} rx={27} ry={33} /><path d="M-28 -332 L-44 -318 L-28 -312 Z" /><path d="M-26 -308 Q-24 -284 -4 -280 Q16 -288 20 -310 Z" />
+    <path d="M-32 -346 L-30 -374 Q-4 -386 22 -374 L24 -346 Q-4 -354 -32 -346 Z" /></g>
+    <g stroke={INK} strokeLinecap="round" strokeLinejoin="round" fill="none"><path d="M24 -238 L8 -146 L-110 -62" strokeWidth={26} /></g><ellipse cx={-122} cy={-56} rx={19} ry={13} />
+  </g></g>); };
 
 export const Nenek: React.FC<{ x: number; y: number; s?: number; swing?: number; turn?: number; point?: boolean; t: number }> = ({ x, y, s = 1, swing = 0, turn = 0, point, t }) => (<g transform={`translate(${x} ${y + Math.sin(t * 1.4) * 1.6}) scale(${s} ${s * (1 + Math.sin(t * 1.4) * 0.004)})`} fill={INK}>
   <path d="M-70 -230 Q-96 -100 -116 0 L116 0 Q94 -100 74 -230 Z" /><path d="M-100 -60 q40 12 80 0 t80 0 t60 0" stroke="#2a1c10" strokeWidth={2.4} fill="none" opacity={0.7} />

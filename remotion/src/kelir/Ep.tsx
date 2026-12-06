@@ -38,8 +38,8 @@ const KShotView: React.FC<{ sh: KShot; t: number; g: number; dur: number }> = ({
     <g transform={`translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
       <Sc t={t} o={o} />
       {(sh.lum ?? 0) > 0 && <rect x={-200} y={-200} width={W + 400} height={SC + 400} fill="#080402" opacity={sh.lum} />}
-      {sh.c?.map((c, i) => <Cast key={i} c={c} t={t} p={p} />)}
       {o.lampu && (sh.lum ?? 0) > 0.2 && <circle cx={940} cy={830} r={360} fill="url(#kglow)" opacity={0.55} style={{ mixBlendMode: 'screen' }} />}
+      {sh.c?.map((c, i) => <Cast key={i} c={c} t={t} p={p} />)}
     </g>
     <rect y={SC - 30} width={W} height={H - SC + 30} fill="url(#kground)" /><Finish lum={0} />{dim > 0 && <rect width={W} height={H} fill="#000" opacity={dim} />}</svg>);
 };
