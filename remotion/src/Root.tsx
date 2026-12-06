@@ -6,6 +6,7 @@ import { LifeCast } from './life/Cast';
 import { SariEp, SariEpWide, SARI_DUR } from './sari/Ep';
 import { KelirPilot } from './kelir/Pilot';
 import { KelirEp, KEL_DUR } from './kelir/Ep';
+import { Room3D } from './kelir/Room3D';
 import { BubrahEp, BubrahEpWide, BUB_DUR } from './bubrah/Ep';
 import { SisirEp, SISIR_DUR } from './sisir/Ep';
 import { SiulEp, SIUL_DUR } from './siul/Ep';
@@ -47,6 +48,7 @@ export const Root: React.FC = () => (
     <Composition id="KelirPilot1" component={KelirPilot} defaultProps={{ scene: 1 }} durationInFrames={180} fps={60} width={1080} height={1920} />
     <Composition id="KelirPilot2" component={KelirPilot} defaultProps={{ scene: 2 }} durationInFrames={180} fps={60} width={1080} height={1920} />
     <Composition id="KelirPilot3" component={KelirPilot} defaultProps={{ scene: 3 }} durationInFrames={180} fps={60} width={1080} height={1920} />
+    <Composition id="Kelir3DTest" component={Room3D} durationInFrames={360} fps={60} width={1080} height={1920} />
     <Composition id="BubrahKelir" component={KelirEp} durationInFrames={Math.round(KEL_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="KandangBubrah169" component={BubrahEpWide} durationInFrames={Math.round(BUB_DUR * 60)} fps={60} width={1920} height={1080} />
     <Composition id="KandangBubrah" component={BubrahEp} durationInFrames={Math.round(BUB_DUR * 60)} fps={60} width={1080} height={1920} />
