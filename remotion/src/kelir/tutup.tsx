@@ -41,3 +41,18 @@ export const TGagang: React.FC<{ t: number; o: Opt }> = ({ t, o }) => {
     <g transform={`translate(${-420 + 560 * r} ${760 - 120 * r})`}><path d="M -300 560 L 0 40 " stroke={INK} strokeWidth={120} strokeLinecap="round" /><ellipse cx={30} cy={20} rx={74} ry={52} transform="rotate(-30 30 20)" fill={INK} />{[0, 1, 2, 3].map((i) => <path key={i} d={`M ${70 + i * 6} ${-6 + i * 22} q ${54 - r * 16} ${-10 + i * 4} ${96 - r * 30} ${4 + i * 10}`} stroke={INK} strokeWidth={26} strokeLinecap="round" fill="none" />)}<path d="M -300 520 L 20 -10" stroke="#ffd596" strokeWidth={3} opacity={0.4} /></g>
     <Motes t={t} n={10} y0={300} y1={1100} /></g>);
 };
+
+// Close-up: tanah retak, cahaya samar berdenyut dari dalam (kalimat 7)
+export const TTanah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => {
+  const pulse = 0.55 + 0.45 * Math.sin(t * 1.7) * Math.sin(t * 0.6 + 1), cx = 540, cy = 1000;
+  const pts: [number, number][][] = [[[0, 0], [-60, 30], [-130, 18], [-220, 70], [-340, 60], [-470, 120]], [[0, 0], [70, -20], [150, 20], [260, -10], [380, 40], [540, 20]], [[0, 0], [20, 70], [-30, 150], [10, 250], [-40, 360], [0, 470]], [[0, 0], [30, -80], [90, -150], [60, -240], [120, -330], [100, -430]], [[-60, 30], [-90, 110], [-170, 150]], [[150, 20], [190, 90], [280, 130]]];
+  return (<g><rect width={W} height={SC} fill="#1a0d05" />
+    <rect width={W} height={SC} fill="url(#kground)" opacity={0.6} />
+    {Array.from({ length: 14 }, (_, i) => <path key={i} d={`M0 ${200 + i * 120} Q ${300 + R(i) * 200} ${190 + i * 120 + R(i, 2) * 40} ${W} ${210 + i * 120 + R(i, 3) * 30}`} stroke="#0a0502" strokeWidth={5 + R(i, 4) * 6} fill="none" opacity={0.7} />)}
+    {Array.from({ length: 22 }, (_, i) => <ellipse key={'b' + i} cx={R(i, 5) * W} cy={R(i, 6) * SC} rx={14 + R(i, 7) * 34} ry={9 + R(i, 8) * 20} fill="#050302" opacity={0.85} />)}
+    <circle cx={cx} cy={cy} r={520} fill="#ff8a2a" opacity={0.18 * pulse} style={{ mixBlendMode: 'screen' }} />
+    <circle cx={cx} cy={cy} r={220} fill="#ffb347" opacity={0.35 * pulse} style={{ mixBlendMode: 'screen' }} />
+    <g transform={`translate(${cx} ${cy})`} fill="none" strokeLinejoin="round">{pts.map((p, i) => <g key={i}><polyline points={p.map((q) => q.join(',')).join(' ')} stroke="#ffcf7a" strokeWidth={14} opacity={0.5 * pulse} /><polyline points={p.map((q) => q.join(',')).join(' ')} stroke="#050302" strokeWidth={8} /></g>)}</g>
+    <path d={`M${cx - 30} ${cy} L${cx - 90} ${cy - 900} L${cx + 90} ${cy - 900} L${cx + 30} ${cy} Z`} fill="#ffb347" opacity={0.1 * pulse} style={{ mixBlendMode: 'screen' }} />
+    <Motes t={t} n={18} y0={200} y1={1100} /></g>);
+};

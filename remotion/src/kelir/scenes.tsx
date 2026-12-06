@@ -3,8 +3,8 @@ import { Fig } from '../taliref/fig';
 import { L, W, H, SC, R, Finish, Grove, Grass, Motes, Beringin, Rumah, Lampu, Bale, Rak, Kotak, Bangku, PintuKusen, AtapDalam, LantaiDalam, DindingAnyam, Retak, Lubang, Serpih, Telapak, Tulisan } from './art';
 
 export type Opt = Record<string, any>;
-import { TPalu, TLampu, TGagang } from './tutup';
-export type CastItem = { k: 'wiryo' | 'duduk' | 'nenek' | 'hantu'; x: number; y: number; s?: number; [key: string]: any };
+import { TPalu, TLampu, TGagang, TTanah } from './tutup';
+export type CastItem = { k: 'wiryo' | 'duduk' | 'nenek' | 'hantu' | 'tidur'; x: number; y: number; s?: number; [key: string]: any };
 const INK = '#050302';
 
 // ---------- tokoh ----------
@@ -74,11 +74,11 @@ const Tanah: React.FC<{ y: number; seed?: number }> = ({ y, seed = 1 }) => (<g><
 export const SDesa: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><Langit k="D" t={t} sun />
   <Bukit y={880} col="#7a5424" op={0.55} seed={3} /><Grove n={20} seed={5} w={[14, 22]} col="#6a4a24" op={0.45} blur="url(#kb7)" top={[300, 460]} bot={960} t={t} /><rect y={760} width={W} height={260} fill="url(#kfog)" opacity={0.7} /></L>
   <L k="back"><Bukit y={1000} col="#3a2410" op={0.8} seed={9} />
-  {[[120, 1010, 0.34], [920, 1004, 0.3], [700, 1020, 0.26]].map(([x, y, s], i) => <Rumah key={i} x={x} y={y} s={s} col="#2a1a0c" />)}</L>
+  {[[120, 1010, 0.34], [920, 1004, 0.3], [700, 1020, 0.26]].map(([x, y, s], i) => <Rumah key={i} x={x} y={y} s={s} col="#2a1a0c" jadi />)}</L>
   <Rumah x={420} y={1090} s={o.big ? 1.0 : 0.62} col="#0b0805" t={t} /><Beringin x={880} y={1130} s={1.1} /><Tanah y={1120} /><L k="near"><Motes t={t} n={16} y0={300} y1={1000} /></L></g>);
 export const SRumahLuar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><Langit k={o.night ? 'N' : 'D'} t={t} sun={!o.night} moon={o.night} />
   <Bukit y={900} col={o.night ? '#2a1a0c' : '#7a5424'} op={0.5} seed={4} /><rect y={800} width={W} height={260} fill="url(#kfog)" opacity={0.5} /></L>
-  <Rumah x={540} y={1150} s={o.s ?? 1.5} col="#0b0805" lit={o.lit} rubble={o.rubble} roof={o.roof ?? 0} t={t} />
+  <Rumah x={o.hx ?? 540} y={1150} s={o.s ?? 1.5} col="#0b0805" lit={o.lit} rubble={o.rubble} roof={o.roof ?? 0} t={t} tambah={o.tambah ?? 0} />
   <Beringin x={1010} y={1180} s={0.9} /><Tanah y={1150} seed={2} /><L k="near"><Motes t={t} n={14} y0={300} y1={1000} /></L></g>);
 export const SHalaman: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><Langit k="N" t={t} moon />
   <Grove n={18} seed={21} w={[14, 22]} col="#3a2814" op={0.5} blur="url(#kb7)" top={[250, 420]} bot={1100} t={t} /><rect y={760} width={W} height={300} fill="url(#kfog)" opacity={0.6} /></L>
@@ -136,4 +136,4 @@ export const SAtas: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const tr =
   <Motes t={t} n={12} /></g>); };
 export const SWajah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => <Wajah t={t} sml={o.sml ?? 0.5} />;
 
-export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamar, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah, atas: SAtas, tpalu: TPalu, tlampu: TLampu, tgagang: TGagang };
+export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamar, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah, atas: SAtas, tpalu: TPalu, tlampu: TLampu, tgagang: TGagang, ttanah: TTanah };

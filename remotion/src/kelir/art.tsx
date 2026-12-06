@@ -59,21 +59,22 @@ export const Beringin: React.FC<{ x: number; y: number; s?: number; col?: string
 </g>);
 
 // ---------- rumah joglo kecil ----------
-export const Rumah: React.FC<{ x: number; y: number; s?: number; col?: string; lit?: boolean; rubble?: boolean; roof?: number; t?: number }> = ({ x, y, s = 1, col = '#0b0805', lit, rubble, roof = 0, t = 0 }) => (<g transform={`translate(${x} ${y}) scale(${s})`}>
+export const Rumah: React.FC<{ x: number; y: number; s?: number; col?: string; lit?: boolean; rubble?: boolean; roof?: number; t?: number; jadi?: boolean; tambah?: number }> = ({ x, y, s = 1, col = '#0b0805', lit, rubble, roof = 0, t = 0, jadi, tambah = 0 }) => (<g transform={`translate(${x} ${y}) scale(${s})`}>
   <g fill={col}>
     {/* dinding papan */}
     <rect x={-100} y={-300} width={400} height={300} />
     {/* sisi kiri belum selesai: papan baru setengah jadi, sisanya rangka */}
-    <rect x={-300} y={-150} width={200} height={150} /><rect x={-300} y={-205} width={70} height={55} /><rect x={-300} y={-300} width={12} height={300} /><rect x={-196} y={-300} width={10} height={150} />
-    {/* atap bertingkat: hanya sisi kanan tertutup, sisi kiri tinggal rangka kayu */}
+    {jadi ? <rect x={-300} y={-300} width={200} height={300} /> : <><rect x={-300} y={-150} width={200} height={150} /><rect x={-300} y={-205} width={70} height={55} /><rect x={-300} y={-300} width={12} height={300} /><rect x={-196} y={-300} width={10} height={150} /></>}
+    {jadi ? <><path d={`M-400 -296 L-210 ${-470 + roof * 20} L210 ${-470 + roof * 20} L400 -296 Z`} /><path d={`M-300 ${-460 + roof * 20} L-120 ${-600 + roof * 30} L120 ${-600 + roof * 30} L300 ${-460 + roof * 20} Z`} /></> : <>    {/* atap bertingkat: hanya sisi kanan tertutup, sisi kiri tinggal rangka kayu */}
     <path d={`M0 -296 L0 ${-470 + roof * 20} L210 ${-470 + roof * 20} L400 -296 Z`} />
     <path d={`M0 ${-460 + roof * 20} L0 ${-600 + roof * 30} L120 ${-600 + roof * 30} L300 ${-460 + roof * 20} Z`} />
     <g stroke={col} strokeWidth={9} fill="none">{[-400, -330, -255, -180, -105, -30].map((rx, i) => <line key={'kz' + i} x1={rx} y1={-296} x2={rx * 0.5 + 0} y2={-470 + roof * 20 - (i > 2 ? 0 : 0)} />)}<line x1={-400} y1={-296} x2={0} y2={-296} /><line x1={-210} y1={-470 + roof * 20} x2={0} y2={-470 + roof * 20} /><line x1={-300} y1={-460 + roof * 20} x2={0} y2={-600 + roof * 30} /><line x1={-150} y1={-390} x2={-150} y2={-296} /></g>
+</>}
     <rect x={-14} y={-640 + roof * 30} width={28} height={50} />
     <path d={`M-14 ${-640 + roof * 30} L0 -690 L14 ${-640 + roof * 30}Z`} />
     {/* perancah bambu di kiri + tumpukan papan */}
-    <g stroke={col} strokeWidth={8} fill="none">{[-390, -250].map((bx) => <line key={bx} x1={bx} y1={0} x2={bx} y2={-420} />)}{[-90, -190, -290, -390].map((by) => <line key={by} x1={-400} y1={by} x2={-240} y2={by} />)}<line x1={-390} y1={0} x2={-250} y2={-190} /><line x1={-250} y1={-190} x2={-390} y2={-390} /></g>
-    {[0, 1, 2, 3].map((i) => <rect key={'pp' + i} x={-470 + (i % 2) * 14} y={-18 - i * 12} width={150 - (i % 2) * 20} height={10} />)}
+    {!jadi && <><g stroke={col} strokeWidth={8} fill="none">{[-390, -250].map((bx) => <line key={bx} x1={bx} y1={0} x2={bx} y2={-420} />)}{[-90, -190, -290, -390].map((by) => <line key={by} x1={-400} y1={by} x2={-240} y2={by} />)}<line x1={-390} y1={0} x2={-250} y2={-190} /><line x1={-250} y1={-190} x2={-390} y2={-390} /></g>
+    {[0, 1, 2, 3].map((i) => <rect key={'pp' + i} x={-470 + (i % 2) * 14} y={-18 - i * 12} width={150 - (i % 2) * 20} height={10} />)}</>}
     {/* teras dan tiang */}
     <rect x={-320} y={-60} width={640} height={16} />{[-290, -150, 150, 290].map((px) => <rect key={px} x={px - 9} y={-300} width={18} height={290} />)}
     {/* tangga */}
@@ -82,10 +83,11 @@ export const Rumah: React.FC<{ x: number; y: number; s?: number; col?: string; l
   {/* garis genteng */}
   <g stroke="#2a1c10" strokeWidth={3} opacity={0.7}>{Array.from({ length: 16 }, (_, i) => <line key={i} x1={-390 + i * 52} y1={-298} x2={-200 + i * 26} y2={-466 + roof * 20} />)}{Array.from({ length: 5 }, (_, i) => <line key={'r' + i} x1={-280 + i * 10} y1={-420 + i * 24} x2={280 - i * 10} y2={-420 + i * 24} />)}</g>
   {/* papan dinding */}
-  <g stroke="#2a1c10" strokeWidth={2} opacity={0.6}>{Array.from({ length: 14 }, (_, i) => <line key={i} x1={-96 + i * 28} y1={-296} x2={-296 + i * 28} y2={-62} />)}</g>
+  <g stroke="#2a1c10" strokeWidth={2} opacity={0.6}>{Array.from({ length: jadi ? 22 : 14 }, (_, i) => <line key={i} x1={(jadi ? -296 : -96) + i * 28} y1={-296} x2={-296 + i * 28} y2={-62} />)}</g>
   {/* pintu dan jendela */}
   <rect x={-50} y={-250} width={100} height={190} fill={lit ? '#ffcf7a' : '#241608'} opacity={lit ? 0.95 : 0.9} /><rect x={-56} y={-256} width={112} height={10} fill={col} /><rect x={-56} y={-256} width={10} height={200} fill={col} /><rect x={46} y={-256} width={10} height={200} fill={col} />
-  {[170].map((wx) => <g key={wx}><rect x={wx} y={-230} width={80} height={90} fill={lit ? '#ffcf7a' : '#241608'} opacity={0.9} /><path d={`M${wx + 27} -230V-140M${wx + 54} -230V-140M${wx} -200H${wx + 80}`} stroke={col} strokeWidth={5} /></g>)}
+  {(jadi ? [-210, 170] : [170]).map((wx) => <g key={wx}><rect x={wx} y={-230} width={80} height={90} fill={lit ? '#ffcf7a' : '#241608'} opacity={0.9} /><path d={`M${wx + 27} -230V-140M${wx + 54} -230V-140M${wx} -200H${wx + 80}`} stroke={col} strokeWidth={5} /></g>)}
+  {tambah > 0 && <g stroke={col} strokeWidth={10} fill="none">{[330, 400, 470].map((px, i) => <line key={px} x1={px} y1={0} x2={px} y2={-(80 + 190 * Math.min(1, tambah * (1.15 - i * 0.12)))} />)}{tambah > 0.3 && <line x1={320} y1={-140} x2={480} y2={-140} />}{tambah > 0.55 && <line x1={320} y1={-250 * Math.min(1, tambah)} x2={480} y2={-250 * Math.min(1, tambah)} />}{tambah > 0.75 && <><line x1={330} y1={-250} x2={400} y2={-330} /><line x1={470} y1={-250} x2={400} y2={-330} /></>}</g>}
   {rubble && <g fill={col}>{Array.from({ length: 16 }, (_, i) => <polygon key={i} points="0,0 30,-10 40,10 8,16" transform={`translate(${-420 + R(i) * 840} ${-14 + R(i, 3) * 12}) rotate(${R(i, 5) * 80 - 40}) scale(${0.7 + R(i, 7) * 1.4})`} />)}<path d="M-120 -470 L-60 -300 L-150 -310 Z" /></g>}
 </g>);
 
