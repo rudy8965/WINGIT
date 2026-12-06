@@ -20,8 +20,8 @@ export const Duduk: React.FC<{ x: number; y: number; s?: number; flip?: boolean;
   <g transform={`rotate(${-3 + lean + br * 0.6} 10 -10) translate(0 ${br * 1.2})`}>
     <path d="M60 -6 Q70 -90 56 -160 Q50 -218 30 -252 Q8 -270 -14 -258 Q-38 -240 -40 -190 Q-48 -110 -40 -10 Z" />
     <path d="M-24 -262 Q-30 -240 -22 -228 L12 -230 Q18 -250 14 -266 Z" />
-    <path d="M-16 -274 L-12 -300 L12 -300 L16 -272 Z" />
-    <g transform="translate(-4 -290) scale(1.16) translate(4 290)"><ellipse cx={-4} cy={-326} rx={27} ry={33} /><path d="M-28 -332 L-44 -318 L-28 -312 Z" /><path d="M-26 -308 Q-24 -284 -4 -280 Q16 -288 20 -310 Z" />
+    <path d="M-9 -272 L-7 -292 L8 -292 L11 -270 Z" />
+    <g transform="translate(-4 -286) scale(1.16) translate(4 290)"><ellipse cx={-4} cy={-326} rx={27} ry={33} /><path d="M-28 -332 L-44 -318 L-28 -312 Z" /><path d="M-26 -308 Q-24 -284 -4 -280 Q16 -288 20 -310 Z" />
     <path d="M-32 -346 L-30 -374 Q-4 -386 22 -374 L24 -346 Q-4 -354 -32 -346 Z" /></g>
     <g stroke={INK} strokeLinecap="round" strokeLinejoin="round" fill="none"><path d="M24 -238 L8 -146 L-110 -62" strokeWidth={26} /></g><ellipse cx={-122} cy={-56} rx={19} ry={13} />
   </g></g>); };
