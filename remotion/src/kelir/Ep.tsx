@@ -5,9 +5,10 @@ import { W, H, SC, KDefs, Finish, R } from './art';
 import { SCENES, Wiryo, Duduk, Nenek, Hantu, CastItem } from './scenes';
 import { KS, KShot } from './kshots';
 
-export const KEL_DUR = 242.49, DIS = 0.8;
+export const KEL_DUR = 242.49, DIS = 0.45;
 type TT = { k: number; start: number; end: number; text: string; speech: [number, number] };
 const T = timings as TT[];
+const INT = new Set(['kamar', 'belakang']);
 const DIALOG = new Set<number>([17, 27, 34, 41, 44, 51]);
 const LABEL: Record<number, string> = { 17: 'SUARA', 27: 'PEREMPUAN TUA', 34: 'WIRYO', 41: 'PEREMPUAN TUA', 44: 'PEREMPUAN TUA', 51: 'TULISAN' };
 const wrap = (s: string): string[] => { const w = s.split(' '), o: string[] = []; let x = ''; for (const a of w) { if ((x + ' ' + a).trim().length > 36 && x) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o; };
@@ -32,14 +33,14 @@ const Cast: React.FC<{ c: CastItem; t: number; p: number }> = ({ c, t, p }) => {
 };
 
 const KShotView: React.FC<{ sh: KShot; t: number; g: number; dur: number }> = ({ sh, t, g, dur }) => {
-  const p = cl((t - g) / Math.max(0.1, dur)), z = (sh.z ?? [1, 1.05])[0] + ((sh.z ?? [1, 1.05])[1] - (sh.z ?? [1, 1.05])[0]) * p, ox = sh.ox ?? 540, oy = sh.oy ?? 700;
+  const p = cl((t - g) / Math.max(0.1, dur)), zz = sh.z ?? [1, 1.05], dz = Math.max(-0.013 * dur, Math.min(0.013 * dur, zz[1] - zz[0])), pe = p * p * (3 - 2 * p), z = zz[0] + dz * (0.5 * p + 0.5 * pe), ox = sh.ox ?? 540, oy = sh.oy ?? 700;
   const Sc = SCENES[sh.sc], o = resolveOpts(sh.o ?? {}, t), dim = sh.dim ? cl((t - sA(sh.dim)) / 1.2) : 0;
   return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}><KDefs />
     <g transform={`translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
       <Sc t={t} o={o} />
       {(sh.lum ?? 0) > 0 && <rect x={-200} y={-200} width={W + 400} height={SC + 400} fill="#080402" opacity={sh.lum} />}
       {o.lampu && (sh.lum ?? 0) > 0.2 && <circle cx={940} cy={830} r={360} fill="url(#kglow)" opacity={0.55} style={{ mixBlendMode: 'screen' }} />}
-      {sh.c?.map((c, i) => <Cast key={i} c={c} t={t} p={p} />)}
+      {sh.c?.map((c, i) => <Cast key={i} c={INT.has(sh.sc) ? { ...c, s: (c.s ?? 1) * 1.4 } : c} t={t} p={p} />)}
     </g>
     <rect y={SC - 30} width={W} height={H - SC + 30} fill="url(#kground)" /><Finish lum={0} />{dim > 0 && <rect width={W} height={H} fill="#000" opacity={dim} />}</svg>);
 };
@@ -52,7 +53,7 @@ export const KelirEp: React.FC = () => {
   const act = KS.map((sh, i) => ({ sh, i, a: SPAN[i][0], b: SPAN[i][1] })).filter((q) => t >= q.a - 0.5 && t < q.b + DIS + 0.5);
   return (<AbsoluteFill style={{ background: '#0a0603' }}>
     <style>{`@font-face{font-family:'Crimson';src:url(${staticFile('fonts/CrimsonText-Regular.ttf')});}`}</style>
-    {act.map(({ sh, i, a, b }) => { const d = sh.hard || i === 0 ? 0 : DIS, op = d ? cl((t - a) / d) : 1, nextHard = KS[i + 1]?.hard, ext = i < KS.length - 1 && !nextHard ? DIS : 0;
+    {act.map(({ sh, i, a, b }) => { const sm = (u: number) => u * u * (3 - 2 * u), same = i > 0 && KS[i - 1].sc === sh.sc, d = sh.hard || i === 0 || same ? 0 : DIS, noDipNext = !KS[i + 1] || KS[i + 1].hard || KS[i + 1].sc === sh.sc, op = (d ? sm(cl((t - a - d / 2) / (d / 2))) : 1) * (noDipNext ? 1 : 1 - sm(cl((t - b) / (DIS / 2)))), ext = i < KS.length - 1 && !noDipNext ? DIS : 0;
       return (<Sequence key={i} from={Math.round(a * fps)} durationInFrames={Math.round((b - a + ext) * fps)}><AbsoluteFill style={{ opacity: op }}><KShotView sh={sh} t={t} g={a} dur={b - a} /></AbsoluteFill></Sequence>); })}
     <div style={{ position: 'absolute', top: 1396, width: '100%', textAlign: 'center', opacity: sub, padding: '0 56px', boxSizing: 'border-box' }}>
       {LABEL[ci] && <div style={{ fontFamily: 'Crimson', fontSize: 24, letterSpacing: 5, color: '#c8964f', marginBottom: 8 }}>{LABEL[ci]}</div>}
