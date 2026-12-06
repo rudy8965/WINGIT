@@ -24,7 +24,7 @@ const Cast: React.FC<{ c: CastItem; t: number; p: number }> = ({ c, t, p }) => {
   if (vis <= 0) return null;
   const x = Array.isArray(c.x) ? c.x[0] + (c.x[1] - c.x[0]) * p : c.x;
   const inner = c.k === 'wiryo' ? <Wiryo x={x} y={c.y} s={c.s} dir={c.dir} t={t} torch={c.torch} lantern={c.lantern} walk={c.walk ?? 0} fear={c.fear ?? 0} />
-    : c.k === 'duduk' ? <Duduk x={x} y={c.y} s={c.s} lean={c.lean ?? 0} />
+    : c.k === 'duduk' ? <Duduk x={x} y={c.y} s={c.s} lean={c.lean ?? 0} t={t} />
     : c.k === 'nenek' ? <Nenek x={x} y={c.y} s={c.s} t={t} point={c.point} turn={Array.isArray(c.turn) ? cl((t - sA(c.turn[0])) / Math.max(0.05, sA(c.turn[1]) - sA(c.turn[0]))) : c.turn ?? 0}
         swing={c.palu && t >= sA(c.palu[0]) && t <= sA(c.palu[1]) ? 0.5 + 0.5 * Math.sin((t - sA(c.palu[0])) * 3.6) : 0.1} />
     : <Hantu x={x} y={c.y} s={c.s} t={t} />;
