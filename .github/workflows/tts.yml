@@ -1,0 +1,25 @@
+name: tts-voice-over
+on:
+  workflow_dispatch:
+    inputs:
+      narasi: { description: 'Berkas narasi di repo (mis. docs/narasi/proyek.txt)', required: true }
+      nama: { description: 'Nama keluaran tanpa ekstensi (mis. proyek)', required: true }
+      voice: { description: 'Nama suara Gemini', default: 'Kore' }
+      model: { description: 'Model TTS', default: 'gemini-3.1-flash-tts-preview' }
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buat voice over
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/tts_gemini.py "${{ inputs.narasi }}" "remotion/public/${{ inputs.nama }}.wav" --voice "${{ inputs.voice }}" --model "${{ inputs.model }}"
+      - name: Simpan ke repo
+        run: |
+          git config user.name "tts-bot"; git config user.email "tts-bot@users.noreply.github.com"
+          git add "remotion/public/${{ inputs.nama }}.wav" "remotion/public/${{ inputs.nama }}.timings.json"
+          git commit -m "Voice over ${{ inputs.nama }} (Gemini TTS)"
+          git pull --rebase -q origin main && git push origin HEAD:main
