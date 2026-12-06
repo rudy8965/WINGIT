@@ -68,7 +68,8 @@ def synth_gemini(prompt, voice, model, key):
             return base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
         except urllib.error.HTTPError as e:
             err = f'HTTP {e.code} {e.read().decode("utf-8", "ignore")[:200]}'
-            if e.code in (429, 500, 503): time.sleep(8 * (a + 1)); continue
+            if 'PerDay' in err or 'per day' in err.lower(): break
+            if e.code in (429, 500, 503): time.sleep(65 if e.code == 429 else 8 * (a + 1)); continue
             break
         except (KeyError, IndexError): err = 'respons tanpa audio'; time.sleep(3)
     raise RuntimeError(err)
