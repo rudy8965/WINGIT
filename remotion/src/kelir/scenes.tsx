@@ -8,7 +8,7 @@ const INK = '#050302';
 
 // ---------- tokoh ----------
 export const Wiryo: React.FC<{ x: number; y: number; s?: number; dir?: number; t: number; torch?: boolean; lantern?: boolean; walk?: number; fear?: number }> = ({ x, y, s = 1.3, dir = 1, t, torch, lantern, walk = 0, fear = 0 }) => (<g transform={`translate(${x} ${y})`}>
-  <Fig x={0} y={0} s={s} dir={dir} t={t} calm={0.5} walk={walk} stride={0.8} col={INK} hat="peci" beard face="old" fear={fear} rim={0} />
+  <Fig x={0} y={0} s={s} dir={dir} t={t} calm={0.5} walk={walk} stride={0.8} col={INK} hat="peci" beard face="old" fear={fear} rim={0} head={Math.sin(t * 0.53 + 1.1) * 2.2 + Math.sin(t * 0.21) * 1.5} />
   {torch && <g transform={`translate(${dir * 70 * s} ${-150 * s})`}><rect x={-6} y={-8} width={12} height={34} rx={3} fill={INK} /><path d={`M${dir * 6} -4 L${dir * 360} -50 L${dir * 360} 60 Z`} fill="#ffe9a8" opacity={0.28} style={{ mixBlendMode: 'screen' }} /><circle cx={dir * 6} cy={-4} r={20} fill="#fff0c0" opacity={0.9} /></g>}
   {lantern && <g transform={`translate(${dir * 58 * s} ${-110 * s})`}><circle cx={0} cy={0} r={70} fill="url(#kglow)" /><rect x={-9} y={-12} width={18} height={26} rx={3} fill="#ffcf7a" opacity={0.9} /><rect x={-11} y={-14} width={22} height={4} fill={INK} /><rect x={-11} y={12} width={22} height={4} fill={INK} /><path d="M-9 -12V14M9 -12V14M0 -12V14" stroke={INK} strokeWidth={1.4} /></g>}
 </g>);
@@ -21,8 +21,8 @@ export const Duduk: React.FC<{ x: number; y: number; s?: number; flip?: boolean;
     <path d="M60 -6 Q70 -90 56 -160 Q50 -218 30 -252 Q8 -270 -14 -258 Q-38 -240 -40 -190 Q-48 -110 -40 -10 Z" />
     <path d="M-24 -262 Q-30 -240 -22 -228 L12 -230 Q18 -250 14 -266 Z" />
     <path d="M-9 -272 L-7 -292 L8 -292 L11 -270 Z" />
-    <g transform="translate(-4 -286) scale(1.16) translate(4 290)"><ellipse cx={-4} cy={-326} rx={27} ry={33} /><path d="M-28 -332 L-44 -318 L-28 -312 Z" /><path d="M-26 -308 Q-24 -284 -4 -280 Q16 -288 20 -310 Z" />
-    <path d="M-32 -346 L-30 -374 Q-4 -386 22 -374 L24 -346 Q-4 -354 -32 -346 Z" /></g>
+    <g transform={`rotate(${Math.sin(t * 0.5 + 1.2) * 2.4 + Math.sin(t * 0.19) * 1.2} -4 -282)`}><g transform="translate(-4 -286) scale(1.16) translate(4 290)"><ellipse cx={-4} cy={-326} rx={27} ry={33} /><path d="M-28 -332 L-44 -318 L-28 -312 Z" /><path d="M-26 -308 Q-24 -284 -4 -280 Q16 -288 20 -310 Z" />
+    <path d="M-32 -346 L-30 -374 Q-4 -386 22 -374 L24 -346 Q-4 -354 -32 -346 Z" /></g></g>
     <g stroke={INK} strokeLinecap="round" strokeLinejoin="round" fill="none"><path d="M24 -238 L8 -146 L-110 -62" strokeWidth={26} /></g><ellipse cx={-122} cy={-56} rx={19} ry={13} />
   </g></g>); };
 
@@ -30,7 +30,7 @@ export const Nenek: React.FC<{ x: number; y: number; s?: number; swing?: number;
   <path d="M-70 -230 Q-96 -100 -116 0 L116 0 Q94 -100 74 -230 Z" /><path d="M-100 -60 q40 12 80 0 t80 0 t60 0" stroke="#2a1c10" strokeWidth={2.4} fill="none" opacity={0.7} />
   <path d="M-62 -230 Q-84 -330 -54 -402 Q-10 -444 40 -422 Q74 -382 72 -300 L72 -230 Z" />
   <path d="M-62 -300 q40 20 80 0 M-50 -340 q36 14 80 0" stroke="#2a1c10" strokeWidth={2} fill="none" opacity={0.6} />
-  {turn < 0.5 ? <g><ellipse cx={-10} cy={-452} rx={34} ry={38} /><circle cx={-26} cy={-486} r={26} /><path d={`M-40 -440 q-10 ${50 + Math.sin(t * 1.3) * 3} -4 110`} stroke={INK} strokeWidth={8} fill="none" /></g>
+  {turn < 0.5 ? <g transform={`rotate(${Math.sin(t * 0.6 + 0.5) * 1.8} -10 -420)`}><ellipse cx={-10} cy={-452} rx={34} ry={38} /><circle cx={-26} cy={-486} r={26} /><path d={`M-40 -440 q-10 ${50 + Math.sin(t * 1.3) * 3} -4 110`} stroke={INK} strokeWidth={8} fill="none" /></g>
    : <g transform={`translate(${6 + (1 - turn) * 0} 0)`}><ellipse cx={0} cy={-452} rx={38} ry={44} fill="#2a2016" /><ellipse cx={0} cy={-446} rx={30} ry={38} fill="#d9c9a4" /><ellipse cx={-12} cy={-454} rx={9} ry={12} fill={INK} /><ellipse cx={13} cy={-454} rx={9} ry={12} fill={INK} /><path d="M-16 -420 Q0 -402 18 -420 Q0 -410 -16 -420Z" fill={INK} stroke={INK} strokeWidth={4} />{Array.from({ length: 6 }, (_, i) => <rect key={i} x={-14 + i * 5.4} y={-424} width={3.4} height={6} fill="#efe6c8" />)}<path d="M-6 -440 L-10 -426 M12 -440 L16 -428" stroke="#6a5a40" strokeWidth={1.6} opacity={0.6} /><path d="M-30 -470 Q-36 -440 -30 -420" stroke={INK} strokeWidth={5} fill="none" /></g>}
   {point ? <path d="M30 -380 L180 -430 L190 -412 L36 -356 Z" /> : <g transform={`rotate(${-52 + swing * 112} 30 -392)`}><path d="M20 -404 L108 -436 L116 -416 L28 -380 Z" /><rect x={108} y={-530} width={11} height={118} /><rect x={90} y={-552} width={48} height={26} rx={3} /><rect x={90} y={-552} width={48} height={5} fill="#6a5a50" opacity={0.5} /></g>}
   {point && <g><ellipse cx={192} cy={-420} rx={14} ry={10} /><rect x={196} y={-424} width={40} height={7} rx={3} /></g>}
@@ -44,6 +44,7 @@ export const Hantu: React.FC<{ x: number; y: number; s?: number; t: number }> = 
 
 export const Wajah: React.FC<{ t: number; sml: number }> = ({ t, sml }) => (<g>
   <rect width={W} height={SC} fill="#1a0e06" /><rect width={W} height={SC} fill="url(#kwallW)" opacity={0.45} />
+  <circle cx={540} cy={170} r={86} fill={INK} /><path d="M470 130 L610 210" stroke="#7a5a30" strokeWidth={6} />
   <path d="M-40 1290 Q-120 700 200 330 Q540 80 880 330 Q1180 700 1120 1290 Z" fill={INK} />
   {Array.from({ length: 40 }, (_, i) => <path key={i} d={`M${200 + R(i) * 680} 200 q${(R(i, 2) - 0.5) * 120} 500 ${(R(i, 3) - 0.5) * 240} 1000`} stroke="#14090a" strokeWidth={5} fill="none" opacity={0.6} />)}
   <defs><radialGradient id="kface" cx="50%" cy="42%" r="62%"><stop offset="0" stopColor="#efe2bd" /><stop offset="0.6" stopColor="#bfae88" /><stop offset="1" stopColor="#5a4a30" /></radialGradient></defs>
@@ -126,6 +127,12 @@ export const SBambuMalam: React.FC<{ t: number; o: Opt }> = ({ t }) => (<g><rect
   <Grove n={26} seed={11} w={[16, 26]} col="#6e6454" op={0.5} blur="url(#kb7)" top={[-40, 120]} bot={1130} t={t} /><rect y={780} width={W} height={300} fill="url(#kfog)" />
   <Grove n={15} seed={41} w={[30, 46]} col="#3a3228" op={0.78} blur="url(#kb2)" top={[-80, 60]} bot={1160} t={t} /><rect y={900} width={W} height={260} fill="url(#kfog)" opacity={0.7} />
   <Grove n={6} seed={77} w={[44, 70]} col="#0d0a07" op={1} top={[-100, 0]} bot={1240} t={t} /><Tanah y={1120} /><Motes t={t} n={26} /></g>);
+export const SAtas: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const tr = o.trail ?? 0, wk = o.walk ?? 0, n = 14, wx = 380 + 260 * wk, wy2 = 1180 - 880 * wk; return (<g><rect width={W} height={SC} fill="#3a2210" />
+  {Array.from({ length: 12 }, (_, i) => <g key={i}><rect x={i * 90} y={0} width={90} height={SC} fill={i % 2 ? '#40260f' : '#34200d'} /><line x1={i * 90} y1={0} x2={i * 90} y2={SC} stroke="#150a04" strokeWidth={5} />{Array.from({ length: 5 }, (_, q) => <line key={q} x1={i * 90 + 14 + q * 15} y1={R(i, q) * SC} x2={i * 90 + 16 + q * 15} y2={R(i, q) * SC + 90 + R(q, i) * 160} stroke="#27160a" strokeWidth={2} opacity={0.6} />)}<line x1={i * 90} y1={300 + R(i, 9) * 700} x2={i * 90 + 90} y2={300 + R(i, 9) * 700} stroke="#150a04" strokeWidth={4} /></g>)}
+  <circle cx={540} cy={620} r={620} fill="url(#kglow)" opacity={0.55} style={{ mixBlendMode: 'screen' }} /><rect width={100} height={SC} fill="#140a04" /><rect x={W - 100} width={100} height={SC} fill="#140a04" /><rect x={96} width={8} height={SC} fill="#7a5028" opacity={0.6} /><rect x={W - 104} width={8} height={SC} fill="#7a5028" opacity={0.6} />
+  {Array.from({ length: n }, (_, i) => { const q = i / (n - 1), px = 330 + q * 300 + (i % 2 ? 36 : -36) + Math.sin(q * 5) * 40, py = 1230 - q * 840; return i < Math.floor(n * tr) ? <ellipse key={i} cx={px} cy={py} rx={22} ry={46} transform={`rotate(${(i % 2 ? 8 : -8)} ${px} ${py})`} fill="#0a0604" opacity={0.85} /> : null; })}
+  {o.walk != null && <g transform={`translate(${wx} ${wy2}) scale(1.6)`}><path d="M10 -20 L-170 -420 L230 -420 Z" fill="#ffe9a8" opacity={0.2} style={{ mixBlendMode: 'screen' }} /><ellipse cx={0} cy={0} rx={74} ry={30} fill={INK} /><circle cx={0} cy={-6} r={27} fill={INK} /><rect x={-22} y={-26} width={44} height={14} rx={6} fill="#1a1008" /><ellipse cx={-6} cy={-24} rx={22} ry={8} fill="#0a0604" /><path d="M60 -6 L96 -60" stroke={INK} strokeWidth={16} strokeLinecap="round" /><circle cx={98} cy={-66} r={14} fill="#fff0c0" /></g>}
+  <Motes t={t} n={12} /></g>); };
 export const SWajah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => <Wajah t={t} sml={o.sml ?? 0.5} />;
 
-export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamar, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah };
+export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamar, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah, atas: SAtas };

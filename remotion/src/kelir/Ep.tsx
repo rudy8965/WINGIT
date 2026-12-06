@@ -36,10 +36,11 @@ const KShotView: React.FC<{ sh: KShot; t: number; g: number; dur: number }> = ({
   const p = cl((t - g) / Math.max(0.1, dur)), zz = sh.z ?? [1, 1.05], dz = Math.max(-0.013 * dur, Math.min(0.013 * dur, zz[1] - zz[0])), pe = p * p * (3 - 2 * p), z = zz[0] + dz * (0.5 * p + 0.5 * pe), ox = sh.ox ?? 540, oy = sh.oy ?? 700;
   const Sc = SCENES[sh.sc], o = resolveOpts(sh.o ?? {}, t), dim = sh.dim ? cl((t - sA(sh.dim)) / 1.2) : 0;
   return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}><KDefs />
-    <g transform={`translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
+    <g transform={`translate(${(sh.pan?.[0] ?? 0) * pe} ${(sh.pan?.[1] ?? 0) * pe}) translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
       <Sc t={t} o={o} />
       {(sh.lum ?? 0) > 0 && <rect x={-200} y={-200} width={W + 400} height={SC + 400} fill="#080402" opacity={sh.lum} />}
       {o.lampu && (sh.lum ?? 0) > 0.2 && <circle cx={940} cy={830} r={360} fill="url(#kglow)" opacity={0.55} style={{ mixBlendMode: 'screen' }} />}
+      {INT.has(sh.sc) && sh.c?.map((c, i) => { const tc = sh.c?.find((q) => q.torch), cxn = Array.isArray(c.x) ? c.x[0] + (c.x[1] - c.x[0]) * p : c.x, tx = tc ? (Array.isArray(tc.x) ? tc.x[0] + (tc.x[1] - tc.x[0]) * p : tc.x) + (tc.dir ?? 1) * 98 * (tc.s ?? 1) : o.lampu ? 940 : sh.sc === 'kamar' ? 180 : 150, dx = c.torch ? -(c.dir ?? 1) * 46 : Math.max(-130, Math.min(130, (cxn - tx) * 0.22)); return <g key={'sh' + i} transform={`translate(${dx} -4) scale(1.02)`} opacity={0.26}><Cast c={{ ...c, s: (c.s ?? 1) * 1.4 }} t={t} p={p} /></g>; })}
       {sh.c?.map((c, i) => <Cast key={i} c={INT.has(sh.sc) ? { ...c, s: (c.s ?? 1) * 1.4 } : c} t={t} p={p} />)}
     </g>
     <rect y={SC - 30} width={W} height={H - SC + 30} fill="url(#kground)" /><Finish lum={0} />{dim > 0 && <rect width={W} height={H} fill="#000" opacity={dim} />}</svg>);
