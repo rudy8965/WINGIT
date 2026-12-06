@@ -1,0 +1,111 @@
+import React from 'react';
+import { Fig } from '../taliref/fig';
+import { W, H, SC, R, Finish, Grove, Grass, Motes, Beringin, Rumah, Lampu, Bale, Rak, Kotak, Bangku, PintuKusen, AtapDalam, LantaiDalam, DindingAnyam, Retak, Lubang, Serpih, Telapak, Tulisan } from './art';
+
+export type Opt = Record<string, any>;
+export type CastItem = { k: 'wiryo' | 'duduk' | 'nenek' | 'hantu'; x: number; y: number; s?: number; [key: string]: any };
+const INK = '#050302';
+
+// ---------- tokoh ----------
+export const Wiryo: React.FC<{ x: number; y: number; s?: number; dir?: number; t: number; torch?: boolean; lantern?: boolean; walk?: number; fear?: number }> = ({ x, y, s = 1.3, dir = 1, t, torch, lantern, walk = 0, fear = 0 }) => (<g transform={`translate(${x} ${y})`}>
+  <Fig x={0} y={0} s={s} dir={dir} t={t} calm={1} walk={walk} stride={0.8} col={INK} hat="peci" beard face="old" fear={fear} rim={0} />
+  {torch && <g transform={`translate(${dir * 70 * s} ${-150 * s})`}><rect x={-6} y={-8} width={12} height={34} rx={3} fill={INK} /><path d={`M${dir * 6} -4 L${dir * 360} -50 L${dir * 360} 60 Z`} fill="#ffe9a8" opacity={0.28} style={{ mixBlendMode: 'screen' }} /><circle cx={dir * 6} cy={-4} r={20} fill="#fff0c0" opacity={0.9} /></g>}
+  {lantern && <g transform={`translate(${dir * 58 * s} ${-110 * s})`}><circle cx={0} cy={0} r={70} fill="url(#kglow)" /><rect x={-9} y={-12} width={18} height={26} rx={3} fill="#ffcf7a" opacity={0.9} /><rect x={-11} y={-14} width={22} height={4} fill={INK} /><rect x={-11} y={12} width={22} height={4} fill={INK} /><path d="M-9 -12V14M9 -12V14M0 -12V14" stroke={INK} strokeWidth={1.4} /></g>}
+</g>);
+
+export const Duduk: React.FC<{ x: number; y: number; s?: number; flip?: boolean; lean?: number }> = ({ x, y, s = 1.12, flip, lean = 0 }) => (<g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} fill={INK}>
+  <rect x={-92} y={0} width={190} height={22} rx={5} /><rect x={-76} y={20} width={14} height={146} /><rect x={66} y={20} width={14} height={146} /><rect x={-76} y={96} width={156} height={8} />
+  <g transform={`rotate(${lean} 0 0)`}>
+    <path d="M52 2 Q70 -40 60 -140 Q50 -250 12 -296 Q-4 -310 -18 -296 L-30 -270 Q-48 -250 -52 -190 L-60 -110 Q-56 -50 -40 2 Z" />
+    <path d="M-30 -250 Q-70 -190 -130 -150 L-176 -122 Q-196 -120 -192 -136 L-132 -184 Q-70 -230 -40 -280 Z" /><ellipse cx={-188} cy={-128} rx={20} ry={13} />
+    <path d="M-34 -286 L-30 -326 L0 -326 L6 -286 Z" /><ellipse cx={-22} cy={-348} rx={27} ry={33} /><path d="M-47 -352 L-64 -337 L-48 -331 Z" /><path d="M-44 -326 Q-42 -294 -22 -288 Q-4 -296 0 -326 Z" />
+    <path d="M-52 -366 L-49 -398 Q-22 -412 8 -398 L8 -366 Q-22 -374 -52 -366 Z" /><path d="M-52 -368 L-70 -356 L-52 -352 Z" /></g>
+  <path d="M-34 -8 L-196 -36 Q-214 -30 -214 -10 L-210 14 L-190 16 L-40 28 Z" /><path d="M-196 -36 L-170 -30 L-160 150 L-196 156 L-236 164 Q-246 150 -226 146 L-200 140 Z" /></g>);
+
+export const Nenek: React.FC<{ x: number; y: number; s?: number; swing?: number; turn?: number; point?: boolean; t: number }> = ({ x, y, s = 1, swing = 0, turn = 0, point, t }) => (<g transform={`translate(${x} ${y}) scale(${s})`} fill={INK}>
+  <path d="M-70 -230 Q-96 -100 -116 0 L116 0 Q94 -100 74 -230 Z" /><path d="M-100 -60 q40 12 80 0 t80 0 t60 0" stroke="#2a1c10" strokeWidth={2.4} fill="none" opacity={0.7} />
+  <path d="M-62 -230 Q-84 -330 -54 -402 Q-10 -444 40 -422 Q74 -382 72 -300 L72 -230 Z" />
+  <path d="M-62 -300 q40 20 80 0 M-50 -340 q36 14 80 0" stroke="#2a1c10" strokeWidth={2} fill="none" opacity={0.6} />
+  {turn < 0.5 ? <g><ellipse cx={-10} cy={-452} rx={34} ry={38} /><circle cx={-26} cy={-486} r={26} /><path d={`M-40 -440 q-10 ${50 + Math.sin(t * 1.3) * 3} -4 110`} stroke={INK} strokeWidth={8} fill="none" /></g>
+   : <g transform={`translate(${6 + (1 - turn) * 0} 0)`}><ellipse cx={0} cy={-452} rx={38} ry={44} fill="#2a2016" /><ellipse cx={0} cy={-446} rx={30} ry={38} fill="#d9c9a4" /><ellipse cx={-12} cy={-454} rx={9} ry={12} fill={INK} /><ellipse cx={13} cy={-454} rx={9} ry={12} fill={INK} /><path d="M-16 -420 Q0 -402 18 -420 Q0 -410 -16 -420Z" fill={INK} stroke={INK} strokeWidth={4} />{Array.from({ length: 6 }, (_, i) => <rect key={i} x={-14 + i * 5.4} y={-424} width={3.4} height={6} fill="#efe6c8" />)}<path d="M-6 -440 L-10 -426 M12 -440 L16 -428" stroke="#6a5a40" strokeWidth={1.6} opacity={0.6} /><path d="M-30 -470 Q-36 -440 -30 -420" stroke={INK} strokeWidth={5} fill="none" /></g>}
+  {point ? <path d="M30 -380 L180 -430 L190 -412 L36 -356 Z" /> : <g transform={`rotate(${-52 + swing * 112} 30 -392)`}><path d="M20 -404 L108 -436 L116 -416 L28 -380 Z" /><rect x={108} y={-530} width={11} height={118} /><rect x={90} y={-552} width={48} height={26} rx={3} /><rect x={90} y={-552} width={48} height={5} fill="#6a5a50" opacity={0.5} /></g>}
+  {point && <g><ellipse cx={192} cy={-420} rx={14} ry={10} /><rect x={196} y={-424} width={40} height={7} rx={3} /></g>}
+</g>);
+
+export const Hantu: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (<g transform={`translate(${x} ${y}) scale(${s * 0.84} ${s * 1.18}) rotate(${Math.sin(t * 0.5) * 1.2} 0 0)`} fill={INK}>
+  <path d="M-60 -260 Q-84 -120 -96 0 L96 0 Q84 -120 60 -260 Z" /><path d="M-50 -260 Q-60 -340 -34 -392 L34 -392 Q60 -340 50 -260 Z" />
+  <g transform="rotate(14 0 -400)"><ellipse cx={0} cy={-426} rx={32} ry={40} />{Array.from({ length: 26 }, (_, i) => { const x0 = (i - 13) * 2.8, L = 200 + R(i, 2) * 140; return <path key={i} d={`M${x0} -440 q${(R(i) - 0.5) * 40 + Math.sin(t * 0.8 + i) * 4} ${L * 0.5} ${(R(i, 3) - 0.5) * 50} ${L}`} stroke={INK} strokeWidth={3.6} fill="none" />; })}</g>
+  <path d="M-52 -340 Q-110 -200 -96 -70 L-84 -70 Q-92 -200 -42 -330 Z" /><path d="M52 -340 Q110 -200 96 -70 L84 -70 Q92 -200 42 -330 Z" />
+  <g stroke="#bfae88" strokeWidth={2.6} fill="none" opacity={0.3}><path d="M-60 -260 Q-84 -120 -96 0" /><path d="M60 -260 Q84 -120 96 0" /></g></g>);
+
+export const Wajah: React.FC<{ t: number; sml: number }> = ({ t, sml }) => (<g>
+  <rect width={W} height={SC} fill="#1a0e06" /><rect width={W} height={SC} fill="url(#kwallW)" opacity={0.45} />
+  <path d="M-40 1290 Q-120 700 200 330 Q540 80 880 330 Q1180 700 1120 1290 Z" fill={INK} />
+  {Array.from({ length: 40 }, (_, i) => <path key={i} d={`M${200 + R(i) * 680} 200 q${(R(i, 2) - 0.5) * 120} 500 ${(R(i, 3) - 0.5) * 240} 1000`} stroke="#14090a" strokeWidth={5} fill="none" opacity={0.6} />)}
+  <defs><radialGradient id="kface" cx="50%" cy="42%" r="62%"><stop offset="0" stopColor="#efe2bd" /><stop offset="0.6" stopColor="#bfae88" /><stop offset="1" stopColor="#5a4a30" /></radialGradient></defs>
+  <path d="M540 330 Q330 350 318 640 Q320 900 440 1040 Q540 1130 640 1040 Q760 900 762 640 Q750 350 540 330 Z" fill="url(#kface)" />
+  <ellipse cx={398} cy={820} rx={50} ry={90} fill="#3a2a18" opacity={0.28} /><ellipse cx={682} cy={820} rx={50} ry={90} fill="#3a2a18" opacity={0.28} />
+  <path d="M470 490 Q540 470 612 490" stroke="#2a1c0e" strokeWidth={5} fill="none" opacity={0.55} />
+  {[[434, 650], [646, 650]].map(([cx, cy], i) => <g key={i}><ellipse cx={cx} cy={cy} rx={64} ry={50} fill="#0a0604" /><ellipse cx={cx} cy={cy + 30} rx={58} ry={24} fill="#2a1c0e" opacity={0.5} /><path d={`M${cx} ${cy + 46} q${i ? 8 : -8} 120 ${i ? 4 : -4} 190`} stroke="#050302" strokeWidth={9} fill="none" opacity={0.85} /></g>)}
+  <path d="M540 690 L516 820 Q540 842 564 820 Z" fill="#7a6644" opacity={0.6} /><path d="M520 842 q20 14 40 0" stroke="#050302" strokeWidth={5} fill="none" />
+  <g transform={`translate(540 940)`}><path d={`M-160 0 Q0 ${70 + sml * 130} 160 0 Q0 ${40 + sml * 60} -160 0 Z`} fill="#050302" />{Array.from({ length: 13 }, (_, i) => { const x = -140 + i * 23, y = 2 + (70 + sml * 130) * (1 - Math.pow((x / 160), 2)) * 0.5; return <rect key={i} x={x} y={y - 4 - sml * 6} width={13} height={8 + sml * 10 + (i % 3) * 3} fill="#e8dcc0" opacity={0.95} />; })}<path d="M-160 0 Q-176 -16 -190 -34 M160 0 Q176 -16 190 -34" stroke="#050302" strokeWidth={7} fill="none" /></g>
+  <g stroke="#2a1c0e" fill="none" opacity={0.6}><path d="M380 520 l-14 60 l16 40 M700 540 l16 50 l-12 50 M470 1010 l-10 40 M630 1000 l14 50" strokeWidth={3} /></g>
+</g>);
+
+// ---------- adegan ----------
+const Langit: React.FC<{ k: 'D' | 'M' | 'N'; t: number; sun?: boolean; moon?: boolean }> = ({ k, t, sun, moon }) => (<g><rect width={W} height={SC} fill={`url(#ksky${k})`} />
+  {sun && <g><circle cx={820} cy={760} r={190} fill="#ffe0a0" opacity={0.35} /><circle cx={820} cy={760} r={74} fill="#ffe9bc" /></g>}
+  {moon && <g><circle cx={200} cy={250} r={150} fill="#ffe0a0" opacity={0.18} /><circle cx={200} cy={250} r={58} fill="#f6e2b0" /><circle cx={182} cy={236} r={10} fill="#d8c08a" opacity={0.6} /></g>}
+  {Array.from({ length: k === 'N' ? 40 : 0 }, (_, i) => <circle key={i} cx={R(i, 2) * W} cy={R(i, 3) * 700} r={1.2 + R(i) * 1.6} fill="#fff1d0" opacity={0.3 + 0.4 * Math.abs(Math.sin(t * 0.7 + i))} />)}</g>);
+const Bukit: React.FC<{ y: number; col: string; op?: number; seed: number }> = ({ y, col, op = 1, seed }) => (<path d={`M0 ${SC} L0 ${y} ${Array.from({ length: 13 }, (_, i) => `L${i * 90} ${y - 30 - R(seed, i) * 90}`).join(' ')} L${W} ${y} L${W} ${SC} Z`} fill={col} opacity={op} />);
+const Tanah: React.FC<{ y: number; seed?: number }> = ({ y, seed = 1 }) => (<g><rect y={y} width={W} height={SC - y} fill="#0c0905" /><ellipse cx={540} cy={y + 4} rx={620} ry={28} fill="#e6dcc4" opacity={0.2} /><Grass y={y} seed={seed} /></g>);
+
+export const SDesa: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><Langit k="D" t={t} sun />
+  <Bukit y={880} col="#7a5424" op={0.55} seed={3} /><Grove n={20} seed={5} w={[14, 22]} col="#6a4a24" op={0.45} blur="url(#kb7)" top={[300, 460]} bot={960} t={t} /><rect y={760} width={W} height={260} fill="url(#kfog)" opacity={0.7} />
+  <Bukit y={1000} col="#3a2410" op={0.8} seed={9} />
+  {[[120, 1010, 0.34], [920, 1004, 0.3], [700, 1020, 0.26]].map(([x, y, s], i) => <Rumah key={i} x={x} y={y} s={s} col="#2a1a0c" />)}
+  <Rumah x={420} y={1090} s={o.big ? 1.0 : 0.62} col="#0b0805" t={t} /><Beringin x={880} y={1130} s={1.1} /><Tanah y={1120} /><Motes t={t} n={16} y0={300} y1={1000} /></g>);
+export const SRumahLuar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><Langit k={o.night ? 'N' : 'D'} t={t} sun={!o.night} moon={o.night} />
+  <Bukit y={900} col={o.night ? '#2a1a0c' : '#7a5424'} op={0.5} seed={4} /><rect y={800} width={W} height={260} fill="url(#kfog)" opacity={0.5} />
+  <Rumah x={540} y={1150} s={o.s ?? 1.5} col="#0b0805" lit={o.lit} rubble={o.rubble} roof={o.roof ?? 0} t={t} />
+  <Beringin x={1010} y={1180} s={0.9} /><Tanah y={1150} seed={2} /><Motes t={t} n={14} y0={300} y1={1000} /></g>);
+export const SHalaman: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><Langit k="N" t={t} moon />
+  <Grove n={18} seed={21} w={[14, 22]} col="#3a2814" op={0.5} blur="url(#kb7)" top={[250, 420]} bot={1100} t={t} /><rect y={760} width={W} height={300} fill="url(#kfog)" opacity={0.6} />
+  <Rumah x={300} y={1100} s={0.7} col="#0b0805" lit={o.lit} /><Beringin x={820} y={1160} s={1.2} /><Tanah y={1140} seed={4} />
+  <rect y={980} width={W} height={200} fill="url(#kfog)" opacity={0.55} /><Motes t={t} n={20} y0={300} y1={1000} /></g>);
+export const SPintu: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><rect width={W} height={SC} fill="#2a1a0c" /><rect width={W} height={SC} fill="url(#kweave)" opacity={0.8} />
+  {Array.from({ length: 12 }, (_, i) => <rect key={i} x={i * 92} y={0} width={4} height={SC} fill="#000" opacity={0.35} />)}
+  <rect x={190} y={190} width={700} height={1000} fill="#140b05" /><rect x={230} y={230} width={620} height={920} fill="#1e1209" />
+  <g stroke="#3a2412" strokeWidth={6} fill="none"><rect x={260} y={260} width={560} height={380} /><rect x={260} y={680} width={560} height={440} /></g>
+  <path d="M540 190 V1190" stroke="#050302" strokeWidth={10} />
+  <g transform={`translate(540 190)`}><rect x={-20} y={0} width={40} height={1000} fill="#ffcf7a" opacity={Math.min(0.95, (o.open ?? 0) * 1.6)} /></g>
+  <circle cx={500} cy={720} r={20} fill="#8a6a3a" opacity={0.7} /><circle cx={580} cy={720} r={20} fill="#8a6a3a" opacity={0.7} />
+  <Retak cx={820} cy={300} k={0.5} n={7} /></g>);
+export const SKamar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><DindingAnyam /><AtapDalam />
+  <PintuKusen x={150} y={300} w={430} h={806} open={o.open ?? 0.4} lit={o.doorLit ?? true} t={t} />
+  <LantaiDalam y={1106} />{(o.doorLit ?? true) && <polygon points="150,1106 580,1106 800,1290 -60,1290" fill="url(#kbeam)" />}
+  {o.bale && <Bale x={o.baleX ?? 770} y={1140} w={o.baleW ?? 560} mound={o.mound} />}{o.rak && <Rak x={o.rakX ?? 930} y={1130} s={1.2} />}{o.kotak && <><Kotak x={90} y={1150} s={1} /><Kotak x={210} y={1160} s={0.8} /></>}
+  {o.lampu && <Lampu x={o.lampuX ?? 940} y={1130} t={t} on s={0.9} />}{o.bangku && <Bangku x={760} y={1130} />}
+  {o.retak && <Retak cx={820} cy={560} k={0.6} n={8} />}</g>);
+export const SLorong: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><rect width={W} height={SC} fill="#1a0e06" />
+  <polygon points="0,0 1080,0 700,520 380,520" fill="#2a1608" /><polygon points="0,0 380,520 380,860 0,1290" fill="#4a2a10" /><polygon points="1080,0 700,520 700,860 1080,1290" fill="#3a200c" /><polygon points="0,1290 380,860 700,860 1080,1290" fill="url(#kflr)" />
+  <rect x={380} y={520} width={320} height={340} fill="#e9a850" opacity={o.end ?? 0.7} />
+  <g opacity={0.5} stroke="#000" strokeWidth={4}>{[0.2, 0.5, 0.8].map((q) => <line key={q} x1={380 * q} y1={520 + 340 * q} x2={0} y2={q * 1290} />)}</g>
+  {[[60, 300, 160, 700], [900, 330, 150, 640]].map(([x, y, w, h], i) => <PintuKusen key={i} x={x} y={y} w={w} h={h} open={0.1} lit={false} />)}
+  <rect x={0} y={0} width={W} height={SC} fill="url(#kweave)" opacity={0.5} /><Motes t={t} n={14} y0={300} y1={1100} /></g>);
+export const SBelakang: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const hit = 0.5 + 0.5 * Math.sin(t * 1.1); return (<g><DindingAnyam gx={0} /><rect width={W} height={SC} fill="#2a1204" opacity={0.2} /><AtapDalam /><LantaiDalam y={1106} />
+  <PintuKusen x={40} y={420} w={200} h={686} open={0.2} lit={false} />
+  {o.furn && <g><path d="M700 1110 Q700 840 800 790 Q900 760 980 860 L1010 1110 Z" fill="#050302" opacity={0.9} /><path d="M740 1110 Q760 900 820 860" stroke="#2a1c10" strokeWidth={3} fill="none" opacity={0.6} /></g>}
+  {o.kotak && <><Kotak x={900} y={1160} s={1.1} /><Kotak x={760} y={1170} s={0.8} /></>}
+  {o.retak != null && <Retak cx={o.cx ?? 560} cy={o.cy ?? 760} k={o.retak} n={11} />}{o.lubang && <Lubang cx={o.cx ?? 560} cy={o.cy ?? 760} s={o.lubang} />}
+  {o.hit && <Serpih cx={o.cx ?? 560} cy={o.cy ?? 760} dy={hit * 24} n={o.hit} />}{o.jejak != null && <Telapak n={44} seed={7} reveal={o.jejak} />}{o.tulisan != null && <Tulisan reveal={o.tulisan} />}</g>); };
+export const SPagi: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><rect width={W} height={SC} fill="#f0d9a4" /><rect width={W} height={SC} fill="url(#kskyD)" opacity={0.55} />
+  <Grove n={24} seed={31} w={[14, 24]} col="#9a6e34" op={0.4} blur="url(#kb7)" top={[0, 120]} bot={1060} t={t} /><rect y={700} width={W} height={400} fill="url(#kfog)" />
+  <Rumah x={540} y={1130} s={0.78} col="#2a2218" t={t} /><Tanah y={1120} seed={6} /><Motes t={t} n={10} /></g>);
+export const SBambuMalam: React.FC<{ t: number; o: Opt }> = ({ t }) => (<g><rect width={W} height={SC} fill="url(#kskyM)" />
+  <Grove n={26} seed={11} w={[16, 26]} col="#6e6454" op={0.5} blur="url(#kb7)" top={[-40, 120]} bot={1130} t={t} /><rect y={780} width={W} height={300} fill="url(#kfog)" />
+  <Grove n={15} seed={41} w={[30, 46]} col="#3a3228" op={0.78} blur="url(#kb2)" top={[-80, 60]} bot={1160} t={t} /><rect y={900} width={W} height={260} fill="url(#kfog)" opacity={0.7} />
+  <Grove n={6} seed={77} w={[44, 70]} col="#0d0a07" op={1} top={[-100, 0]} bot={1240} t={t} /><Tanah y={1120} /><Motes t={t} n={26} /></g>);
+export const SWajah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => <Wajah t={t} sml={o.sml ?? 0.5} />;
+
+export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamar, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah };
