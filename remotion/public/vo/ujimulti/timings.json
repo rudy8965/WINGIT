@@ -1,0 +1,121 @@
+[
+ {
+  "k": 0,
+  "start": 0.0,
+  "end": 7.212,
+  "text": "Malam itu Dimas berjalan sendirian melewati rumah tua.",
+  "speech": [
+   0.2,
+   6.862
+  ],
+  "speaker": "ZEPHYR",
+  "emotion": "MYSTERIOUS",
+  "intensity": 1,
+  "pause_before": 0.2,
+  "pause_after": 0.35,
+  "source": "gemini",
+  "scene_id": "kamar"
+ },
+ {
+  "k": 1,
+  "start": 7.212,
+  "end": 11.153,
+  "text": "Tiba-tiba terdengar suara memanggil namanya.",
+  "speech": [
+   7.512,
+   10.803
+  ],
+  "speaker": "ZEPHYR",
+  "emotion": "SHOCK",
+  "intensity": 2,
+  "pause_before": 0.3,
+  "pause_after": 0.35,
+  "source": "gemini",
+  "scene_id": "kamar"
+ },
+ {
+  "k": 2,
+  "start": 11.153,
+  "end": 18.013,
+  "text": "Jangan pernah mendekati rumah tersebut.",
+  "speech": [
+   11.653,
+   17.513
+  ],
+  "speaker": "PAK WARDI",
+  "emotion": "SUSPENSE",
+  "intensity": 1,
+  "pause_before": 0.5,
+  "pause_after": 0.5,
+  "source": "gemini",
+  "scene_id": "luar"
+ },
+ {
+  "k": 3,
+  "start": 18.013,
+  "end": 20.591,
+  "text": "Siapa di sana?",
+  "speech": [
+   18.013,
+   20.091
+  ],
+  "speaker": "DIMAS",
+  "emotion": "FEAR",
+  "intensity": 4,
+  "pause_before": 0.0,
+  "pause_after": 0.5,
+  "source": "gemini",
+  "scene_id": "luar"
+ },
+ {
+  "k": 4,
+  "start": 20.591,
+  "end": 26.192,
+  "text": "Dimaaas... aku sudah menunggumu.",
+  "speech": [
+   20.591,
+   25.842
+  ],
+  "speaker": "POCONG",
+  "emotion": "WHISPER",
+  "intensity": 2,
+  "pause_before": 0.0,
+  "pause_after": 0.35,
+  "source": "gemini",
+  "scene_id": "luar"
+ },
+ {
+  "k": 5,
+  "start": 26.192,
+  "end": 30.507,
+  "text": "\"Pulanglah,\" bisik seseorang.",
+  "speech": [
+   26.392,
+   30.157
+  ],
+  "speaker": "ZEPHYR",
+  "emotion": "MYSTERIOUS",
+  "intensity": 1,
+  "pause_before": 0.2,
+  "pause_after": 0.35,
+  "source": "gemini",
+  "scene_id": "kamar"
+ },
+ {
+  "k": 6,
+  "start": 30.507,
+  "end": 32.736,
+  "text": "BUDI: halo",
+  "speech": [
+   30.707,
+   32.386
+  ],
+  "speaker": "ZEPHYR",
+  "emotion": "MYSTERIOUS",
+  "intensity": 1,
+  "pause_before": 0.2,
+  "pause_after": 0.35,
+  "source": "edge",
+  "scene_id": "kamar"
+ }
+]

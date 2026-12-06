@@ -1,0 +1,16 @@
+{
+ "peringatan": [
+  "dialog tanpa label pembicara, dibacakan narator: \"Pulanglah,\" bisik seseorang.",
+  "pembicara tidak dikenal \"BUDI\" -> narator, mohon koreksi/tambah di data/voices.json"
+ ],
+ "sumber": {
+  "gemini": 6,
+  "edge": 1,
+  "cache": 0,
+  "mock": 0,
+  "gagal": 0
+ },
+ "durasi_detik": 32.74,
+ "model": "gemini-3.1-flash-tts-preview",
+ "mock": false
+}

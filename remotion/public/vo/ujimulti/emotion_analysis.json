@@ -1,0 +1,51 @@
+[
+ {
+  "k": 0,
+  "emotion": "MYSTERIOUS",
+  "intensity": 1,
+  "pause_before": 0.2,
+  "pause_after": 0.35
+ },
+ {
+  "k": 1,
+  "emotion": "SHOCK",
+  "intensity": 2,
+  "pause_before": 0.3,
+  "pause_after": 0.35
+ },
+ {
+  "k": 2,
+  "emotion": "SUSPENSE",
+  "intensity": 1,
+  "pause_before": 0.5,
+  "pause_after": 0.5
+ },
+ {
+  "k": 3,
+  "emotion": "FEAR",
+  "intensity": 4,
+  "pause_before": 0.0,
+  "pause_after": 0.5
+ },
+ {
+  "k": 4,
+  "emotion": "WHISPER",
+  "intensity": 2,
+  "pause_before": 0.0,
+  "pause_after": 0.35
+ },
+ {
+  "k": 5,
+  "emotion": "MYSTERIOUS",
+  "intensity": 1,
+  "pause_before": 0.2,
+  "pause_after": 0.35
+ },
+ {
+  "k": 6,
+  "emotion": "MYSTERIOUS",
+  "intensity": 1,
+  "pause_before": 0.2,
+  "pause_after": 0.35
+ }
+]

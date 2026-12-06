@@ -1,0 +1,51 @@
+[
+ {
+  "k": 0,
+  "text": "Malam itu Dimas berjalan sendirian melewati rumah tua.",
+  "speaker": "ZEPHYR",
+  "emotion": "MYSTERIOUS",
+  "intensity": 1
+ },
+ {
+  "k": 1,
+  "text": "Tiba-tiba terdengar suara memanggil namanya.",
+  "speaker": "ZEPHYR",
+  "emotion": "SHOCK",
+  "intensity": 2
+ },
+ {
+  "k": 2,
+  "text": "Jangan pernah mendekati rumah tersebut.",
+  "speaker": "PAK WARDI",
+  "emotion": "SUSPENSE",
+  "intensity": 1
+ },
+ {
+  "k": 3,
+  "text": "Siapa di sana?",
+  "speaker": "DIMAS",
+  "emotion": "FEAR",
+  "intensity": 4
+ },
+ {
+  "k": 4,
+  "text": "Dimaaas... aku sudah menunggumu.",
+  "speaker": "POCONG",
+  "emotion": "WHISPER",
+  "intensity": 2
+ },
+ {
+  "k": 5,
+  "text": "\"Pulanglah,\" bisik seseorang.",
+  "speaker": "ZEPHYR",
+  "emotion": "MYSTERIOUS",
+  "intensity": 1
+ },
+ {
+  "k": 6,
+  "text": "BUDI: halo",
+  "speaker": "ZEPHYR",
+  "emotion": "MYSTERIOUS",
+  "intensity": 1
+ }
+]
