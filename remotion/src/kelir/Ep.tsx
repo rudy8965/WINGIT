@@ -32,9 +32,10 @@ const Cast: React.FC<{ c: CastItem; t: number; p: number }> = ({ c, t, p }) => {
     const inW = c.palu && t >= sA(c.palu[0]) && t <= sA(c.palu[1]), sw = inW ? 0.5 + 0.5 * Math.sin((t - sA(c.palu![0])) * 3.6) : 0.12, turn = Array.isArray(c.turn) ? cl((t - sA(c.turn[0])) / Math.max(0.05, sA(c.turn[1]) - sA(c.turn[0]))) : (c.turn ?? 0);
     return <g opacity={vis}><Orang k="nenek" x={x} y={c.y} s={s} dir={dir} t={t} pose="berdiri" rim={c.rim ?? 'f'} turn={turn} hold={c.point ? 'none' : 'palu'} arm={c.point ? [88, 0] : inW ? [152 - 86 * sw, -8] : [24, 6]} /></g>;
   }
-  const hp = { k: 'wiryo' as const, x, y: c.y, s, dir, arm: (c.torch ? [78, 6] : c.lantern ? [40, 26] : [5, 8]) as [number, number], pose: (c.walk ? 'jalan' : 'berdiri') as 'jalan' | 'berdiri' }, hand = handPos(hp);
+  const wIn = c.palu && t >= sA(c.palu[0]) && t <= sA(c.palu[1]), wsw = wIn ? 0.5 + 0.5 * Math.sin((t - sA(c.palu![0])) * 3.6) : 0.12;
+  const hp = { k: 'wiryo' as const, x, y: c.y, s, dir, arm: (c.palu ? [152 - 86 * wsw, -8] : c.torch ? [78, 6] : c.lantern ? [40, 26] : [5, 8]) as [number, number], pose: (c.walk ? 'jalan' : 'berdiri') as 'jalan' | 'berdiri' }, hand = handPos(hp);
   return (<g opacity={vis}>
-    <Orang {...hp} t={t} walk={c.walk ?? 0} fear={c.fear ?? 0} rim={c.rim ?? 'f'} hold={c.torch ? 'senter' : c.lantern && !c.sh ? 'lampu' : 'none'} look={c.look ?? 0} />
+    <Orang {...hp} t={t} walk={c.walk ?? 0} fear={c.fear ?? 0} rim={c.rim ?? 'f'} hold={c.palu ? 'palu' : c.torch ? 'senter' : c.lantern && !c.sh ? 'lampu' : 'none'} look={c.look ?? 0} />
     {c.torch && !c.sh && <g><path d={`M ${hand.x + dir * 8} ${hand.y + 4} L ${hand.x + dir * 520 * s} ${hand.y - 110 * s} L ${hand.x + dir * 520 * s} ${hand.y + 130 * s} Z`} fill="#ffe9a8" opacity={0.26} style={{ mixBlendMode: 'screen' }} /><circle cx={hand.x + dir * 10} cy={hand.y + 4} r={22 * s} fill="#fff0c0" opacity={0.95} /><circle cx={hand.x + dir * 10} cy={hand.y + 4} r={90 * s} fill="url(#kglow)" opacity={0.5} style={{ mixBlendMode: 'screen' }} /></g>}
   </g>);
 };
