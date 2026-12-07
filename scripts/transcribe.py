@@ -26,7 +26,7 @@ for m in models:
             open(out, 'w').write(txt); print('OK', m, len(txt)); sys.exit(0)
         except urllib.error.HTTPError as e:
             print('HTTP', e.code, m, e.read()[:300].decode('utf8', 'ignore'))
-            if e.code == 429: time.sleep(40)
+            if e.code in (429, 503): time.sleep(30)
             elif e.code in (400, 404): break
         except Exception as e:
             print('ERR', m, e); time.sleep(10)
