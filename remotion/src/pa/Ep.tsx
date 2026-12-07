@@ -58,7 +58,7 @@ const KShotView: React.FC<{ sh: KShot; t: number; g: number; dur: number }> = ({
       {o.lampu && (sh.lum ?? 0) > 0.2 && <circle cx={940} cy={830} r={360} fill="url(#kglow)" opacity={0.5 + 0.07 * Math.sin(t * 13) + 0.04 * Math.sin(t * 23)} style={{ mixBlendMode: 'screen' }} />}
       {sh.c?.map((c, i) => <Cast key={i} c={{ ...c, rim: DARK(sh) } as any} t={t} p={p} />)}
     </g></g>
-    <rect y={SC - 30} width={W} height={H - SC + 30} fill="url(#kground)" /><Finish lum={0} /><Tekstur t={t} kabut={KABUT.has(sh.sc) ? 1 : 0.5} sinar={sh.sc === 'jpolos' || sh.sc === 'pfoto' || sh.sc === 'jgelap' || sh.sc === 'ppintu' || sh.sc === 'plorong' || sh.sc === 'pjendela' || sh.sc === 'kamarh' || sh.sc === 'kamar' || sh.sc === 'belakang' || sh.sc.startsWith('t') || sh.sc === 'wajah' || sh.sc === 'atas' ? 0 : 1} />{dim > 0 && <rect width={W} height={H} fill="#000" opacity={dim} />}</svg>);
+    <rect y={SC - 30} width={W} height={H - SC + 30} fill="url(#kground)" /><Finish lum={0} /><Tekstur t={t} kabut={KABUT.has(sh.sc) ? 1 : 0.5} sinar={0} />{dim > 0 && <rect width={W} height={H} fill="#000" opacity={dim} />}</svg>);
 };
 
 export const PanggilEp: React.FC = () => {
