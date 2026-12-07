@@ -25,3 +25,10 @@ export const EfekSheet: React.FC<{ t?: number }> = ({ t = 1.3 }) => { const Base
     <Cell i={6}>{Base}<TransisiIris p={0.3} /></Cell><Cell i={7}>{Base}<TransisiKabut p={0.5} /></Cell><Cell i={8}>{Base}<Grain t={t} op={0.5} /></Cell>
   </svg>); };
 export const SatuKomp: React.FC<{ k?: string; t?: number }> = ({ k = 'rumahmalam', t = 1 }) => { const C = KOMPOSISI[k]; return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><KDefs /><rect width={W} height={H} fill="#000" /><C t={t} night lit /></svg>); };
+import * as V from './tokoh3';
+export const ManusiaSheet: React.FC<{ t?: number }> = ({ t = 1 }) => { const A: [string, any][] = [['Remaja', V.Remaja], ['RemajaPutri', V.RemajaPutri], ['Dewasa', V.Dewasa], ['Bapak', V.Bapak], ['Kakek', V.Kakek], ['Nenek', V.Nenek], ['Ibu', V.Ibu], ['KurusTinggi', V.OrangKurusTinggi], ['Gemuk', V.OrangGemuk], ['AnakLaki', V.AnakLaki], ['AnakPr', V.AnakPerempuan], ['Pemuda', V.Pemuda]];
+  const E: [string, any][] = [['Kaget', V.Kaget], ['Mundur', V.Mundur], ['Mengintip', V.Mengintip], ['TutupMulut', V.TutupMulut], ['PeluK', V.PeluKDiri], ['Membungkuk', V.Membungkuk], ['Menunjuk', V.Menunjuk], ['MenolehPelan', V.MenolehPelan], ['Berbisik', V.Berbisik], ['Mengendap', V.Mengendap], ['LariPanik', V.LariPanik], ['Meringkuk', V.Meringkuk]];
+  return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><KDefs /><rect width={W} height={H} fill="#c98a3c" />
+    {A.map(([n, C], i) => <g key={n}><C x={90 + (i % 6) * 180} y={520 + Math.floor(i / 6) * 520} s={0.4} t={t} /><text x={90 + (i % 6) * 180} y={555 + Math.floor(i / 6) * 520} fontSize={20} textAnchor="middle" fill="#120a06">{n}</text></g>)}
+    {E.map(([n, C], i) => <g key={n}><C x={90 + (i % 6) * 180} y={1560 + Math.floor(i / 6) * 330} s={0.28} t={t} /><text x={90 + (i % 6) * 180} y={1590 + Math.floor(i / 6) * 330} fontSize={18} textAnchor="middle" fill="#120a06">{n}</text></g>)}
+  </svg>); };
