@@ -24,7 +24,7 @@ const HIJAB = 'M -58 -870 C -72 -950 -38 -1004 18 -1002 C 50 -1000 66 -980 58 -9
 export type TokohP = { x: number; y: number; s?: number; dir?: 1 | -1; t?: number; walk?: number; arm?: [number, number]; shirt?: string; lean?: number; look?: number; sit?: boolean; w?: boolean; hijab?: boolean; hat?: 'peci' | 'caping' | 'kopiah' | 'sorban' | 'none'; fat?: number; tall?: number; bald?: boolean; sarung?: boolean; hold?: 'tongkat' | 'cangkul' | 'palu' | 'none'; aksi?: 'palu' | 'tunjuk' | 'takut' | 'menoleh' | 'none'; ap?: number; fear?: number; turn?: number; senter?: boolean; lampu?: boolean; utama?: boolean };
 
 export const Tokoh: React.FC<TokohP> = ({ x, y, s = 0.42, dir = 1, t = 0, walk = 0, arm = [4, 10], shirt: shirtIn, lean = 0, look = 0, sit = false, w = false, hijab = false, hat = 'none', fat = 1, tall = 1, bald = false, sarung = false, hold = 'none', aksi = 'none', ap = 0, fear = 0, turn = 0, senter = false, lampu = false, utama = false }) => {
-  const shirt = shirtIn ?? (utama ? '#e8e1cd' : '#120a06'), shirtEnd = utama ? '#3a3126' : shirt, backArm = utama ? '#a9a290' : shirt;
+  const shirt = shirtIn ?? '#120a06', shirtEnd = shirt, backArm = shirt;
   const sk = w || sarung;
   const swg = 0.5 + 0.5 * Math.sin(ap * Math.PI * 2 - Math.PI / 2);
   const sitY = sit ? 236 : 0;
@@ -52,8 +52,8 @@ export const Tokoh: React.FC<TokohP> = ({ x, y, s = 0.42, dir = 1, t = 0, walk =
       {sk ? shoe([sw2 * 18, -34]) : <g><Limb a={hip} b={kf2} ra={46} rb={34} fill={INK} /><Limb a={kf2} b={af2} ra={34} rb={22} fill={INK} />{shoe(af2)}</g>}
       {/* batang tubuh */}
       <path d="M -44 -562 L 52 -562 C 56 -640 62 -720 62 -772 C 58 -808 16 -824 -14 -814 C -46 -802 -60 -770 -54 -700 C -52 -650 -48 -600 -44 -562 Z" fill={w ? '#2a1810' : 'url(#tsh)'} />
-      <path d="M -6 -812 C 6 -790 18 -766 20 -740" fill="none" stroke={utama ? "#6d6454" : "#2a1d12"} strokeWidth={3} opacity={0.9} />
-      <path d="M 30 -700 C 36 -660 36 -620 30 -580" fill="none" stroke={utama ? "#6d6454" : "#2a1d12"} strokeWidth={2} opacity={0.4} />
+      <path d="M -6 -812 C 6 -790 18 -766 20 -740" fill="none" stroke={"#2a1d12"} strokeWidth={3} opacity={0.9} />
+      <path d="M 30 -700 C 36 -660 36 -620 30 -580" fill="none" stroke={"#2a1d12"} strokeWidth={2} opacity={0.4} />
       {/* kaki depan */}
       {sk && sit ? <g>{shoe([300, -34])}<path d="M -52 -590 L 56 -590 L 300 -572 L 322 -290 L 280 -40 L 190 -40 L 198 -300 L 60 -362 L -50 -362 Z" fill={sarung && !w ? '#2c2418' : INK} /></g> : sk ? <g>{shoe([sw * 18, -34])}<path d={`M -52 -590 L 56 -590 C 64 -400 84 -200 ${90 + sw * 6} -26 L ${-70 + sw * 6} -26 C -66 -200 -58 -400 -52 -590 Z`} fill={sarung && !w ? '#2c2418' : INK} /></g> : <g><Limb a={hip} b={kf1} ra={48} rb={36} fill={INK} /><Limb a={kf1} b={af1} ra={36} rb={23} fill={INK} />{shoe(af1)}</g>}
       {/* lengan depan */}
