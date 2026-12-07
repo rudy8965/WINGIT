@@ -1,4 +1,5 @@
 import React from 'react';
+import { DindingBilik, JendelaBesar, LampuGantung, BaleBale, KainGantung, RakToples, Karung, LampuTeplok, Tikar, LantaiPerspektif, CahayaJendela } from '../kelir/semua';
 import { Perancah as _P, Sumur, Gentong, JemuranBambu, Lumbung, PagarBambu, PohonPisang, Keranjang, KursiRotan, TiangListrik } from '../kelir/aset';
 import { L, W, SC, R, Motes, Grass, Stalk } from '../kelir/art';
 import { SKamarH } from '../kelir/scenes';
@@ -174,4 +175,15 @@ export const SPAbah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g>
   <L k="near"><Motes t={t} n={10} y0={400} y1={1000} /></L>
 </g>);
 
-export const PSCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { pkampung: SPKampung, prumah: SPRumah, phalaman: SPHalaman, phutan: SPHutan, pjendela: SPJendela, ppintu: SPPintu, plorong: SPLorong, pfoto: SPFoto, pmakam: SPMakam, pabah: SPAbah, kamar: SKamarH, jwarung: JSCENES.jwarung, jpolos: JSCENES.jpolos, jgelap: JSCENES.jgelap };
+
+// ---------- BALAI: ruang/teras kampung hangat untuk dialog & close-up (pengganti latar polos) ----------
+export const SPBalai: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n = !!o.cool; const c = n ? '#07090f' : '#1a0c04'; return (<g>
+  <rect width={W} height={SC} fill={n ? '#141a2a' : '#7a3a14'} />
+  <DindingBilik h={880} col={n ? '#141a28' : '#4a2410'} />
+  <L k="far"><JendelaBesar x={800} y={760} s={1.1} col={c} w={300} h={440} cahaya={n ? '#7f94c8' : '#ffc070'} t={t} /><CahayaJendela x={700} y={330} w={200} h={700} op={n ? 0.1 : 0.22} /></L>
+  <rect y={880} width={W} height={SC - 880} fill={n ? '#0a0d16' : '#2a1608'} /><LantaiPerspektif y={880} h={SC - 880} w={W} col={n ? '#0c1018' : '#341c0a'} garis={12} />
+  <L k="back"><RakToples x={60} y={600} s={0.55} col={c} baris={3} lebar={460} seed={5} /><KainGantung x={230} y={90} s={0.8} t={t} col={n ? '#3a4560' : '#8a5a30'} h={330} /><LampuGantung x={540} y={0} s={1} t={t} col={c} /><BaleBale x={300} y={1000} s={1.15} col={c} /><Karung x={110} y={1000} s={0.9} col={c} /><Karung x={170} y={1010} s={0.7} col={c} /><Tikar x={620} y={1110} s={1} col={n ? '#1c2230' : '#4a2a12'} w={380} /></L>
+  <L k="near"><LampuTeplok x={930} y={1070} s={0.9} t={t} col={c} /><Motes t={t} n={10} y0={300} y1={1000} /></L>
+</g>); };
+
+export const PSCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { pkampung: SPKampung, prumah: SPRumah, phalaman: SPHalaman, phutan: SPHutan, pjendela: SPJendela, ppintu: SPPintu, plorong: SPLorong, pfoto: SPFoto, pmakam: SPMakam, pabah: SPAbah, kamar: SKamarH, jwarung: JSCENES.jwarung, jpolos: SPBalai, jgelap: JSCENES.jgelap };
