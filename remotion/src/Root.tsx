@@ -12,6 +12,7 @@ import { BubrahEp, BubrahEpWide, BUB_DUR } from './bubrah/Ep';
 import { SisirEp, SISIR_DUR } from './sisir/Ep';
 import { SiulEp, SIUL_DUR } from './siul/Ep';
 import { Composition, staticFile } from 'remotion';
+import { TokohTest } from './kelir/TokohTest';
 import { Hello } from './Hello';
 import { Episode, EpisodeData } from './Episode';
 import { SceneTally } from './SceneTally';
@@ -28,6 +29,7 @@ const empty: EpisodeData = { fps: 30, width: 1080, height: 1920, duration: 1, au
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="TokohTest" component={TokohTest} durationInFrames={120} fps={60} width={1080} height={1920} />
     <Composition id="Hello" component={Hello} durationInFrames={90} fps={30} width={1080} height={1920} />
     <Composition id="SceneTally" component={SceneTally} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Composition id="Wave1" component={Wave1} durationInFrames={Math.round(64.4 * 30)} fps={30} width={1080} height={1920} />
