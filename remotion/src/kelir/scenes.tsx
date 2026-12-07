@@ -96,14 +96,13 @@ export const SKamarH: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const fl
   <defs><radialGradient id="khw" cx={bx / W} cy={by / SC} r="0.85"><stop offset="0" stopColor="#f9bf5c" /><stop offset="0.3" stopColor="#e09a3c" /><stop offset="0.65" stopColor="#a8601e" /><stop offset="1" stopColor="#4a2208" /></radialGradient>
   <radialGradient id="khg" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff3c4" stopOpacity="0.95" /><stop offset="0.25" stopColor="#ffd27a" stopOpacity="0.55" /><stop offset="1" stopColor="#ffb040" stopOpacity="0" /></radialGradient>
   <filter id="khb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" /></filter></defs>
-  <rect width={W} height={SC} fill="url(#khw)" />
-  <g filter="url(#khb)" fill="#4a230a" opacity={0.5}>
+  {o.lampu ? <rect width={W} height={SC} fill="url(#khw)" /> : <rect width={W} height={SC} fill="#1c0e05" />}
+  {o.rak && <g filter="url(#khb)" fill="#4a230a" opacity={0.5}>
     <rect x={90} y={380} width={330} height={14} /><rect x={90} y={620} width={330} height={14} /><rect x={90} y={860} width={330} height={14} /><rect x={90} y={380} width={12} height={560} /><rect x={408} y={380} width={12} height={560} />
     {[[130, 380, 52, 120], [200, 380, 40, 90], [270, 380, 56, 140], [350, 380, 34, 80], [120, 620, 44, 110], [190, 620, 58, 150], [280, 620, 36, 90], [345, 620, 50, 120], [140, 860, 60, 130], [230, 860, 40, 100], [310, 860, 54, 120]].map(([x, y, w, h], i) => <g key={i}><rect x={x} y={y - h} width={w} height={h} rx={8} /><rect x={x + w * 0.3} y={y - h - 34} width={w * 0.4} height={34} /></g>)}
-    <rect x={560} y={300} width={300} height={430} rx={6} opacity={0.35} />
-  </g>
+  </g>}
   <rect x={bx - 2} y={0} width={4} height={by - 60} fill="#1a0c04" />
-  <circle cx={bx} cy={by} r={230 * fl} fill="url(#khg)" /><ellipse cx={bx} cy={by - 8} rx={26} ry={34} fill="#fff6d0" /><rect x={bx - 14} y={by - 62} width={28} height={30} fill="#1a0c04" />
+  {o.lampu ? <g><circle cx={bx} cy={by} r={230 * fl} fill="url(#khg)" /><ellipse cx={bx} cy={by - 8} rx={26} ry={34} fill="#fff6d0" /></g> : <ellipse cx={bx} cy={by - 8} rx={26} ry={34} fill="#3a2210" />}<rect x={bx - 14} y={by - 62} width={28} height={30} fill="#1a0c04" />
   <rect y={1106} width={W} height={SC - 1106} fill="#120804" />
   {o.bale && <Bale x={o.baleX ?? 770} y={1140} w={o.baleW ?? 560} mound={o.mound} />}{o.rak && <Rak x={o.rakX ?? 930} y={1130} s={1.2} />}{o.kotak && <g><Kotak x={90} y={1150} s={1} /><Kotak x={210} y={1160} s={0.8} /></g>}</g>); };
 export const SKamar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><DindingAnyam /><AtapDalam /></L>

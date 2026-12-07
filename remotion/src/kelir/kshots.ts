@@ -9,7 +9,7 @@ const nn = (x: number, y: number, o: Partial<CastItem> = {}): CastItem => ({ k: 
 const bw = (x: number, o: Partial<CastItem> = {}): CastItem => ({ k: 'wiryo', x, y: 1880, s: 3.0, dir: -1, ...o });
 const bn = (x: number, o: Partial<CastItem> = {}): CastItem => ({ k: 'nenek', x, y: 1900, s: 1.85, dir: 1, ...o });
 const S = (r: [number, number], sc: string, o: Opt = {}, c: CastItem[] = [], z: [number, number] = [1.02, 1.1], extra: Partial<KShot> = {}): KShot => ({ r, sc, o, c, z, ...extra });
-const KAM = { bale: true, rak: true, kotak: true, lampu: true };
+const KAM = { bale: true, lampu: true };
 const KAD = { ...KAM, lampu: false };
 const BEL = { furn: true, kotak: true };
 const HOLE = { retak: 0.7, lubang: 0.8, cx: 810, cy: 700 };
