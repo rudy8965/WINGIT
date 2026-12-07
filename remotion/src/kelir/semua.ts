@@ -10,3 +10,4 @@ export * from './aset8';
 export * from './aset9';
 export * from './aset10';
 export * from './aset11';
+export * from './aset12';

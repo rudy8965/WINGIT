@@ -28,9 +28,9 @@ const REG: [string, number, number][] = [
  ['LenteraTergantung',.7,0],['BoneStengkorak',2.2,0],['JejakKakiGaib',.7,0],['LingkaranGaib',1,0],['PintuHutan',.5,0],['SemakDuriHutan',1.2,0],
 ];
 export const ASET_REG = REG;
-export const AsetSheet15: React.FC<{ t?: number; p?: number }> = ({ t = 1, p = 0 }) => {
+export const AsetSheet15: React.FC<{ t?: number; p?: number; bg?: string }> = ({ t = 1, p = 0, bg = "#c98a3c" }) => {
   const items = REG.slice(p * 25, p * 25 + 25);
-  return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><KDefs /><rect width={W} height={H} fill="#c98a3c" />
+  return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><KDefs /><rect width={W} height={H} fill={bg} />
     {items.map(([n, sc, dy], i) => { const C = ALL[n]; const cx = 110 + (i % 5) * 215, cy = 310 + Math.floor(i / 5) * 370;
       return <g key={n}><C x={cx} y={cy + dy} s={sc} t={t} lit />
         <text x={cx - 100} y={cy + 40} fontSize={21} fill="#1a0e06">{n}</text></g>; })}
