@@ -1,0 +1,26 @@
+name: transcribe
+on:
+  workflow_dispatch:
+    inputs:
+      audio:
+        default: 'docs/audio/panggil-aki.mp3'
+      out:
+        default: 'docs/transkrip-panggil-aki.json'
+      models:
+        default: 'gemini-2.5-flash,gemini-2.0-flash,gemini-2.5-pro'
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transkripsi
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/transcribe.py "${{ inputs.audio }}" "${{ inputs.out }}" "${{ inputs.models }}" | tee t.log
+      - name: Simpan
+        if: always()
+        run: |
+          git config user.name "t-bot"; git config user.email "t-bot@users.noreply.github.com"
+          git add "${{ inputs.out }}" && git commit -m "Transkrip audio" && git pull --rebase -q origin main && git push origin HEAD:main || true
