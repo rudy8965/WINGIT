@@ -39,3 +39,9 @@ export const GerakUji: React.FC<{ t?: number }> = ({ t = 0 }) => { const f = use
     <V.Peralihan x={540} y={1800} s={0.55} t={tt} t0={1} dur={0.7} dari={V.POSE.diam} ke={V.POSE.kaget} aksi="takut" />
     <V.Peralihan x={220} y={1800} s={0.55} t={tt} t0={2} dur={0.9} dari={V.POSE.mengintip} ke={V.POSE.diam} />
     <V.Mengendap x={860} y={1800} s={0.55} t={tt} /></svg>); };
+import * as HN from './hantu';
+export const HantuSheet: React.FC<{ t?: number }> = ({ t = 1 }) => { const Cell: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => (<g transform={`translate(${(i % 3) * 360} ${Math.floor(i / 3) * 640})`}><clipPath id={`hc${i}`}><rect width={360} height={640} /></clipPath><g clipPath={`url(#hc${i})`}><rect width={360} height={640} fill="#0b111f" /><circle cx={260} cy={110} r={46} fill="#cfd8f0" opacity={0.12} /><rect y={560} width={360} height={80} fill="#05070c" />{children}</g></g>);
+  return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><KDefs /><rect width={W} height={H} fill="#000" />
+    <Cell i={0}><HN.Pocong2 x={180} y={580} s={0.55} t={t} /></Cell><Cell i={1}><HN.Kuntilanak2 x={180} y={580} s={0.55} t={t} /></Cell><Cell i={2}><HN.Genderuwo2 x={180} y={580} s={0.5} t={t} /></Cell>
+    <Cell i={3}><HN.SundelBolong x={180} y={580} s={0.55} t={t} /></Cell><Cell i={4}><HN.Kuyang x={180} y={640} s={0.5} t={t} /></Cell><Cell i={5}><HN.Banaspati x={180} y={640} s={0.5} t={t} /></Cell>
+  </svg>); };
