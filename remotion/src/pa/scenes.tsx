@@ -1,5 +1,5 @@
 import React from 'react';
-import { DindingBilik, JendelaBesar, LampuGantung, BaleBale, KainGantung, RakToples, Karung, LampuTeplok, Tikar, LantaiPerspektif, CahayaJendela } from '../kelir/semua';
+import { SarangLaba, Lentera, DindingBilik, JendelaBesar, LampuGantung, BaleBale, KainGantung, RakToples, Karung, LampuTeplok, Tikar, LantaiPerspektif, CahayaJendela } from '../kelir/semua';
 import { Perancah as _P, Sumur, Gentong, JemuranBambu, Lumbung, PagarBambu, PohonPisang, Keranjang, KursiRotan, TiangListrik } from '../kelir/aset';
 import { L, W, SC, R, Motes, Grass, Stalk } from '../kelir/art';
 import { SKamarH } from '../kelir/scenes';
@@ -76,13 +76,27 @@ export const SPRumah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n 
   <L k="near"><Rumput y={GY + 100} rebah={o.rebah ?? 0} seed={2} x0={o.rebah ? 380 : 0} x1={o.rebah ? 720 : W} /><Motes t={t} n={8} y0={400} y1={1000} /></L>
 </g>); };
 
+
+// jejak harimau di tanah basah: bantalan 3-lobus + 4 jari, bibir tanah terangkat, air menggenang memantulkan langit
+const Jejak: React.FC<{ x: number; y: number; s: number; rot: number; n: boolean; t: number }> = ({ x, y, s, rot, n, t }) => { const wa = n ? '#4a6296' : '#c88a4a', rim = n ? '#1c2640' : '#6a3a18'; return (<g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+  <ellipse cx={0} cy={4} rx={118} ry={96} fill="#000" opacity={0.28} />
+  <g>{[[-62, -70, -18], [-22, -96, -4], [22, -96, 4], [62, -70, 18]].map(([cx, cy, r], i) => <g key={i} transform={`translate(${cx} ${cy}) rotate(${r})`}><ellipse rx={28} ry={34} fill={rim} /><ellipse rx={22} ry={28} fill="#050403" /><ellipse cx={-6} cy={-8} rx={9} ry={11} fill={wa} opacity={0.55} /></g>)}</g>
+  <path d="M -82 10 C -96 -34 -40 -60 0 -56 C 40 -60 96 -34 82 10 C 78 34 52 58 26 52 C 14 62 -14 62 -26 52 C -52 58 -78 34 -82 10 Z" fill={rim} />
+  <path d="M -72 10 C -84 -26 -36 -50 0 -46 C 36 -50 84 -26 72 10 C 68 30 46 48 24 42 C 12 52 -12 52 -24 42 C -46 48 -68 30 -72 10 Z" fill="#050403" />
+  <path d="M -48 6 C -52 -18 -18 -34 4 -30 C 30 -34 52 -16 44 8 C 36 24 12 30 -8 28 C -30 30 -44 22 -48 6 Z" fill={wa} opacity={0.5} /><path d="M -30 -6 q 22 -14 54 -2" stroke="#fff" strokeOpacity={0.35} strokeWidth={3} fill="none" />
+  <ellipse cx={4} cy={6} rx={30 + 6 * Math.sin(t * 2)} ry={12 + 2 * Math.sin(t * 2)} fill="none" stroke="#fff" strokeOpacity={0.12} strokeWidth={2} />
+</g>); };
 // ---------- 3. halaman tanah basah dengan jejak ----------
 export const SPHalaman: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n = !!o.night, jj = o.jejak ?? 7; return (<g>
   <defs><linearGradient id="pgt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={n ? '#0e1424' : '#3a1c0c'} /><stop offset="1" stopColor={n ? '#03050a' : '#0a0502'} /></linearGradient></defs>
   <rect width={W} height={SC} fill="url(#pgt)" />
   <rect y={700} width={W} height={SC - 700} fill={n ? '#06090f' : '#1a0c05'} />
   <ellipse cx={540} cy={1000} rx={500} ry={160} fill={n ? '#2a3a60' : '#6a3a18'} opacity={0.35} />
-  {Array.from({ length: jj }, (_, i) => { const a = i / jj * Math.PI * 1.6 + 0.3, x = 540 + Math.cos(a) * 360, y = 1000 + Math.sin(a) * 120; return <g key={i} transform={`translate(${x} ${y}) rotate(${(o.arah ?? 0) + a * 40}) scale(${0.7 + 0.4 * Math.sin(a)})`}><ellipse rx={50} ry={36} fill="#020101" /><ellipse cx={-28} cy={-34} rx={13} ry={10} fill="#020101" /><ellipse cx={-4} cy={-44} rx={13} ry={10} fill="#020101" /><ellipse cx={22} cy={-38} rx={13} ry={10} fill="#020101" /></g>; })}
+  {Array.from({ length: 14 }, (_, i) => <path key={i} d={`M ${60 + R(i, 2) * 960} ${740 + R(i, 3) * 520} q ${20 + R(i, 4) * 30} 8 ${40 + R(i, 5) * 40} -4 q 20 12 40 6`} stroke="#000" strokeOpacity={0.35} strokeWidth={3} fill="none" />)}
+  {Array.from({ length: 5 }, (_, i) => <ellipse key={i} cx={120 + R(i, 7) * 840} cy={860 + R(i, 8) * 360} rx={60 + R(i, 9) * 90} ry={16 + R(i, 10) * 22} fill={n ? '#34466e' : '#8a5a30'} opacity={0.28} />)}
+  {Array.from({ length: 11 }, (_, i) => <ellipse key={i} cx={60 + R(i, 11) * 960} cy={780 + R(i, 12) * 480} rx={10 + R(i, 13) * 16} ry={6 + R(i, 14) * 8} fill="#050403" opacity={0.7} />)}
+  {Array.from({ length: jj }, (_, i) => { const k = jj <= 1 ? 1 : i / (jj - 1), x = 200 + k * 440 + (i % 2 ? 70 : -70), y = 800 + k * 340, sc = 0.26 + k * 0.8, hero = i === jj - 1; return <Jejak key={i} x={hero ? 640 : x} y={hero ? 1150 : y} s={hero ? 1.25 : sc} rot={(o.arah ?? 0) + (i % 2 ? 8 : -6)} n={n} t={t} />; })}
+  <path d="M 70 1250 C 110 1190 130 1150 120 1110 M 100 1250 C 130 1200 170 1170 190 1140 M 960 1260 C 930 1200 910 1160 930 1120" stroke={n ? '#0a1a10' : '#1c1008'} strokeWidth={6} fill="none" strokeLinecap="round" />
   <L k="back"><Isi n={n} t={t} v="halaman" /></L>
   <L k="near"><Motes t={t} n={8} y0={500} y1={1300} /></L>
 </g>); };
@@ -115,21 +129,31 @@ export const SPJendela: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const 
 </g>); };
 
 // ---------- 6. pintu dari dekat (cakaran, retak, gembok, buka ke gelap) ----------
-export const SPPintu: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const cak = o.cakar ?? 0, buka = o.buka ?? 0, fj = o.pagi, gm = o.getar ? Math.sin(t * 30) * 2.5 : 0; return (<g>
-  <defs><linearGradient id="ppw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={fj ? '#5a4030' : '#1c2638'} /><stop offset="1" stopColor={fj ? '#1a0e08' : '#0a0e18'} /></linearGradient></defs>
-  <rect width={W} height={SC} fill="url(#ppw)" />
-  <rect x={260} y={280} width={560} height={860} fill="#04060a" />
-  <rect x={284} y={304} width={512} height={836} fill="#000" />
+export const SPPintu: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const cak = o.cakar ?? 0, buka = o.buka ?? 0, fj = o.pagi, gm = o.getar ? Math.sin(t * 30) * 2.5 : 0, rot = o.sudut ?? 0, wall = fj ? '#5a3a22' : '#141b2c', frame = fj ? '#2a180c' : '#080b14', hi = fj ? '#a06a3a' : '#3a4a6a'; return (<g transform={`rotate(${rot} 540 700)`}>
+  <defs><linearGradient id="ppw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={fj ? '#6a4630' : '#1c2638'} /><stop offset="1" stopColor={fj ? '#1a0e08' : '#0a0e18'} /></linearGradient><linearGradient id="ppd" x1="0" x2="1"><stop offset="0" stopColor={fj ? '#4a2c16' : '#0c1220'} /><stop offset="1" stopColor={fj ? '#2a180c' : '#080c16'} /></linearGradient></defs>
+  <rect x={-200} y={-200} width={W + 400} height={SC + 400} fill="url(#ppw)" />
+  {Array.from({ length: 26 }, (_, i) => <g key={i}><rect x={-200 + i * 66} y={-200} width={64} height={SC + 400} fill={wall} opacity={0.55 + 0.25 * R(i, 3)} /><line x1={-200 + i * 66} y1={-200} x2={-200 + i * 66} y2={SC + 200} stroke="#000" strokeOpacity={0.5} strokeWidth={3} />{[0, 1, 2].map((k) => <path key={k} d={`M ${-190 + i * 66 + R(i, k) * 40} ${200 + k * 420 + R(i, k + 5) * 200} q 3 40 -2 90`} stroke="#000" strokeOpacity={0.25} strokeWidth={2} fill="none" />)}</g>)}
+  <rect x={200} y={236} width={680} height={56} fill={frame} /><rect x={200} y={236} width={680} height={6} fill={hi} opacity={0.4} /><rect x={244} y={292} width={40} height={852} fill={frame} /><rect x={796} y={292} width={40} height={852} fill={frame} /><rect x={244} y={292} width={4} height={852} fill={hi} opacity={0.35} /><rect x={796} y={292} width={4} height={852} fill={hi} opacity={0.3} />
+  <rect x={260} y={280} width={560} height={864} fill="#04060a" />
   <g transform={`translate(${gm} 0)`}><g transform={`translate(284 0) scale(${1 - buka * 0.8} 1) translate(-284 0)`}>
-    <rect x={284} y={304} width={512} height={836} fill={o.dalam ? '#14101a' : fj ? '#3a2412' : '#0e1424'} />
-    {Array.from({ length: 5 }, (_, i) => <line key={i} x1={284 + (i + 1) * 85} y1={304} x2={284 + (i + 1) * 85} y2={1140} stroke="#000" strokeOpacity={0.6} strokeWidth={4} />)}
+    <rect x={284} y={304} width={512} height={836} fill={o.dalam ? '#14101a' : 'url(#ppd)'} />
+    {Array.from({ length: 6 }, (_, i) => <g key={i}><rect x={284 + i * 85} y={304} width={85} height={836} fill={i % 2 ? '#000' : '#fff'} opacity={0.05} /><line x1={284 + (i + 1) * 85} y1={304} x2={284 + (i + 1) * 85} y2={1140} stroke="#000" strokeOpacity={0.7} strokeWidth={4} />{[0, 1, 2, 3].map((k) => <path key={k} d={`M ${300 + i * 85 + R(i, k) * 50} ${340 + k * 200 + R(k, i) * 80} q 10 30 0 70`} stroke="#000" strokeOpacity={0.3} strokeWidth={2} fill="none" />)}</g>)}
+    {[430, 760, 1010].map((yy, i) => <g key={i}><rect x={284} y={yy} width={512} height={34} fill={frame} opacity={0.9} /><rect x={284} y={yy} width={512} height={3} fill={hi} opacity={0.3} />{[310, 540, 770].map((xx) => <circle key={xx} cx={xx} cy={yy + 17} r={5} fill="#050505" stroke={hi} strokeWidth={1} strokeOpacity={0.4} />)}</g>)}
+    {[430, 1010].map((yy) => <path key={yy} d={`M 284 ${yy - 6} L 330 ${yy + 8} L 284 ${yy + 40} Z`} fill="#1a1c24" />)}
     {o.dalam && <rect x={284} y={760} width={512} height={30} fill="#050308" />}
-    {Array.from({ length: Math.round(cak * 8) }, (_, i) => <g key={i} stroke="#8a8c96" strokeOpacity={0.55} strokeWidth={5} fill="none"><path d={`M ${330 + i * 52} 1100 L ${340 + i * 52 + (i % 3) * 6} ${1100 - 260 - i * 40}`} /></g>)}
+    {!o.gembok && <g><circle cx={740} cy={700} r={20} fill="none" stroke="#6a6c78" strokeWidth={6} /><circle cx={740} cy={700} r={6} fill="#6a6c78" /></g>}
+    {Array.from({ length: Math.round(cak * 8) }, (_, i) => <g key={i} stroke="#a8aab4" strokeOpacity={0.6} strokeWidth={5} fill="none"><path d={`M ${330 + i * 52} 1100 L ${340 + i * 52 + (i % 3) * 6} ${1100 - 260 - i * 40}`} /><path d={`M ${338 + i * 52} 1100 L ${348 + i * 52 + (i % 3) * 6} ${1100 - 240 - i * 40}`} strokeWidth={2.5} strokeOpacity={0.4} /></g>)}
     {o.retak && <path d="M 540 1140 L 520 950 L 560 780 L 510 600 L 550 420 L 530 304" stroke="#000" strokeWidth={9} fill="none" />}
-    {(o.gembok ?? false) && buka < 0.2 && <g><rect x={700} y={660} width={40} height={64} rx={8} fill="#8a8c98" /><path d="M 708 660 q 12 -40 24 0" stroke="#8a8c98" strokeWidth={8} fill="none" /></g>}
+    {(o.gembok ?? false) && buka < 0.2 && <g><rect x={700} y={660} width={40} height={64} rx={8} fill="#8a8c98" /><rect x={700} y={660} width={40} height={10} rx={4} fill="#c8cad4" opacity={0.5} /><path d="M 708 660 q 12 -40 24 0" stroke="#8a8c98" strokeWidth={8} fill="none" /><path d="M 720 688 l 0 12" stroke="#000" strokeWidth={5} /></g>}
   </g></g>
-  <rect y={1140} width={W} height={SC - 1140} fill="#05070b" />
-  <Motes t={t} n={8} y0={300} y1={1100} />
+  {o.dalam && <rect x={290} y={1128} width={500} height={10} fill="#ffb060" opacity={0.18 + 0.05 * Math.sin(t * 7)} />}
+  <rect x={200} y={1144} width={680} height={44} fill={fj ? '#3a2a1c' : '#0e121c'} /><rect x={200} y={1144} width={680} height={5} fill={hi} opacity={0.25} /><rect x={150} y={1188} width={780} height={40} fill={fj ? '#2a1e14' : '#0a0e16'} />
+  <rect y={1228} width={W} height={SC - 1228} fill="#05070b" />
+  <path d="M 150 1228 C 200 1190 260 1200 300 1228 Z M 760 1228 C 810 1180 880 1200 930 1228 Z" fill="#0a1a10" opacity={0.7} />
+  <g transform="translate(300 1190)" fill="#05070b"><path d="M 0 0 C 10 -14 50 -14 60 0 Z M 80 0 C 90 -14 130 -14 140 0 Z" /></g>
+  <SarangLaba x={800} y={250} s={1.1} /><Lentera x={110} y={640} s={0.9} t={t} col="#05070b" />
+  {!fj && <CahayaJendela x={20} y={0} w={170} h={1000} op={0.1} />}
+  <Motes t={t} n={10} y0={300} y1={1100} />
 </g>); };
 
 // ---------- 7. lorong rumah ujung, pintu kamar belakang di ujung ----------

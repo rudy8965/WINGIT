@@ -10,7 +10,11 @@ const abah = (x: Cast['x'], y = FL, s = 0.62, o: Partial<Cast> = {}) => P(x, y, 
 const ona = (x: Cast['x'], y = GR, s = 0.45, o: Partial<Cast> = {}) => P(x, y, s, { w: true, hijab: true, tall: 0.95, ...o });
 const kakek = (x: Cast['x'], y = GR, s = 0.4, o: Partial<Cast> = {}) => P(x, y, s, { hat: 'kopiah', hold: 'tongkat', sarung: true, op: 0.55, ...o });
 const maung = (x: Cast['x'], y: number, s: number, o: Partial<Cast> = {}): Cast => ({ x, y, s, dir: 1, maung: true, walk: 1, ...o });
-const S = (r: [number, number], sc: string, o: Opt = {}, c: Cast[] = [], z: [number, number] = [1.02, 1.1], extra: Partial<PShot> = {}): PShot => ({ r, sc, o, c, z, ...extra });
+const KECIL = new Set(['jpolos', 'jjalan']);
+const S = (r: [number, number], sc: string, o: Opt = {}, c: Cast[] = [], z: [number, number] = [1.02, 1.1], extra: Partial<PShot> = {}): PShot => {
+  // editor: tokoh jangan memenuhi layar — kecilkan tokoh besar di latar polos/jalan dan lembutkan zoom
+  if (KECIL.has(sc) && c.some((q) => q.s >= 0.85)) { c = c.map((q) => (q.s >= 0.85 ? { ...q, s: q.s * 0.68 } : q)); z = [1 + (z[0] - 1) * 0.5, 1 + (z[1] - 1) * 0.5]; }
+  return { r, sc, o, c, z, ...extra }; };
 const KN = { dipan: true, lampu: false };
 const N = { night: true };
 export const PS: PShot[] = [
@@ -60,15 +64,15 @@ export const PS: PShot[] = [
   S([30.5, 31], 'kamar', KN, [], [1.4, 1.6], { lum: 0.5, ox: 300, oy: 700 }),
   S([31, 33], 'pjendela', { jari: true }, [], [1.02, 1.14], { lum: 0.2 }),
   S([33, 34], 'pjendela', { muka: true, lampu: true, gemetar: true }, [], [1.02, 1.12]),
-  S([34, 36], 'pjendela', { muka: true, lampu: true, gemetar: true }, [], [1.2, 1.4], { ox: 560, oy: 640 }),
+  S([34, 36], 'jjalan', { night: true }, [mang(540, GR, 0.62, { arm: [78, 56], lampu: true, fear: 0.6 })], [1.35, 1.6], { ox: 840, oy: 760, lum: 0.25 }),
   S([36, 37], 'jjalan', { night: true }, [mang(540, GR, 0.75, { lampu: true, look: 0.3 })], [1.1, 1.25], { ox: 540, oy: 900, lum: 0.3 }),
   S([37, 38], 'kamar', { ...KN, doorLit: true }, [yoga([700, 300], FL, 0.62, { dir: -1, walk: 0.6 })], [1.02, 1.1], { lum: 0.4 }),
-  S([38, 38.5], 'ppintu', { ...N, gembok: true }, [], [1.2, 1.4], { ox: 740, oy: 690, lum: 0.1 }),
+  S([38, 38.5], 'ppintu', { ...N, sudut: -4, gembok: true }, [], [1.2, 1.4], { ox: 740, oy: 690, lum: 0.1 }),
   S([38.5, 39], 'jjalan', { night: true }, [yoga([100, 900], GR, 0.5, { walk: 1 }), mang([20, 820], GR, 0.5, { walk: 1, lampu: true })], [1.04, 1.1], { lum: 0.2 }),
   S([39, 40], 'jpolos', { cool: true }, [mang(300, FL, 0.62, { sit: true }), yoga(760, FL, 0.62, { sit: true, dir: -1 })], [1.04, 1.14], { lum: 0.2 }),
   S([40, 41], 'pkampung', { ...N, rx: 740, rs: 0.8 }, [maung(700, 1170, 0.3, { walk: 0 })], [1.0, 1.25], { ox: 740, oy: 900 }),
-  S([41, 41.5], 'ppintu', { ...N, dalam: true, cakar: 0.3 }, [], [1.02, 1.1], { lum: 0.1 }),
-  S([41.5, 42], 'ppintu', { ...N, dalam: true, cakar: 0.9 }, [], [1.1, 1.3], { lum: 0.1, ox: 500, oy: 900 }),
+  S([41, 41.5], 'ppintu', { ...N, sudut: 3, dalam: true, cakar: 0.3 }, [], [1.02, 1.1], { lum: 0.1 }),
+  S([41.5, 42], 'ppintu', { ...N, sudut: 5, dalam: true, cakar: 0.9 }, [], [1.1, 1.3], { lum: 0.1, ox: 500, oy: 900 }),
   S([42, 43], 'jpolos', { cool: true }, [mang(540, FL, 0.9, { look: 0.4 })], [1.3, 1.5], { ox: 540, oy: 800, lum: 0.3 }),
   S([43, 44], 'prumah', { fajar: true, s: 1.15 }, [], [1.0, 1.12], { ox: 540, oy: 800 }),
   // ===== Bagian 4 =====
@@ -79,9 +83,9 @@ export const PS: PShot[] = [
   S([47, 48], 'ppintu', { pagi: true }, [], [1.02, 1.12]),
   S([48, 48.5], 'ppintu', { pagi: true, gembok: true }, [], [1.3, 1.5], { ox: 720, oy: 700 }),
   S([48.5, 49], 'ppintu', { pagi: true, buka: 0.5 }, [], [1.02, 1.12]),
-  S([49, 50], 'ppintu', { pagi: true, dalam: true, cakar: 0.9 }, [], [1.02, 1.1]),
-  S([50, 51], 'ppintu', { pagi: true, dalam: true, cakar: 1 }, [], [1.2, 1.4], { ox: 400, oy: 900 }),
-  S([51, 52], 'ppintu', { pagi: true, dalam: true, cakar: 1 }, [], [1.3, 1.5], { ox: 400, oy: 760 }),
+  S([49, 50], 'ppintu', { sudut: -3, pagi: true, dalam: true, cakar: 0.9 }, [], [1.02, 1.1]),
+  S([50, 51], 'ppintu', { sudut: 4, pagi: true, dalam: true, cakar: 1 }, [], [1.2, 1.4], { ox: 400, oy: 900 }),
+  S([51, 52], 'ppintu', { sudut: -5, pagi: true, dalam: true, cakar: 1 }, [], [1.3, 1.5], { ox: 400, oy: 760 }),
   S([52, 53], 'plorong', { buka: 0 }, [yoga(540, 1250, 0.35, { dir: -1, look: 0.6 })], [1.0, 1.1]),
   S([53, 55], 'plorong', { buka: 1 }, [], [1.0, 1.3], { ox: 540, oy: 770 }),
   S([55, 56], 'plorong', { buka: 1 }, [mang(300, 1300, 0.7, { dir: 1 })], [1.02, 1.1]),
@@ -97,8 +101,8 @@ export const PS: PShot[] = [
   S([65, 67], 'jpolos', {}, [yoga(380, FL, 0.9, { sit: true, lean: 6 }), abah(800, FL, 0.6, { sit: true, dir: -1 })], [1.2, 1.35], { ox: 380, oy: 800 }),
   S([67, 68], 'prumah', { ...N, buka: 0.3 }, [], [1.0, 1.35], { ox: 540, oy: 900, lum: 0.1 }),
   S([68, 69], 'plorong', { buka: 1 }, [P(540, 1010, 0.45, { op: 0.55, hat: 'none' })], [1.0, 1.2], { ox: 540, oy: 780 }),
-  S([69, 70], 'ppintu', { ...N, dalam: true }, [], [1.1, 1.3], { ox: 540, oy: 700 }),
-  S([70, 73], 'ppintu', { ...N, dalam: true, cakar: 0.6, getar: true }, [], [1.02, 1.14], { lum: 0.15 }),
+  S([69, 70], 'ppintu', { ...N, sudut: 3, dalam: true }, [], [1.1, 1.3], { ox: 540, oy: 700 }),
+  S([70, 73], 'ppintu', { ...N, sudut: -4, dalam: true, cakar: 0.6, getar: true }, [], [1.02, 1.14], { lum: 0.15 }),
   S([73, 74], 'jpolos', {}, [yoga(540, FL, 0.95, { look: 0.3 })], [1.2, 1.35], { ox: 540, oy: 780 }),
   S([74, 75], 'jpolos', {}, [abah(540, FL, 0.9, { dir: 1, look: 0 })], [1.2, 1.35], { ox: 540, oy: 780 }),
   S([75, 76], 'kamar', KN, [yoga(700, 1192, 0.6, { sit: true, dir: -1 }), P(860, 1192, 0.6, { sit: true, dir: -1, op: 0.45 })], [1.04, 1.14], { lum: 0.5 }),
@@ -130,10 +134,10 @@ export const PS: PShot[] = [
   S([106, 107], 'jjalan', { night: true }, [yoga(540, GR, 0.55, { walk: 0.6, lampu: true })], [1.15, 1.3], { ox: 540, oy: 900, lum: 0.2 }),
   S([107, 108], 'prumah', N, [maung([500, 160], 1190, 0.6, { dir: -1 }), yoga(850, 1190, 0.45, { dir: -1, lampu: true })], [1.0, 1.1]),
   S([108, 110], 'prumah', N, [yoga(540, 1190, 0.55, { lampu: true, dir: 1, arm: [20, 20] })], [1.1, 1.35], { ox: 540, oy: 950, lum: 0.1 }),
-  S([110, 113], 'ppintu', { ...N, getar: true }, [], [1.02, 1.14], { lum: 0.1 }),
-  S([113, 114], 'ppintu', { ...N, gembok: true }, [], [1.4, 1.6], { ox: 720, oy: 690, lum: 0.1 }),
-  S([114, 115], 'ppintu', { ...N, gembok: false }, [], [1.0, 1.1], { lum: 0.1 }),
-  S([115, 117], 'ppintu', { ...N, buka: 0.9 }, [], [1.0, 1.5], { ox: 540, oy: 720, lum: 0.1 }),
+  S([110, 113], 'ppintu', { ...N, sudut: 5, getar: true }, [], [1.02, 1.14], { lum: 0.1 }),
+  S([113, 114], 'ppintu', { ...N, sudut: -6, gembok: true }, [], [1.4, 1.6], { ox: 720, oy: 690, lum: 0.1 }),
+  S([114, 115], 'ppintu', { ...N, sudut: 3, gembok: false }, [], [1.0, 1.1], { lum: 0.1 }),
+  S([115, 117], 'ppintu', { ...N, sudut: -3, buka: 0.9 }, [], [1.0, 1.5], { ox: 540, oy: 720, lum: 0.1 }),
   S([117, 119], 'prumah', { ...N, buka: 0.8 }, [yoga(540, 1190, 0.45, { lampu: true })], [1.02, 1.12]),
   S([119, 121], 'prumah', { ...N, buka: 0.8 }, [yoga(540, 1190, 0.55, { lampu: true })], [1.3, 1.5], { ox: 540, oy: 950 }),
   S([121, 122], 'prumah', { ...N, buka: 0.8 }, [yoga(540, 1190, 0.55, { lampu: true, dir: -1 })], [1.1, 1.3], { ox: 540, oy: 950 }),
