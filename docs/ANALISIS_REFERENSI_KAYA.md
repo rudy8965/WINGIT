@@ -34,3 +34,10 @@ Perancah, RakToples, TembokBata, LantaiPerspektif, MejaLilin, Keranjang, Bayanga
 - **Pohon/tumbuhan:** PohonJati, PohonMati, PohonMangga, Cemara, Pinus, BeringinTua, PohonPalem, BambuRumpun, PohonKamboja, RumputTinggi, AkarGantung, BungaLayu.
 - **Kendaraan dan jalan:** MotorTua, MobilTua, Bus, Becak, Truk, Perahu, RelKereta, JalanSetapak, JalanRaya, JembatanBatu.
 - **Benda luar:** PagarBesi, PagarTembok, TiangBendera, Patung, Tugu, BatuBesar, TumpukanKayu, TumpukanBata, Keranda, Beduk, Lonceng, KolamIkan.
+
+## Katalog aset 4 (kelir/aset4.tsx), pratinjau: AsetSheet5 dan AsetSheet6
+- **Dalam rumah:** Sofa, TVTua, Kulkas, RakBuku, MejaTulis, KursiSekolah, PapanTulis, RanjangRS, Infus, Tirai, KipasAngin, Kompor, Panci, Ember, BakMandi, Boneka, KursiRoda, Tongkat, PetiMati, AltarLilin, Sajadah, Rehal, Tasbih, WayangKulit, Gamelan.
+- **Perkakas/budaya:** Golok, Cangkul, Karung, Lesung, Tampah, Bakul, Keris, Gong, Topeng, BungaTujuh, Lampion.
+- **Luar:** Gunung, SawahTeras, Sungai, BulanSabit, Bintang, Ladang, PagarKawat, Getek, Jala, SumurTimba, Pancuran, LampuJalan, Angkringan, GerobakBakso, KotakSurat, TeleponUmum, Baliho, TongSampah.
+- **Hewan:** Kerbau, Kambing, Bebek, Ular, BurungHantu, Anjing, Katak, Tikus, Jangkrik, Ngengat, LabaLaba, Kupu.
+- **Horor/atmosfer:** TanganMenjulur, MataGelap, BayanganPanjang, KainGantung, JejakKaki, BekasCakar, NodaDarah, AsapTipis, RambutPanjang.
