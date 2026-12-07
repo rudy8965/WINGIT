@@ -14,8 +14,11 @@ const INT = new Set(['kamar', 'kamarh', 'belakang']);
 const EXT = new Set(['desa', 'luar', 'halaman', 'pagi', 'bambu']);
 const DIALOG = new Set<number>([17, 27, 34, 41, 44, 51]);
 const LABEL: Record<number, string> = { 17: 'SUARA', 27: 'PEREMPUAN TUA', 34: 'WIRYO', 41: 'PEREMPUAN TUA', 44: 'PEREMPUAN TUA', 51: 'TULISAN' };
-const wrap = (s: string): string[] => { const w = s.split(' '), o: string[] = []; let x = ''; for (const a of w) { if ((x + ' ' + a).trim().length > 36 && x) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o; };
+const wrap = (s: string): string[] => { const w = s.split(' '), o: string[] = []; let x = ''; for (const a of w) { if ((x + ' ' + a).trim().length > 42 && x) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o; };
 const clean = (s: string) => s.replace(/^"|"$/g, '');
+// subtitle ala referensi: satu klausa pendek per cue, waktunya sebanding panjang teks dalam rentang bicara
+const chunks = (txt: string): string[] => { const p = clean(txt).split(/(?<=[,.?!…:;])\s+/).filter(Boolean), o: string[] = []; for (const a of p) { if (o.length && (o[o.length - 1].length < 14 || a.length < 9)) o[o.length - 1] += ' ' + a; else o.push(a); } return o; };
+const cueAt = (c: TT, t: number) => { const cs = chunks(c.text), tot = cs.reduce((n, a) => n + a.length, 0), a0 = c.speech[0] - 0.08, a1 = c.speech[1] + 0.35; let x = a0; for (let i = 0; i < cs.length; i++) { const d = (a1 - a0) * cs[i].length / tot, e = x + d; if (t < e || i === cs.length - 1) { const gap = 0.05; return { text: cs[i], op: cl((t - x) / 0.14) * cl((e - gap - t) / 0.15) * (i === cs.length - 1 ? cl((c.end + 0.05 - t) / 0.15) : 1) }; } x = e; } return { text: '', op: 0 }; };
 // transisi: potong langsung, kecuali pindah luar<->dalam rumah (lompatan ruang/waktu) -> sekilas gelap
 const OUTDOOR = new Set(['desa', 'luar', 'halaman', 'pagi', 'bambu', 'ttanah']);
 const dipBetween = (a: string, b: string) => OUTDOOR.has(a) !== OUTDOOR.has(b);
@@ -67,12 +70,12 @@ export const KelirEp: React.FC = () => {
   const sub = cl((t - s0) / 0.22) * cl((s1 - t) / 0.22) * (t > 241.4 ? 0 : 1), end = cl((t - 240.0) / 2.4);
   const act = KS.map((sh, i) => ({ sh, i, a: SPAN[i][0], b: SPAN[i][1] })).filter((q) => t >= q.a - 0.5 && t < q.b + DIS + 0.5);
   return (<AbsoluteFill style={{ background: '#0a0603' }}>
-    <style>{`@font-face{font-family:'Crimson';src:url(${staticFile('fonts/CrimsonText-Regular.ttf')});}`}</style>
+    <style>{`@font-face{font-family:'Crimson';src:url(${staticFile('fonts/CrimsonText-Regular.ttf')});}@font-face{font-family:'Alegreya';src:url(${staticFile('fonts/AlegreyaSans-500.woff2')});}@font-face{font-family:'IMFell';src:url(${staticFile('fonts/IMFell-Italic.woff2')});}`}</style>
     {act.map(({ sh, i, a, b }) => { const sm = (u: number) => u * u * (3 - 2 * u), same = i > 0 && !dipBetween(KS[i - 1].sc, sh.sc), d = sh.hard || i === 0 || same ? 0 : DIS, noDipNext = !KS[i + 1] || KS[i + 1].hard || !dipBetween(sh.sc, KS[i + 1].sc), op = (d ? sm(cl((t - a - d / 2) / (d / 2))) : 1) * (noDipNext ? 1 : 1 - sm(cl((t - b) / (DIS / 2)))), ext = i < KS.length - 1 && !noDipNext ? DIS : 0;
       return (<Sequence key={i} from={Math.round(a * fps)} durationInFrames={Math.round((b - a + ext) * fps)}><AbsoluteFill style={{ opacity: op }}><KShotView sh={sh} t={t} g={a} dur={b - a} /></AbsoluteFill></Sequence>); })}
-    <div style={{ position: 'absolute', top: 1396, width: '100%', textAlign: 'center', opacity: sub, padding: '0 56px', boxSizing: 'border-box' }}>
-      {LABEL[ci] && <div style={{ fontFamily: 'Crimson', fontSize: 24, letterSpacing: 5, color: '#c8964f', marginBottom: 8 }}>{LABEL[ci]}</div>}
-      {wrap(clean(c.text)).map((l, i) => <div key={i} style={{ fontFamily: 'Crimson', fontSize: 44, lineHeight: 1.22, color: DIALOG.has(ci) ? '#f0b255' : '#f1e6c8', textShadow: '0 2px 10px #000' }}>{l}</div>)}</div>
+    {(() => { const cu = cueAt(c, t), dlg = DIALOG.has(ci), ghost = ci === 17 || ci === 51, op = cu.op * (t > 241.4 ? 0 : 1); return (<div style={{ position: 'absolute', top: 1404, width: '100%', textAlign: 'center', opacity: op, padding: '0 70px', boxSizing: 'border-box' }}>
+      {LABEL[ci] && !ghost && <div style={{ fontFamily: 'Alegreya', fontSize: 22, letterSpacing: 6, color: '#c8964f', marginBottom: 6, textShadow: '0 2px 8px rgba(20,8,0,0.8)' }}>{LABEL[ci]}</div>}
+      {wrap(cu.text).map((l, i) => <div key={i} style={{ fontFamily: ghost ? 'IMFell' : 'Alegreya', fontStyle: ghost ? 'italic' : 'normal', fontSize: ghost ? 46 : 44, lineHeight: 1.2, color: dlg && !ghost ? '#dea34e' : '#f2dbb5', textShadow: '0 2px 10px rgba(20,8,0,0.8), 0 0 16px rgba(255,200,120,0.16)' }}>{l}</div>)}</div>); })()}
     <AbsoluteFill style={{ background: '#000', opacity: end }} />
     <Audio src={staticFile('bubrah.wav')} />
   </AbsoluteFill>);
