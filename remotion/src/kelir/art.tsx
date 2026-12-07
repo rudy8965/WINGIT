@@ -130,8 +130,8 @@ export const Tulisan: React.FC<{ reveal: number }> = ({ reveal }) => (<g opacity
 
 export type LayerP = { z: number; ox: number; oy: number; px: number; py: number; sm: number; out?: boolean };
 export const LayerCtx = React.createContext<LayerP | null>(null);
-const LFO: Record<string, [number, number]> = { far: [0.3, 0.3], back: [0.65, 0.65], near: [2.2, 2.4] };
-const BLR: Record<string, string> = { far: 'url(#kdof1)', back: '', near: 'url(#kdof2)' };
+const LFO: Record<string, [number, number]> = { far: [0.15, 0.1], back: [0.8, 1.0], near: [1.5, 1.35] };
+const BLR: Record<string, string> = { far: 'url(#kdof1)', back: '', near: '' };
 export const L: React.FC<{ k: 'far' | 'back' | 'near'; children?: React.ReactNode }> = ({ k, children }) => {
   const c = React.useContext(LayerCtx); if (!c) return <g>{children}</g>;
   const out = !!c.out, [zf, pf] = out ? LFO[k] : [1, 1], sl = 1 + (c.z - 1) * zf, r = sl / c.sm, tx = ((pf - 1) * c.px) / c.sm, ty = ((pf - 1) * c.py) / c.sm;
