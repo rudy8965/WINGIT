@@ -42,7 +42,7 @@ const Cast: React.FC<{ c: CastItem; t: number; p: number }> = ({ c, t, p }) => {
   const x = Array.isArray(cx) ? cx[0] + (cx[1] - cx[0]) * (p * p * (3 - 2 * p) * 0.35 + p * 0.65) : cx;
   const walk = rest.walk ? rest.walk * (0.6 + 0.4 * Math.min(1, p * 8)) : 0;
   if (maung) return <g opacity={vis * (op ?? 1)}><g>{rim && <g filter="url(#prim)"><Maung x={x} y={y} s={s * 1.15} dir={rest.dir} t={t} walk={rest.walk ? 1 : 0} putih={rest.putih} /></g>}<Maung x={x} y={y} s={s * 1.15} dir={rest.dir} t={t} walk={rest.walk ? 1 : 0} putih={rest.putih} /></g></g>;
-  if (tidur) return <g opacity={vis}>{rim && <g filter="url(#prim)"><TidurYoga x={x} y={y} s={s} t={t} /></g>}<TidurYoga x={x} y={y} s={s} t={t} /></g>;
+  if (tidur) return <g opacity={vis}>{rim && <g filter="url(#prim)"><TidurYoga x={x} y={y} s={s} t={t} pose={tidur === true ? 'telentang' : tidur} /></g>}<TidurYoga x={x} y={y} s={s} t={t} pose={tidur === true ? 'telentang' : tidur} /></g>;
   const g = giant ? { hat: 'none' as const, fat: 1.2, tall: 1.1 } : {};
   return <g opacity={vis * (op ?? 1)}><g>{rim && <g filter="url(#prim)"><Tokoh x={x} y={y} t={t} s={s} {...g} {...rest} walk={walk} /></g>}<Tokoh x={x} y={y} t={t} s={s} {...g} {...rest} walk={walk} /></g></g>;
 };

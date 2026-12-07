@@ -45,3 +45,6 @@ export const HantuSheet: React.FC<{ t?: number }> = ({ t = 1 }) => { const Cell:
     <Cell i={0}><HN.Pocong2 x={180} y={580} s={0.55} t={t} /></Cell><Cell i={1}><HN.Kuntilanak2 x={180} y={580} s={0.55} t={t} /></Cell><Cell i={2}><HN.Genderuwo2 x={180} y={580} s={0.5} t={t} /></Cell>
     <Cell i={3}><HN.SundelBolong x={180} y={580} s={0.55} t={t} /></Cell><Cell i={4}><HN.Kuyang x={180} y={640} s={0.5} t={t} /></Cell><Cell i={5}><HN.Banaspati x={180} y={640} s={0.5} t={t} /></Cell>
   </svg>); };
+
+export const TidurSheet: React.FC<{ t?: number }> = ({ t = 1.2 }) => (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><KDefs /><rect width={W} height={H} fill="#10152a" />
+  {(['telentang', 'miring', 'gelisah', 'bangun'] as const).map((p, i) => <g key={p}><rect x={80} y={400 + i * 420 + 20} width={920} height={26} fill="#1a2438" /><V.TidurYoga x={540} y={420 + i * 420} s={0.62} t={t} pose={p} /><text x={60} y={250 + i * 420} fontSize={30} fill="#cfd8f0">{p}</text></g>)}</svg>);
