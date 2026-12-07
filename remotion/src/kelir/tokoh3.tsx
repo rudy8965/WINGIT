@@ -46,3 +46,16 @@ export const Mengendap = (p: B) => <Tokoh {...p} walk={0.45} lean={12} arm={[30,
 export const LariPanik = (p: B) => <Tokoh {...p} walk={1.6} lean={16} arm={[60, 50]} aksi="takut" fear={0.4} />;
 /** duduk meringkuk ketakutan */
 export const Meringkuk = (p: B) => <Tokoh {...p} sit lean={22} arm={[60, 130]} aksi="takut" fear={0.8} />;
+
+// ---- PERALIHAN HALUS ANTAR POSE ----
+export const ease = sm;
+export type PoseP = { lean?: number; look?: number; fear?: number; arm?: [number, number] };
+const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+/** Campur dua pose dengan easing. Waktu t (detik) dari adegan; t0 mulai, dur lama peralihan. */
+export const Peralihan = (p: B & { dari: PoseP; ke: PoseP; t0: number; dur?: number; aksi?: TokohP['aksi'] }) => {
+  const k = sm(cl(((p.t ?? 0) - p.t0) / (p.dur ?? 0.6))), a = p.dari, b = p.ke;
+  const A0 = a.arm ?? [4, 10], A1 = b.arm ?? [4, 10];
+  const { dari, ke, t0, dur, ...rest } = p;
+  return <Tokoh {...rest} lean={mix(a.lean ?? 0, b.lean ?? 0, k)} look={mix(a.look ?? 0, b.look ?? 0, k)} fear={mix(a.fear ?? 0, b.fear ?? 0, k)} arm={[mix(A0[0], A1[0], k), mix(A0[1], A1[1], k)]} />;
+};
+export const POSE: Record<string, PoseP> = { diam: {}, kaget: { lean: -9, fear: 1, arm: [150, 40] }, mengintip: { lean: 14, look: 1, arm: [70, 40] }, takut: { lean: 5, fear: 0.5, arm: [35, 130] }, menunjuk: { arm: [86, 2] }, tutupMulut: { lean: -3, arm: [112, 118] }, membungkuk: { lean: 20, arm: [40, 20] } };

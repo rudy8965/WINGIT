@@ -33,10 +33,10 @@ export const Tokoh: React.FC<TokohP> = ({ x, y, s = 0.42, dir = 1, t = 0, walk =
   const hip: P = [0, -560], sh: P = [4, -790 - br * 2];
   const T1 = 300, T2 = 270, A1 = 215, A2 = 205;
   const leg = (a: number, kf: number): [P, P] => { const k: P = [hip[0] + T1 * Math.sin(rad(a)), hip[1] + T1 * Math.cos(rad(a))]; const an: P = [k[0] + T2 * Math.sin(rad(a - kf)), k[1] + T2 * Math.cos(rad(a - kf))]; return [k, an]; };
-  const aF = sit ? 88 : walk ? sw * 18 : 3, aB = sit ? 80 : walk ? sw2 * 18 : -3, kF = sit ? 88 : walk ? Math.max(0, -sw) * 34 + 4 : 4, kB = sit ? 80 : walk ? Math.max(0, -sw2) * 34 + 4 : 4;
+  const ws = Math.sin(t * 0.45), aF = sit ? 88 : walk ? sw * 18 : 3 + ws * 1.6, aB = sit ? 80 : walk ? sw2 * 18 : -3 - ws * 1.6, kF = sit ? 88 : walk ? Math.max(0, -sw) * 34 + 4 : 4, kB = sit ? 80 : walk ? Math.max(0, -sw2) * 34 + 4 : 4;
   const [kf1, af1] = leg(aF, kF), [kf2, af2] = leg(aB, kB);
   const arm_ = (a: number, b: number): [P, P] => { const e: P = [sh[0] + A1 * Math.sin(rad(a)), sh[1] + A1 * Math.cos(rad(a))]; const h: P = [e[0] + A2 * Math.sin(rad(a + b)), e[1] + A2 * Math.cos(rad(a + b))]; return [e, h]; };
-  const a1 = arm[0] + (walk ? -sw * 12 : Math.sin(t * 0.9) * 1.2), a2 = arm[1] + (walk ? Math.max(0, sw) * 14 : 0), a3 = (walk ? sw * 12 : -4), a4 = (walk ? Math.max(0, -sw) * 14 : 6);
+  const a1 = arm[0] + (walk ? -sw * 14 : Math.sin(t * 0.9) * 2.2), a2 = arm[1] + (walk ? 6 + 10 * (0.5 + 0.5 * sw) : Math.sin(t * 0.9 - 1) * 3), a3 = walk ? sw * 14 : -4 + Math.sin(t * 0.8 + 1) * 1.8, a4 = walk ? 6 + 10 * (0.5 - 0.5 * sw) : 6 + Math.sin(t * 0.8) * 2;
   const B1 = aksi === 'palu' ? 165 - 120 * swg : aksi === 'tunjuk' ? 86 : aksi === 'takut' ? 62 + Math.sin(t * 9) * 3 : a1;
   const B2 = aksi === 'palu' ? 10 + 30 * swg : aksi === 'tunjuk' ? 2 : aksi === 'takut' ? 52 : a2;
   const B3 = aksi === 'takut' ? 48 + Math.sin(t * 8 + 1) * 3 : a3, B4 = aksi === 'takut' ? 60 : a4;
@@ -46,7 +46,7 @@ export const Tokoh: React.FC<TokohP> = ({ x, y, s = 0.42, dir = 1, t = 0, walk =
   const sleeve = w ? '#2a1810' : shirt;
   return (<g transform={`translate(${x} ${y + (bob + sitY) * s}) scale(${dir * s * fat} ${s * tall})`}>
     <defs><linearGradient id="tsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={shirt} /><stop offset="0.55" stopColor={shirt} /><stop offset="1" stopColor={shirtEnd} /></linearGradient></defs>
-    <g transform={`rotate(${lean - fear * 5 + (aksi === 'takut' ? -7 : 0) + (aksi === 'palu' ? 4 * swg : 0)} 0 -560)`}>
+    <g transform={`rotate(${lean + (walk ? sw * 1.3 : ws * 0.7) - fear * 5 + (aksi === 'takut' ? -7 : 0) + (aksi === 'palu' ? 4 * swg : 0)} 0 -560)`}>
       {/* lengan & kaki belakang (lebih gelap) */}
       <g opacity={0.92}><Limb a={sh} b={e2} ra={30} rb={25} fill={w ? "#a9a290" : backArm} /><Limb a={e2} b={h2} ra={25} rb={20} fill={w ? "#a9a290" : backArm} />{hand(h2, B3 + B4)}</g>
       {sk ? shoe([sw2 * 18, -34]) : <g><Limb a={hip} b={kf2} ra={46} rb={34} fill={INK} /><Limb a={kf2} b={af2} ra={34} rb={22} fill={INK} />{shoe(af2)}</g>}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { KDefs, W, H } from './art';
 import * as T from './tokoh2';
 import { KOMPOSISI } from './komposisi';
@@ -32,3 +33,9 @@ export const ManusiaSheet: React.FC<{ t?: number }> = ({ t = 1 }) => { const A: 
     {A.map(([n, C], i) => <g key={n}><C x={90 + (i % 6) * 180} y={520 + Math.floor(i / 6) * 520} s={0.4} t={t} /><text x={90 + (i % 6) * 180} y={555 + Math.floor(i / 6) * 520} fontSize={20} textAnchor="middle" fill="#120a06">{n}</text></g>)}
     {E.map(([n, C], i) => <g key={n}><C x={90 + (i % 6) * 180} y={1560 + Math.floor(i / 6) * 330} s={0.28} t={t} /><text x={90 + (i % 6) * 180} y={1590 + Math.floor(i / 6) * 330} fontSize={18} textAnchor="middle" fill="#120a06">{n}</text></g>)}
   </svg>); };
+export const GerakUji: React.FC<{ t?: number }> = ({ t = 0 }) => { const f = useCurrentFrame(), { fps } = useVideoConfig(), tt = f / fps;
+  return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><KDefs /><rect width={W} height={H} fill="#c98a3c" /><rect y={1200} width={W} height={720} fill="#2a1a0e" />
+    <V.Dewasa x={200} y={1180} s={0.6} t={tt} walk={0.9} /><V.Kakek x={460} y={1180} s={0.6} t={tt} walk={0.5} /><V.Ibu x={700} y={1180} s={0.6} t={tt} /><V.Remaja x={900} y={1180} s={0.6} t={tt} />
+    <V.Peralihan x={540} y={1800} s={0.55} t={tt} t0={1} dur={0.7} dari={V.POSE.diam} ke={V.POSE.kaget} aksi="takut" />
+    <V.Peralihan x={220} y={1800} s={0.55} t={tt} t0={2} dur={0.9} dari={V.POSE.mengintip} ke={V.POSE.diam} />
+    <V.Mengendap x={860} y={1800} s={0.55} t={tt} /></svg>); };
