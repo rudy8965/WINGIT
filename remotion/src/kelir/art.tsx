@@ -17,6 +17,7 @@ export const KDefs: React.FC = () => (<defs>
   <linearGradient id="kflr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#24140a" /><stop offset="1" stopColor="#070402" /></linearGradient>
   <linearGradient id="kbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd890" stopOpacity="0.55" /><stop offset="1" stopColor="#ffd890" stopOpacity="0.04" /></linearGradient>
   <linearGradient id="ksteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0a0806" /><stop offset="0.5" stopColor="#3a3632" /><stop offset="1" stopColor="#0a0806" /></linearGradient>
+  <filter id="kdof1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="kdof2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2" /></filter>
   <radialGradient id="kglow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff0b8" stopOpacity="0.9" /><stop offset="0.35" stopColor="#ffc060" stopOpacity="0.5" /><stop offset="1" stopColor="#ffc060" stopOpacity="0" /></radialGradient>
   <radialGradient id="kwallW" cx="40%" cy="50%" r="74%"><stop offset="0" stopColor="#f6bd68" /><stop offset="0.42" stopColor="#c8802e" /><stop offset="1" stopColor="#3e1d08" /></radialGradient>
   <linearGradient id="kground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0c0905" stopOpacity="0" /><stop offset="0.06" stopColor="#1c1209" /><stop offset="0.5" stopColor="#0f0a05" /><stop offset="1" stopColor="#070402" /></linearGradient>
@@ -127,13 +128,14 @@ export const Serpih: React.FC<{ cx: number; cy: number; n?: number; dy?: number 
 export const Telapak: React.FC<{ n: number; seed?: number; reveal?: number }> = ({ n, seed = 1, reveal = 1 }) => (<g>{Array.from({ length: n }, (_, i) => { const r = Math.min(1, Math.max(0, reveal * n - i)); if (r <= 0) return null; const x = 130 + R(seed, i) * 820, y = 380 + R(seed, i + 30) * 680, rot = (R(seed, i + 60) - 0.5) * 70, sc = 0.9 + R(seed, i + 90) * 0.6; return <g key={i} transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc})`} opacity={0.82 * r} fill="#0a0604"><ellipse cx={0} cy={0} rx={24} ry={28} />{[-19, -8, 3, 14].map((fx, q) => <rect key={q} x={fx - 4} y={-66 + Math.abs(q - 1.5) * 8} width={8} height={40} rx={4} />)}<rect x={-40} y={-18} width={28} height={9} rx={4.5} transform="rotate(-35 -28 -14)" /></g>; })}</g>);
 export const Tulisan: React.FC<{ reveal: number }> = ({ reveal }) => (<g opacity={Math.min(1, reveal * 4)}>{['SATU ORANG SUDAH', 'MENJADI BAGIAN', 'DARI RUMAH INI.'].map((l, q) => <text key={q} x={470} y={640 + q * 96} textAnchor="middle" fontFamily="Crimson, serif" fontWeight={700} fontSize={54} fill="#b83a24" opacity={Math.min(1, Math.max(0, reveal * 3 - q))} stroke="#5a1408" strokeWidth={1}>{l}</text>)}{Array.from({ length: 14 }, (_, i) => <path key={i} d={`M${200 + R(i) * 700} ${660 + R(i, 3) * 300} v${20 + R(i, 4) * 60}`} stroke="#a02e1c" strokeWidth={4} opacity={0.5 * Math.min(1, reveal)} />)}</g>);
 
-export type LayerP = { z: number; ox: number; oy: number; px: number; py: number; sm: number };
+export type LayerP = { z: number; ox: number; oy: number; px: number; py: number; sm: number; out?: boolean };
 export const LayerCtx = React.createContext<LayerP | null>(null);
-const LF: Record<string, [number, number]> = { far: [0.4, 0.4], back: [0.7, 0.7], near: [1.8, 2.0] };
+const LFO: Record<string, [number, number]> = { far: [0.3, 0.3], back: [0.65, 0.65], near: [2.2, 2.4] };
+const BLR: Record<string, string> = { far: 'url(#kdof1)', back: '', near: 'url(#kdof2)' };
 export const L: React.FC<{ k: 'far' | 'back' | 'near'; children?: React.ReactNode }> = ({ k, children }) => {
   const c = React.useContext(LayerCtx); if (!c) return <g>{children}</g>;
-  const [zf, pf] = LF[k], sl = 1 + (c.z - 1) * zf, r = sl / c.sm, tx = ((pf - 1) * c.px) / c.sm, ty = ((pf - 1) * c.py) / c.sm;
-  return <g transform={`translate(${c.ox + tx} ${c.oy + ty}) scale(${r}) translate(${-c.ox} ${-c.oy})`}>{children}</g>;
+  const out = !!c.out, [zf, pf] = out ? LFO[k] : [1, 1], sl = 1 + (c.z - 1) * zf, r = sl / c.sm, tx = ((pf - 1) * c.px) / c.sm, ty = ((pf - 1) * c.py) / c.sm;
+  return <g filter={out && BLR[k] ? BLR[k] : undefined} transform={`translate(${c.ox + tx} ${c.oy + ty}) scale(${r}) translate(${-c.ox} ${-c.oy})`}>{children}</g>;
 };
 
 // ---------- tekstur kelir: serat kain, noda, bintik cahaya, kabut berlapis, sinar tembus celah ----------

@@ -51,7 +51,7 @@ const KShotView: React.FC<{ sh: KShot; t: number; g: number; dur: number }> = ({
   return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}><KDefs />
     <defs><filter id="kwob" filterUnits="userSpaceOnUse" x={-300} y={-300} width={W + 600} height={H + 600}><feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves={2} seed={4} result="n0" /><feOffset in="n0" dx={26 * Math.sin(t * 0.45)} dy={20 * Math.cos(t * 0.37)} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={7} xChannelSelector="R" yChannelSelector="G" /></filter></defs>
     <g filter="url(#kwob)"><g transform={`translate(${pan[0] * pe + dx} ${pan[1] * pe + dy}) translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
-      <LayerCtx.Provider value={{ z, ox, oy, px: pan[0] * pe + dx, py: pan[1] * pe + dy, sm: z }}><Sc t={t} o={o} /></LayerCtx.Provider>
+      <LayerCtx.Provider value={{ z, ox, oy, px: pan[0] * pe + dx, py: pan[1] * pe + dy, sm: z, out: OUTDOOR.has(sh.sc) }}><Sc t={t} o={o} /></LayerCtx.Provider>
       {(sh.lum ?? 0) > 0 && <rect x={-200} y={-200} width={W + 400} height={SC + 400} fill="#080402" opacity={(sh.lum ?? 0) * (1 + 0.05 * Math.sin(t * 9.5) + 0.03 * Math.sin(t * 17))} />}
       {o.lampu && (sh.lum ?? 0) > 0.2 && <circle cx={940} cy={830} r={360} fill="url(#kglow)" opacity={0.5 + 0.07 * Math.sin(t * 13) + 0.04 * Math.sin(t * 23)} style={{ mixBlendMode: 'screen' }} />}
       {sh.c?.map((c, i) => <Cast key={i} c={{ ...(INT.has(sh.sc) ? { ...c, s: (c.s ?? 1) * 1.4 } : c), ...((sh.sc === 'kamarh' || sh.sc === 'kamar' || sh.sc === 'belakang') ? { rim: 'none' as const } : {}) }} t={t} p={p} />)}
