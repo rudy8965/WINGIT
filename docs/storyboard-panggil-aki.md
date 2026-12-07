@@ -1,123 +1,104 @@
-# Storyboard "Panggil Aki" (97 kalimat, 6 bagian, ±10 menit)
+# Storyboard "Panggil Aki" v2 (140 kalimat, 609 dtk, 6 bagian)
 
-Gaya: referensi kelir. Siluet hitam, latar berlapis, tokoh kecil dalam dunia, parallax linear di luar ruangan, subtitle kalimat utuh 2 baris, tanpa SFX.
-Tokoh: **Yoga** (kemeja krem, tokoh utama), **Mang Junet** (kopiah, sarung, bawa lampu teplok), **Bi Ona** (pemilik warung, hijab), **Abah Enoh** (sepuh, sorban, tongkat), **Aki** (suara; maung besar bayangan, dan sosok tua di pintu), **Maung** (siluet 4 kaki besar, mata menyala tipis).
-Dunia: rumah ujung (kayu tua, teras + bangku kecil, pintu depan bergembok, lorong, kamar belakang), halaman tanah basah dengan jejak, tepi hutan bambu, warung, rumah Mang Junet, rumah Abah.
-Koreksi pembicara dari transkrip: 22 Yoga, 23 Bi Ona, 30 dan 37 Mang Junet, 45/67 suara tiruan Mang Junet, 87/90/92/97 suara Aki, 88 Yoga, 83–84 Abah, 5 kemungkinan "Maung mah adanya di kebun binatang" (perlu dicek).
+Versi ini menggantikan v1. Transkrip pertama salah (terlalu panjang, ceritanya melenceng). Transkrip baru dibuat per potongan audio, waktunya akurat (`docs/timings-panggil-aki.json`).
 
-Format: nomor kalimat | yang terlihat | kamera / gerak
+Gaya: kelir. Siluet hitam, latar berlapis, tokoh kecil dalam dunia, parallax linear di luar ruangan, subtitle kalimat utuh 2 baris, tanpa SFX.
+Tokoh: Yoga (kemeja krem), Mang Junet (kopiah, sarung, lampu teplok), Bi Ona (warung, hijab), Abah Enoh (sepuh, sorban, tongkat), Aki (suara; sosok kakek + maung), Maung (siluet 4 kaki besar).
+Dunia: rumah ujung (luar, teras + bangku kecil, pintu bergembok, lorong, kamar belakang), halaman tanah basah dengan jejak, hutan bambu, warung, rumah Mang Junet, rumah Abah.
+Format: kalimat (detik) | yang terlihat | kamera
 
-## Bagian 1: Kedatangan dan malam pertama (1–15)
-1 | Wide kampung dusk, deretan rumah kecil, hutan bambu gelap di ujung kanan, satu rumah tua paling ujung | pan linear pelan ke kanan, parallax
-2 | Close tepi hutan: bambu bergoyang, kabut | push-in pelan
-3 | Yoga berjalan dari kiri membawa koper, rumah ujung membesar; lalu rumah dari depan (jendela gelap, teras) | tracking dari belakang Yoga, lalu wide statis
-4 | Mang Junet dan Yoga berdiri di jalan, Mang menunjuk ke hutan | two-shot sedang, Mang dominan kanan
-5 | Close Yoga mengerut heran, tangan terbuka | close-up
-6 | Mang Junet diam, menunduk | medium
-7 | Mang Junet menatap hutan (dari belakang), hutan besar di depannya | kamera di belakang bahu, zoom pelan
-8 | Kamar belakang malam, Yoga berbaring, papan lantai berderit (garis lantai bergetar) | wide kamar, lalu close lantai
-9 | Dari luar: bayangan besar mengitari rumah di dinding/jendela (siluet maung lewat di jendela) | pan mengikuti bayangan
-10 | Yoga mengintip dari celah jendela; halaman kosong, cahaya bulan | POV celah sempit, lalu halaman wide
-11 | Halaman tanah basah, jejak sebesar piring melingkar mengitari rumah, semua menghadap ke luar | high-angle, kamera menyusuri jejak
-12 | Yoga dan Mang Junet di halaman pagi, Yoga mengibaskan tangan | medium wide
-13 | Mang Junet berjongkok di depan jejak, lama | close dari samping, statis
-14 | Mang Junet menoleh ke Yoga, wajah gelap | close, push-in sangat pelan
-15 | Malam, rumah ujung dari depan, maung lewat di depan pintu dan berhenti | wide statis lalu tilt ke pintu
+## Bagian 1 (0-85): Pindah dan malam pertama
+1-2 (0-9) | Wide kampung senja, hutan bambu gelap di kanan, rumah tua paling ujung | pan linear ke kanan, parallax
+3-4 (9-18) | Yoga berjalan dari kiri membawa koper ke rumah ujung; rumah dari depan, jendela gelap | tracking dari belakang, lalu wide statis
+5 (18-27) | Mang Junet dan Yoga di jalan, Mang menunjuk hutan | two-shot, lalu close Mang
+6 (27-32) | Yoga heran, tangan terbuka | medium
+7-8 (32-38) | Mang diam, menatap hutan dari belakang bahu | medium, zoom pelan
+9 (38-44) | Kamar belakang malam, Yoga di dipan, garis lantai bergetar | wide kamar, close lantai
+10 (44-55) | Bayangan maung besar lewat di jendela, mengitari rumah | pan mengikuti bayangan
+11 (55-58) | Yoga mengintip celah jendela; halaman kosong terang bulan | POV celah, lalu wide
+12-13 (58-71) | Halaman tanah basah, jejak sebesar piring melingkar, semua menghadap ke luar | high-angle, menyusuri jejak
+14 (71-74) | Pagi: Yoga mengibas tangan | medium
+15-16 (74-79) | Mang berjongkok di depan jejak, lama | close samping, statis
+17-19 (79-85) | Mang menoleh ke Yoga, wajah gelap | close, push-in pelan
 
-## Bagian 2: Tentang maung dan warung (16–23)
-16 | Siluet maung berjalan di tepi hutan | tracking samping panjang
-17 | Maung putih bercahaya tipis di tengah bambu | wide, fade, lambat
-18 | Rumpun makam leluhur/pohon besar dengan sesaji kecil | pan kanan lambat
-19 | Mulut tertutup: Mang Junet menaruh jari di bibir, di belakang rumah | close
-20 | Rumah di malam hari, maung mengitari, bayangannya di dinding | wide + pan mengikuti
-21 | Warung: Yoga duduk dan menunjukkan layar HP ke Bi Ona | medium wide, bangku kayu
-22 | Close layar HP (foto jejak) lalu Yoga menunjuk | insert, lalu medium
-23 | Bi Ona menggeleng, menunjuk hutan | medium, Bi Ona dominan
+## Bagian 2 (85-137): Malam kedua, maung, warung
+20 (85-95) | Malam, rumah ujung, maung berhenti di depan pintu | wide, lalu close pintu
+21 (95-97) | Siluet maung di tepi hutan | tracking samping
+22 (97-102) | Maung putih bercahaya tipis di tengah bambu | wide, lambat
+23-24 (102-107) | Pohon besar dengan sesaji dan dupa (karuhun) | pan kanan lambat
+25 (107-111) | Mang menaruh jari di bibir | close
+26 (111-120) | Rumah malam, maung mengitari, bayangan di dinding | wide + pan
+27 (120-125) | Warung: Yoga menunjukkan HP ke Bi Ona | medium wide
+28 (125-130) | Close layar HP foto jejak, Yoga menunjuk | insert, lalu medium
+29 (130-137) | Bi Ona menggeleng, menunjuk hutan | medium
 
-## Bagian 3: Malam ketiga (24–38)
-24 | Yoga mengunci pintu depan (kunci besar), pintu tertutup | close tangan, lalu pintu wide
-25 | Yoga duduk memeluk lutut di kamar, lampu teplok kecil | medium-wide, push-in pelan
-26 | Dinding kamar, bayangan maung berputar dua kali di luar jendela, lalu berhenti tepat di balik dinding | wide lalu close dinding
-27 | Daun jendela diketuk, jari bayangan di kaca | close jendela
-28 | Mang Junet di luar jendela, lampu teplok gemetar | close, getar halus
-29 | Wajah Mang Junet gelap, lampu bergetar | close
-30 | Mang Junet berbisik, melirik ke kebun | medium
-31 | Yoga keluar lewat pintu depan | tracking dari belakang
-32 | Yoga menggembok pintu dari luar | close gembok
-33 | Yoga dan Mang Junet berlari di jalan malam | tracking samping cepat, parallax
-34 | Interior rumah Mang Junet, dua orang duduk tegang | wide statis
-35 | Rumah ujung dari jauh, bayangan maung berhenti di depan pintu dan menetap | wide jauh, statis
-36 | Kuku menggaruk kayu pintu (garis goresan bertambah) | close pintu dari dalam
-37 | Mang Junet berbisik mengomentari bunyi | medium
-38 | Langit mulai terang di atas atap, garukan berhenti | tilt up pelan
+## Bagian 3 (137-210): Malam ketiga
+30 (137-144) | Yoga mengunci pintu, duduk di kamar memeluk lutut, teplok kecil | medium wide, push-in
+31 (144-153) | Bayangan maung berputar di jendela dua kali, berhenti di balik dinding | wide, close dinding
+32-33 (153-158) | Daun jendela diketuk, jari bayangan di kaca | close jendela
+34 (158-163) | Mang di luar jendela, teplok gemetar | close, getar halus
+35-36 (163-168) | Wajah Mang gelap, lampu bergetar | close
+37 (168-173) | Mang berbisik, melirik ke kebun | medium
+38 (173-176) | Yoga keluar lewat pintu depan | tracking dari belakang
+39 (176-180) | Yoga menggembok pintu dari luar, lalu berlari bersama Mang | close gembok, tracking samping
+40 (180-184) | Interior rumah Mang, dua orang duduk tegang | wide statis
+41 (184-191) | Rumah ujung dari jauh, maung berhenti di depan pintu | wide jauh
+42 (191-200) | Kuku menggaruk kayu pintu, goresan bertambah | close pintu
+43 (200-205) | Mang berbisik mengomentari | medium
+44 (205-210) | Langit terang di atas atap, garukan berhenti | tilt up
 
-## Bagian 4: Pintu pagi (39–47)
-39 | Tiga orang (Yoga, Mang Junet, satu warga) berjalan menuju rumah ujung pagi hari | tracking dari belakang, wide
-40 | Rumput rebah di depan pintu, bentuk orang duduk bersandar | high-angle close
-41 | Jejak menghadap ke luar | close tanah
-42 | Pintu luar mulus | close pintu
-43 | Yoga membuka gembok, mendorong pintu pelan | close tangan lalu pintu terbuka pelan
-44 | Dalam rumah: cakaran panjang di sisi dalam pintu; Yoga menoleh ke lorong; pintu kamar belakang terbuka lebar, gelap; Mang Junet berdiri diam di sebelahnya; suara Mang dari kamar | cut cepat: close cakaran, pan ke lorong, close pintu kamar gelap, close Mang Junet
-45 | Yoga terkejut menatap kamar | close
-46 | Yoga membanting pintu dan menggembok lagi | wide lalu close gembok
-47 | Bangku teras terguling | close, bangku jatuh
+## Bagian 4 (210-274): Pagi di pintu
+45 (210-213) | Tiga orang berjalan ke rumah ujung pagi hari | tracking, wide
+46 (213-221) | Rumput rebah di depan pintu, bentuk orang duduk | high-angle, close
+47-48 (221-228) | Jejak menghadap ke luar; pintu luar mulus | close tanah, close pintu
+49 (228-233) | Yoga membuka gembok, mendorong pintu | close tangan, pintu terbuka
+50-52 (233-246) | Dalam: cakaran panjang di sisi dalam pintu sampai gerendel | close cakaran, pan
+53-55 (246-254) | Yoga menoleh ke lorong; pintu kamar belakang terbuka, gelap | pan ke lorong, close gelap
+56-57 (254-261) | Mang berdiri diam, suara Mang dari kamar | close Mang
+58 (261-266) | Yoga terkejut | close
+59 (266-270) | Yoga membanting pintu depan, menggembok lagi | wide, close gembok
+60 (270-274) | Bangku teras terguling | close
 
-## Bagian 5: Abah Enoh (48–63)
-48 | Rumah Abah (panggung bambu), Mang Junet dan Yoga datang | wide, parallax
-49 | Abah Enoh duduk di bale, bertongkat | medium
-50 | Close Abah, menggeleng pelan | close
-51 | Maung bayangan menggeram di depan pintu kamar belakang (kilas) | wide gelap
-52 | Pintu kamar belakang, sosok menarik diri | close
-53 | Yoga bingung | close
-54 | Yoga mencondongkan badan ke Abah | medium
-55 | Rumah kosong, debu, sarang laba, lalu bayangan tipis di sudut | wide pelan, push-in
-56 | Siluet seperti orang tanpa wajah, mulut bergerak, menempel di pintu | close, lalu medium
-57 | Yoga menatap Abah | close
-58 | Abah mengangguk | close
-59 | Close tangan Abah, satu jari terangkat | insert
-60 | Dua siluet duduk berdampingan di gelap | wide statis
-61 | Satu siluet memegang yang lain | medium
-62 | Yoga berjalan jauh di jalan, bayangan di belakangnya mengikuti | tracking samping, bayangan panjang
-63 | Pintu kamar belakang tertutup, tumpukan sandal tidak ada yang pulang | close
+## Bagian 5 (274-331): Abah Enoh
+61 (274-280) | Rumah panggung Abah, Mang dan Yoga datang | wide, parallax
+62-63 (280-286) | Abah duduk di bale, bertongkat | medium, close
+64-65 (286-291) | Maung bayangan menggeram di depan pintu kamar belakang | wide gelap
+66-67 (291-295) | Yoga bingung, mencondongkan badan | close
+68 (295-299) | Rumah kosong, debu, sarang laba, bayangan tipis di sudut | wide, push-in
+69-70 (299-305) | Siluet tanpa wajah, mulut bergerak, menempel di pintu | close, medium
+71-73 (305-312) | Pintu terkunci dari dalam; tangan siluet menggaruk | close pintu
+74-75 (312-316) | Yoga menatap Abah, Abah mengangguk | close
+76-78 (316-331) | Dua siluet duduk berdampingan di gelap; Yoga berjalan, bayangan mengikuti | wide statis, tracking
 
-## Bagian 6: Malam keempat dan akhir (64–97)
-64 | Abah, Mang Junet, Yoga duduk berjaga di rumah Mang, lampu teplok | wide statis, 3 siluet
-65 | Rumah ujung jauh, maung berhenti di depan pintu | wide jauh
-66 | Garukan di pintu, suara Mang Junet | close pintu, lalu close telinga Yoga
-67 | Mulut Mang Junet menutup rapat, Mang yang asli menutup mulut | close
-68 | Mang asli menutup mulutnya sendiri, mata gelisah | close
-69 | Fajar kelabu, suara berganti | wide langit, lalu close Yoga
-70 | Suara kakek memanggil dari seberang | wide, bayangan tipis di pintu rumah ujung
-71 | Yoga berdiri | tilt up pelan
-72 | Close wajah Yoga, mengenali | push-in
-73 | Foto lama kakek di dinding rumah ujung (insert), lalu kuburan | close foto, lalu wide kuburan
-74 | Yoga di ambang pintu, Abah menahan lengannya | medium
-75 | Yoga menoleh pada Abah | close
-76 | Abah menggeleng | close
-77 | Rumah ujung malam, satu orang tua duduk sendirian di teras | wide, parallax mundur
-78 | Orang tua menengok ke gelap, memanggil | medium
-79 | Yoga terdiam | close
-80 | Anak kecil Yoga di teras rumah ujung bersama kakek (kilas, warna pudar) | medium wide
-81 | Yoga dewasa menatap HP yang berdering, sosok kakek di layar | close
-82 | Yoga menaruh HP, menunda | close
-83 | Abah | close
-84 | Abah menatap lurus ke kamera | close, push-in
-85 | Pagi, pintu rumah ujung retak dari bawah ke atas | wide lalu close retakan
-86 | Retak sampai gembok | tilt up
-87 | Yoga berdiri di halaman, suara dari pintu | wide, Yoga kecil di bingkai
-88 | Yoga mendekati pintu: "Aki, ini Yoga" | medium dari belakang
-89 | Hening, pintu bergetar | close pintu
-90 | Suara menjawab sama | close pintu
-91 | Yoga memutar kunci, gembok jatuh, daun pintu bergerak ke dalam, gelap pekat | close gembok jatuh, close pintu terbuka, push-in ke gelap
-92 | Gelap, dua titik mata samar | close gelap, lambat
-93 | Yoga mundur, tidak masuk | medium
-94 | Yoga berbalik membelakangi pintu, menghadap halaman gelap | kamera di belakang Yoga, over-the-shoulder
-95 | Lampu teplok padam, siluet besar melintas di samping Yoga | close lampu padam, lalu wide siluet lewat
-96 | Papan lantai melengkung satu per satu menuju kamar belakang | wide lorong, sepanjang garis lantai
-97 | Layar gelap, suara memanggil lagi, judul PANGGIL AKI | fade out
+## Bagian 6 (331-609): Malam keempat, kelima, akhir
+79-80 (331-343) | Abah, Mang, Yoga berjaga di rumah Mang; maung di depan pintu rumah ujung | wide, wide jauh
+81-82 (343-349) | Suara Mang palsu dari jauh | close telinga Yoga
+83 (349-354) | Mang asli menutup mulutnya sendiri | close
+84-85 (354-364) | Fajar kelabu; bayangan kakek tua di pintu rumah ujung memanggil | wide langit, wide pintu
+86 (364-366) | Yoga berdiri | tilt up
+87 (366-375) | Foto lama kakek, kuburan | close foto, wide
+88-89 (375-384) | Yoga di ambang pintu, Abah menahan lengannya | medium
+90-93 (384-394) | Abah menggeleng; kakek sendirian di teras rumah ujung malam | close, wide mundur
+94 (394-396) | Yoga terdiam | close
+95-97 (396-410) | Yoga kecil dan kakek di teras (kilas); Yoga dewasa menatap HP berdering | medium wide, close
+98-99 (410-417) | Abah menatap lurus | close, push-in
+100 (417-424) | Pintu rumah ujung retak dari bawah sampai gembok | wide, tilt up
+101-105 (424-444) | Abah bicara, Yoga mengerti, memegang kunci | medium
+106-107 (444-452) | Malam kelima: Yoga berjalan sendirian ke rumah ujung, teplok kiri, kunci kanan | tracking belakang
+108 (452-457) | Di depan pintu, bayangan maung bergeser memberi jalan | wide
+109-110 (457-466) | Yoga di depan pintu bicara | medium dari belakang
+111-113 (466-475) | Hening, pintu bergetar, suara menjawab | close pintu
+114-117 (475-499) | Yoga memutar kunci, gembok jatuh, pintu terbuka ke dalam, gelap pekat | close gembok, push-in ke gelap
+118-121 (499-510) | Suara dekat; Yoga tidak masuk | medium, close
+122-123 (510-520) | Yoga berbalik menghadap halaman gelap | over-the-shoulder
+124-125 (520-531) | Teplok padam; siluet besar hangat lewat di sampingnya; papan lantai melengkung ke kamar belakang | close lampu, wide lorong
+126-128 (531-549) | Suara tiruan memanggil; putus di tengah kata; sesuatu ditarik melewati kaki Yoga | close, wide gelap, close kaki
+129-133 (549-566) | Pagi: warga datang; alur cakaran di lantai; jejak ke hutan; kamar belakang kosong | wide, close, tracking
+134-136 (566-586) | Mang menegakkan bangku di samping pintu, mengusap; bicara tentang Aki | medium, close
+137 (586-594) | Rumput rebah, jejak menghadap ke luar | close tanah
+138-140 (594-609) | Malam: Yoga duduk di bangku, bersandar ke pintu; rumput di sebelahnya pelan-pelan rebah | wide, push-in pelan, fade
 
-## Catatan pembangunan
-- Waktu tiap kalimat dihitung ulang dari audio (stempel Gemini melenceng ±40%).
-- Adegan baru yang perlu dibuat: rumah ujung (luar, lorong, kamar belakang), halaman jejak, hutan bambu, warung, rumah Mang Junet, rumah Abah, maung (4 kaki), sosok kakek.
-- Prop: lampu teplok, gembok, bangku teras, HP, tongkat, sorban.
-- Subtitle: Alegreya Sans; suara Aki dengan IM Fell italic.
+## Catatan
+- Subtitle satu kalimat utuh, 2 baris. Suara Aki, suara tiruan, dan suara kakek pakai IM Fell italic.
+- Adegan baru: rumah ujung (luar/lorong/kamar belakang), halaman jejak, hutan bambu, warung, rumah Mang Junet, rumah Abah, maung, sosok kakek.
+- Prop: teplok, gembok, kunci, bangku teras, HP, tongkat, sorban.
