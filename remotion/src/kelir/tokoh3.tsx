@@ -59,3 +59,17 @@ export const Peralihan = (p: B & { dari: PoseP; ke: PoseP; t0: number; dur?: num
   return <Tokoh {...rest} lean={mix(a.lean ?? 0, b.lean ?? 0, k)} look={mix(a.look ?? 0, b.look ?? 0, k)} fear={mix(a.fear ?? 0, b.fear ?? 0, k)} arm={[mix(A0[0], A1[0], k), mix(A0[1], A1[1], k)]} />;
 };
 export const POSE: Record<string, PoseP> = { diam: {}, kaget: { lean: -9, fear: 1, arm: [150, 40] }, mengintip: { lean: 14, look: 1, arm: [70, 40] }, takut: { lean: 5, fear: 0.5, arm: [35, 130] }, menunjuk: { arm: [86, 2] }, tutupMulut: { lean: -3, arm: [112, 118] }, membungkuk: { lean: 20, arm: [40, 20] } };
+
+// ---- TIDUR: berbaring telentang di kasur, berselimut, tangan di dada, napas naik-turun. (x,y)=pusat badan di permukaan kasur ----
+export const TidurYoga: React.FC<{ x: number; y: number; s?: number; t?: number; dir?: 1 | -1; selimut?: string; miring?: boolean }> = ({ x, y, s = 0.62, t = 0, dir = 1, selimut = '#2c2540' }) => { const br = Math.sin(t * 1.3) * 5, INK = '#120a06', HL = '#6b4a2c';
+  return (<g transform={`translate(${x} ${y}) scale(${s * dir} ${s})`}>
+    <ellipse cx={0} cy={4} rx={520} ry={14} fill="#000" opacity={0.35} />
+    <path d="M -600 0 C -600 -44 -540 -62 -470 -60 C -400 -62 -350 -44 -340 0 Z" fill="#3a3a52" /><path d="M -590 -30 C -540 -52 -400 -56 -350 -34" fill="none" stroke="#6a6a88" strokeWidth={4} opacity={0.6} />
+    <g transform="translate(-470 -92) rotate(-4)"><ellipse cx={0} cy={0} rx={78} ry={66} fill={INK} /><path d="M -70 -20 C -60 -64 0 -76 30 -54 C 10 -50 -20 -40 -40 -10 Z" fill="#0a0604" /><path d="M 70 -10 C 82 -18 90 -6 88 6 C 84 14 76 12 70 8 Z" fill={INK} /><path d="M 24 -64 C 32 -92 52 -88 50 -62 Z" fill={INK} /><path d="M 28 -8 q 16 -6 30 0" fill="none" stroke={HL} strokeWidth={3} opacity={0.8} /><path d="M -34 -4 q 8 -8 16 -2" fill="none" stroke={HL} strokeWidth={2.5} opacity={0.6} /></g>
+    <path d="M -420 -70 C -400 -50 -380 -40 -340 -34 L -330 -6 L -440 -6 Z" fill={INK} />
+    <path d={`M -360 0 C -350 -${96 + br} -250 -${120 + br} -150 -${112 + br} C -60 -${104 + br * 0.6} 20 -${100 + br * 0.4} 120 -90 C 240 -${84} 340 -96 430 -62 C 470 -48 492 -24 496 0 Z`} fill={selimut} />
+    <path d={`M -360 0 C -350 -${96 + br} -250 -${120 + br} -150 -${112 + br} C -60 -${104 + br * 0.6} 20 -${100 + br * 0.4} 120 -90`} fill="none" stroke="#8a86b0" strokeWidth={3} opacity={0.55} />
+    {[[-250, -100, -230, -10], [-120, -104, -90, -6], [60, -98, 90, -4], [220, -88, 260, -6], [380, -70, 400, -8]].map(([a, b, c, d], i) => <path key={i} d={`M ${a} ${b} C ${a + 18} ${(b + d) / 2} ${c - 18} ${(b + d) / 2} ${c} ${d}`} fill="none" stroke="#14101f" strokeWidth={4} opacity={0.5} />)}
+    <g transform="translate(0 16)"><path d="M -330 -92 C -280 -146 -200 -146 -130 -124 C -110 -122 -92 -128 -80 -118 C -88 -104 -110 -98 -134 -102 C -200 -112 -270 -100 -330 -92 Z" fill={INK} /><path d="M -88 -122 q 10 -10 22 -4 M -92 -112 q 8 -8 20 -2" fill="none" stroke={HL} strokeWidth={2.5} opacity={0.7} /></g>
+    <path d="M 440 -58 C 470 -80 500 -74 506 -44 C 500 -28 470 -22 450 -30 Z" fill="#1a1428" opacity={0.9} />
+  </g>); };
