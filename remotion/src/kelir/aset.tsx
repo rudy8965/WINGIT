@@ -68,9 +68,6 @@ export const JemuranBambu: React.FC<A & { t?: number }> = ({ x, y, s = 1, col = 
     {[60, 170, 290].map((p, i) => <path key={i} d={`M ${p} -410 L ${p + 80} -410 L ${p + 70 + Math.sin(t * 1.4 + i) * 8} ${-230 - i * 20} L ${p + 6} ${-240 - i * 10} Z`} fill={col} opacity={0.92} />)}</G>
 );
 
-export const Lumbung: React.FC<A> = ({ x, y, s = 1, col = K }) => (
-  <G x={x} y={y} s={s}>{[-150, 150].map((a) => <rect key={a} x={a - 10} y={-130} width={20} height={130} fill={col} />)}<rect x={-190} y={-150} width={380} height={24} fill={col} /><rect x={-170} y={-380} width={340} height={230} fill={col} /><path d="M -230 -370 L 0 -520 L 230 -370 Z" fill={col} />{[-110, -40, 30, 100].map((a) => <rect key={a} x={a} y={-360} width={5} height={200} fill="#6b4a2a" opacity={0.35} />)}</G>
-);
 
 export const KursiRotan: React.FC<A> = ({ x, y, s = 1, col = K }) => (<G x={x} y={y} s={s}><rect x={-70} y={-170} width={140} height={20} fill={col} /><rect x={-70} y={-400} width={18} height={400} fill={col} /><rect x={52} y={-170} width={18} height={170} fill={col} /><rect x={-70} y={-170} width={18} height={170} fill={col} /><rect x={-70} y={-400} width={140} height={16} fill={col} /><rect x={-70} y={-310} width={140} height={10} fill={col} /></G>);
 
@@ -79,3 +76,4 @@ export const PohonPisang: React.FC<A & { t?: number }> = ({ x, y, s = 1, col = K
 );
 
 export const TiangListrik: React.FC<A> = ({ x, y, s = 1, col = K }) => (<G x={x} y={y} s={s}><rect x={-12} y={-900} width={24} height={900} fill={col} /><rect x={-130} y={-860} width={260} height={14} fill={col} /><rect x={-100} y={-800} width={200} height={10} fill={col} />{[-120, 0, 120].map((a) => <circle key={a} cx={a} cy={-868} r={9} fill={col} />)}</G>);
+export { Lumbung } from './aset3';
