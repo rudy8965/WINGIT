@@ -41,3 +41,10 @@ Perancah, RakToples, TembokBata, LantaiPerspektif, MejaLilin, Keranjang, Bayanga
 - **Luar:** Gunung, SawahTeras, Sungai, BulanSabit, Bintang, Ladang, PagarKawat, Getek, Jala, SumurTimba, Pancuran, LampuJalan, Angkringan, GerobakBakso, KotakSurat, TeleponUmum, Baliho, TongSampah.
 - **Hewan:** Kerbau, Kambing, Bebek, Ular, BurungHantu, Anjing, Katak, Tikus, Jangkrik, Ngengat, LabaLaba, Kupu.
 - **Horor/atmosfer:** TanganMenjulur, MataGelap, BayanganPanjang, KainGantung, JejakKaki, BekasCakar, NodaDarah, AsapTipis, RambutPanjang.
+
+## Rumah zaman dahulu Indonesia (kelir/aset5.tsx), pratinjau: AsetSheet7 dan AsetSheet8
+20 rumah adat (semua punya opsi `lit` untuk jendela menyala):
+1 RumahJogloAsli, 2 RumahLimasan, 3 RumahKampungJawa, 4 RumahSunda, 5 RumahBaduy, 6 TaneyanLanjhang, 7 RumahLimasSumsel, 8 RumahRakit, 9 KajangLako, 10 RumahGadang, 11 RumahBolon, 12 KrongBade, 13 RumahBetang, 14 RumahLamin, 15 Tongkonan, 16 RumahTambi, 17 RumahBale, 18 DalamLoka, 19 RumahMusalaki, 20 RumahHonai.
+
+Rumah horor (atap berlubang, miring, retak, semak liar, akar rambat; atur `rusak` 0..1 dan `seed`):
+HororJogloTerbengkalai, HororKampungSederhana, HororLimasanTua, HororPanggungKayu, HororBambuTerpencil.
