@@ -28,3 +28,9 @@ Perancah, RakToples, TembokBata, LantaiPerspektif, MejaLilin, Keranjang, Bayanga
 - **Dalam rumah:** Dipan, Lemari, JendelaKisi, PintuPanel, LampuGantung, LampuTeplok, MejaMakan, Tungku, Kendi, Tikar, BingkaiFoto, JamDinding, Cermin (retak), RadioTua, PetiKayu, TanggaBambu, Gembok, Rantai, Sapu, Payung, RakToples, MejaLilin, Keranjang, KursiRotan, LantaiPerspektif, TembokBata, CahayaJendela, SarangLaba.
 - **Luar/kampung:** PohonKelapa, PohonPisang, PohonRandu, Semak, Nisan, Gapura, KandangAyam, Gerobak, Sepeda, Warung, Saung, JembatanBambu, OrangOrangan, Padi, Sumur, Gentong, JemuranBambu, Lumbung, PagarBambu, TiangListrik, Perancah, Lentera, Dupa, Sesaji.
 - **Hewan/atmosfer:** Gagak (hinggap/terbang), Ayam, KucingDuduk, Kelelawar, Kunang, AwanTipis, BayanganDinding.
+
+## Katalog aset 3 (kelir/aset3.tsx), pratinjau: AsetSheet3 dan AsetSheet4
+- **Bangunan:** RumahJoglo, RumahPanggung, Gubuk, RumahTembok, RumahKolonial, Langgar, Masjid, Sekolah, Pabrik, MenaraAir, Kios, Gudang, RumahBambu, PosRonda, MenaraKentongan.
+- **Pohon/tumbuhan:** PohonJati, PohonMati, PohonMangga, Cemara, Pinus, BeringinTua, PohonPalem, BambuRumpun, PohonKamboja, RumputTinggi, AkarGantung, BungaLayu.
+- **Kendaraan dan jalan:** MotorTua, MobilTua, Bus, Becak, Truk, Perahu, RelKereta, JalanSetapak, JalanRaya, JembatanBatu.
+- **Benda luar:** PagarBesi, PagarTembok, TiangBendera, Patung, Tugu, BatuBesar, TumpukanKayu, TumpukanBata, Keranda, Beduk, Lonceng, KolamIkan.
