@@ -24,6 +24,7 @@ const chunks = (txt: string): string[] => [clean(txt)];
 const cueAt = (c: TT, t: number) => { const a0 = c.speech[0] - 0.1, a1 = c.speech[1] + 0.4; return { text: clean(c.text), op: cl((t - a0) / 0.15) * cl((a1 - t) / 0.18) }; };
 // transisi: potong langsung, kecuali pindah luar<->dalam rumah (lompatan ruang/waktu) -> sekilas gelap
 const OUTDOOR = new Set(['pkampung', 'prumah', 'phalaman', 'phutan', 'pmakam', 'pabah', 'jjalan', 'jwarung']);
+const DARK = (sh: KShot) => !!(sh.o?.night || ['kamar', 'ppintu', 'plorong', 'pjendela', 'pmakam', 'jgelap'].includes(sh.sc));
 const dipBetween = (a: string, b: string) => OUTDOOR.has(a) !== OUTDOOR.has(b);
 const KABUT = new Set(['pkampung', 'prumah', 'phalaman', 'phutan', 'pmakam', 'pabah']);
 const sA = (k: number) => { const i = Math.min(T.length - 1, Math.floor(k)), a = T[i]; return a.start + (k - i) * (a.end - a.start); };
@@ -36,25 +37,25 @@ const resolveOpts = (o: Record<string, any>, t: number) => { const q: Record<str
 const Cast: React.FC<{ c: CastItem; t: number; p: number }> = ({ c, t, p }) => {
   const vis = c.vis ? cl((t - sA(c.vis[0])) / 0.4) * cl((sA(c.vis[1]) - t) / 0.4) : 1;
   if (vis <= 0) return null;
-  const { x: cx, y, s, vis: _v, tidur, giant, k: _k, maung, op, ...rest } = c as any;
+  const { x: cx, y, s, vis: _v, tidur, giant, k: _k, maung, op, rim, ...rest } = c as any;
   const x = Array.isArray(cx) ? cx[0] + (cx[1] - cx[0]) * (p * p * (3 - 2 * p) * 0.35 + p * 0.65) : cx;
   const walk = rest.walk ? rest.walk * (0.6 + 0.4 * Math.min(1, p * 8)) : 0;
-  if (maung) return <g opacity={vis * (op ?? 1)}><Maung x={x} y={y} s={s} dir={rest.dir} t={t} walk={rest.walk ? 1 : 0} putih={rest.putih} /></g>;
-  if (tidur) return <g opacity={vis}><g transform={`translate(${x} ${y}) rotate(-90)`}><Tokoh x={0} y={0} s={s} dir={1} t={t} utama arm={[4, 6]} /></g></g>;
+  if (maung) return <g opacity={vis * (op ?? 1)} filter={rim ? 'url(#prim)' : undefined}><Maung x={x} y={y} s={s * 1.15} dir={rest.dir} t={t} walk={rest.walk ? 1 : 0} putih={rest.putih} /></g>;
+  if (tidur) return <g opacity={vis} filter={rim ? 'url(#prim)' : undefined}><g transform={`translate(${x} ${y}) rotate(-90)`}><Tokoh x={0} y={0} s={s} dir={1} t={t} utama arm={[4, 6]} /></g></g>;
   const g = giant ? { hat: 'none' as const, fat: 1.2, tall: 1.1 } : {};
-  return <g opacity={vis * (op ?? 1)}><Tokoh x={x} y={y} t={t} s={s} {...g} {...rest} walk={walk} /></g>;
+  return <g opacity={vis * (op ?? 1)} filter={rim ? 'url(#prim)' : undefined}><Tokoh x={x} y={y} t={t} s={s} {...g} {...rest} walk={walk} /></g>;
 };
 
 const KShotView: React.FC<{ sh: KShot; t: number; g: number; dur: number }> = ({ sh, t, g, dur }) => {
   const p = cl((t - g) / Math.max(0.1, dur)), zz = sh.z ?? [1, 1.05], dz = Math.max(-0.024 * dur, Math.min(0.024 * dur, zz[1] - zz[0])), pe = p * p * (3 - 2 * p), z = Math.max(1.025, zz[0]) + dz * (0.5 * p + 0.5 * pe) + 0.004 * Math.sin(t * 0.7), ox = sh.ox ?? 540, oy = sh.oy ?? 700, dx = 10 * Math.sin(t * 0.55 + sh.r[0]) + 4 * Math.sin(t * 1.3), dy = 7 * Math.sin(t * 0.42 + 1 + sh.r[0]) + 2 * Math.sin(t * 1.9), pan: [number, number] = sh.pan ?? [(sh.r[0] % 2 ? -1 : 1) * Math.min(64, 11 * dur), 0];
   const Sc = SCENES[sh.sc], o = resolveOpts(sh.o ?? {}, t), dim = sh.dim ? cl((t - sA(sh.dim)) / 1.2) : 0;
-  return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}><KDefs />
+  return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}><KDefs /><defs><filter id="prim" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d" /><feFlood floodColor="#8aa6e0" floodOpacity="0.6" result="c" /><feComposite in="c" in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
     <defs><filter id="kwob" filterUnits="userSpaceOnUse" x={-300} y={-300} width={W + 600} height={H + 600}><feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves={2} seed={4} result="n0" /><feOffset in="n0" dx={26 * Math.sin(t * 0.45)} dy={20 * Math.cos(t * 0.37)} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={7} xChannelSelector="R" yChannelSelector="G" /></filter></defs>
     <g filter="url(#kwob)"><g transform={`translate(${pan[0] * p + dx} ${pan[1] * p + dy}) translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
       <LayerCtx.Provider value={{ z, ox, oy, px: pan[0] * p + dx, py: pan[1] * p + dy, sm: z, out: OUTDOOR.has(sh.sc) }}><Sc t={t} o={o} /></LayerCtx.Provider>
       {(sh.lum ?? 0) > 0 && <rect x={-200} y={-200} width={W + 400} height={SC + 400} fill="#080402" opacity={(sh.lum ?? 0) * (1 + 0.05 * Math.sin(t * 9.5) + 0.03 * Math.sin(t * 17))} />}
       {o.lampu && (sh.lum ?? 0) > 0.2 && <circle cx={940} cy={830} r={360} fill="url(#kglow)" opacity={0.5 + 0.07 * Math.sin(t * 13) + 0.04 * Math.sin(t * 23)} style={{ mixBlendMode: 'screen' }} />}
-      {sh.c?.map((c, i) => <Cast key={i} c={c} t={t} p={p} />)}
+      {sh.c?.map((c, i) => <Cast key={i} c={{ ...c, rim: DARK(sh) } as any} t={t} p={p} />)}
     </g></g>
     <rect y={SC - 30} width={W} height={H - SC + 30} fill="url(#kground)" /><Finish lum={0} /><Tekstur t={t} kabut={KABUT.has(sh.sc) ? 1 : 0.5} sinar={sh.sc === 'jpolos' || sh.sc === 'pfoto' || sh.sc === 'jgelap' || sh.sc === 'ppintu' || sh.sc === 'plorong' || sh.sc === 'pjendela' || sh.sc === 'kamarh' || sh.sc === 'kamar' || sh.sc === 'belakang' || sh.sc.startsWith('t') || sh.sc === 'wajah' || sh.sc === 'atas' ? 0 : 1} />{dim > 0 && <rect width={W} height={H} fill="#000" opacity={dim} />}</svg>);
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { L, W, SC, R, Motes, Grove, Grass } from '../kelir/art';
+import { L, W, SC, R, Motes, Grass, Stalk } from '../kelir/art';
 import { SKamarH } from '../kelir/scenes';
 import { Sky, Kampung, Dekor, Pohon, JSCENES } from '../js/scenes';
 
@@ -8,6 +8,14 @@ export type Opt = Record<string, any>;
 const INK = '#0b0705';
 const GY = 1106;
 const BLUR = <defs><clipPath id="pkc"><rect x={640} y={400} width={540} height={720} /></clipPath><filter id="pblur"><feGaussianBlur stdDeviation="3.5" /></filter><filter id="pblur2"><feGaussianBlur stdDeviation="6" /></filter></defs>;
+
+
+// rumpun bambu ramping beruas dengan jumbai daun kecil di ujung
+const Grove: React.FC<{ n: number; seed: number; w: [number, number]; col: string; op: number; blur?: string; top: [number, number]; bot: number; t: number }> = ({ n, seed, w, col, op, blur, top, bot, t }) => (
+  <g opacity={op} filter={blur}>{Array.from({ length: n }, (_, i) => { const x = -40 + (i + R(seed, i) * 0.8) * ((W + 80) / n), ww = w[0] * 0.7 + R(seed, i + 3) * (w[1] - w[0]) * 0.6, tp = top[0] + R(seed, i + 5) * (top[1] - top[0]), sw = Math.sin(t * 0.4 + i * 1.3) * 0.35 + (R(seed, i + 8) - 0.5) * 2;
+    return <g key={i} transform={`rotate(${sw} ${x} ${bot})`}><Stalk x={x} w={ww} top={tp} bot={bot} col={col} i={seed + i} sway={0} leaves={false} />
+      {[0, 1, 2].map((j) => { const y = tp + 30 + j * 70, d = (i + j) % 2 ? -1 : 1; return <g key={j}>{[0, 1, 2].map((k) => <path key={k} d={`M ${x} ${y} Q ${x + d * (40 + k * 22)} ${y - 4 + k * 14} ${x + d * (70 + k * 26)} ${y + 40 + k * 24}`} stroke={col} strokeWidth={5} fill="none" strokeLinecap="round" />)}</g>; })}</g>; })}</g>
+);
 
 // ---------- rumah ujung (kayu tua, teras, pintu bergembok, bangku) ----------
 export const RumahUjung: React.FC<{ x: number; y: number; s?: number; night?: boolean; lit?: boolean; buka?: number; retak?: number; gembok?: boolean; bangku?: 'tegak' | 'jatuh' | 'none'; t?: number; col?: string }> = ({ x, y, s = 1, night, lit, buka = 0, retak = 0, gembok = true, bangku = 'tegak', t = 0, col }) => {
