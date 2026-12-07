@@ -92,19 +92,26 @@ export const SPintu: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="f
   <g transform={`translate(540 190)`}><rect x={-20} y={0} width={40} height={1000} fill="#ffcf7a" opacity={Math.min(0.95, (o.open ?? 0) * 1.6)} /></g>
   <circle cx={500} cy={720} r={20} fill="#8a6a3a" opacity={0.7} /><circle cx={580} cy={720} r={20} fill="#8a6a3a" opacity={0.7} />
   <Retak cx={820} cy={300} k={0.5} n={7} /></g>);
-export const SKamarH: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const fl = 0.94 + 0.06 * Math.sin(t * 6.1) * Math.sin(t * 2.3); const bx = 700, by = 470; return (<g>
+export const SKamarH: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const fl = 0.94 + 0.06 * Math.sin(t * 6.1) * Math.sin(t * 2.3), cf = 1 + 0.1 * Math.sin(t * 15) * Math.sin(t * 6.7), on = !!o.lampu; const bx = 700, by = 470; return (<g>
   <defs><radialGradient id="khw" cx={bx / W} cy={by / SC} r="0.85"><stop offset="0" stopColor="#f9bf5c" /><stop offset="0.3" stopColor="#e09a3c" /><stop offset="0.65" stopColor="#a8601e" /><stop offset="1" stopColor="#4a2208" /></radialGradient>
+  <radialGradient id="khn" cx="0.72" cy="0.42" r="0.9"><stop offset="0" stopColor="#2f3a4c" /><stop offset="0.5" stopColor="#1a212d" /><stop offset="1" stopColor="#0b0e14" /></radialGradient>
   <radialGradient id="khg" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff3c4" stopOpacity="0.95" /><stop offset="0.25" stopColor="#ffd27a" stopOpacity="0.55" /><stop offset="1" stopColor="#ffb040" stopOpacity="0" /></radialGradient>
-  <filter id="khb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" /></filter></defs>
-  {o.lampu ? <rect width={W} height={SC} fill="url(#khw)" /> : <rect width={W} height={SC} fill="#1c0e05" />}
-  {o.rak && <g filter="url(#khb)" fill="#4a230a" opacity={0.5}>
-    <rect x={90} y={380} width={330} height={14} /><rect x={90} y={620} width={330} height={14} /><rect x={90} y={860} width={330} height={14} /><rect x={90} y={380} width={12} height={560} /><rect x={408} y={380} width={12} height={560} />
-    {[[130, 380, 52, 120], [200, 380, 40, 90], [270, 380, 56, 140], [350, 380, 34, 80], [120, 620, 44, 110], [190, 620, 58, 150], [280, 620, 36, 90], [345, 620, 50, 120], [140, 860, 60, 130], [230, 860, 40, 100], [310, 860, 54, 120]].map(([x, y, w, h], i) => <g key={i}><rect x={x} y={y - h} width={w} height={h} rx={8} /><rect x={x + w * 0.3} y={y - h - 34} width={w * 0.4} height={34} /></g>)}
-  </g>}
-  <rect x={bx - 2} y={0} width={4} height={by - 60} fill="#1a0c04" />
-  {o.lampu ? <g><circle cx={bx} cy={by} r={230 * fl} fill="url(#khg)" /><ellipse cx={bx} cy={by - 8} rx={26} ry={34} fill="#fff6d0" /></g> : <ellipse cx={bx} cy={by - 8} rx={26} ry={34} fill="#3a2210" />}<rect x={bx - 14} y={by - 62} width={28} height={30} fill="#1a0c04" />
+  <linearGradient id="khm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b8c8e0" stopOpacity="0.5" /><stop offset="1" stopColor="#b8c8e0" stopOpacity="0" /></linearGradient></defs>
+  <rect width={W} height={SC} fill={on ? 'url(#khw)' : 'url(#khn)'} />
+  {/* pita bawah dinding */}
+  <rect y={860} width={W} height={246} fill={on ? '#7a4416' : '#05070b'} opacity={on ? 0.28 : 0.35} /><rect y={858} width={W} height={3} fill={on ? '#3a1c08' : '#030406'} opacity={0.6} />
+  {/* jendela berkisi */}
+  <g><rect x={760} y={520} width={190} height={230} fill={on ? '#c98a3a' : '#9db4d3'} opacity={on ? 0.35 : 0.75} />{Array.from({ length: 8 }, (_, i) => <rect key={i} x={760} y={528 + i * 28} width={190} height={13} fill={on ? '#7a4416' : '#2a3446'} opacity={0.9} />)}<rect x={752} y={512} width={206} height={10} fill="#0c0805" /><rect x={752} y={750} width={206} height={10} fill="#0c0805" /><rect x={752} y={512} width={10} height={248} fill="#0c0805" /><rect x={948} y={512} width={10} height={248} fill="#0c0805" /></g>
+  {!on && <polygon points="760,750 950,750 1180,1106 610,1106" fill="url(#khm)" opacity={0.35} />}
+  {/* foto kecil berbingkai */}
+  <g><line x1={560} y1={470} x2={585} y2={540} stroke="#1a0c04" strokeWidth={2} /><line x1={640} y1={470} x2={615} y2={540} stroke="#1a0c04" strokeWidth={2} /><rect x={540} y={540} width={100} height={130} fill="#120a06" /><rect x={550} y={550} width={80} height={110} fill={on ? '#a8743a' : '#3a4558'} opacity={0.8} /><ellipse cx={590} cy={592} rx={14} ry={17} fill="#120a06" opacity={0.7} /><path d="M 562 660 C 566 624 614 624 618 660 Z" fill="#120a06" opacity={0.7} /></g>
+  {/* pintu papan dengan palang diagonal */}
+  <g><rect x={60} y={560} width={270} height={546} fill={on ? '#2a1608' : '#07090d'} />{[0, 1, 2, 3, 4].map((i) => <line key={i} x1={60 + (i + 1) * 45} y1={560} x2={60 + (i + 1) * 45} y2={1106} stroke="#000" strokeWidth={3} opacity={0.5} />)}<line x1={80} y1={1086} x2={310} y2={580} stroke="#000" strokeWidth={10} opacity={0.55} /><rect x={50} y={550} width={290} height={14} fill="#0a0604" /><rect x={50} y={550} width={14} height={556} fill="#0a0604" /><rect x={326} y={550} width={14} height={556} fill="#0a0604" />{o.doorLit && <rect x={150} y={1100} width={120} height={6} fill="#ffcf7a" opacity={0.7} />}</g>
+  {on && <g><rect x={bx - 2} y={0} width={4} height={by - 60} fill="#1a0c04" /><circle cx={bx} cy={by} r={230 * fl} fill="url(#khg)" /><ellipse cx={bx} cy={by - 8} rx={26} ry={34} fill="#fff6d0" /><rect x={bx - 14} y={by - 62} width={28} height={30} fill="#1a0c04" /></g>}
   <rect y={1106} width={W} height={SC - 1106} fill="#120804" />
-  {o.bale && <Bale x={o.baleX ?? 770} y={1140} w={o.baleW ?? 560} mound={o.mound} />}{o.rak && <Rak x={o.rakX ?? 930} y={1130} s={1.2} />}{o.kotak && <g><Kotak x={90} y={1150} s={1} /><Kotak x={210} y={1160} s={0.8} /></g>}</g>); };
+  {o.bale && <Bale x={o.baleX ?? 770} y={1140} w={o.baleW ?? 560} mound={o.mound} />}{o.kotak && <g><Kotak x={90} y={1150} s={1} /><Kotak x={210} y={1160} s={0.8} /></g>}
+  {/* lilin di meja kecil saat lampu mati */}
+  {!on && <g><rect x={452} y={1060} width={60} height={46} fill="#07090d" /><rect x={444} y={1052} width={76} height={10} fill="#07090d" /><rect x={476} y={1010} width={10} height={42} fill="#cfc4a8" /><ellipse cx={481} cy={1000} rx={6 * cf} ry={13 * cf} fill="#ffcf7a" /><circle cx={481} cy={1002} r={150 * cf} fill="url(#kglow)" opacity={0.55} style={{ mixBlendMode: 'screen' }} /></g>}</g>); };
 export const SKamar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><DindingAnyam /><AtapDalam /></L>
   <PintuKusen x={150} y={300} w={430} h={806} open={o.open ?? 0.4} lit={o.doorLit ?? true} t={t} />
   <LantaiDalam y={1106} />{(o.doorLit ?? true) && <polygon points="150,1106 580,1106 800,1290 -60,1290" fill="url(#kbeam)" />}
