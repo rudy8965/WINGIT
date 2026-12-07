@@ -1,4 +1,5 @@
 import type { CastItem, Opt } from './scenes';
+import TM from '../bubrah/timings.json';
 // r = [mulai, akhir) dalam indeks kalimat (boleh pecahan). s pada cast = skala "lama"; Ep mengalikannya (wiryo 0.8, nenek 1.15, duduk 1.4, x1.4 di kamar/belakang).
 export type KShot = { r: [number, number]; sc: string; o?: Opt; c?: CastItem[]; lum?: number; z?: [number, number]; ox?: number; oy?: number; hard?: boolean; pan?: [number, number]; dim?: number };
 const wy = (x: number | [number, number], y: number, o: Partial<CastItem> = {}): CastItem => ({ k: 'wiryo', x: x as any, y, s: 1.7, dir: 1, ...o });
@@ -12,7 +13,7 @@ const KAM = { bale: true, rak: true, kotak: true, lampu: true };
 const KAD = { ...KAM, lampu: false };
 const BEL = { furn: true, kotak: true };
 const HOLE = { retak: 0.7, lubang: 0.8, cx: 810, cy: 700 };
-export const KS: KShot[] = [
+const KS_BASE: KShot[] = [
   S([0, 0.5], 'desa', {}, [], [1.02, 1.1]),
   S([0.5, 1], 'luar', {}, [], [1.12, 1.2], { ox: 540, oy: 800 }),
   S([1, 2], 'luar', {}, [], [1.12, 1.3], { ox: 540, oy: 820 }),
@@ -78,3 +79,26 @@ export const KS: KShot[] = [
   S([59, 60], 'lorong', { end: 0.3 }, [{ k: 'hantu', x: 540, y: 880, s: 0.5, vis: [59, 59.8] }], [1.02, 1.12], { lum: 0.6 }),
   S([60, 61], 'luar', { night: true, lit: true, tambahR: [60, 60.7], hx: 290, s: 1.25 }, [], [1.28, 1.04], { lum: 0.35, ox: 700, oy: 900, dim: 60.55 }),
 ];
+
+// ---- pemecah shot panjang: shot > 5 dtk dipecah per jeda berpikir dengan pembingkaian berbeda (potongan keras, adegan sama) ----
+const TT = TM as { start: number; end: number }[], DUR_END = 242.49;
+const tOf = (k: number) => { const i = Math.floor(k); return i >= TT.length ? DUR_END : TT[i].start + (TT[i].end - TT[i].start) * (k - i); };
+const kOf = (t: number) => { for (let i = 0; i < TT.length; i++) if (t < TT[i].end) return i + Math.max(0, Math.min(1, (t - TT[i].start) / (TT[i].end - TT[i].start))); return TT.length; };
+const CLOSE_SC = (sc: string) => sc.startsWith('t') || sc === 'wajah';
+const expand = (L: KShot[]): KShot[] => L.flatMap((sh, idx) => {
+  const t0 = tOf(sh.r[0]), t1 = sh.r[1] >= TT.length ? DUR_END : tOf(sh.r[1]), d = t1 - t0;
+  if (d <= 5.2) return [sh];
+  const n = d > 9 ? 3 : 2, out: KShot[] = [], z0 = sh.z ?? [1.02, 1.1];
+  for (let j = 0; j < n; j++) {
+    const a = j === 0 ? sh.r[0] : kOf(t0 + (d * j) / n), b = j === n - 1 ? sh.r[1] : kOf(t0 + (d * (j + 1)) / n);
+    if (j === 0) { out.push({ ...sh, r: [a, b], z: [z0[0], (z0[0] + z0[1]) / 2], dim: undefined }); continue; }
+    const first = (sh.c ?? []).find((c) => c.vis === undefined && c.k !== 'hantu' && (typeof c.x === 'number' || Array.isArray(c.x)));
+    let v: Partial<KShot>;
+    if (CLOSE_SC(sh.sc)) v = { z: [z0[1], z0[0]] };
+    else if (first) { const fx = Array.isArray(first.x) ? (first.x[0] + first.x[1]) / 2 : (first.x as number); v = { z: [1.28 + 0.06 * (j - 1), 1.42 + 0.06 * (j - 1)], ox: fx, oy: Math.max(700, first.y - 430) }; }
+    else v = { z: [1.18, 1.32], ox: j % 2 ? 330 : 760, oy: 900 };
+    out.push({ ...sh, ...v, r: [a, b], dim: j === n - 1 ? sh.dim : undefined, pan: undefined });
+  }
+  return out;
+});
+export const KS: KShot[] = expand(KS_BASE);
