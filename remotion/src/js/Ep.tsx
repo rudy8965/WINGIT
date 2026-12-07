@@ -15,11 +15,11 @@ const INT = new Set(['kamar', 'kamarh', 'belakang']);
 const EXT = new Set(['desa', 'luar', 'halaman', 'pagi', 'bambu']);
 const DIALOG = new Set<number>([7, 8, 9, 22, 32, 34, 35, 37, 38, 39, 44, 55, 58]);
 const LABEL: Record<number, string> = { 7: 'DODI', 8: 'DODI', 9: 'BU SUMI', 22: 'SUARA', 32: 'DODI', 34: 'PAK RT', 35: 'PAK RT', 37: 'DODI', 38: 'PAK NARTO', 39: 'DODI', 44: 'BU SUMI', 55: 'DODI', 58: 'BU SUMI' };
-const wrap = (s: string): string[] => { const w = s.split(' '), o: string[] = []; let x = ''; for (const a of w) { if ((x + ' ' + a).trim().length > 42 && x) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o; };
+const wrap = (s: string): string[] => { if (s.length <= 32) return [s]; const w = s.split(' ');  const n = Math.ceil(s.length / 32); const tgt = s.length / n; const o: string[] = []; let x = ''; for (const a of w) { if (x && (x + ' ' + a).length > tgt + 4 && o.length < n - 1) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o; };
 const clean = (s: string) => s.replace(/^"|"$/g, '');
 // subtitle ala referensi: satu klausa pendek per cue, waktunya sebanding panjang teks dalam rentang bicara
-const chunks = (txt: string): string[] => { const p = clean(txt).split(/(?<=[,.?!…:;])\s+/).filter(Boolean), o: string[] = []; for (const a of p) { if (o.length && (o[o.length - 1].length < 14 || a.length < 9)) o[o.length - 1] += ' ' + a; else o.push(a); } return o; };
-const cueAt = (c: TT, t: number) => { const cs = chunks(c.text), tot = cs.reduce((n, a) => n + a.length, 0), a0 = c.speech[0] - 0.08, a1 = c.speech[1] + 0.35; let x = a0; for (let i = 0; i < cs.length; i++) { const d = (a1 - a0) * cs[i].length / tot, e = x + d; if (t < e || i === cs.length - 1) { const gap = 0.05; return { text: cs[i], op: cl((t - x) / 0.14) * cl((e - gap - t) / 0.15) * (i === cs.length - 1 ? cl((c.end + 0.05 - t) / 0.15) : 1) }; } x = e; } return { text: '', op: 0 }; };
+const chunks = (txt: string): string[] => [clean(txt)];
+const cueAt = (c: TT, t: number) => { const a0 = c.speech[0] - 0.1, a1 = c.speech[1] + 0.4; return { text: clean(c.text), op: cl((t - a0) / 0.15) * cl((a1 - t) / 0.18) }; };
 // transisi: potong langsung, kecuali pindah luar<->dalam rumah (lompatan ruang/waktu) -> sekilas gelap
 const OUTDOOR = new Set(['jrumah', 'jjalan', 'jwarung', 'jrangka', 'jbata']);
 const dipBetween = (a: string, b: string) => OUTDOOR.has(a) !== OUTDOOR.has(b);
@@ -68,7 +68,7 @@ export const JanganEp: React.FC = () => {
       return (<Sequence key={i} from={Math.round(a * fps)} durationInFrames={Math.round((b - a + ext) * fps)}><AbsoluteFill style={{ opacity: op }}><KShotView sh={sh} t={t} g={a} dur={b - a} /></AbsoluteFill></Sequence>); })}
     {(() => { const cu = cueAt(c, t), dlg = DIALOG.has(ci), ghost = ci === 22, op = cu.op * (t > 237.9 ? 0 : 1); return (<div style={{ position: 'absolute', top: 1404, width: '100%', textAlign: 'center', opacity: op, padding: '0 70px', boxSizing: 'border-box' }}>
       {LABEL[ci] && !ghost && <div style={{ fontFamily: 'Alegreya', fontSize: 22, letterSpacing: 6, color: '#c8964f', marginBottom: 6, textShadow: '0 2px 8px rgba(20,8,0,0.8)' }}>{LABEL[ci]}</div>}
-      {wrap(cu.text).map((l, i) => <div key={i} style={{ fontFamily: ghost ? 'IMFell' : 'Alegreya', fontStyle: ghost ? 'italic' : 'normal', fontSize: ghost ? 46 : 44, lineHeight: 1.2, color: dlg && !ghost ? '#dea34e' : '#f2dbb5', textShadow: '0 2px 10px rgba(20,8,0,0.8), 0 0 16px rgba(255,200,120,0.16)' }}>{l}</div>)}</div>); })()}
+      {wrap(cu.text).map((l, i) => <div key={i} style={{ fontFamily: ghost ? 'IMFell' : 'Alegreya', fontStyle: ghost ? 'italic' : 'normal', fontSize: ghost ? 50 : 48, lineHeight: 1.2, color: dlg && !ghost ? '#dea34e' : '#f2dbb5', textShadow: '0 2px 10px rgba(20,8,0,0.8), 0 0 16px rgba(255,200,120,0.16)' }}>{l}</div>)}</div>); })()}
     <div style={{ position: 'absolute', top: 96, width: '100%', textAlign: 'center', fontFamily: 'Alegreya', fontSize: 30, letterSpacing: 9, color: '#e9c88e', opacity: 0.8, textShadow: '0 2px 10px rgba(20,8,0,0.8)' }}>JANGAN DISELESAIKAN</div>
     <AbsoluteFill style={{ background: '#000', opacity: end }} />
     <Audio src={staticFile('jangan.mp3')} />

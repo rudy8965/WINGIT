@@ -48,8 +48,8 @@ export const JS: JShot[] = [
   S([15.6, 16], 'kamar', KN, [P(930, 1012, 0.62, { utama: true, tidur: true })], [1.3, 1.5], { lum: 0.5, ox: 930, oy: 1000 }),
   S([16, 16.5], 'kamar', KN, [dodi(900, 1012, 0.62, { sit: true, dir: -1, look: 0.7 })], [1.1, 1.3], { lum: 0.5, ox: 880, oy: 800 }),
   S([16.5, 17], 'kamar', { ...KN, doorLit: true }, [dodi(900, 1012, 0.62, { sit: true, dir: -1, look: 0.9 })], [1.0, 1.1], { lum: 0.5 }),
-  S([17, 17.5], 'kamar', { ...KN, doorLit: true }, [], [1.5, 1.7], { lum: 0.4, ox: 250, oy: 700, hard: true }),
-  S([17.5, 18], 'kamar', KN, [dodi(900, 1012, 0.9, { sit: true, dir: -1, look: 0.9 })], [1.4, 1.6], { lum: 0.45, ox: 800, oy: 800 }),
+  S([17, 17.5], 'jpintu', { palu: true }, [], [1.02, 1.12], { ox: 300, oy: 1100 }),
+  S([17.5, 18], 'jpintu', { palu: true, garis: true }, [], [1.1, 1.3], { ox: 540, oy: 700 }),
   // 19-20 pelita
   S([18, 18.5], 'kamar', KN, [dodi(760, 1012, 0.62, { sit: true, dir: -1, arm: [30, 20] })], [1.04, 1.16], { lum: 0.5 }),
   S([18.5, 19], 'kamar', KM, [dodi(760, 1012, 0.7, { sit: true, dir: -1, arm: [50, 20], lampu: true })], [1.1, 1.3], { lum: 0.25, ox: 760, oy: 780 }),
@@ -77,9 +77,9 @@ export const JS: JShot[] = [
   S([31, 32], 'jrumah', { rx: 0 }, [P(600, 2000, 2.4, { giant: true, dir: -1 })], [1.0, 1.05], { oy: 700 }),
   // 33 toko, 34-36 Pak RT
   S([32, 33], 'jtoko', {}, [dodi(300, 1150, 0.6, { arm: [60, 10] }), sumi(780, 1150, 0.55, { dir: -1 })], [1.04, 1.12]),
-  S([33, 33.5], 'jwarung', {}, [dodi(340, GR, 0.4, { sit: true, dir: 1 }), rt(480, GR, 0.4, { sit: true, dir: -1 })], [1.04, 1.12]),
+  S([33, 33.5], 'jwarung', {}, [dodi(330, GR, 0.4, { sit: true, dir: 1 }), rt(560, GR, 0.4, { sit: true, dir: -1 })], [1.04, 1.12]),
   S([33.5, 34], 'jwarung', {}, [dodi(340, GR, 0.5, { sit: true })], [1.4, 1.55], { ox: 400, oy: 1000 }),
-  S([34, 35], 'jwarung', {}, [dodi(340, GR, 0.4, { sit: true }), rt(480, GR, 0.4, { sit: true, dir: -1 })], [1.3, 1.5], { ox: 480, oy: 1000 }),
+  S([34, 35], 'jwarung', {}, [dodi(330, GR, 0.4, { sit: true }), rt(560, GR, 0.4, { sit: true, dir: -1 })], [1.3, 1.5], { ox: 450, oy: 1000 }),
   S([35, 36], 'jwarung', {}, [rt(560, GR, 0.55, { dir: 1, look: 0.8 })], [1.2, 1.4], { ox: 560, oy: 950 }),
   // 37-40 minta Pak Narto
   S([36, 36.5], 'jjalan', {}, [sumi([300, 800], GR, 0.2, { dir: 1, walk: 0.7 })], [1.04, 1.1]),
