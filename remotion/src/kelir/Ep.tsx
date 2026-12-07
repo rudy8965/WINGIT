@@ -32,8 +32,8 @@ const Cast: React.FC<{ c: CastItem; t: number; p: number }> = ({ c, t, p }) => {
   if (vis <= 0) return null;
   const x = Array.isArray(c.x) ? c.x[0] + (c.x[1] - c.x[0]) * p : c.x, s = (c.s ?? 1) * (c.k === 'duduk' ? 1.4 : c.k === 'nenek' ? 1.45 : c.k === 'hantu' ? 1 : 0.8), dir = (c.dir ?? 1) as 1 | -1;
   if (c.k === 'hantu') return <g opacity={vis}><Hantu x={x} y={c.y} s={s} t={t} /></g>;
-  if (c.k === 'duduk') { const sU = s * 0.42, sT = s * K, seat = c.y - 324 * sT; return <g opacity={vis}><g fill="#050302"><rect x={x - 250 * sU} y={seat} width={380 * sU} height={26 * sU} rx={4} /><rect x={x - 230 * sU} y={seat} width={22 * sU} height={c.y - seat} /><rect x={x + 90 * sU} y={seat} width={22 * sU} height={c.y - seat} /><rect x={x - 230 * sU} y={seat + 110 * sU} width={340 * sU} height={12 * sU} /></g><Tokoh x={x} y={c.y} s={sT} dir={-1} t={t} sit hat="peci" arm={[18 + (c.lean ?? 0) * 0.4, 58]} lean={c.lean ?? 0} /></g>; }
-  if (c.k === 'tidur') return <g opacity={vis}><g transform={`translate(${x} ${c.y}) rotate(-90)`}><Tokoh x={0} y={0} s={s * K} dir={1} t={t} hat="peci" arm={[4, 6]} /></g></g>;
+  if (c.k === 'duduk') { const sU = s * 0.42, sT = s * K, seat = c.y - 324 * sT; return <g opacity={vis}><g fill="#050302"><rect x={x - 250 * sU} y={seat} width={380 * sU} height={26 * sU} rx={4} /><rect x={x - 230 * sU} y={seat} width={22 * sU} height={c.y - seat} /><rect x={x + 90 * sU} y={seat} width={22 * sU} height={c.y - seat} /><rect x={x - 230 * sU} y={seat + 110 * sU} width={340 * sU} height={12 * sU} /></g><Tokoh x={x} y={c.y} s={sT} dir={-1} t={t} sit utama arm={[18 + (c.lean ?? 0) * 0.4, 58]} lean={c.lean ?? 0} /></g>; }
+  if (c.k === 'tidur') return <g opacity={vis}><g transform={`translate(${x} ${c.y}) rotate(-90)`}><Tokoh x={0} y={0} s={s * K} dir={1} t={t} utama arm={[4, 6]} /></g></g>;
   if (c.k === 'nenek') {
     const inW = c.palu && t >= sA(c.palu[0]) && t <= sA(c.palu[1]), sw = inW ? 0.5 + 0.5 * Math.sin((t - sA(c.palu![0])) * 3.6) : 0.12, turn = Array.isArray(c.turn) ? cl((t - sA(c.turn[0])) / Math.max(0.05, sA(c.turn[1]) - sA(c.turn[0]))) : (c.turn ?? 0);
     return <g opacity={vis}><Tokoh x={x} y={c.y} s={s * K} dir={dir} t={t} w tall={0.96} lean={5} turn={turn} hold="palu" arm={c.point ? [88, 0] : inW ? [152 - 86 * sw, -8] : [24, 6]} /></g>;
@@ -41,7 +41,7 @@ const Cast: React.FC<{ c: CastItem; t: number; p: number }> = ({ c, t, p }) => {
   const wIn = c.palu && t >= sA(c.palu[0]) && t <= sA(c.palu[1]), wsw = wIn ? 0.5 + 0.5 * Math.sin((t - sA(c.palu![0])) * 3.6) : 0.12;
   const hArm = (c.palu ? [152 - 86 * wsw, -8] : c.torch ? [78, 6] : c.lantern ? [40, 26] : [5, 8]) as [number, number], hand = tokohHand({ x, y: c.y, s: s * K, dir, arm: hArm });
   return (<g opacity={vis}>
-    <Tokoh x={x} y={c.y} s={s * K} dir={dir} t={t} hat="peci" arm={hArm} walk={c.walk ?? 0} fear={c.fear ?? 0} hold={c.palu ? 'palu' : 'none'} senter={!!c.torch} lampu={!!c.lantern && !c.sh} look={c.look ?? 0} />
+    <Tokoh x={x} y={c.y} s={s * K} dir={dir} t={t} utama arm={hArm} walk={c.walk ?? 0} fear={c.fear ?? 0} hold={c.palu ? 'palu' : 'none'} senter={!!c.torch} lampu={!!c.lantern && !c.sh} look={c.look ?? 0} />
     {c.torch && !c.sh && <g><path d={`M ${hand.x + dir * 8} ${hand.y + 4} L ${hand.x + dir * 520 * s} ${hand.y - 110 * s} L ${hand.x + dir * 520 * s} ${hand.y + 130 * s} Z`} fill="#ffe9a8" opacity={0.26} style={{ mixBlendMode: 'screen' }} /><circle cx={hand.x + dir * 10} cy={hand.y + 4} r={22 * s} fill="#fff0c0" opacity={0.95} /><circle cx={hand.x + dir * 10} cy={hand.y + 4} r={90 * s} fill="url(#kglow)" opacity={0.5} style={{ mixBlendMode: 'screen' }} /></g>}
   </g>);
 };
