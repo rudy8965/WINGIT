@@ -92,6 +92,20 @@ export const SPintu: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="f
   <g transform={`translate(540 190)`}><rect x={-20} y={0} width={40} height={1000} fill="#ffcf7a" opacity={Math.min(0.95, (o.open ?? 0) * 1.6)} /></g>
   <circle cx={500} cy={720} r={20} fill="#8a6a3a" opacity={0.7} /><circle cx={580} cy={720} r={20} fill="#8a6a3a" opacity={0.7} />
   <Retak cx={820} cy={300} k={0.5} n={7} /></g>);
+export const SKamarH: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const fl = 0.94 + 0.06 * Math.sin(t * 6.1) * Math.sin(t * 2.3); const bx = 700, by = 470; return (<g>
+  <defs><radialGradient id="khw" cx={bx / W} cy={by / SC} r="0.85"><stop offset="0" stopColor="#f9bf5c" /><stop offset="0.3" stopColor="#e09a3c" /><stop offset="0.65" stopColor="#a8601e" /><stop offset="1" stopColor="#4a2208" /></radialGradient>
+  <radialGradient id="khg" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff3c4" stopOpacity="0.95" /><stop offset="0.25" stopColor="#ffd27a" stopOpacity="0.55" /><stop offset="1" stopColor="#ffb040" stopOpacity="0" /></radialGradient>
+  <filter id="khb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" /></filter></defs>
+  <rect width={W} height={SC} fill="url(#khw)" />
+  <g filter="url(#khb)" fill="#4a230a" opacity={0.5}>
+    <rect x={90} y={380} width={330} height={14} /><rect x={90} y={620} width={330} height={14} /><rect x={90} y={860} width={330} height={14} /><rect x={90} y={380} width={12} height={560} /><rect x={408} y={380} width={12} height={560} />
+    {[[130, 380, 52, 120], [200, 380, 40, 90], [270, 380, 56, 140], [350, 380, 34, 80], [120, 620, 44, 110], [190, 620, 58, 150], [280, 620, 36, 90], [345, 620, 50, 120], [140, 860, 60, 130], [230, 860, 40, 100], [310, 860, 54, 120]].map(([x, y, w, h], i) => <g key={i}><rect x={x} y={y - h} width={w} height={h} rx={8} /><rect x={x + w * 0.3} y={y - h - 34} width={w * 0.4} height={34} /></g>)}
+    <rect x={560} y={300} width={300} height={430} rx={6} opacity={0.35} />
+  </g>
+  <rect x={bx - 2} y={0} width={4} height={by - 60} fill="#1a0c04" />
+  <circle cx={bx} cy={by} r={230 * fl} fill="url(#khg)" /><ellipse cx={bx} cy={by - 8} rx={26} ry={34} fill="#fff6d0" /><rect x={bx - 14} y={by - 62} width={28} height={30} fill="#1a0c04" />
+  <rect y={1106} width={W} height={SC - 1106} fill="#120804" />
+  {o.bale && <Bale x={o.baleX ?? 770} y={1140} w={o.baleW ?? 560} mound={o.mound} />}{o.rak && <Rak x={o.rakX ?? 930} y={1130} s={1.2} />}{o.kotak && <g><Kotak x={90} y={1150} s={1} /><Kotak x={210} y={1160} s={0.8} /></g>}</g>); };
 export const SKamar: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g><L k="far"><DindingAnyam /><AtapDalam /></L>
   <PintuKusen x={150} y={300} w={430} h={806} open={o.open ?? 0.4} lit={o.doorLit ?? true} t={t} />
   <LantaiDalam y={1106} />{(o.doorLit ?? true) && <polygon points="150,1106 580,1106 800,1290 -60,1290" fill="url(#kbeam)" />}
@@ -115,7 +129,7 @@ const Lemari: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 })
   <path d="M-63 -400 q-18 30 0 60 q18 -30 0 -60 M63 -400 q-18 30 0 60 q18 -30 0 -60" stroke="#3a2412" strokeWidth={2.5} fill="none" />
   <circle cx={-18} cy={-270} r={7} fill="#7a5a30" /><circle cx={18} cy={-270} r={7} fill="#7a5a30" /><rect x={-118} y={-110} width={236} height={78} fill="#050302" /><rect x={-122} y={-30} width={22} height={30} fill="#050302" /><rect x={100} y={-30} width={22} height={30} fill="#050302" />
   <rect x={124} y={-470} width={6} height={440} fill="#4a2e14" opacity={0.5} /></g>);
-export const SBelakang: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const hit = 0.5 + 0.5 * Math.sin(t * 1.1); return (<g><L k="far"><DindingAnyam gx={0} /><rect width={W} height={SC} fill="#2a1204" opacity={0.2} /><AtapDalam /></L><LantaiDalam y={1106} />
+export const SBelakang: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const hit = 0.5 + 0.5 * Math.sin(t * 1.1); return (<g><L k="far"><defs><radialGradient id="khw2" cx="0.55" cy="0.4" r="0.9"><stop offset="0" stopColor="#e9a64c" /><stop offset="0.4" stopColor="#b8691f" /><stop offset="1" stopColor="#3a1a07" /></radialGradient></defs><rect width={W} height={SC} fill="url(#khw2)" /></L><LantaiDalam y={1106} />
   <PintuKusen x={40} y={420} w={200} h={686} open={0.2} lit={false} />
   {o.furn && <Lemari x={o.retak != null ? 1000 : 860} y={1112} s={o.retak != null ? 0.9 : 1.12} />}
   {o.kotak && <L k="near"><Kotak x={900} y={1160} s={1.1} /><Kotak x={760} y={1170} s={0.8} /></L>}
@@ -146,4 +160,4 @@ export const SAtas: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const tr =
   <Motes t={t} n={12} /></g>); };
 export const SWajah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => <Wajah t={t} sml={o.sml ?? 0.5} />;
 
-export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamar, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah, atas: SAtas, tpalu: TPalu, tlampu: TLampu, tgagang: TGagang, ttanah: TTanah };
+export const SCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { desa: SDesa, luar: SRumahLuar, halaman: SHalaman, pintu: SPintu, kamar: SKamarH, kamarh: SKamarH, lorong: SLorong, belakang: SBelakang, pagi: SPagi, bambu: SBambuMalam, wajah: SWajah, atas: SAtas, tpalu: TPalu, tlampu: TLampu, tgagang: TGagang, ttanah: TTanah };
