@@ -10,7 +10,7 @@ const narto = (x: Cast['x'], y = FL, s = 0.62, o: Partial<Cast> = {}) => P(x, y,
 const rt = (x: Cast['x'], y = FL, s = 0.62, o: Partial<Cast> = {}) => P(x, y, s, { hat: 'peci', fat: 1.15, ...o });
 const warga = (x: Cast['x'], y: number, s: number, o: Partial<Cast> = {}) => P(x, y, s, { hat: 'kopiah', ...o });
 const S = (r: [number, number], sc: string, o: Opt = {}, c: Cast[] = [], z: [number, number] = [1.02, 1.1], extra: Partial<JShot> = {}): JShot => ({ r, sc, o, c, z, ...extra });
-const KM = { bale: true, lampu: true }, KN = { bale: true, lampu: false };
+const KM = { dipan: true, lampu: true }, KN = { dipan: true, lampu: false };
 export const JS: JShot[] = [
   // 1-5 pembuka
   S([0, 0.5], 'jrumah', {}, [warga([60, 200], GR, 0.2, { walk: 0.7 }), warga([1000, 880], GR, 0.18, { dir: -1, walk: 0.7 })], [1.02, 1.1]),
@@ -46,13 +46,13 @@ export const JS: JShot[] = [
   // 16-17 malam
   S([15, 15.6], 'kamar', KN, [P(930, 1012, 0.62, { utama: true, tidur: true })], [1.02, 1.1], { lum: 0.5 }),
   S([15.6, 16], 'kamar', KN, [P(930, 1012, 0.62, { utama: true, tidur: true })], [1.3, 1.5], { lum: 0.5, ox: 930, oy: 1000 }),
-  S([16, 16.5], 'kamar', KN, [dodi(900, 1012, 0.62, { sit: true, dir: -1, look: 0.7 })], [1.1, 1.3], { lum: 0.5, ox: 880, oy: 800 }),
-  S([16.5, 17], 'kamar', { ...KN, doorLit: true }, [dodi(900, 1012, 0.62, { sit: true, dir: -1, look: 0.9 })], [1.0, 1.1], { lum: 0.5 }),
+  S([16, 16.5], 'kamar', KN, [dodi(900, 1192, 0.62, { sit: true, dir: -1, look: 0.7 })], [1.1, 1.3], { lum: 0.5, ox: 880, oy: 800 }),
+  S([16.5, 17], 'kamar', { ...KN, doorLit: true }, [dodi(900, 1192, 0.62, { sit: true, dir: -1, look: 0.9 })], [1.0, 1.1], { lum: 0.5 }),
   S([17, 17.5], 'jpintu', { palu: true }, [], [1.02, 1.12], { ox: 300, oy: 1100 }),
   S([17.5, 18], 'jpintu', { palu: true, garis: true }, [], [1.1, 1.3], { ox: 540, oy: 700 }),
   // 19-20 pelita
-  S([18, 18.5], 'kamar', KN, [dodi(760, 1012, 0.62, { sit: true, dir: -1, arm: [30, 20] })], [1.04, 1.16], { lum: 0.5 }),
-  S([18.5, 19], 'kamar', KM, [dodi(760, 1012, 0.7, { sit: true, dir: -1, arm: [50, 20], lampu: true })], [1.1, 1.3], { lum: 0.25, ox: 760, oy: 780 }),
+  S([18, 18.5], 'kamar', KN, [dodi(760, 1192, 0.62, { sit: true, dir: -1, arm: [30, 20] })], [1.04, 1.16], { lum: 0.5 }),
+  S([18.5, 19], 'kamar', KM, [dodi(760, 1192, 0.7, { sit: true, dir: -1, arm: [50, 20], lampu: true })], [1.1, 1.3], { lum: 0.25, ox: 760, oy: 780 }),
   S([19, 19.5], 'kamar', { ...KN, doorLit: true }, [dodi([700, 340], FL, 0.62, { dir: -1, walk: 0.5, lampu: true, arm: [40, 20] })], [1.04, 1.12], { lum: 0.3 }),
   S([19.5, 20], 'kamar', { ...KN, doorLit: true }, [dodi(300, FL, 0.9, { dir: -1, lampu: true, arm: [40, 20] })], [1.0, 1.08], { lum: 0.3, hard: true }),
   // 21-23
