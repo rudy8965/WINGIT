@@ -23,3 +23,8 @@ Sumber: 20 frame dari video referensi (tiap 12 dtk). Aturan ini jadi ukuran untu
 
 ## Pustaka aset (kelir/aset.tsx)
 Perancah, RakToples, TembokBata, LantaiPerspektif, MejaLilin, Keranjang, BayanganDinding, PagarBambu, Sumur, Gentong, JemuranBambu, Lumbung, KursiRotan, Dipan2, PohonPisang, TiangListrik.
+
+## Katalog aset lengkap (kelir/aset.tsx + kelir/aset2.tsx), pratinjau: komposisi AsetSheet dan AsetSheet2
+- **Dalam rumah:** Dipan, Lemari, JendelaKisi, PintuPanel, LampuGantung, LampuTeplok, MejaMakan, Tungku, Kendi, Tikar, BingkaiFoto, JamDinding, Cermin (retak), RadioTua, PetiKayu, TanggaBambu, Gembok, Rantai, Sapu, Payung, RakToples, MejaLilin, Keranjang, KursiRotan, LantaiPerspektif, TembokBata, CahayaJendela, SarangLaba.
+- **Luar/kampung:** PohonKelapa, PohonPisang, PohonRandu, Semak, Nisan, Gapura, KandangAyam, Gerobak, Sepeda, Warung, Saung, JembatanBambu, OrangOrangan, Padi, Sumur, Gentong, JemuranBambu, Lumbung, PagarBambu, TiangListrik, Perancah, Lentera, Dupa, Sesaji.
+- **Hewan/atmosfer:** Gagak (hinggap/terbang), Ayam, KucingDuduk, Kelelawar, Kunang, AwanTipis, BayanganDinding.
