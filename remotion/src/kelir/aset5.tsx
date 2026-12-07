@@ -1,4 +1,5 @@
 import React from 'react';
+import { RumahJogloAsli, RumahLimasan, RumahSunda, RumahBaduy } from './aset3';
 import { R } from './art';
 
 // RUMAH ADAT / RUMAH ZAMAN DAHULU INDONESIA (siluet). Titik (x,y) = tengah-bawah rumah.
@@ -13,24 +14,12 @@ const Pil = (xs: number[], y0: number, y1: number, col: string, w = 14) => xs.ma
 const Papan = (x: number, y: number, w: number, h: number, step: number, col = D) => [...Array.from({ length: Math.floor(w / step) }, (_, i) => <rect key={i} x={x + i * step} y={y} width={2.5} height={h} fill={col} opacity={0.75} />), ...Array.from({ length: Math.floor(w / step) }, (_, i) => <rect key={'t' + i} x={x + i * step + 3} y={y + ((i * 37) % Math.max(8, Math.floor(h * 0.7)))} width={Math.max(1, step - 5)} height={Math.max(8, h * 0.22)} fill="#000" opacity={0.1} />), <rect key="eave" x={x} y={y} width={w} height={Math.min(14, h * 0.12)} fill="#000" opacity={0.35} />, <rect key="base" x={x} y={y + h - 8} width={w} height={8} fill="#000" opacity={0.4} />];
 
 // 1. Joglo (Jawa Tengah): atap bertingkat bertumpuk (brunjung) + soko guru
-export const RumahJogloAsli: React.FC<A> = ({ x, y, s = 1, col = K, lit }) => (<G x={x} y={y} s={s}>
-  <path d="M -330 -190 L -220 -280 L 220 -280 L 330 -190 Z" fill={col} /><path d="M -250 -270 L -150 -370 L 150 -370 L 250 -270 Z" fill={col} /><path d="M -150 -362 L -70 -450 L 70 -450 L 150 -362 Z" fill={col} /><rect x={-14} y={-478} width={28} height={36} fill={col} /><path d="M -34 -478 L 0 -520 L 34 -478 Z" fill={col} />{Genteng(-34, -478, 0, -520, 34, -478)}
-  <rect x={-240} y={-190} width={480} height={190} fill={col} />{Pil([-240, -80, 80, 240], -190, 0, col, 18)}{Jd(-190, -150, 70, 120, lit, col)}{Jd(120, -150, 70, 120, lit, col)}<rect x={-30} y={-130} width={60} height={130} fill={D} opacity={0.7} /></G>);
 // 2. Limasan: atap 4 sisi (perisai)
-export const RumahLimasan: React.FC<A> = ({ x, y, s = 1, col = K, lit }) => (<G x={x} y={y} s={s}>
-  <path d="M -320 -190 L -170 -330 L 170 -330 L 320 -190 Z" fill={col} /><rect x={-220} y={-190} width={440} height={190} fill={col} />{Papan(-220, -190, 440, 190, 26)}{Pil([-220, -110, 0, 110, 220], -190, 0, col, 16)}{Jd(-170, -140, 60, 100, lit, col)}{Jd(110, -140, 60, 100, lit, col)}<rect x={-26} y={-120} width={52} height={120} fill={D} opacity={0.7} />
-  <path d="M -330 -184 L 330 -184" stroke={col} strokeWidth={10} /></G>);
 // 3. Rumah Kampung (Jawa): atap pelana sederhana
 export const RumahKampungJawa: React.FC<A> = ({ x, y, s = 1, col = K, lit }) => (<G x={x} y={y} s={s}>
   <path d="M -280 -170 L 0 -330 L 280 -170 Z" fill={col} />{Genteng(-280, -170, 0, -330, 280, -170)}<rect x={-210} y={-170} width={420} height={170} fill={col} />{Papan(-210, -170, 420, 170, 24)}{Jd(-160, -130, 70, 90, lit, col)}{Jd(90, -130, 70, 90, lit, col)}<rect x={-26} y={-110} width={52} height={110} fill={D} opacity={0.7} /><rect x={-290} y={-176} width={580} height={12} fill={col} /></G>);
 // 4. Rumah Sunda: panggung, atap julang ngapak (sayap terbuka)
-export const RumahSunda: React.FC<A> = ({ x, y, s = 1, col = K, lit }) => (<G x={x} y={y} s={s}>
-  {Pil([-180, -90, 0, 90, 180], -130, 0, col, 16)}{Rc(-220, -150, 440, 20, col)}{Rc(-200, -300, 400, 150, col)}{Papan(-200, -300, 400, 150, 22)}{Jd(-150, -270, 80, 90, lit, col)}{Jd(70, -270, 80, 90, lit, col)}
-  <path d="M -290 -280 L -80 -400 L 0 -380 L 80 -400 L 290 -280 L 200 -300 L 0 -340 L -200 -300 Z" fill={col} /><Tangga x={-220} y0={-150} y1={0} col={col} /></G>);
 // 5. Rumah Baduy: panggung bambu, atap rumbia/ijuk, tanpa paku
-export const RumahBaduy: React.FC<A> = ({ x, y, s = 1, col = K, lit }) => (<G x={x} y={y} s={s}>
-  {Pil([-140, -50, 50, 140], -110, 0, col, 14)}{Rc(-170, -130, 340, 18, col)}{Rc(-140, -270, 280, 140, col)}{Papan(-140, -270, 280, 140, 14)}{Jd(-30, -240, 60, 80, lit, col)}
-  <path d="M -230 -250 C -150 -400 150 -400 230 -250 Z" fill={col} />{Array.from({ length: 12 }, (_, i) => <line key={i} x1={-200 + i * 36} y1={-260} x2={-170 + i * 30} y2={-340 - Math.sin(i / 12 * Math.PI) * 20} stroke={D} strokeWidth={3} opacity={0.6} />)}<Tangga x={150} y0={-130} y1={0} col={col} /></G>);
 // 6. Taneyan Lanjhang (Madura): deretan rumah berhadapan mengelilingi halaman panjang, langgar di ujung
 export const TaneyanLanjhang: React.FC<A> = ({ x, y, s = 1, col = K, lit }) => (<G x={x} y={y} s={s}>
   {[-300, -150, 0, 150].map((a, i) => <g key={i}><rect x={a - 55} y={-120} width={110} height={120} fill={col} /><path d={`M ${a - 75} -116 L ${a} -190 L ${a + 75} -116 Z`} fill={col} />{Jd(a - 20, -90, 40, 70, lit && i % 2 === 0, col)}</g>)}
@@ -109,3 +98,5 @@ export const HororKampungSederhana: React.FC<A> = ({ x, y, s = 1, col = K, seed 
 export const HororLimasanTua: React.FC<A> = ({ x, y, s = 1, col = K, seed = 7, rusak = 1 }) => (<G x={x} y={y} s={s}><Lapuk seed={seed} w={640} h={330} n={Math.round(7 * rusak)} col={col}><Tilt a={-rusak * 1.2}><RumahLimasan x={0} y={0} col={col} /></Tilt></Lapuk><Semak w={600} seed={seed} col={col} /><Retak x={-160} y={-140} /></G>);
 export const HororPanggungKayu: React.FC<A> = ({ x, y, s = 1, col = K, seed = 9, rusak = 1 }) => (<G x={x} y={y} s={s}><Lapuk seed={seed} w={500} h={400} n={Math.round(6 * rusak)} col={col}><Tilt a={rusak * 2.4}><RumahSunda x={0} y={0} col={col} /></Tilt></Lapuk><Semak w={480} seed={seed} col={col} /><path d="M -220 -150 L -300 0" stroke={col} strokeWidth={9} strokeDasharray="30 14" /></G>);
 export const HororBambuTerpencil: React.FC<A> = ({ x, y, s = 1, col = K, seed = 11, rusak = 1 }) => (<G x={x} y={y} s={s}><Lapuk seed={seed} w={420} h={400} n={Math.round(5 * rusak)} col={col}><Tilt a={rusak * 1.8}><RumahBaduy x={0} y={0} col={col} /></Tilt></Lapuk><Semak w={420} seed={seed} col={col} />{Array.from({ length: 5 }, (_, i) => <path key={i} d={`M ${-260 + i * 14} 0 Q ${-250 + i * 14} -300 ${-230 + i * 22} -620`} stroke={col} strokeWidth={10} fill="none" />)}</G>);
+
+export { RumahJogloAsli, RumahLimasan, RumahSunda, RumahBaduy } from './aset3';
