@@ -1,4 +1,5 @@
 import React from 'react';
+import { Perancah as _P, Sumur, Gentong, JemuranBambu, Lumbung, PagarBambu, PohonPisang, Keranjang, KursiRotan, TiangListrik } from '../kelir/aset';
 import { L, W, SC, R, Motes, Grass, Stalk } from '../kelir/art';
 import { SKamarH } from '../kelir/scenes';
 import { Sky, Kampung, Dekor, Pohon, JSCENES } from '../js/scenes';
@@ -45,12 +46,20 @@ export const RumahUjung: React.FC<{ x: number; y: number; s?: number; night?: bo
 
 const Rumput: React.FC<{ y: number; rebah?: number; seed?: number; x0?: number; x1?: number }> = ({ y, rebah = 0, seed = 3, x0 = 0, x1 = W }) => (<g>{Array.from({ length: 70 }, (_, i) => { const x = x0 + R(seed, i) * (x1 - x0), h = 60 + R(seed, i + 40) * 80, lean = (R(seed, i + 2) - 0.5) * 20 + rebah * (90 + R(seed, i + 3) * 60); return <path key={i} d={`M${x} ${y + R(seed, i + 9) * 10} q${lean * 0.3} ${-h * (1 - rebah * 0.6)} ${lean} ${-h * (1 - rebah * 0.85)}`} stroke="#0a0705" strokeWidth={3} fill="none" />; })}</g>);
 
+
+// isi halaman kampung: benda-benda hidup di sekitar rumah (warna ikut malam/siang)
+const Isi: React.FC<{ n: boolean; t: number; v: 'rumah' | 'kampung' | 'halaman' }> = ({ n, t, v }) => { const c = n ? '#0a1220' : '#0e0703';
+  if (v === 'kampung') return (<g><Lumbung x={170} y={GY + 10} s={0.55} col={c} /><PagarBambu x={30} y={GY + 20} s={0.8} col={c} n={6} /><PohonPisang x={960} y={GY + 20} s={0.9} col={c} t={t} /><Gentong x={380} y={GY + 40} s={0.7} col={c} /></g>);
+  if (v === 'rumah') return (<g><Sumur x={130} y={GY + 30} s={0.7} col={c} /><PohonPisang x={70} y={GY + 20} s={0.8} col={c} t={t} /><PagarBambu x={560} y={GY + 30} s={0.8} col={c} n={9} /><JemuranBambu x={700} y={GY + 40} s={0.6} col={c} t={t} /><Gentong x={960} y={GY + 40} s={0.7} col={c} /><KursiRotan x={1010} y={GY + 40} s={0.5} col={c} /></g>);
+  return (<g><Lumbung x={170} y={760} s={0.5} col={c} /><PagarBambu x={560} y={780} s={0.8} col={c} n={10} /><TiangListrik x={960} y={800} s={0.55} col={c} /><Sumur x={80} y={800} s={0.5} col={c} /></g>); };
+
 // ---------- 1. kampung senja/malam dengan hutan bambu di kanan ----------
 export const SPKampung: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n = !!o.night; return (<g>
   {BLUR}
   <L k="far"><Sky id="psk1" night={n} sx={n ? 300 : 360} /><Kampung y={GY - 30} col={n ? '#0a0f1a' : '#7a3a12'} op={0.55} seed={4} /></L>
   <L k="back"><Kampung y={GY} col={n ? '#05070c' : '#3a1a08'} op={0.9} seed={11} /><g clipPath="url(#pkc)"><Grove n={7} seed={7} w={[14, 24]} col={n ? '#04060a' : '#120a05'} op={0.95} top={[640, 800]} bot={GY} t={t} /></g><RumahUjung x={o.rx ?? 800} y={GY} s={o.rs ?? 0.5} night={n} lit={n && o.lit} t={t} /></L>
   <rect y={GY} width={W} height={SC - GY} fill={n ? '#05070b' : '#1a0c04'} />
+  <L k="back"><Isi n={n} t={t} v="kampung" /></L>
   <Dekor t={t} night={n} pohon={110} kanan={false} atap="kiri" tiang={o.tiang} />
   <L k="near"><Rumput y={GY + 80} seed={5} /><Motes t={t} n={10} y0={400} y1={1000} /></L>
 </g>); };
@@ -61,6 +70,7 @@ export const SPRumah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n 
   <L k="far"><Sky id="psk2" night={n} sx={n ? 760 : 500} />{fj && <rect width={W} height={SC} fill="#9aa8c0" opacity={0.35} />}<Grove n={11} seed={3} w={[18, 36]} col={n ? '#080c14' : '#2a1208'} op={0.8} blur="url(#pblur)" top={[300, 520]} bot={GY} t={t} /></L>
   <L k="back"><Grove n={8} seed={9} w={[20, 40]} col={n ? '#04060a' : '#120a05'} op={0.95} top={[260, 480]} bot={GY} t={t} /><RumahUjung x={540} y={GY} s={o.s ?? 1.25} night={n} lit={n && o.lit} buka={o.buka ?? 0} retak={o.retak ?? 0} gembok={o.gembok ?? true} bangku={o.bangku ?? 'tegak'} t={t} /></L>
   <rect y={GY} width={W} height={SC - GY} fill={n ? '#05070b' : '#1a0c04'} />
+  <L k="back"><Isi n={n} t={t} v="rumah" /></L>
   {o.cahaya && <ellipse cx={540} cy={GY + 8} rx={260} ry={34} fill="#ffcf7a" opacity={0.18} />}
   <L k="near"><Rumput y={GY + 100} rebah={o.rebah ?? 0} seed={2} x0={o.rebah ? 380 : 0} x1={o.rebah ? 720 : W} /><Motes t={t} n={8} y0={400} y1={1000} /></L>
 </g>); };
@@ -72,6 +82,7 @@ export const SPHalaman: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const 
   <rect y={700} width={W} height={SC - 700} fill={n ? '#06090f' : '#1a0c05'} />
   <ellipse cx={540} cy={1000} rx={500} ry={160} fill={n ? '#2a3a60' : '#6a3a18'} opacity={0.35} />
   {Array.from({ length: jj }, (_, i) => { const a = i / jj * Math.PI * 1.6 + 0.3, x = 540 + Math.cos(a) * 360, y = 1000 + Math.sin(a) * 120; return <g key={i} transform={`translate(${x} ${y}) rotate(${(o.arah ?? 0) + a * 40}) scale(${0.7 + 0.4 * Math.sin(a)})`}><ellipse rx={50} ry={36} fill="#020101" /><ellipse cx={-28} cy={-34} rx={13} ry={10} fill="#020101" /><ellipse cx={-4} cy={-44} rx={13} ry={10} fill="#020101" /><ellipse cx={22} cy={-38} rx={13} ry={10} fill="#020101" /></g>; })}
+  <L k="back"><Isi n={n} t={t} v="halaman" /></L>
   <L k="near"><Motes t={t} n={8} y0={500} y1={1300} /></L>
 </g>); };
 
@@ -129,6 +140,9 @@ export const SPLorong: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const b
   {buka > 0 && <rect x={420} y={560} width={240 * buka} height={440} fill="#000" />}
   {Array.from({ length: 9 }, (_, i) => { const k = i / 9, y = 1020 + (SC - 1020) * k * k + 0, hh = Math.sin(t * 1.5 - i * 0.7) * (o.papan ? 10 : 0) * (1 - k); return <line key={i} x1={340 - 340 * k * k} y1={y + hh} x2={740 + 340 * k * k} y2={y + hh} stroke="#02030a" strokeWidth={4 + k * 8} />; })}
   <rect x={0} y={1500} width={W} height={400} fill="#05070b" />
+  {[[40,300],[40,760]].map(([a,b],i)=><g key={i}><rect x={a+60} y={b} width={150} height={190} fill="#050610" /><rect x={a+72} y={b+12} width={126} height={166} fill="#1a1e34" /></g>)}
+  <g transform="translate(900 1180)"><Keranjang x={0} y={260} s={0.9} col="#03040a" /></g><PagarBambu x={-20} y={1500} s={0.3} col="#03040a" n={1} />
+  <line x1={540} y1={0} x2={540} y2={260} stroke="#03040a" strokeWidth={4} /><rect x={510} y={260} width={60} height={70} rx={8} fill="#03040a" /><circle cx={540} cy={300} r={90} fill="#ffcf7a" opacity={0.10} />
   <Motes t={t} n={6} y0={300} y1={1300} />
 </g>); };
 
