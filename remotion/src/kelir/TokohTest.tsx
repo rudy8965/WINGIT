@@ -7,9 +7,9 @@ export const TokohTest: React.FC = () => {
   return (<AbsoluteFill style={{ background: 'radial-gradient(ellipse at 60% 35%, #f0b45a, #b8691f 55%, #4a2208)' }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       {baris(780, [
-        { x: 110, s: 0.62, hat: 'peci' }, { x: 290, s: 0.6, tall: 0.96, fat: 1.18, hat: 'kopiah', shirt: '#cfc6ae' },
-        { x: 470, s: 0.62, hat: 'caping', hold: 'cangkul', shirt: '#6a5a3c', arm: [10, 50] }, { x: 650, s: 0.6, tall: 0.93, lean: 12, bald: true, hold: 'tongkat', shirt: '#b9b09a', arm: [18, 20] },
-        { x: 850, s: 0.64, tall: 1.06, fat: 0.9, hat: 'sorban', sarung: true, shirt: '#d6cdb6' }, { x: 990, s: 0.4, tall: 1.0, shirt: '#c9a24a' },
+        { x: 110, s: 0.62, hat: 'peci' }, { x: 290, s: 0.6, tall: 0.96, fat: 1.18, hat: 'kopiah' },
+        { x: 470, s: 0.62, hat: 'caping', hold: 'cangkul', arm: [10, 50] }, { x: 650, s: 0.6, tall: 0.93, lean: 12, bald: true, hold: 'tongkat', arm: [18, 20] },
+        { x: 850, s: 0.64, tall: 1.06, fat: 0.9, hat: 'sorban', sarung: true }, { x: 990, s: 0.4, tall: 1.0 },
       ])}
       {baris(1500, [
         { x: 130, s: 0.62, w: true, hijab: true }, { x: 330, s: 0.6, w: true, fat: 1.2, tall: 0.96 },
