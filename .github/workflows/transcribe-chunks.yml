@@ -1,0 +1,26 @@
+name: transcribe-chunks
+on:
+  workflow_dispatch:
+    inputs:
+      meta:
+        default: 'docs/audio/chunks/meta.json'
+      out:
+        default: 'docs/transkrip-chunks-panggil-aki.json'
+      models:
+        default: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash'
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transkripsi per potongan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/transcribe_chunks.py "${{ inputs.meta }}" "${{ inputs.out }}" "${{ inputs.models }}" | tee t.log
+      - name: Simpan
+        if: always()
+        run: |
+          git config user.name "t-bot"; git config user.email "t-bot@users.noreply.github.com"
+          git add "${{ inputs.out }}" && git commit -m "Transkrip per potongan" && git pull --rebase -q origin main && git push origin HEAD:main || true

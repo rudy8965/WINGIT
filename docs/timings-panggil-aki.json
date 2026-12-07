@@ -1,0 +1,1069 @@
+[
+{
+"k": 0,
+"start": 0.0,
+"end": 2.31,
+"text": "Di kampung pinggir Luwung itu, ada satu nama yang tidak boleh diucapkan.",
+"speaker": "Narator",
+"speech": [
+0.15,
+2.11
+]
+},
+{
+"k": 1,
+"start": 2.31,
+"end": 6.74,
+"text": "Panggil saja Aki.",
+"speaker": "Narator",
+"speech": [
+2.46,
+6.54
+]
+},
+{
+"k": 2,
+"start": 6.74,
+"end": 32.45,
+"text": "Yoga baru pindah dari kota, ia menempati rumah tua peninggalan keluarganya, paling ujung dekat hutan, sudah 7 tahun kosong.",
+"speaker": "Narator",
+"speech": [
+6.89,
+32.25
+]
+},
+{
+"k": 3,
+"start": 32.45,
+"end": 46.28,
+"text": "Jang, di sini mah pamali, yang di Luwung itu jangan disebut namanya, panggil Aki.",
+"speaker": "Mang Junet",
+"speech": [
+32.6,
+46.08
+]
+},
+{
+"k": 4,
+"start": 46.28,
+"end": 57.46,
+"text": "Mau? Maksudnya, Mang? Mau mah adanya di kebun binatang.",
+"speaker": "Yoga",
+"speech": [
+46.43,
+57.26
+]
+},
+{
+"k": 5,
+"start": 57.46,
+"end": 59.91,
+"text": "Mang Junet tidak menjawab.",
+"speaker": "Narator",
+"speech": [
+57.61,
+59.71
+]
+},
+{
+"k": 6,
+"start": 59.91,
+"end": 61.44,
+"text": "Ia cuma menatap hutan.",
+"speaker": "Narator",
+"speech": [
+60.06,
+61.24
+]
+},
+{
+"k": 7,
+"start": 61.44,
+"end": 68.7,
+"text": "Malam pertama, lantai kamar belakang berderit, rumah tua, pikir Yoga.",
+"speaker": "Narator",
+"speech": [
+61.59,
+68.5
+]
+},
+{
+"k": 8,
+"start": 68.7,
+"end": 73.55,
+"text": "Lalu dari luar, ada yang menggeram, rendah, berat, pelan-pelan mengelilingi rumah.",
+"speaker": "Narator",
+"speech": [
+68.85,
+73.35
+]
+},
+{
+"k": 9,
+"start": 73.55,
+"end": 76.72,
+"text": "Yoga mengintip, halaman kosong.",
+"speaker": "Narator",
+"speech": [
+73.7,
+76.52
+]
+},
+{
+"k": 10,
+"start": 76.72,
+"end": 87.1,
+"text": "Baginya, di tanah yang basah ada jejak, sebesar piring, jejak itu mengelilingi rumah, tapi semuanya menghadap ke luar, menjauhi rumah.",
+"speaker": "Narator",
+"speech": [
+76.87,
+86.9
+]
+},
+{
+"k": 11,
+"start": 87.1,
+"end": 88.88,
+"text": "Aduh, kan Mang? Cuma lewat.",
+"speaker": "Yoga",
+"speech": [
+87.25,
+88.68
+]
+},
+{
+"k": 12,
+"start": 88.88,
+"end": 98.11,
+"text": "Mang Junet berjongkok di depan jejak itu, lama.",
+"speaker": "Narator",
+"speech": [
+89.03,
+97.91
+]
+},
+{
+"k": 13,
+"start": 98.11,
+"end": 108.06,
+"text": "Bukan lewat, Jang, Aki sudah datang, kamu yang manggil.",
+"speaker": "Mang Junet",
+"speech": [
+98.26,
+107.86
+]
+},
+{
+"k": 14,
+"start": 108.06,
+"end": 121.08,
+"text": "Malam kedua, geraman itu datang lagi, lebih dekat, lama berhenti di depan pintu.",
+"speaker": "Narator",
+"speech": [
+108.21,
+120.88
+]
+},
+{
+"k": 15,
+"start": 121.08,
+"end": 124.19,
+"text": "Orang Sunda menyebutnya maung.",
+"speaker": "Narator",
+"speech": [
+121.23,
+123.99
+]
+},
+{
+"k": 16,
+"start": 124.19,
+"end": 129.61,
+"text": "Ada yang percaya, Prabu Siliwangi sendiri menjadi maung putih di hutan.",
+"speaker": "Narator",
+"speech": [
+124.34,
+129.41
+]
+},
+{
+"k": 17,
+"start": 129.61,
+"end": 135.88,
+"text": "Karena itu, maung dihormati seperti karuhun, leluhur.",
+"speaker": "Narator",
+"speech": [
+129.76,
+135.68
+]
+},
+{
+"k": 18,
+"start": 135.88,
+"end": 141.65,
+"text": "Di beberapa tempat, namanya tidak boleh disebut.",
+"speaker": "Narator",
+"speech": [
+136.03,
+141.45
+]
+},
+{
+"k": 19,
+"start": 141.65,
+"end": 152.78,
+"text": "Dan di kampung itu, orang percaya, kalau Aki mengelilingi sebuah rumah malam-malam, ia sedang berburu.",
+"speaker": "Narator",
+"speech": [
+141.8,
+152.58
+]
+},
+{
+"k": 20,
+"start": 152.78,
+"end": 159.39,
+"text": "Siangnya, Yoga menunjukkan foto jejak itu ke Biona di warung.",
+"speaker": "Narator",
+"speech": [
+152.93,
+159.19
+]
+},
+{
+"k": 21,
+"start": 159.39,
+"end": 165.03,
+"text": "Bi, lihat, jejaknya menghadap ke luar semua, bukan ke rumah.",
+"speaker": "Biona",
+"speech": [
+159.54,
+164.83
+]
+},
+{
+"k": 22,
+"start": 165.03,
+"end": 173.11,
+"text": "Jejak mah enggak bisa dibaca begitu, Jang, Aki lagi berburu, yang dicari ya kamu.",
+"speaker": "Yoga",
+"speech": [
+165.18,
+172.91
+]
+},
+{
+"k": 23,
+"start": 173.11,
+"end": 177.83,
+"text": "Malam ketiga, Yoga mengunci pintu.",
+"speaker": "Narator",
+"speech": [
+173.26,
+177.63
+]
+},
+{
+"k": 24,
+"start": 177.83,
+"end": 181.52,
+"text": "Ia duduk di kamar, memeluk lutut.",
+"speaker": "Narator",
+"speech": [
+177.98,
+181.32
+]
+},
+{
+"k": 25,
+"start": 181.52,
+"end": 191.78,
+"text": "Geraman itu datang, berputar sekali, dua kali, lalu berhenti tepat di balik dinding kamarnya.",
+"speaker": "Narator",
+"speech": [
+181.67,
+191.58
+]
+},
+{
+"k": 26,
+"start": 191.78,
+"end": 200.97,
+"text": "Lama suh ini, lalu daun jendelanya diketuk, pelan.",
+"speaker": "Narator",
+"speech": [
+191.93,
+200.77
+]
+},
+{
+"k": 27,
+"start": 200.97,
+"end": 202.9,
+"text": "Jang, ini mamang, buka.",
+"speaker": "Mang Junet",
+"speech": [
+201.12,
+202.7
+]
+},
+{
+"k": 28,
+"start": 202.9,
+"end": 208.27,
+"text": "Itu memang Mang Junet, lampu teplok di tangannya gemetar.",
+"speaker": "Narator",
+"speech": [
+203.05,
+208.07
+]
+},
+{
+"k": 29,
+"start": 208.27,
+"end": 218.77,
+"text": "Aki lagi muter di kebun, cepat, Jang, malam ini tidur di rumah mamang.",
+"speaker": "Yoga",
+"speech": [
+208.42,
+218.57
+]
+},
+{
+"k": 30,
+"start": 218.77,
+"end": 223.2,
+"text": "Yoga keluar lewat pintu depan.",
+"speaker": "Narator",
+"speech": [
+218.92,
+223.0
+]
+},
+{
+"k": 31,
+"start": 223.2,
+"end": 226.66,
+"text": "Ia menggembok pintu itu dari luar.",
+"speaker": "Narator",
+"speech": [
+223.35,
+226.46
+]
+},
+{
+"k": 32,
+"start": 226.66,
+"end": 227.82,
+"text": "Lalu lari.",
+"speaker": "Narator",
+"speech": [
+226.81,
+227.62
+]
+},
+{
+"k": 33,
+"start": 227.82,
+"end": 235.22,
+"text": "Di rumah Mang Junet, tidak ada yang tidur.",
+"speaker": "Narator",
+"speech": [
+227.97,
+235.02
+]
+},
+{
+"k": 34,
+"start": 235.22,
+"end": 245.48,
+"text": "Dari rumah ujung, geraman itu pindah ke depan pintu, dan tidak pergi lagi.",
+"speaker": "Narator",
+"speech": [
+235.37,
+245.28
+]
+},
+{
+"k": 35,
+"start": 245.48,
+"end": 253.39,
+"text": "Lewat tengah malam, ada bunyi lain, kayu digaru, panjang, berulang-ulang.",
+"speaker": "Narator",
+"speech": [
+245.63,
+253.19
+]
+},
+{
+"k": 36,
+"start": 253.39,
+"end": 256.58,
+"text": "Duh, akinya karpintu, nyari kamu, Jang.",
+"speaker": "Yoga",
+"speech": [
+253.54,
+256.38
+]
+},
+{
+"k": 37,
+"start": 256.58,
+"end": 260.48,
+"text": "Bunyi itu baru berhenti waktu langit mulai terang.",
+"speaker": "Narator",
+"speech": [
+256.73,
+260.28
+]
+},
+{
+"k": 38,
+"start": 260.48,
+"end": 264.88,
+"text": "Pagi-pagi, mereka bertiga ke rumah ujung.",
+"speaker": "Narator",
+"speech": [
+260.63,
+264.68
+]
+},
+{
+"k": 39,
+"start": 264.88,
+"end": 279.18,
+"text": "Di depan pintu, rumputnya rebah, seperti ada yang duduk di situ semalaman, bersandar ke pintu.",
+"speaker": "Narator",
+"speech": [
+265.03,
+278.98
+]
+},
+{
+"k": 40,
+"start": 279.18,
+"end": 281.3,
+"text": "Jejaknya menghadap ke luar.",
+"speaker": "Narator",
+"speech": [
+279.33,
+281.1
+]
+},
+{
+"k": 41,
+"start": 281.3,
+"end": 285.73,
+"text": "Bagian luar pintunya mulus, tanpa goresan.",
+"speaker": "Narator",
+"speech": [
+281.45,
+285.53
+]
+},
+{
+"k": 42,
+"start": 285.73,
+"end": 293.22,
+"text": "Yoga membuka gembok, mendorong pintunya pelan-pelan.",
+"speaker": "Narator",
+"speech": [
+285.88,
+293.02
+]
+},
+{
+"k": 43,
+"start": 293.22,
+"end": 316.11,
+"text": "Cakarannya ada, panjang-panjang, dari bawah sampai ke gerendel di sebelah dalam, \"Jadi semalaman Aki nahan pintu ini?\" Yoga menoleh ke lorong, pintu kamar belakang sekarang terbuka lebar, di dalamnya masih gelap, Mang Junet berdiri di sebelahnya, diam, lalu dari kamar itu terdengar suara Mang Junet.",
+"speaker": "Narator",
+"speech": [
+293.37,
+315.91
+]
+},
+{
+"k": 44,
+"start": 316.11,
+"end": 319.61,
+"text": "Jang, ini mamang, buka.",
+"speaker": "Yoga",
+"speech": [
+316.26,
+319.41
+]
+},
+{
+"k": 45,
+"start": 319.61,
+"end": 326.28,
+"text": "Yoga membanting pintu depan, lalu menggemboknya lagi.",
+"speaker": "Narator",
+"speech": [
+319.76,
+326.08
+]
+},
+{
+"k": 46,
+"start": 326.28,
+"end": 330.15,
+"text": "Bangku kecil di teras terguling kena kakinya.",
+"speaker": "Narator",
+"speech": [
+326.43,
+329.95
+]
+},
+{
+"k": 47,
+"start": 330.15,
+"end": 342.76,
+"text": "Siang itu, Mang Junet membawanya ke Abah Enoh, orang paling tua di kampung.",
+"speaker": "Narator",
+"speech": [
+330.3,
+342.56
+]
+},
+{
+"k": 48,
+"start": 342.76,
+"end": 348.02,
+"text": "Abah sudah kira, kamu enggak bakal lama di situ, Jang.",
+"speaker": "Abah Enoh",
+"speech": [
+342.91,
+347.82
+]
+},
+{
+"k": 49,
+"start": 348.02,
+"end": 352.17,
+"text": "Aki mah enggak pernah berburu orang.",
+"speaker": "Abah Enoh",
+"speech": [
+348.17,
+351.97
+]
+},
+{
+"k": 50,
+"start": 352.17,
+"end": 358.41,
+"text": "Tiap malam dia menggeram, buat yang di kamar belakang.",
+"speaker": "Abah Enoh",
+"speech": [
+352.32,
+358.21
+]
+},
+{
+"k": 51,
+"start": 358.41,
+"end": 361.09,
+"text": "Biar enggak berani keluar.",
+"speaker": "Abah Enoh",
+"speech": [
+358.56,
+360.89
+]
+},
+{
+"k": 52,
+"start": 361.09,
+"end": 363.28,
+"text": "Kamar belakang?",
+"speaker": "Yoga",
+"speech": [
+361.24,
+363.08
+]
+},
+{
+"k": 53,
+"start": 363.28,
+"end": 365.77,
+"text": "Emang ada apa di situ, Bah?",
+"speaker": "Yoga",
+"speech": [
+363.43,
+365.57
+]
+},
+{
+"k": 54,
+"start": 365.77,
+"end": 373.02,
+"text": "Rumah kalau kelamaan sepi mah, lama-lama ada yang ngisi.",
+"speaker": "Abah Enoh",
+"speech": [
+365.92,
+372.82
+]
+},
+{
+"k": 55,
+"start": 373.02,
+"end": 392.49,
+"text": "Dia enggak punya suara sendiri, cuma bisa ngulang omongan yang pernah dia dengar dari dalam situ, geraknya cuma kalau gelap, pintu dikunci, dia enggak bisa buka sendiri, makanya minta dibukain.",
+"speaker": "Abah Enoh",
+"speech": [
+373.17,
+392.29
+]
+},
+{
+"k": 56,
+"start": 392.49,
+"end": 396.41,
+"text": "Jadi, yang nyakar pintu itu...",
+"speaker": "Narator",
+"speech": [
+392.64,
+396.21
+]
+},
+{
+"k": 57,
+"start": 396.41,
+"end": 398.08,
+"text": "Iya, dia.",
+"speaker": "Abah Enoh",
+"speech": [
+396.56,
+397.88
+]
+},
+{
+"k": 58,
+"start": 398.08,
+"end": 400.73,
+"text": "Maunya cuma satu.",
+"speaker": "Abah Enoh",
+"speech": [
+398.23,
+400.53
+]
+},
+{
+"k": 59,
+"start": 400.73,
+"end": 402.25,
+"text": " ditemenin.",
+"speaker": "Abah Enoh",
+"speech": [
+400.88,
+402.05
+]
+},
+{
+"k": 60,
+"start": 402.25,
+"end": 409.35,
+"text": "Sekali ada orang di situ, dia enggak mau ditinggal lagi.",
+"speaker": "Abah Enoh",
+"speech": [
+402.4,
+409.15
+]
+},
+{
+"k": 61,
+"start": 409.35,
+"end": 416.13,
+"text": "Kamu pergi ke mana juga, malamnya dia nyusul.",
+"speaker": "Abah Enoh",
+"speech": [
+409.5,
+415.93
+]
+},
+{
+"k": 62,
+"start": 416.13,
+"end": 422.69,
+"text": "Yang sudah nemenin dia, jang, enggak pernah pulang.",
+"speaker": "Abah Enoh",
+"speech": [
+416.28,
+422.49
+]
+},
+{
+"k": 63,
+"start": 422.69,
+"end": 429.71,
+"text": "Malam keempat, Abah ikut berjaga di rumah Mang Junet.",
+"speaker": "Narator",
+"speech": [
+422.84,
+429.51
+]
+},
+{
+"k": 64,
+"start": 429.71,
+"end": 436.94,
+"text": "Geraman itu sudah kembali ke depan pintu rumah ujung.",
+"speaker": "Narator",
+"speech": [
+429.86,
+436.74
+]
+},
+{
+"k": 65,
+"start": 436.94,
+"end": 442.99,
+"text": "Lalu di sela garukan itu, ada suara Mang Junet.",
+"speaker": "Narator",
+"speech": [
+437.09,
+442.79
+]
+},
+{
+"k": 66,
+"start": 442.99,
+"end": 448.49,
+"text": "Jang, ini mamang, buka, kamu yang manggil.",
+"speaker": "Mang Junet",
+"speech": [
+443.14,
+448.29
+]
+},
+{
+"k": 67,
+"start": 448.49,
+"end": 458.16,
+"text": "Mang Junet yang asli duduk di sebelah Yoga, menutup mulutnya sendiri.",
+"speaker": "Narator",
+"speech": [
+448.64,
+457.96
+]
+},
+{
+"k": 68,
+"start": 458.16,
+"end": 465.41,
+"text": "Menjelang pagi, suara itu berganti, suara laki-laki tua.",
+"speaker": "Narator",
+"speech": [
+458.31,
+465.21
+]
+},
+{
+"k": 69,
+"start": 465.41,
+"end": 470.37,
+"text": "Ya udah, Sini, Cuk, Aki nemenin.",
+"speaker": "Suara Kakek",
+"speech": [
+465.56,
+470.17
+]
+},
+{
+"k": 70,
+"start": 470.37,
+"end": 472.21,
+"text": "Yoga berdiri.",
+"speaker": "Narator",
+"speech": [
+470.52,
+472.01
+]
+},
+{
+"k": 71,
+"start": 472.21,
+"end": 474.41,
+"text": "Ia kenal suara itu.",
+"speaker": "Narator",
+"speech": [
+472.36,
+474.21
+]
+},
+{
+"k": 72,
+"start": 474.41,
+"end": 481.9,
+"text": "Suara kakeknya, yang dulu punya rumah ujung, yang sudah 7 tahun meninggal.",
+"speaker": "Narator",
+"speech": [
+474.56,
+481.7
+]
+},
+{
+"k": 73,
+"start": 481.9,
+"end": 491.55,
+"text": "Yoga sudah di ambang pintu waktu Abah menahan lengannya.",
+"speaker": "Narator",
+"speech": [
+482.05,
+491.35
+]
+},
+{
+"k": 74,
+"start": 491.55,
+"end": 497.27,
+"text": "Itu Aki saya, Bah, Aki manggil saya.",
+"speaker": "Yoga",
+"speech": [
+491.7,
+497.07
+]
+},
+{
+"k": 75,
+"start": 497.27,
+"end": 503.32,
+"text": "Bukan, Jang, itu yang dulu ikut dengerin Aki kamu.",
+"speaker": "Abah Enoh",
+"speech": [
+497.42,
+503.12
+]
+},
+{
+"k": 76,
+"start": 503.32,
+"end": 513.35,
+"text": "Bertahun-tahun Aki kamu sendirian di rumah itu.",
+"speaker": "Abah Enoh",
+"speech": [
+503.47,
+513.15
+]
+},
+{
+"k": 77,
+"start": 513.35,
+"end": 516.08,
+"text": "Tiap malam manggil-manggil nama kamu.",
+"speaker": "Abah Enoh",
+"speech": [
+513.5,
+515.88
+]
+},
+{
+"k": 78,
+"start": 516.08,
+"end": 517.48,
+"text": "Yoga terdiam.",
+"speaker": "Narator",
+"speech": [
+516.23,
+517.28
+]
+},
+{
+"k": 79,
+"start": 517.48,
+"end": 518.62,
+"text": "Waktu kecil, ia cuma beberapa kali dibawa ke rumah itu.",
+"speaker": "Narator",
+"speech": [
+517.63,
+518.42
+]
+},
+{
+"k": 80,
+"start": 518.62,
+"end": 529.31,
+"text": "Sesudah besar, kakeknya sering menelepon, menyuruhnya datang.",
+"speaker": "Narator",
+"speech": [
+518.77,
+529.11
+]
+},
+{
+"k": 81,
+"start": 529.31,
+"end": 532.99,
+"text": "Ia selalu bilang nanti, sampai kakeknya tidak ada.",
+"speaker": "Narator",
+"speech": [
+529.46,
+532.79
+]
+},
+{
+"k": 82,
+"start": 532.99,
+"end": 533.93,
+"text": "Bukan.",
+"speaker": "Orang",
+"speech": [
+533.14,
+533.73
+]
+},
+{
+"k": 83,
+"start": 533.93,
+"end": 537.92,
+"text": "Dari dulu kamu yang dipanggil.",
+"speaker": "Orang",
+"speech": [
+534.08,
+537.72
+]
+},
+{
+"k": 84,
+"start": 537.92,
+"end": 548.04,
+"text": "Paginya, daun pintu rumah ujung sudah retak.",
+"speaker": "Narator",
+"speech": [
+538.07,
+547.84
+]
+},
+{
+"k": 85,
+"start": 548.04,
+"end": 550.07,
+"text": "Dari bawah sampai gembok.",
+"speaker": "Narator",
+"speech": [
+548.19,
+549.87
+]
+},
+{
+"k": 86,
+"start": 550.07,
+"end": 552.68,
+"text": "Yoga, sini cu, Aki nembuin.",
+"speaker": "Yoga",
+"speech": [
+550.22,
+552.48
+]
+},
+{
+"k": 87,
+"start": 552.68,
+"end": 555.27,
+"text": "Aki, ini Yoga.",
+"speaker": "Yoga",
+"speech": [
+552.83,
+555.07
+]
+},
+{
+"k": 88,
+"start": 555.27,
+"end": 559.33,
+"text": "Hening sebentar, lalu suara itu menjawab.",
+"speaker": "Narator",
+"speech": [
+555.42,
+559.13
+]
+},
+{
+"k": 89,
+"start": 559.33,
+"end": 562.3,
+"text": "Yoga, sini cu, Aki nembuin.",
+"speaker": "Yoga",
+"speech": [
+559.48,
+562.1
+]
+},
+{
+"k": 90,
+"start": 562.3,
+"end": 577.45,
+"text": "Kata-katanya sama, nadanya sama, Yoga sudah di sini, tapi suara itu masih menunggu, Yoga memutar kunci, gemboknya jatuh ke tanah, daun pintu itu gerak-gerak sendiri ke dalam, pelan, dibaliknya gelap pekat, dan suara itu dekat sekali.",
+"speaker": "Narator",
+"speech": [
+562.45,
+577.25
+]
+},
+{
+"k": 91,
+"start": 577.45,
+"end": 578.66,
+"text": "Yoga, sini cu.",
+"speaker": "Yoga",
+"speech": [
+577.6,
+578.46
+]
+},
+{
+"k": 92,
+"start": 578.66,
+"end": 589.41,
+"text": "Yoga tidak masuk, yang di dalam menyuruhnya membuka pintu, yang di luar bermalam-malam menahan pintu itu.",
+"speaker": "Narator",
+"speech": [
+578.81,
+589.21
+]
+},
+{
+"k": 93,
+"start": 589.41,
+"end": 592.34,
+"text": "Ia berbalik, membelakangi pintu, menghadap halaman yang gelap.",
+"speaker": "Narator",
+"speech": [
+589.56,
+592.14
+]
+},
+{
+"k": 94,
+"start": 592.34,
+"end": 601.24,
+"text": "Lampu teploknya padam, ada yang lewat di sampingnya, besar, hangat.",
+"speaker": "Narator",
+"speech": [
+592.49,
+601.04
+]
+},
+{
+"k": 95,
+"start": 601.24,
+"end": 604.78,
+"text": "Papan lantai melengkung satu persatu sampai ke kamar belakang.",
+"speaker": "Narator",
+"speech": [
+601.39,
+604.58
+]
+},
+{
+"k": 96,
+"start": 604.78,
+"end": 609.58,
+"text": "Yoga, sini cu, Aki nembu.",
+"speaker": "Yoga",
+"speech": [
+604.93,
+609.38
+]
+}
+]
