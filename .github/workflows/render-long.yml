@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,8 +29,8 @@ jobs:
           if [ $S -gt $MAX ]; then echo "bagian kosong"; exit 0; fi
           CHROME=$(command -v google-chrome || command -v chromium || true)
           mkdir -p out
-          npx remotion render src/index.ts "${{ inputs.composition }}" "out/part${{ matrix.part }}.mp4" --frames=$S-$E \
-            --crf="${{ inputs.crf }}" --timeout=600000 --gl=angle --concurrency=$(( $(nproc) > 3 ? $(nproc) / 2 : 2 )) --browser-executable="$CHROME" --chrome-mode=chrome-for-testing
+          for TRY in 1 2 3; do npx remotion render src/index.ts "${{ inputs.composition }}" "out/part${{ matrix.part }}.mp4" --frames=$S-$E \
+            --crf="${{ inputs.crf }}" --timeout=240000 --gl=angle --concurrency=$(( $(nproc) > 3 ? $(nproc) / 2 : 2 )) --browser-executable="$CHROME" --chrome-mode=chrome-for-testing && break || { echo "percobaan $TRY gagal"; sleep 5; }; done; test -f "out/part${{ matrix.part }}.mp4"
       - uses: actions/upload-artifact@v4
         with: { name: "part${{ matrix.part }}", path: "remotion/out/part${{ matrix.part }}.mp4", retention-days: 14, if-no-files-found: ignore }
   join:
