@@ -140,7 +140,7 @@ export const Tekstur: React.FC<{ t: number; kabut?: number; sinar?: number }> = 
     {kabut > 0 && <g style={{ mixBlendMode: 'screen' }}>
       <g opacity={0.2 * kabut}><image href={staticFile('kkabut.png')} x={-d2} y={SC - 330} width={2160} height={520} /><image href={staticFile('kkabut.png')} x={-d2 + 2160} y={SC - 330} width={2160} height={520} /></g>
       <g opacity={0.3 * kabut}><image href={staticFile('kkabut.png')} x={-d1} y={SC - 470} width={2160} height={520} /><image href={staticFile('kkabut.png')} x={-d1 + 2160} y={SC - 470} width={2160} height={520} /></g></g>}
-    <image href={staticFile('kbintik.png')} y={-((t * 5) % 1290) + 0} width={W} height={SC} opacity={0.16 + 0.1 * tw} style={{ mixBlendMode: 'screen' }} />
-    <image href={staticFile('kbintik.png')} y={-((t * 5) % 1290) + 1290} width={W} height={SC} opacity={0.16 + 0.1 * tw} style={{ mixBlendMode: 'screen' }} />
+    <image href={staticFile('kbintik.png')} y={-((t * 5) % 1290) + 0} width={W} height={SC} opacity={0.06 + 0.04 * tw} style={{ mixBlendMode: 'screen' }} />
+    <image href={staticFile('kbintik.png')} y={-((t * 5) % 1290) + 1290} width={W} height={SC} opacity={0.06 + 0.04 * tw} style={{ mixBlendMode: 'screen' }} />
   </g>);
 };
