@@ -1,4 +1,5 @@
 import React from 'react';
+import { TokohSheet, KomposisiSheet, EfekSheet, SatuKomp } from './kelir/Sheets13';
 import { AsetSheet11, AsetSheet12 } from './kelir/AsetSheet11';
 import { AsetSheet9, AsetSheet10 } from './kelir/AsetSheet9';
 import { AsetSheet7, AsetSheet8 } from './kelir/AsetSheet7';
@@ -76,6 +77,10 @@ export const Root: React.FC = () => (
     <Composition id="AsetSheet10" component={AsetSheet10} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="AsetSheet11" component={AsetSheet11} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="AsetSheet12" component={AsetSheet12} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="TokohSheet" component={TokohSheet} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="KomposisiSheet" component={KomposisiSheet} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="EfekSheet" component={EfekSheet} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="SatuKomp" component={SatuKomp} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="BubrahKelir" component={KelirEp} durationInFrames={Math.round(KEL_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="KandangBubrah169" component={BubrahEpWide} durationInFrames={Math.round(BUB_DUR * 60)} fps={60} width={1920} height={1080} />
     <Composition id="KandangBubrah" component={BubrahEp} durationInFrames={Math.round(BUB_DUR * 60)} fps={60} width={1080} height={1920} />
