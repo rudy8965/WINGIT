@@ -110,7 +110,13 @@ export const PintuKusen: React.FC<{ x: number; y: number; w: number; h: number; 
   {lit && <g opacity={0.55}>{Array.from({ length: Math.round(w / 66) }, (_, i) => <rect key={i} x={26 + i * 66} y={0} width={16} height={h} fill="#8a4c14" />)}</g>}
   <g transform={`skewY(${-4 * open})`}><rect x={0} y={0} width={w * 0.44 * (0.3 + open)} height={h} fill="#120a05" />{(() => { const dw = w * 0.44 * (0.3 + open); return (<g><rect x={12} y={14} width={dw - 24} height={h * 0.44} fill="none" stroke="#3a2412" strokeWidth={5} /><rect x={12} y={h * 0.5} width={dw - 24} height={h * 0.46} fill="none" stroke="#3a2412" strokeWidth={5} />{Array.from({ length: Math.max(2, Math.round(dw / 26)) }, (_, i) => <path key={i} d={`M${24 + i * 25} 30 Q${36 + i * 25} 100 ${24 + i * 25} ${h * 0.4}`} stroke="#3a2412" strokeWidth={3} fill="none" />)}<circle cx={dw - 14} cy={h * 0.5} r={9} fill="#8a6a3a" opacity={0.6} /></g>); })()}</g>
   <rect x={-26} y={-20} width={w + 52} height={40} fill="#0b0603" /><rect x={-26} y={-20} width={34} height={h + 24} fill="#0b0603" /><rect x={w - 8} y={-20} width={34} height={h + 24} fill="#0b0603" /></g>);
-export const AtapDalam: React.FC = () => (<g><polygon points="0,0 1080,0 1080,110 0,250" fill="#0e0804" />{Array.from({ length: 14 }, (_, i) => <line key={i} x1={i * 84 - 20} y1={0} x2={i * 84 + 20} y2={i < 7 ? 220 - i * 14 : 160 - (i - 7) * 8} stroke="#2a1608" strokeWidth={9} opacity={0.8} />)}<rect x={0} y={236} width={W} height={26} fill="#0b0603" transform="skewY(-7)" /></g>);
+export const AtapDalam: React.FC = () => (<g>
+  <polygon points="0,0 1080,0 1080,150 0,215" fill="#0d0703" />
+  {Array.from({ length: 13 }, (_, i) => { const x = i * 90; return <line key={i} x1={x} y1={0} x2={x} y2={215 - (x / 1080) * 65} stroke="#1c0f06" strokeWidth={3} opacity={0.75} />; })}
+  <polygon points="0,78 1080,34 1080,60 0,112" fill="#160b04" /><polyline points="0,112 1080,60" fill="none" stroke="#3a210d" strokeWidth={2.5} opacity={0.7} />
+  <polygon points="0,160 1080,100 1080,128 0,190" fill="#160b04" /><polyline points="0,190 1080,128" fill="none" stroke="#3a210d" strokeWidth={2.5} opacity={0.7} />
+  <polygon points="0,215 1080,150 1080,172 0,240" fill="#050302" opacity={0.55} />
+</g>);
 export const LantaiDalam: React.FC<{ y: number }> = ({ y }) => (<g><rect y={y} width={W} height={SC - y} fill="url(#kflr)" />{Array.from({ length: 9 }, (_, i) => <line key={i} x1={i * 150 - 100} y1={y + 2} x2={i * 190 - 380} y2={SC} stroke="#000" strokeWidth={2} opacity={0.5} />)}</g>);
 export const DindingAnyam: React.FC<{ gx?: number }> = ({ gx = 0 }) => (<g><rect width={W} height={SC} fill="url(#kwallW)" /><rect width={W} height={SC} fill="url(#kweave)" /><g opacity={0.28} stroke="#2a1204" strokeWidth={5}>{[200, 470, 740, 1010].map((x) => <line key={x} x1={x + gx} y1={200} x2={x + gx} y2={1106} />)}<line x1={0} y1={640} x2={W} y2={640} /></g></g>);
 
