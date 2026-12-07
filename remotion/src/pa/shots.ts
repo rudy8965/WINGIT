@@ -17,7 +17,7 @@ const S = (r: [number, number], sc: string, o: Opt = {}, c: Cast[] = [], z: [num
   return { r, sc, o, c, z, ...extra }; };
 const KN = { dipan: true, lampu: false };
 const N = { night: true };
-export const PS: PShot[] = [
+const PS0: PShot[] = [
   // ===== Bagian 1 =====
   S([0, 1], 'pkampung', {}, [], [1.02, 1.1]),
   S([1, 2], 'phutan', { night: false }, [], [1.02, 1.12]),
@@ -159,3 +159,13 @@ export const PS: PShot[] = [
   S([138, 139], 'prumah', { ...N, rebah: 1 }, [yoga(800, 1128, 0.36, { sit: true, dir: -1 })], [1.1, 1.3], { ox: 800, oy: 1000, lum: 0.05 }),
   S([139, 140], 'prumah', { ...N, rebah: 1 }, [yoga(800, 1128, 0.36, { sit: true, dir: -1 })], [1.3, 1.5], { ox: 800, oy: 1000, lum: 0.1 }),
 ];
+
+// editor: shot berurutan di adegan yang sama dibuat berbeda framing-nya (zoom & titik fokus bergantian)
+const xs = (c: Cast[] = []) => c.map((q) => (Array.isArray(q.x) ? (q.x[0] + q.x[1]) / 2 : q.x));
+export const PS: PShot[] = PS0.map((sh, i, a) => {
+  let k = 0; while (i - k - 1 >= 0 && a[i - k - 1].sc === sh.sc && a[i - k - 1].r[1] === a[i - k].r[0]) k++;
+  if (k === 0 || sh.ox !== undefined || (sh.z && sh.z[0] >= 1.15)) return sh;
+  const v = xs(sh.c), cx = v.length ? v.reduce((p, q) => p + q, 0) / v.length : null;
+  if (k % 2 === 1) return { ...sh, z: [1.22, 1.1] as [number, number], ox: cx === null ? 540 + 170 : Math.max(380, Math.min(780, 0.5 * 540 + 0.5 * cx)), oy: 780 };
+  return { ...sh, z: [1.07, 1.2] as [number, number], ox: cx === null ? 540 - 150 : Math.max(380, Math.min(780, 0.4 * 540 + 0.6 * cx)), oy: 740 };
+});
