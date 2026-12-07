@@ -48,3 +48,9 @@ Perancah, RakToples, TembokBata, LantaiPerspektif, MejaLilin, Keranjang, Bayanga
 
 Rumah horor (atap berlubang, miring, retak, semak liar, akar rambat; atur `rusak` 0..1 dan `seed`):
 HororJogloTerbengkalai, HororKampungSederhana, HororLimasanTua, HororPanggungKayu, HororBambuTerpencil.
+
+## Katalog aset 5 (kelir/aset6.tsx), pratinjau: AsetSheet9 dan AsetSheet10
+- **Bangunan umum/bersejarah:** Candi, Stupa, PuraBentar, Klenteng, GerejaTua, StasiunKereta, PosPolisi, RumahSakitTua, Penjara, Benteng, Ruko, BioskopTua, SPBU, Bengkel, Mercusuar, Dermaga, KapalLaut, JembatanGantung, Bendungan, KincirAir, RumahPohon, Tenda, Pendopo, PanggungWayang, KandangSapi, GedungWalet, MenaraAntena, Cungkup, PohonKeramat, Goa, Menhir, Arca, SumurTua, Pasar.
+- **Tumbuhan:** Trembesi, PohonAsam, PohonNangka, Jagung, Tebu, PohonTeh, PohonKopi, SemakBerduri, Ilalang, Enceng, Teratai, Anggrek, Kaktus, Pot.
+- **Perabot/props:** BaleBale, Dingklik, DipanKelambu, AlmariKaca, Ayunan, Pawon, Bantal, Koper, Caping, Sandal, Helm, Senter, Jerigen, Koran, Surat, Kamera, Kunci, Pisau, Tali, Paku.
+- **Atmosfer/cuaca:** ApiUnggun, Obor, Pelita, Hujan, Petir, KabutTebal, Embun, Percikan, Matahari, Pelangi, Siluet.
