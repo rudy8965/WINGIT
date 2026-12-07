@@ -6,3 +6,7 @@ export * from './aset4';
 export * from './aset5';
 export * from './aset6';
 export * from './aset7';
+export * from './aset8';
+export * from './aset9';
+export * from './aset10';
+export * from './aset11';
