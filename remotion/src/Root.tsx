@@ -16,6 +16,7 @@ import { KelirPilot } from './kelir/Pilot';
 import { KelirEp, KEL_DUR } from './kelir/Ep';
 import { JanganEp, JNG_DUR } from './js/Ep';
 import { ThumbPAK } from './kelir/ThumbPAK';
+import { ThumbJNG } from './kelir/ThumbJNG';
 import { PanggilEp, JNG_DUR as PAK_DUR } from './pa/Ep';
 import { Room3D } from './kelir/Room3D';
 import { OrangTest } from './kelir/OrangTest';
@@ -64,6 +65,7 @@ export const Root: React.FC = () => (
     <Composition id="KelirPilot3" component={KelirPilot} defaultProps={{ scene: 3 }} durationInFrames={180} fps={60} width={1080} height={1920} />
     <Composition id="OrangTest" component={OrangTest} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="Kelir3DTest" component={Room3D} durationInFrames={360} fps={60} width={1080} height={1920} />
+    <Composition id="ThumbJNG" component={ThumbJNG} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="ThumbPAK" component={ThumbPAK} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="PanggilKelir" component={PanggilEp} durationInFrames={Math.round(PAK_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="JanganKelir" component={JanganEp} durationInFrames={Math.round(JNG_DUR * 60)} fps={60} width={1080} height={1920} />
