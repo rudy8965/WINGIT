@@ -2,6 +2,8 @@ import React from 'react';
 import { TokohSheet, KomposisiSheet, EfekSheet, SatuKomp, ManusiaSheet, GerakUji, HantuSheet, TidurSheet } from './kelir/Sheets13';
 import { AsetSheet11, AsetSheet12 } from './kelir/AsetSheet11';
 import { AsetSheet13, AsetSheet14 } from './kelir/AsetSheet13';
+import { AsetSheet18 } from './kelir/AsetSheet18';
+import { AsetSheet17 } from './kelir/AsetSheet17';
 import { AsetSheet16 } from './kelir/AsetSheet16';
 import { AsetSheet15 } from './kelir/AsetSheet15';
 import { AsetSheet9, AsetSheet10 } from './kelir/AsetSheet9';
@@ -87,6 +89,8 @@ export const Root: React.FC = () => (
     <Composition id="AsetSheet13" component={AsetSheet13} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="AsetSheet15" component={AsetSheet15} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{ p: 0 }} />
     <Composition id="AsetSheet16" component={AsetSheet16} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{ p: 0 }} />
+    <Composition id="AsetSheet18" component={AsetSheet18} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{ p: 0 }} />
+    <Composition id="AsetSheet17" component={AsetSheet17} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{ p: 0 }} />
     <Composition id="AsetSheet12" component={AsetSheet12} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="TokohSheet" component={TokohSheet} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="KomposisiSheet" component={KomposisiSheet} durationInFrames={1} fps={60} width={1080} height={1920} />
