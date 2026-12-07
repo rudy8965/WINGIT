@@ -8,7 +8,7 @@ const INK = '#0b0705';
 const GY = 1106; // garis tanah
 
 // ---------- langit ----------
-const Sky: React.FC<{ id: string; night?: boolean; sx?: number }> = ({ id, night, sx = 700 }) => (<g>
+export const Sky: React.FC<{ id: string; night?: boolean; sx?: number }> = ({ id, night, sx = 700 }) => (<g>
   <defs>
     <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">{night ? <><stop offset="0" stopColor="#0c1220" /><stop offset="0.6" stopColor="#1c2840" /><stop offset="1" stopColor="#34476a" /></> : <><stop offset="0" stopColor="#3e1a0a" /><stop offset="0.45" stopColor="#b9561a" /><stop offset="0.8" stopColor="#ee9a3c" /><stop offset="1" stopColor="#f6c470" /></>}</linearGradient>
     <radialGradient id={id + 's'} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor={night ? '#cfe0ff' : '#fff0c0'} stopOpacity={night ? 0.8 : 0.9} /><stop offset="1" stopColor={night ? '#7e9cd6' : '#ffb050'} stopOpacity="0" /></radialGradient>
@@ -19,7 +19,7 @@ const Sky: React.FC<{ id: string; night?: boolean; sx?: number }> = ({ id, night
 </g>);
 
 // rumah-rumah kecil jauh (kabur)
-const Kampung: React.FC<{ y: number; col: string; op?: number; seed?: number }> = ({ y, col, op = 0.55, seed = 1 }) => (<g fill={col} opacity={op} filter="url(#jblur)">
+export const Kampung: React.FC<{ y: number; col: string; op?: number; seed?: number }> = ({ y, col, op = 0.55, seed = 1 }) => (<g fill={col} opacity={op} filter="url(#jblur)">
   {Array.from({ length: 9 }, (_, i) => { const x = i * 140 - 40 + R(i, seed) * 40, w = 90 + R(i, seed + 3) * 70, h = 50 + R(i, seed + 5) * 50; return <g key={i}><rect x={x} y={y - h} width={w} height={h} /><polygon points={`${x - 12},${y - h} ${x + w / 2},${y - h - 42 - R(i, 9) * 18} ${x + w + 12},${y - h}`} /></g>; })}
 </g>);
 

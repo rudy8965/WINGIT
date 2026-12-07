@@ -1,0 +1,155 @@
+import React from 'react';
+import { L, W, SC, R, Motes, Grove, Grass } from '../kelir/art';
+import { SKamarH } from '../kelir/scenes';
+import { Sky, Kampung, Dekor, Pohon, JSCENES } from '../js/scenes';
+
+// Adegan "Panggil Aki": kampung pinggir hutan, rumah ujung (kayu tua), halaman berjejak, hutan bambu.
+export type Opt = Record<string, any>;
+const INK = '#0b0705';
+const GY = 1106;
+const BLUR = <defs><clipPath id="pkc"><rect x={640} y={400} width={540} height={720} /></clipPath><filter id="pblur"><feGaussianBlur stdDeviation="3.5" /></filter><filter id="pblur2"><feGaussianBlur stdDeviation="6" /></filter></defs>;
+
+// ---------- rumah ujung (kayu tua, teras, pintu bergembok, bangku) ----------
+export const RumahUjung: React.FC<{ x: number; y: number; s?: number; night?: boolean; lit?: boolean; buka?: number; retak?: number; gembok?: boolean; bangku?: 'tegak' | 'jatuh' | 'none'; t?: number; col?: string }> = ({ x, y, s = 1, night, lit, buka = 0, retak = 0, gembok = true, bangku = 'tegak', t = 0, col }) => {
+  const c = col ?? (night ? '#05070c' : INK), door = night ? '#0e1220' : '#2a1608', win = lit ? '#ffcf7a' : night ? '#121a2c' : '#3a1c0a';
+  return (<g transform={`translate(${x} ${y}) scale(${s})`}>
+    <polygon points="-360,-318 0,-540 360,-318" fill={c} />
+    {Array.from({ length: 6 }, (_, i) => <line key={i} x1={-340 + i * 18} y1={-318 - i * 34} x2={340 - i * 18} y2={-318 - i * 34} stroke="#000" strokeOpacity={0.35} strokeWidth={3} />)}
+    <rect x={-290} y={-330} width={580} height={330} fill={c} />
+    {Array.from({ length: 16 }, (_, i) => <line key={i} x1={-290 + i * 36.5} y1={-330} x2={-290 + i * 36.5} y2={0} stroke="#000" strokeOpacity={0.4} strokeWidth={3} />)}
+    {[-205, 125].map((wx) => <g key={wx}><rect x={wx} y={-250} width={80} height={86} fill={win} />{[1, 2].map((k) => <line key={k} x1={wx + k * 27} y1={-250} x2={wx + k * 27} y2={-164} stroke={c} strokeWidth={5} />)}</g>)}
+    {/* pintu */}
+    <rect x={-52} y={-262} width={104} height={262} fill="#000" />
+    <g style={{ transformOrigin: '-52px 0' }} transform={`translate(-52 0) scale(${1 - buka * 0.7} 1) translate(52 0)`}>
+      <rect x={-52} y={-262} width={104} height={262} fill={door} />
+      {[-26, 0, 26].map((px) => <line key={px} x1={px} y1={-262} x2={px} y2={0} stroke="#000" strokeOpacity={0.55} strokeWidth={3} />)}
+      <line x1={-52} y1={-130} x2={52} y2={-130} stroke="#000" strokeOpacity={0.5} strokeWidth={5} />
+      {retak > 0 && <path d={`M -10 0 L -4 ${-50 * retak - 20} L -16 ${-100 * retak - 30} L -2 ${-170 * retak - 30} L -12 ${-262 * retak}`} stroke="#000" strokeWidth={6} fill="none" />}
+      {gembok && buka < 0.2 && <g><rect x={30} y={-128} width={14} height={26} rx={3} fill={night ? '#7f8aa0' : '#8a7a5c'} /><path d="M 33 -128 q 4 -14 8 0" stroke={night ? '#7f8aa0' : '#8a7a5c'} strokeWidth={3} fill="none" /></g>}
+    </g>
+    {/* teras */}
+    <rect x={-310} y={0} width={620} height={18} fill={c} />
+    {[-290, 290].map((px) => <rect key={px} x={px - 8} y={-300} width={16} height={300} fill={c} />)}
+    {bangku === 'tegak' && <g fill={c}><rect x={150} y={-70} width={110} height={12} /><rect x={158} y={-58} width={9} height={58} /><rect x={243} y={-58} width={9} height={58} /></g>}
+    {bangku === 'jatuh' && <g fill={c} transform="translate(210 0) rotate(-78)"><rect x={-55} y={-12} width={110} height={12} /><rect x={-47} y={0} width={9} height={58} /><rect x={38} y={0} width={9} height={58} /></g>}
+  </g>);
+};
+
+const Rumput: React.FC<{ y: number; rebah?: number; seed?: number; x0?: number; x1?: number }> = ({ y, rebah = 0, seed = 3, x0 = 0, x1 = W }) => (<g>{Array.from({ length: 70 }, (_, i) => { const x = x0 + R(seed, i) * (x1 - x0), h = 60 + R(seed, i + 40) * 80, lean = (R(seed, i + 2) - 0.5) * 20 + rebah * (90 + R(seed, i + 3) * 60); return <path key={i} d={`M${x} ${y + R(seed, i + 9) * 10} q${lean * 0.3} ${-h * (1 - rebah * 0.6)} ${lean} ${-h * (1 - rebah * 0.85)}`} stroke="#0a0705" strokeWidth={3} fill="none" />; })}</g>);
+
+// ---------- 1. kampung senja/malam dengan hutan bambu di kanan ----------
+export const SPKampung: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n = !!o.night; return (<g>
+  {BLUR}
+  <L k="far"><Sky id="psk1" night={n} sx={n ? 300 : 360} /><Kampung y={GY - 30} col={n ? '#0a0f1a' : '#7a3a12'} op={0.55} seed={4} /></L>
+  <L k="back"><Kampung y={GY} col={n ? '#05070c' : '#3a1a08'} op={0.9} seed={11} /><g clipPath="url(#pkc)"><Grove n={7} seed={7} w={[14, 24]} col={n ? '#04060a' : '#120a05'} op={0.95} top={[640, 800]} bot={GY} t={t} /></g><RumahUjung x={o.rx ?? 800} y={GY} s={o.rs ?? 0.5} night={n} lit={n && o.lit} t={t} /></L>
+  <rect y={GY} width={W} height={SC - GY} fill={n ? '#05070b' : '#1a0c04'} />
+  <Dekor t={t} night={n} pohon={110} kanan={false} atap="kiri" tiang={o.tiang} />
+  <L k="near"><Rumput y={GY + 80} seed={5} /><Motes t={t} n={10} y0={400} y1={1000} /></L>
+</g>); };
+
+// ---------- 2. rumah ujung dari depan ----------
+export const SPRumah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n = !!o.night, fj = !!o.fajar; return (<g>
+  {BLUR}
+  <L k="far"><Sky id="psk2" night={n} sx={n ? 760 : 500} />{fj && <rect width={W} height={SC} fill="#9aa8c0" opacity={0.35} />}<Grove n={11} seed={3} w={[18, 36]} col={n ? '#080c14' : '#2a1208'} op={0.8} blur="url(#pblur)" top={[300, 520]} bot={GY} t={t} /></L>
+  <L k="back"><Grove n={8} seed={9} w={[20, 40]} col={n ? '#04060a' : '#120a05'} op={0.95} top={[260, 480]} bot={GY} t={t} /><RumahUjung x={540} y={GY} s={o.s ?? 1.25} night={n} lit={n && o.lit} buka={o.buka ?? 0} retak={o.retak ?? 0} gembok={o.gembok ?? true} bangku={o.bangku ?? 'tegak'} t={t} /></L>
+  <rect y={GY} width={W} height={SC - GY} fill={n ? '#05070b' : '#1a0c04'} />
+  {o.cahaya && <ellipse cx={540} cy={GY + 8} rx={260} ry={34} fill="#ffcf7a" opacity={0.18} />}
+  <L k="near"><Rumput y={GY + 100} rebah={o.rebah ?? 0} seed={2} x0={o.rebah ? 380 : 0} x1={o.rebah ? 720 : W} /><Motes t={t} n={8} y0={400} y1={1000} /></L>
+</g>); };
+
+// ---------- 3. halaman tanah basah dengan jejak ----------
+export const SPHalaman: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n = !!o.night, jj = o.jejak ?? 7; return (<g>
+  <defs><linearGradient id="pgt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={n ? '#0e1424' : '#3a1c0c'} /><stop offset="1" stopColor={n ? '#03050a' : '#0a0502'} /></linearGradient></defs>
+  <rect width={W} height={SC} fill="url(#pgt)" />
+  <rect y={700} width={W} height={SC - 700} fill={n ? '#06090f' : '#1a0c05'} />
+  <ellipse cx={540} cy={1000} rx={500} ry={160} fill={n ? '#2a3a60' : '#6a3a18'} opacity={0.35} />
+  {Array.from({ length: jj }, (_, i) => { const a = i / jj * Math.PI * 1.6 + 0.3, x = 540 + Math.cos(a) * 360, y = 1000 + Math.sin(a) * 120; return <g key={i} transform={`translate(${x} ${y}) rotate(${(o.arah ?? 0) + a * 40}) scale(${0.7 + 0.4 * Math.sin(a)})`}><ellipse rx={50} ry={36} fill="#020101" /><ellipse cx={-28} cy={-34} rx={13} ry={10} fill="#020101" /><ellipse cx={-4} cy={-44} rx={13} ry={10} fill="#020101" /><ellipse cx={22} cy={-38} rx={13} ry={10} fill="#020101" /></g>; })}
+  <L k="near"><Motes t={t} n={8} y0={500} y1={1300} /></L>
+</g>); };
+
+// ---------- 4. hutan bambu (dengan maung putih / sesaji) ----------
+export const SPHutan: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const n = o.night ?? true; return (<g>
+  {BLUR}
+  <L k="far"><rect width={W} height={SC} fill={n ? '#0b1220' : '#2a1208'} /><circle cx={720} cy={420} r={320} fill="#9fb8ff" opacity={0.18} /><Grove n={14} seed={2} w={[14, 26]} col="#0a1020" op={0.7} blur="url(#pblur2)" top={[0, 120]} bot={SC} t={t} /></L>
+  <L k="back"><Grove n={10} seed={6} w={[18, 34]} col="#05080f" op={0.95} blur="url(#pblur)" top={[0, 100]} bot={SC} t={t} />
+    {o.putih && <g opacity={0.9}><ellipse cx={560} cy={1000} rx={300} ry={160} fill="#cfe0ff" opacity={0.18} /></g>}
+    {o.sesaji && <g><Pohon x={300} y={1100} h={780} col="#04060a" t={t} /><rect x={240} y={1090} width={120} height={14} fill="#05080f" /><circle cx={260} cy={1070} r={14} fill="#ffcf7a" opacity={0.8} /><circle cx={340} cy={1070} r={10} fill="#ffcf7a" opacity={0.6} /><path d="M 300 1060 q 10 -50 -6 -100 q 16 -40 4 -90" stroke="#9fb0cc" strokeWidth={4} fill="none" opacity={0.45} /></g>}</L>
+  <rect y={1100} width={W} height={SC - 1100} fill="#03050a" />
+  <L k="near"><Grove n={5} seed={12} w={[34, 60]} col="#020306" op={1} top={[0, 60]} bot={SC} t={t} /><Motes t={t} n={10} y0={300} y1={1100} /></L>
+</g>); };
+
+// ---------- 5. jendela dari dalam (ketukan, wajah di balik kaca) ----------
+export const SPJendela: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const fl = 0.85 + 0.1 * Math.sin(t * 13) + 0.05 * Math.sin(t * 23), gm = (o.gemetar ? Math.sin(t * 28) * 2.5 : 0); return (<g>
+  <defs><linearGradient id="pjw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a2438" /><stop offset="1" stopColor="#080c16" /></linearGradient><radialGradient id="pjg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffcf7a" stopOpacity="0.9" /><stop offset="1" stopColor="#ffcf7a" stopOpacity="0" /></radialGradient></defs>
+  <rect width={W} height={SC} fill="url(#pjw)" />
+  <rect x={200} y={300} width={680} height={760} fill="#06090f" />
+  <rect x={226} y={326} width={628} height={708} fill={o.lampu ? '#2a2216' : '#0c1424'} />
+  {o.lampu && <circle cx={620} cy={720} r={420} fill="url(#pjg)" opacity={0.8 * fl} />}
+  <g transform={`translate(${gm} 0)`}>
+    {o.muka && <g><ellipse cx={560} cy={650} rx={86} ry={106} fill="#020101" /><rect x={470} y={528} width={180} height={52} rx={12} fill="#020101" /><path d="M 380 1040 Q 380 800 500 770 L 620 770 Q 740 800 740 1040 Z" fill="#020101" /><rect x={525} y={740} width={70} height={50} fill="#020101" /></g>}
+    {o.jari && <path d={`M 880 ${620 + Math.sin(t * 9) * 6} Q 700 ${640} 640 ${700 + Math.sin(t * 9 + 1) * 8}`} stroke="#020101" strokeWidth={38} strokeLinecap="round" fill="none" />}
+  </g>
+  {[540].map((x) => <line key={x} x1={x} y1={326} x2={x} y2={1034} stroke="#06090f" strokeWidth={14} />)}<line x1={226} y1={680} x2={854} y2={680} stroke="#06090f" strokeWidth={14} />
+  <rect y={1100} width={W} height={SC - 1100} fill="#05070b" />
+  <Motes t={t} n={8} y0={300} y1={1100} />
+</g>); };
+
+// ---------- 6. pintu dari dekat (cakaran, retak, gembok, buka ke gelap) ----------
+export const SPPintu: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const cak = o.cakar ?? 0, buka = o.buka ?? 0, fj = o.pagi, gm = o.getar ? Math.sin(t * 30) * 2.5 : 0; return (<g>
+  <defs><linearGradient id="ppw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={fj ? '#5a4030' : '#1c2638'} /><stop offset="1" stopColor={fj ? '#1a0e08' : '#0a0e18'} /></linearGradient></defs>
+  <rect width={W} height={SC} fill="url(#ppw)" />
+  <rect x={260} y={280} width={560} height={860} fill="#04060a" />
+  <rect x={284} y={304} width={512} height={836} fill="#000" />
+  <g transform={`translate(${gm} 0)`}><g transform={`translate(284 0) scale(${1 - buka * 0.8} 1) translate(-284 0)`}>
+    <rect x={284} y={304} width={512} height={836} fill={o.dalam ? '#14101a' : fj ? '#3a2412' : '#0e1424'} />
+    {Array.from({ length: 5 }, (_, i) => <line key={i} x1={284 + (i + 1) * 85} y1={304} x2={284 + (i + 1) * 85} y2={1140} stroke="#000" strokeOpacity={0.6} strokeWidth={4} />)}
+    {o.dalam && <rect x={284} y={760} width={512} height={30} fill="#050308" />}
+    {Array.from({ length: Math.round(cak * 8) }, (_, i) => <g key={i} stroke="#8a8c96" strokeOpacity={0.55} strokeWidth={5} fill="none"><path d={`M ${330 + i * 52} 1100 L ${340 + i * 52 + (i % 3) * 6} ${1100 - 260 - i * 40}`} /></g>)}
+    {o.retak && <path d="M 540 1140 L 520 950 L 560 780 L 510 600 L 550 420 L 530 304" stroke="#000" strokeWidth={9} fill="none" />}
+    {(o.gembok ?? false) && buka < 0.2 && <g><rect x={700} y={660} width={40} height={64} rx={8} fill="#8a8c98" /><path d="M 708 660 q 12 -40 24 0" stroke="#8a8c98" strokeWidth={8} fill="none" /></g>}
+  </g></g>
+  <rect y={1140} width={W} height={SC - 1140} fill="#05070b" />
+  <Motes t={t} n={8} y0={300} y1={1100} />
+</g>); };
+
+// ---------- 7. lorong rumah ujung, pintu kamar belakang di ujung ----------
+export const SPLorong: React.FC<{ t: number; o: Opt }> = ({ t, o }) => { const buka = o.buka ?? 1, wv = o.papan ? Math.sin(t * 2) * 1 : 0; return (<g>
+  <rect width={W} height={SC} fill="#07080d" />
+  <polygon points={`0,0 ${W},0 740,520 340,520`} fill="#0d1020" /><polygon points={`0,${SC} ${W},${SC} 740,1020 340,1020`} fill="#0a0c14" />
+  <polygon points="0,0 340,520 340,1020 0,1500" fill="#10142a" /><polygon points={`${W},0 740,520 740,1020 ${W},1500`} fill="#0b0f20" />
+  <rect x={340} y={520} width={400} height={500} fill="#020204" />
+  {buka > 0 && <rect x={420} y={560} width={240 * buka} height={440} fill="#000" />}
+  {Array.from({ length: 9 }, (_, i) => { const k = i / 9, y = 1020 + (SC - 1020) * k * k + 0, hh = Math.sin(t * 1.5 - i * 0.7) * (o.papan ? 10 : 0) * (1 - k); return <line key={i} x1={340 - 340 * k * k} y1={y + hh} x2={740 + 340 * k * k} y2={y + hh} stroke="#02030a" strokeWidth={4 + k * 8} />; })}
+  <rect x={0} y={1500} width={W} height={400} fill="#05070b" />
+  <Motes t={t} n={6} y0={300} y1={1300} />
+</g>); };
+
+// ---------- 8. foto lama kakek / makam ----------
+export const SPFoto: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g>
+  <defs><linearGradient id="pfw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a2410" /><stop offset="1" stopColor="#120a05" /></linearGradient></defs>
+  <rect width={W} height={SC} fill="url(#pfw)" />
+  <rect x={290} y={380} width={500} height={640} fill="#050302" /><rect x={320} y={410} width={440} height={580} fill="#bfa77a" opacity={0.8} />
+  <ellipse cx={540} cy={640} rx={90} ry={110} fill="#1a1008" /><rect x={450} y={740} width={180} height={250} rx={30} fill="#1a1008" /><rect x={460} y={510} width={160} height={50} rx={20} fill="#0a0604" />
+  <Motes t={t} n={8} y0={300} y1={1100} />
+</g>);
+export const SPMakam: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g>
+  {BLUR}
+  <L k="far"><Sky id="psk3" night sx={420} /></L>
+  <L k="back"><Grove n={7} seed={4} w={[16, 28]} col="#04060a" op={0.9} blur="url(#pblur)" top={[300, 560]} bot={GY} t={t} />{[200, 420, 650, 860].map((x, i) => <g key={x} fill="#05070c"><rect x={x - 24} y={GY - 100 - i * 6} width={48} height={100 + i * 6} rx={20} /><rect x={x - 40} y={GY - 8} width={80} height={14} /></g>)}</L>
+  <rect y={GY} width={W} height={SC - GY} fill="#04060a" />
+  <L k="near"><Rumput y={GY + 120} seed={4} /><Motes t={t} n={8} y0={500} y1={1100} /></L>
+</g>);
+
+// ---------- 9. rumah panggung Abah ----------
+export const SPAbah: React.FC<{ t: number; o: Opt }> = ({ t, o }) => (<g>
+  {BLUR}
+  <L k="far"><Sky id="psk4" /><Kampung y={GY - 30} col="#7a3a12" op={0.5} seed={6} /></L>
+  <L k="back"><Grove n={7} seed={10} w={[16, 30]} col="#120a05" op={0.9} top={[400, 600]} bot={GY} t={t} />
+    <g fill={INK}><polygon points="260,640 540,470 820,640" />{[310, 480, 600, 770].map((x) => <rect key={x} x={x - 8} y={780} width={16} height={330} />)}<rect x={290} y={640} width={500} height={140} />
+    <rect x={500} y={680} width={100} height={100} fill="#f0b45a" opacity={0.9} /><rect x={250} y={770} width={580} height={18} /><line x1={600} y1={790} x2={700} y2={1106} stroke={INK} strokeWidth={8} />{[0, 1, 2, 3, 4].map((i) => <line key={i} x1={610 + i * 20} y1={810 + i * 60} x2={660 + i * 20} y2={810 + i * 60} stroke={INK} strokeWidth={6} />)}</g></L>
+  <rect y={GY} width={W} height={SC - GY} fill="#1a0c04" />
+  <Dekor t={t} pohon={90} kanan={false} atap="kiri" tiang={900} />
+  <L k="near"><Motes t={t} n={10} y0={400} y1={1000} /></L>
+</g>);
+
+export const PSCENES: Record<string, React.FC<{ t: number; o: Opt }>> = { pkampung: SPKampung, prumah: SPRumah, phalaman: SPHalaman, phutan: SPHutan, pjendela: SPJendela, ppintu: SPPintu, plorong: SPLorong, pfoto: SPFoto, pmakam: SPMakam, pabah: SPAbah, kamar: SKamarH, jwarung: JSCENES.jwarung, jpolos: JSCENES.jpolos, jgelap: JSCENES.jgelap };
