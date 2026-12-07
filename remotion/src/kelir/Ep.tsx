@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import timings from '../bubrah/timings.json';
-import { W, H, SC, KDefs, Finish, R, LayerCtx } from './art';
+import { W, H, SC, KDefs, Finish, R, LayerCtx, Tekstur } from './art';
 import { SCENES, Hantu, CastItem } from './scenes';
 import { Orang, handPos } from './orang';
 import { KS, KShot } from './kshots';
@@ -18,6 +18,7 @@ const clean = (s: string) => s.replace(/^"|"$/g, '');
 // transisi: potong langsung, kecuali pindah luar<->dalam rumah (lompatan ruang/waktu) -> sekilas gelap
 const OUTDOOR = new Set(['desa', 'luar', 'halaman', 'pagi', 'bambu', 'ttanah']);
 const dipBetween = (a: string, b: string) => OUTDOOR.has(a) !== OUTDOOR.has(b);
+const KABUT = new Set(['desa', 'luar', 'halaman', 'pagi', 'bambu', 'lorong']);
 const sA = (k: number) => { const i = Math.min(T.length - 1, Math.floor(k)), a = T[i]; return a.start + (k - i) * (a.end - a.start); };
 const cl = (v: number) => Math.min(1, Math.max(0, v));
 export const SPAN: [number, number][] = KS.map((sh) => [sA(sh.r[0]), sh.r[1] >= T.length ? KEL_DUR : sA(sh.r[1])]);
@@ -48,14 +49,15 @@ const KShotView: React.FC<{ sh: KShot; t: number; g: number; dur: number }> = ({
   const p = cl((t - g) / Math.max(0.1, dur)), zz = sh.z ?? [1, 1.05], dz = Math.max(-0.024 * dur, Math.min(0.024 * dur, zz[1] - zz[0])), pe = p * p * (3 - 2 * p), z = Math.max(1.025, zz[0]) + dz * (0.5 * p + 0.5 * pe) + 0.004 * Math.sin(t * 0.7), ox = sh.ox ?? 540, oy = sh.oy ?? 700, dx = 10 * Math.sin(t * 0.55 + sh.r[0]) + 4 * Math.sin(t * 1.3), dy = 7 * Math.sin(t * 0.42 + 1 + sh.r[0]) + 2 * Math.sin(t * 1.9), pan: [number, number] = sh.pan ?? (EXT.has(sh.sc) ? [(sh.r[0] % 2 ? -1 : 1) * Math.min(26, Math.abs(dz) * 540 * 0.85), 0] : [0, 0]);
   const Sc = SCENES[sh.sc], o = resolveOpts(sh.o ?? {}, t), dim = sh.dim ? cl((t - sA(sh.dim)) / 1.2) : 0;
   return (<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}><KDefs />
-    <g transform={`translate(${pan[0] * pe + dx} ${pan[1] * pe + dy}) translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
+    <defs><filter id="kwob" filterUnits="userSpaceOnUse" x={-300} y={-300} width={W + 600} height={H + 600}><feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves={2} seed={4} result="n0" /><feOffset in="n0" dx={26 * Math.sin(t * 0.45)} dy={20 * Math.cos(t * 0.37)} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={7} xChannelSelector="R" yChannelSelector="G" /></filter></defs>
+    <g filter="url(#kwob)"><g transform={`translate(${pan[0] * pe + dx} ${pan[1] * pe + dy}) translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}>
       <LayerCtx.Provider value={{ z, ox, oy, px: pan[0] * pe + dx, py: pan[1] * pe + dy, sm: z }}><Sc t={t} o={o} /></LayerCtx.Provider>
       {(sh.lum ?? 0) > 0 && <rect x={-200} y={-200} width={W + 400} height={SC + 400} fill="#080402" opacity={(sh.lum ?? 0) * (1 + 0.05 * Math.sin(t * 9.5) + 0.03 * Math.sin(t * 17))} />}
       {o.lampu && (sh.lum ?? 0) > 0.2 && <circle cx={940} cy={830} r={360} fill="url(#kglow)" opacity={0.5 + 0.07 * Math.sin(t * 13) + 0.04 * Math.sin(t * 23)} style={{ mixBlendMode: 'screen' }} />}
       {INT.has(sh.sc) && sh.c?.map((c, i) => { const tc = sh.c?.find((q) => q.torch), cxn = Array.isArray(c.x) ? c.x[0] + (c.x[1] - c.x[0]) * p : c.x, tx = tc ? (Array.isArray(tc.x) ? tc.x[0] + (tc.x[1] - tc.x[0]) * p : tc.x) + (tc.dir ?? 1) * 98 * (tc.s ?? 1) : o.lampu ? 940 : sh.sc === 'kamar' ? 180 : 150, dx = c.torch ? -(c.dir ?? 1) * 46 : Math.max(-130, Math.min(130, (cxn - tx) * 0.22)); return <g key={'sh' + i} transform={`translate(${dx} -4) scale(1.02)`} opacity={0.26}><Cast c={{ ...c, s: (c.s ?? 1) * 1.4, sh: true }} t={t} p={p} /></g>; })}
       {sh.c?.map((c, i) => <Cast key={i} c={INT.has(sh.sc) ? { ...c, s: (c.s ?? 1) * 1.4 } : c} t={t} p={p} />)}
-    </g>
-    <rect y={SC - 30} width={W} height={H - SC + 30} fill="url(#kground)" /><Finish lum={0} />{dim > 0 && <rect width={W} height={H} fill="#000" opacity={dim} />}</svg>);
+    </g></g>
+    <rect y={SC - 30} width={W} height={H - SC + 30} fill="url(#kground)" /><Finish lum={0} /><Tekstur t={t} kabut={KABUT.has(sh.sc) ? 1 : 0.5} sinar={sh.sc.startsWith('t') || sh.sc === 'wajah' || sh.sc === 'atas' ? 0 : 1} />{dim > 0 && <rect width={W} height={H} fill="#000" opacity={dim} />}</svg>);
 };
 
 export const KelirEp: React.FC = () => {

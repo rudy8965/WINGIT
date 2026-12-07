@@ -129,3 +129,18 @@ export const L: React.FC<{ k: 'far' | 'back' | 'near'; children?: React.ReactNod
   const [zf, pf] = LF[k], sl = 1 + (c.z - 1) * zf, r = sl / c.sm, tx = ((pf - 1) * c.px) / c.sm, ty = ((pf - 1) * c.py) / c.sm;
   return <g transform={`translate(${c.ox + tx} ${c.oy + ty}) scale(${r}) translate(${-c.ox} ${-c.oy})`}>{children}</g>;
 };
+
+// ---------- tekstur kelir: serat kain, noda, bintik cahaya, kabut berlapis, sinar tembus celah ----------
+export const Tekstur: React.FC<{ t: number; kabut?: number; sinar?: number }> = ({ t, kabut = 1, sinar = 1 }) => {
+  const d1 = (t * 16) % 2160, d2 = (t * 7) % 2160, tw = 0.5 + 0.5 * Math.sin(t * 2.6);
+  return (<g clipPath="url(#ksc)"><defs><clipPath id="ksc"><rect width={W} height={SC} /></clipPath></defs>
+    <image href={staticFile('kkain.png')} x={Math.sin(t * 0.8) * 1.5} y={Math.cos(t * 0.7) * 1.5} width={W} height={SC} />
+    <defs><linearGradient id="ksn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd596" stopOpacity="0.5" /><stop offset="1" stopColor="#ffd596" stopOpacity="0" /></linearGradient></defs>
+    {sinar > 0 && [[110, 300, 700, 460], [430, 560, 1040, 760], [760, 900, 1250, 1040]].map(([x0, x1, y0, x2], i) => <polygon key={i} points={`${x0},0 ${x1},0 ${x2 + 140},${SC} ${x2 - 160},${SC}`} fill="url(#ksn)" opacity={sinar * (0.055 + 0.03 * Math.sin(t * 0.55 + i * 2.1) + 0.012 * Math.sin(t * 7.3 + i))} style={{ mixBlendMode: 'screen' }} />)}
+    {kabut > 0 && <g style={{ mixBlendMode: 'screen' }}>
+      <g opacity={0.2 * kabut}><image href={staticFile('kkabut.png')} x={-d2} y={SC - 330} width={2160} height={520} /><image href={staticFile('kkabut.png')} x={-d2 + 2160} y={SC - 330} width={2160} height={520} /></g>
+      <g opacity={0.3 * kabut}><image href={staticFile('kkabut.png')} x={-d1} y={SC - 470} width={2160} height={520} /><image href={staticFile('kkabut.png')} x={-d1 + 2160} y={SC - 470} width={2160} height={520} /></g></g>}
+    <image href={staticFile('kbintik.png')} y={-((t * 5) % 1290) + 0} width={W} height={SC} opacity={0.16 + 0.1 * tw} style={{ mixBlendMode: 'screen' }} />
+    <image href={staticFile('kbintik.png')} y={-((t * 5) % 1290) + 1290} width={W} height={SC} opacity={0.16 + 0.1 * tw} style={{ mixBlendMode: 'screen' }} />
+  </g>);
+};
