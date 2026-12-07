@@ -8,6 +8,14 @@ prompt = ("Transkripsi audio ini persis kata demi kata (bahasa Indonesia bercamp
           "Balas HANYA JSON: [{\"start\":0.0,\"end\":3.2,\"speaker\":\"Narator\",\"text\":\"...\"}]. Jangan merangkum, jangan menambah.")
 body = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/mp3", "data": b64}}, {"text": prompt}]}],
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+try:
+    r = json.load(urllib.request.urlopen(urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key}), timeout=60))
+    av = [x['name'].split('/')[-1] for x in r.get('models', []) if 'generateContent' in x.get('supportedGenerationMethods', [])]
+    print('TERSEDIA', av)
+    pref = [m for m in av if 'flash' in m and 'image' not in m and 'tts' not in m and 'live' not in m and 'lite' not in m]
+    models = models + [m for m in sorted(pref, reverse=True)[:4] if m not in models]
+except Exception as e:
+    print('LIST ERR', e)
 for m in models:
     for attempt in range(3):
         try:
