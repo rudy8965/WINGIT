@@ -54,3 +54,10 @@ HororJogloTerbengkalai, HororKampungSederhana, HororLimasanTua, HororPanggungKay
 - **Tumbuhan:** Trembesi, PohonAsam, PohonNangka, Jagung, Tebu, PohonTeh, PohonKopi, SemakBerduri, Ilalang, Enceng, Teratai, Anggrek, Kaktus, Pot.
 - **Perabot/props:** BaleBale, Dingklik, DipanKelambu, AlmariKaca, Ayunan, Pawon, Bantal, Koper, Caping, Sandal, Helm, Senter, Jerigen, Koran, Surat, Kamera, Kunci, Pisau, Tali, Paku.
 - **Atmosfer/cuaca:** ApiUnggun, Obor, Pelita, Hujan, Petir, KabutTebal, Embun, Percikan, Matahari, Pelangi, Siluet.
+
+## Katalog aset 6 (kelir/aset7.tsx), pratinjau: AsetSheet11 dan AsetSheet12
+- **Hewan:** Harimau (loreng, mata menyala; cocok untuk maung), Kuda, Sapi, BabiHutan, Rusa, Monyet, Elang, Bangau, Merpati, Cicak, Kelabang, Kalajengking, Siput, Ikan, KuraKura, Belut, Lalat, Kawanan (burung terbang).
+- **Latar dalam ruang:** DindingBilik, DindingPapan, DindingKapurRetak, Koridor, RuangKelas, RuangBawahTanah, Loteng, TanggaKayu, TanggaPutar, JendelaBesar, PintuGanda.
+- **Props horor:** KursiGoyang, Piano, Gramofon, KeretaBayi, KudaMainan, LoncengAngin, LukisanMata, PatungRusak, KakiMenggantung, BayanganJendela, Kandil.
+- **Rumah dan tempat:** RumahBelanda, RumahKontrakan, RumahSusun, RumahGedongTua, WarungKopi, TendaPasar.
+- **Ornamen/tekstur:** Batik, Parang, UkirKayu, Tegel, Lumut, Retakan, TambalanAtap.
