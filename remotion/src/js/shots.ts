@@ -18,7 +18,8 @@ export const JS: JShot[] = [
   S([1, 1.45], 'jrumah', {}, [narto(240, 790, 0.2, { aksi: 'palu', hold: 'palu', ap: 0 })], [1.05, 1.15], { ox: 230, oy: 800, pan: [30, 0] }),
   S([1.45, 2], 'jrumah', {}, [narto(240, 790, 0.22, { hold: 'palu', arm: [60, 0] })], [1.4, 1.5], { ox: 240, oy: 820 }),
   S([2, 3], 'jtoko', {}, [warga(260, 1150, 0.5, { dir: 1 }), P(820, 1150, 0.55, { w: true, dir: -1, lean: 3 })], [1.04, 1.12], { ox: 540, oy: 900 }),
-  S([3, 4], 'jbata', { top: true }, [P(700, 400, 0.5, { giant: true, dir: -1 })], [1.0, 1.18], { oy: 400, ox: 540, lum: 0.1 }),
+  S([3, 3.5], 'jrumah', { nop: true }, [warga([980, 760], GR, 0.14, { dir: -1, walk: 0.7 }), warga([90, 200], GR, 0.13, { walk: 0.7 })], [1.0, 1.06], { ox: 600, oy: 1106 }),
+  S([3.5, 4], 'jrumah', { nop: true }, [], [1.15, 1.5], { ox: 600, oy: 380 }),
   S([4, 4.5], 'jrumah', { rx: 0 }, [], [1.1, 1.3], { ox: 200, oy: 1050 }),
   S([4.5, 5], 'jrangka', { rows: 0, bata: 0.4 }, [narto(300, 1130, 0.4, { hold: 'palu', arm: [100, 0] })], [1.02, 1.15], { ox: 300, oy: 900 }),
   // 6-7 Dodi pulang
