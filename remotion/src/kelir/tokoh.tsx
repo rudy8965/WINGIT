@@ -21,28 +21,33 @@ const HEAD_F = 'M -40 -934 C -38 -966 -8 -982 20 -978 C 46 -974 56 -954 56 -934 
 const SANGGUL = 'M -44 -904 C -54 -956 -30 -992 14 -990 C 44 -988 60 -968 58 -946 C 38 -960 10 -954 -10 -938 C -22 -926 -28 -912 -32 -898 Z';
 const HIJAB = 'M -58 -870 C -72 -950 -38 -1004 18 -1002 C 50 -1000 66 -980 58 -952 L 44 -930 L 40 -902 L 42 -880 C 44 -864 44 -852 36 -846 C 50 -828 62 -806 70 -786 C 40 -770 -20 -772 -52 -788 C -50 -822 -56 -846 -58 -870 Z';
 
-export type TokohP = { x: number; y: number; s?: number; dir?: 1 | -1; t?: number; walk?: number; arm?: [number, number]; shirt?: string; lean?: number; look?: number; sit?: boolean; w?: boolean; hijab?: boolean; hat?: 'peci' | 'caping' | 'kopiah' | 'sorban' | 'none'; fat?: number; tall?: number; bald?: boolean; sarung?: boolean; hold?: 'tongkat' | 'cangkul' | 'none' };
+export type TokohP = { x: number; y: number; s?: number; dir?: 1 | -1; t?: number; walk?: number; arm?: [number, number]; shirt?: string; lean?: number; look?: number; sit?: boolean; w?: boolean; hijab?: boolean; hat?: 'peci' | 'caping' | 'kopiah' | 'sorban' | 'none'; fat?: number; tall?: number; bald?: boolean; sarung?: boolean; hold?: 'tongkat' | 'cangkul' | 'palu' | 'none'; aksi?: 'palu' | 'tunjuk' | 'takut' | 'menoleh' | 'none'; ap?: number };
 
-export const Tokoh: React.FC<TokohP> = ({ x, y, s = 0.42, dir = 1, t = 0, walk = 0, arm = [4, 10], shirt = '#120a06', lean = 0, look = 0, sit = false, w = false, hijab = false, hat = 'none', fat = 1, tall = 1, bald = false, sarung = false, hold = 'none' }) => {
+export const Tokoh: React.FC<TokohP> = ({ x, y, s = 0.42, dir = 1, t = 0, walk = 0, arm = [4, 10], shirt = '#120a06', lean = 0, look = 0, sit = false, w = false, hijab = false, hat = 'none', fat = 1, tall = 1, bald = false, sarung = false, hold = 'none', aksi = 'none', ap = 0 }) => {
   const sk = w || sarung;
+  const swg = 0.5 + 0.5 * Math.sin(ap * Math.PI * 2 - Math.PI / 2);
+  const sitY = sit ? 236 : 0;
   const ph = t * walk * Math.PI * 2, sw = walk ? Math.sin(ph) : 0, sw2 = walk ? Math.sin(ph + Math.PI) : 0;
   const br = Math.sin(t * 1.2) * 0.5 + 0.5, bob = walk ? -Math.abs(Math.sin(ph)) * 5 : 0;
   const hip: P = [0, -560], sh: P = [4, -790 - br * 2];
   const T1 = 300, T2 = 270, A1 = 215, A2 = 205;
   const leg = (a: number, kf: number): [P, P] => { const k: P = [hip[0] + T1 * Math.sin(rad(a)), hip[1] + T1 * Math.cos(rad(a))]; const an: P = [k[0] + T2 * Math.sin(rad(a - kf)), k[1] + T2 * Math.cos(rad(a - kf))]; return [k, an]; };
-  const aF = walk ? sw * 18 : 3, aB = walk ? sw2 * 18 : -3, kF = walk ? Math.max(0, -sw) * 34 + 4 : 4, kB = walk ? Math.max(0, -sw2) * 34 + 4 : 4;
+  const aF = sit ? 88 : walk ? sw * 18 : 3, aB = sit ? 80 : walk ? sw2 * 18 : -3, kF = sit ? 88 : walk ? Math.max(0, -sw) * 34 + 4 : 4, kB = sit ? 80 : walk ? Math.max(0, -sw2) * 34 + 4 : 4;
   const [kf1, af1] = leg(aF, kF), [kf2, af2] = leg(aB, kB);
   const arm_ = (a: number, b: number): [P, P] => { const e: P = [sh[0] + A1 * Math.sin(rad(a)), sh[1] + A1 * Math.cos(rad(a))]; const h: P = [e[0] + A2 * Math.sin(rad(a + b)), e[1] + A2 * Math.cos(rad(a + b))]; return [e, h]; };
   const a1 = arm[0] + (walk ? -sw * 12 : Math.sin(t * 0.9) * 1.2), a2 = arm[1] + (walk ? Math.max(0, sw) * 14 : 0), a3 = (walk ? sw * 12 : -4), a4 = (walk ? Math.max(0, -sw) * 14 : 6);
-  const [e1, h1] = arm_(a1, a2), [e2, h2] = arm_(a3, a4);
+  const B1 = aksi === 'palu' ? 165 - 120 * swg : aksi === 'tunjuk' ? 86 : aksi === 'takut' ? 62 + Math.sin(t * 9) * 3 : a1;
+  const B2 = aksi === 'palu' ? 10 + 30 * swg : aksi === 'tunjuk' ? 2 : aksi === 'takut' ? 52 : a2;
+  const B3 = aksi === 'takut' ? 48 + Math.sin(t * 8 + 1) * 3 : a3, B4 = aksi === 'takut' ? 60 : a4;
+  const [e1, h1] = arm_(B1, B2), [e2, h2] = arm_(B3, B4);
   const shoe = (an: P) => <path d={`M ${an[0] - 26} ${an[1] - 10} L ${an[0] + 22} ${an[1] - 10} C ${an[0] + 52} ${an[1] - 4} ${an[0] + 62} ${an[1] + 20} ${an[0] + 54} ${an[1] + 34} L ${an[0] - 28} ${an[1] + 34} Z`} fill={INK} />;
   const hand = (h: P, a: number) => <g transform={`translate(${h[0]} ${h[1]}) rotate(${-a})`} fill={INK}><path d="M -16 -6 C -20 20 -14 50 -4 60 C 8 66 18 56 18 40 C 22 26 20 8 16 -6 Z" /><path d="M 10 12 C 26 22 34 38 30 48 C 24 50 14 38 8 28 Z" /></g>;
   const sleeve = w ? '#2a1810' : shirt;
-  return (<g transform={`translate(${x} ${y + bob * s}) scale(${dir * s * fat} ${s * tall})`}>
+  return (<g transform={`translate(${x} ${y + (bob + sitY) * s}) scale(${dir * s * fat} ${s * tall})`}>
     <defs><linearGradient id="tsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={shirt} /><stop offset="0.55" stopColor={shirt} /><stop offset="1" stopColor={shirt} /></linearGradient></defs>
-    <g transform={`rotate(${lean} 0 -560)`}>
+    <g transform={`rotate(${lean + (aksi === 'takut' ? -7 : 0) + (aksi === 'palu' ? 4 * swg : 0)} 0 -560)`}>
       {/* lengan & kaki belakang (lebih gelap) */}
-      <g opacity={0.92}><Limb a={sh} b={e2} ra={30} rb={25} fill={w ? "#a9a290" : shirt} /><Limb a={e2} b={h2} ra={25} rb={20} fill={w ? "#a9a290" : shirt} />{hand(h2, a3 + a4)}</g>
+      <g opacity={0.92}><Limb a={sh} b={e2} ra={30} rb={25} fill={w ? "#a9a290" : shirt} /><Limb a={e2} b={h2} ra={25} rb={20} fill={w ? "#a9a290" : shirt} />{hand(h2, B3 + B4)}</g>
       {sk ? shoe([sw2 * 18, -34]) : <g><Limb a={hip} b={kf2} ra={46} rb={34} fill={INK} /><Limb a={kf2} b={af2} ra={34} rb={22} fill={INK} />{shoe(af2)}</g>}
       {/* batang tubuh */}
       <path d="M -44 -562 L 52 -562 C 56 -640 62 -720 62 -772 C 58 -808 16 -824 -14 -814 C -46 -802 -60 -770 -54 -700 C -52 -650 -48 -600 -44 -562 Z" fill={w ? '#2a1810' : 'url(#tsh)'} />
@@ -51,10 +56,10 @@ export const Tokoh: React.FC<TokohP> = ({ x, y, s = 0.42, dir = 1, t = 0, walk =
       {/* kaki depan */}
       {sk ? <g>{shoe([sw * 18, -34])}<path d={`M -52 -590 L 56 -590 C 64 -400 84 -200 ${90 + sw * 6} -26 L ${-70 + sw * 6} -26 C -66 -200 -58 -400 -52 -590 Z`} fill={sarung && !w ? '#2c2418' : INK} /></g> : <g><Limb a={hip} b={kf1} ra={48} rb={36} fill={INK} /><Limb a={kf1} b={af1} ra={36} rb={23} fill={INK} />{shoe(af1)}</g>}
       {/* lengan depan */}
-      <Limb a={sh} b={e1} ra={32} rb={26} fill={sleeve} /><Limb a={e1} b={h1} ra={26} rb={20} fill={sleeve} />{hand(h1, a1 + a2)}{hold === 'tongkat' && <Limb a={[h1[0], h1[1] + 20]} b={[h1[0] + 14, -2]} ra={9} rb={9} fill={INK} />}{hold === 'cangkul' && <g><Limb a={[h1[0] - 70, h1[1] - 150]} b={[h1[0] + 110, h1[1] + 330]} ra={9} rb={9} fill="#2a1a0c" /><path d={`M ${h1[0] + 96} ${h1[1] + 320} L ${h1[0] + 190} ${h1[1] + 352} L ${h1[0] + 124} ${h1[1] + 400} Z`} fill={INK} /></g>}
+      <Limb a={sh} b={e1} ra={32} rb={26} fill={sleeve} /><Limb a={e1} b={h1} ra={26} rb={20} fill={sleeve} />{hand(h1, B1 + B2)}{(hold === 'palu' || aksi === 'palu') && <g transform={`translate(${h1[0]} ${h1[1] + 10}) rotate(${-(B1 + B2) + 180})`}><rect x={-8} y={-10} width={16} height={190} rx={4} fill={INK} /><rect x={-42} y={-52} width={84} height={46} rx={6} fill={INK} /></g>}{hold === 'tongkat' && <Limb a={[h1[0], h1[1] + 20]} b={[h1[0] + 14, -2]} ra={9} rb={9} fill={INK} />}{hold === 'cangkul' && <g><Limb a={[h1[0] - 70, h1[1] - 150]} b={[h1[0] + 110, h1[1] + 330]} ra={9} rb={9} fill="#2a1a0c" /><path d={`M ${h1[0] + 96} ${h1[1] + 320} L ${h1[0] + 190} ${h1[1] + 352} L ${h1[0] + 124} ${h1[1] + 400} Z`} fill={INK} /></g>}
       {/* leher & kepala */}
       <path d="M -18 -850 L 30 -850 L 36 -796 L -22 -796 Z" fill={INK} />
-      <g transform={`rotate(${look * 6 + Math.sin(t * 0.5) * 1.4} 0 -840)`}>{w ? (hijab ? <g><path d={HEAD_F} fill={INK} /><path d={HIJAB} fill={INK} /></g> : <g><path d={HEAD_F} fill={INK} /><path d={SANGGUL} fill={INK} /><circle cx={-48} cy={-930} r={34} fill={INK} /></g>) : <g><path d={HEAD} fill={INK} />{!bald && hat !== 'caping' && <path d={HAIR} fill={INK} />}{hat === 'peci' && <path d="M -48 -950 L -44 -1008 C -14 -1024 50 -1024 74 -1008 L 76 -952 C 44 -972 -10 -970 -48 -950 Z" fill="#0a0604" />}{hat === 'kopiah' && <path d="M -46 -946 C -46 -1000 40 -1014 72 -960 C 40 -972 -6 -968 -46 -946 Z" fill="#d8d0bc" />}{hat === 'sorban' && <path d="M -54 -930 C -64 -1000 -10 -1030 40 -1018 C 80 -1004 82 -950 70 -930 C 40 -950 -10 -950 -54 -930 Z" fill="#cfc7b2" />}{hat === 'caping' && <g><path d="M -150 -950 L 12 -1060 L 170 -950 C 90 -932 -70 -932 -150 -950 Z" fill="#1a1007" /><path d="M -150 -950 C -70 -932 90 -932 170 -950" fill="none" stroke="#6b5632" strokeWidth={4} opacity={0.6} /></g>}</g>}</g>
+      <g transform={`rotate(${(aksi === 'menoleh' ? 10 * Math.sin(ap * Math.PI) : look * 6) + (aksi === 'takut' ? -8 : 0) + Math.sin(t * 0.5) * 1.4} 0 -840)`}>{w ? (hijab ? <g><path d={HEAD_F} fill={INK} /><path d={HIJAB} fill={INK} /></g> : <g><path d={HEAD_F} fill={INK} /><path d={SANGGUL} fill={INK} /><circle cx={-48} cy={-930} r={34} fill={INK} /></g>) : <g><path d={HEAD} fill={INK} />{!bald && hat !== 'caping' && <path d={HAIR} fill={INK} />}{hat === 'peci' && <path d="M -48 -950 L -44 -1008 C -14 -1024 50 -1024 74 -1008 L 76 -952 C 44 -972 -10 -970 -48 -950 Z" fill="#0a0604" />}{hat === 'kopiah' && <path d="M -46 -946 C -46 -1000 40 -1014 72 -960 C 40 -972 -6 -968 -46 -946 Z" fill="#d8d0bc" />}{hat === 'sorban' && <path d="M -54 -930 C -64 -1000 -10 -1030 40 -1018 C 80 -1004 82 -950 70 -930 C 40 -950 -10 -950 -54 -930 Z" fill="#cfc7b2" />}{hat === 'caping' && <g><path d="M -150 -950 L 12 -1060 L 170 -950 C 90 -932 -70 -932 -150 -950 Z" fill="#1a1007" /><path d="M -150 -950 C -70 -932 90 -932 170 -950" fill="none" stroke="#6b5632" strokeWidth={4} opacity={0.6} /></g>}</g>}</g>
     </g>
   </g>);
 };
