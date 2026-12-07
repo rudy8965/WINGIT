@@ -1,4 +1,5 @@
 import React from 'react';
+import { AsetSheet } from './kelir/AsetSheet';
 import { TaliRefEp } from './taliref/Ep';
 import { ThumbSari } from './sari/Thumb';
 import { LifeDemo } from './life/Demo';
@@ -57,6 +58,7 @@ export const Root: React.FC = () => (
     <Composition id="Kelir3DTest" component={Room3D} durationInFrames={360} fps={60} width={1080} height={1920} />
     <Composition id="PanggilKelir" component={PanggilEp} durationInFrames={Math.round(PAK_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="JanganKelir" component={JanganEp} durationInFrames={Math.round(JNG_DUR * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="AsetSheet" component={AsetSheet} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="BubrahKelir" component={KelirEp} durationInFrames={Math.round(KEL_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="KandangBubrah169" component={BubrahEpWide} durationInFrames={Math.round(BUB_DUR * 60)} fps={60} width={1920} height={1080} />
     <Composition id="KandangBubrah" component={BubrahEp} durationInFrames={Math.round(BUB_DUR * 60)} fps={60} width={1080} height={1920} />

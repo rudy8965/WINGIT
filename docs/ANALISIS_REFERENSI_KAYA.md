@@ -1,0 +1,25 @@
+# Bedah video referensi "Jangan Diselesaikan" (kualitas yang dikejar)
+
+Sumber: 20 frame dari video referensi (tiap 12 dtk). Aturan ini jadi ukuran untuk semua video berikutnya.
+
+## Temuan
+1. **Satu sumber cahaya hangat** (oranye/amber) memenuhi seluruh panel; ada vinyet gelap di tepi dan butiran kertas halus. Bukan banyak warna.
+2. **Panel adegan** berbentuk persegi panjang di tengah layar dengan pita hitam atas-bawah; judul kecil di atas, subtitle di bawah panel.
+3. **Satu benda besar yang detail** jadi bintang tiap shot: perancah bambu bersilang, rak penuh puluhan toples dan botol, dinding bata dengan tiap batu terlihat, meja dengan lilin menyala, keranjang, pintu berpanel.
+4. **Tokoh kecil** (10–25% tinggi panel) di tengah benda-benda besar, atau close-up raksasa untuk emosi (siluet besar memegang palu). Tidak ada tokoh sedang yang berdiri kosong di tengah.
+5. **Lantai berperspektif**: ubin/papan bergaris menyempit ke titik hilang, membuat ruang terasa dalam.
+6. **Bayangan di dinding**: bayangan tokoh jatuh di dinding belakang (lebih besar dan samar), memberi kedalaman.
+7. **Tekstur permukaan**: bata bergaris, anyaman, kisi pintu, retak, debu/percik cahaya kecil.
+8. **Props sesuai narasi** dan terbaca sebagai siluet jelas (lilin, keranjang, palu putih, lentera di tangan).
+9. **Kamera**: tiap kalimat ganti shot; kontras antara shot lebar dan close-up.
+
+## Aturan terukur untuk adegan baru
+- Minimal 4 lapis (langit/dinding belakang, struktur utama, benda tengah, depan buram).
+- 1 benda bintang berdetail + 6 atau lebih benda pendukung.
+- Tokoh maksimal 25% tinggi panel kecuali close-up yang disengaja.
+- Lantai berperspektif untuk adegan dalam rumah; bayangan tokoh di dinding.
+- 1 elemen hidup (api berkedip, debu, kunang-kunang, asap).
+- Satu palet hangat per adegan; kontras tinggi hanya untuk tokoh dan benda bintang.
+
+## Pustaka aset (kelir/aset.tsx)
+Perancah, RakToples, TembokBata, LantaiPerspektif, MejaLilin, Keranjang, BayanganDinding, PagarBambu, Sumur, Gentong, JemuranBambu, Lumbung, KursiRotan, Dipan2, PohonPisang, TiangListrik.
