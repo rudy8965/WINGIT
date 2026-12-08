@@ -1,0 +1,82 @@
+name: Render Rentang Frame
+on:
+  workflow_dispatch:
+    inputs:
+      composition: { description: 'ID komposisi', required: true, default: 'DesaMagrib' }
+      start: { description: 'Frame awal', required: true, default: '7500' }
+      end: { description: 'Frame akhir (inklusif)', required: true, default: '9999' }
+      chunk: { description: 'Frame per potongan', required: true, default: '313' }
+      crf: { description: 'Kualitas x264', required: true, default: '18' }
+      old_run: { description: 'ID run lama berisi bagian lain (kosong = tanpa gabung)', required: false, default: '' }
+      replace_part: { description: 'Nomor bagian lama yang diganti', required: false, default: '3' }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          s,e,c=int("${{ inputs.start }}"),int("${{ inputs.end }}"),int("${{ inputs.chunk }}")
+          out=[];i=0
+          while s<=e:
+              out.append({"i":i,"s":s,"e":min(s+c-1,e)}); s+=c; i+=1
+          print("parts="+json.dumps(out))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        p: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - working-directory: remotion
+        run: npm ci
+      - name: Render potongan
+        working-directory: remotion
+        run: |
+          CHROME=$(command -v google-chrome || command -v chromium || true)
+          mkdir -p out
+          N=$(printf "%02d" ${{ matrix.p.i }})
+          for TRY in 1 2 3; do npx remotion render src/index.ts "${{ inputs.composition }}" "out/x$N.mp4" --frames=${{ matrix.p.s }}-${{ matrix.p.e }} \
+            --crf="${{ inputs.crf }}" --timeout=900000 --gl=angle --concurrency=$(( $(nproc) > 3 ? $(nproc) / 2 : 2 )) --browser-executable="$CHROME" --chrome-mode=chrome-for-testing && break || { echo "percobaan $TRY gagal"; sleep 5; }; done; test -f "out/x$N.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: "rpart${{ matrix.p.i }}", path: "remotion/out/x*.mp4", retention-days: 14 }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { path: new, pattern: 'rpart*' }
+      - if: ${{ inputs.old_run != '' }}
+        uses: actions/download-artifact@v4
+        with: { path: old, pattern: 'part*', run-id: "${{ inputs.old_run }}", github-token: "${{ github.token }}" }
+      - name: Gabung
+        run: |
+          : > list.txt
+          if [ -d old ]; then
+            for f in $(ls old/*/part*.mp4 | sort -V); do
+              n=$(basename $f .mp4 | sed 's/part//')
+              [ "$n" -lt "${{ inputs.replace_part }}" ] && echo "file '$PWD/$f'" >> list.txt
+            done
+          fi
+          for f in $(ls new/*/x*.mp4 | sort -V); do echo "file '$PWD/$f'" >> list.txt; done
+          if [ -d old ]; then
+            for f in $(ls old/*/part*.mp4 | sort -V); do
+              n=$(basename $f .mp4 | sed 's/part//')
+              [ "$n" -gt "${{ inputs.replace_part }}" ] && echo "file '$PWD/$f'" >> list.txt
+            done
+          fi
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c:v copy -c:a aac -b:a 192k "${{ inputs.composition }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.composition }}-lengkap", path: "${{ inputs.composition }}.mp4", retention-days: 14 }
