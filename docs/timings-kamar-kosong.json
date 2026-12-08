@@ -1,0 +1,482 @@
+[
+ {
+  "start": 0.0,
+  "end": 9.73,
+  "speaker": "Narator",
+  "text": "Konon, di sebuah kampung tua di Jawa, ada sebuah kamar kos yang tidak pernah disewakan lagi sejak penghuninya meninggal secara misterius.",
+  "k": 0,
+  "scene": 1,
+  "speech": [
+   0.08,
+   9.61
+  ]
+ },
+ {
+  "start": 9.73,
+  "end": 13.0,
+  "speaker": "Narator",
+  "text": "Orang-orang menyebutnya kamar nomor tujuh.",
+  "k": 1,
+  "scene": 2,
+  "speech": [
+   9.81,
+   12.88
+  ]
+ },
+ {
+  "start": 13.0,
+  "end": 17.27,
+  "speaker": "Narator",
+  "text": "Awalnya, tidak ada yang percaya dengan cerita itu.",
+  "k": 2,
+  "scene": 3,
+  "speech": [
+   13.08,
+   17.15
+  ]
+ },
+ {
+  "start": 17.27,
+  "end": 27.79,
+  "speaker": "Narator",
+  "text": "Sampai suatu malam, seorang pemuda bernama Arga terpaksa menyewa kamar tersebut karena tidak menemukan tempat tinggal lain.",
+  "k": 3,
+  "scene": 3,
+  "speech": [
+   17.35,
+   27.67
+  ]
+ },
+ {
+  "start": 27.79,
+  "end": 29.81,
+  "speaker": "Narator",
+  "text": "Pemilik kos sempat berpesan.",
+  "k": 4,
+  "scene": 4,
+  "speech": [
+   27.87,
+   29.69
+  ]
+ },
+ {
+  "start": 29.81,
+  "end": 35.67,
+  "speaker": "Pemilik Kos",
+  "text": "Kalau malam, jangan pernah membuka pintu kamar kalau ada yang mengetuk tiga kali.",
+  "k": 5,
+  "scene": 4,
+  "speech": [
+   29.89,
+   35.55
+  ]
+ },
+ {
+  "start": 35.67,
+  "end": 40.51,
+  "speaker": "Pemilik Kos",
+  "text": "Apalagi kalau suara yang memanggil itu suara orang yang kamu kenal.",
+  "k": 6,
+  "scene": 4,
+  "speech": [
+   35.75,
+   40.39
+  ]
+ },
+ {
+  "start": 40.51,
+  "end": 41.9,
+  "speaker": "Narator",
+  "text": "Arga hanya tertawa mendengarnya.",
+  "k": 7,
+  "scene": 5,
+  "speech": [
+   40.59,
+   41.78
+  ]
+ },
+ {
+  "start": 41.9,
+  "end": 43.72,
+  "speaker": "Narator",
+  "text": "Malam pertama berlalu tanpa kejadian aneh.",
+  "k": 8,
+  "scene": 5,
+  "speech": [
+   41.98,
+   43.6
+  ]
+ },
+ {
+  "start": 43.72,
+  "end": 52.02,
+  "speaker": "Narator",
+  "text": "Namun tepat pukul dua belas malam, terdengar suara ketukan dari pintu kamarnya.",
+  "k": 9,
+  "scene": 6,
+  "speech": [
+   43.8,
+   51.9
+  ]
+ },
+ {
+  "start": 52.02,
+  "end": 53.49,
+  "speaker": "Narator",
+  "text": "Tok… tok… tok…",
+  "k": 10,
+  "scene": 6,
+  "speech": [
+   52.1,
+   53.37
+  ]
+ },
+ {
+  "start": 53.49,
+  "end": 56.08,
+  "speaker": "Suara",
+  "text": "Arga… bukakan pintunya. Ini Ibu.",
+  "k": 11,
+  "scene": 7,
+  "speech": [
+   53.57,
+   55.96
+  ]
+ },
+ {
+  "start": 56.08,
+  "end": 57.13,
+  "speaker": "Narator",
+  "text": "Arga terdiam.",
+  "k": 12,
+  "scene": 7,
+  "speech": [
+   56.16,
+   57.01
+  ]
+ },
+ {
+  "start": 57.13,
+  "end": 58.98,
+  "speaker": "Narator",
+  "text": "Ia mengenali suara itu.",
+  "k": 13,
+  "scene": 7,
+  "speech": [
+   57.21,
+   58.86
+  ]
+ },
+ {
+  "start": 58.98,
+  "end": 60.68,
+  "speaker": "Narator",
+  "text": "Suara ibunya sendiri.",
+  "k": 14,
+  "scene": 7,
+  "speech": [
+   59.06,
+   60.56
+  ]
+ },
+ {
+  "start": 60.68,
+  "end": 65.82,
+  "speaker": "Narator",
+  "text": "Padahal, ibunya tinggal ratusan kilometer dari tempat kos tersebut.",
+  "k": 15,
+  "scene": 8,
+  "speech": [
+   60.76,
+   65.7
+  ]
+ },
+ {
+  "start": 65.82,
+  "end": 69.2,
+  "speaker": "Suara",
+  "text": "Arga… Ibu kedinginan. Bukakan pintunya, Nak.",
+  "k": 16,
+  "scene": 8,
+  "speech": [
+   65.9,
+   69.08
+  ]
+ },
+ {
+  "start": 69.2,
+  "end": 72.5,
+  "speaker": "Narator",
+  "text": "Dengan tubuh gemetar, Arga mendekati pintu.",
+  "k": 17,
+  "scene": 8,
+  "speech": [
+   69.28,
+   72.38
+  ]
+ },
+ {
+  "start": 72.5,
+  "end": 77.64,
+  "speaker": "Narator",
+  "text": "Tangannya hampir menyentuh gagang pintu ketika ponselnya berdering.",
+  "k": 18,
+  "scene": 8,
+  "speech": [
+   72.58,
+   77.52
+  ]
+ },
+ {
+  "start": 77.64,
+  "end": 79.61,
+  "speaker": "Narator",
+  "text": "Ternyata ibunya menelepon.",
+  "k": 19,
+  "scene": 9,
+  "speech": [
+   77.72,
+   79.49
+  ]
+ },
+ {
+  "start": 79.61,
+  "end": 81.58,
+  "speaker": "Narator",
+  "text": "Arga segera mengangkatnya.",
+  "k": 20,
+  "scene": 9,
+  "speech": [
+   79.69,
+   81.46
+  ]
+ },
+ {
+  "start": 81.58,
+  "end": 85.36,
+  "speaker": "Ibu",
+  "text": "Le… kamu di mana? Ibu dari tadi mencoba menelepon.",
+  "k": 21,
+  "scene": 9,
+  "speech": [
+   81.66,
+   85.24
+  ]
+ },
+ {
+  "start": 85.36,
+  "end": 88.49,
+  "speaker": "Narator",
+  "text": "Dengan suara bergetar, Arga menjawab,",
+  "k": 22,
+  "scene": 10,
+  "speech": [
+   85.44,
+   88.37
+  ]
+ },
+ {
+  "start": 88.49,
+  "end": 90.61,
+  "speaker": "Arga",
+  "text": "Bu… Ibu sekarang di mana?",
+  "k": 23,
+  "scene": 10,
+  "speech": [
+   88.57,
+   90.49
+  ]
+ },
+ {
+  "start": 90.61,
+  "end": 91.96,
+  "speaker": "Narator",
+  "text": "Ibunya menjawab,",
+  "k": 24,
+  "scene": 10,
+  "speech": [
+   90.69,
+   91.84
+  ]
+ },
+ {
+  "start": 91.96,
+  "end": 93.82,
+  "speaker": "Ibu",
+  "text": "Di rumah, Nak. Kenapa?",
+  "k": 25,
+  "scene": 10,
+  "speech": [
+   92.04,
+   93.7
+  ]
+ },
+ {
+  "start": 93.82,
+  "end": 96.87,
+  "speaker": "Narator",
+  "text": "Arga langsung menoleh ke arah pintu.",
+  "k": 26,
+  "scene": 10,
+  "speech": [
+   93.9,
+   96.75
+  ]
+ },
+ {
+  "start": 96.87,
+  "end": 101.1,
+  "speaker": "Narator",
+  "text": "Sebab suara yang sama kembali terdengar dari luar.",
+  "k": 27,
+  "scene": 10,
+  "speech": [
+   96.95,
+   100.98
+  ]
+ },
+ {
+  "start": 101.1,
+  "end": 105.58,
+  "speaker": "Suara",
+  "text": "Arga… jangan percaya sama perempuan yang meneleponmu.",
+  "k": 28,
+  "scene": 10,
+  "speech": [
+   101.18,
+   105.46
+  ]
+ },
+ {
+  "start": 105.58,
+  "end": 108.43,
+  "speaker": "Narator",
+  "text": "Tiba-tiba gagang pintu bergerak sendiri.",
+  "k": 29,
+  "scene": 11,
+  "speech": [
+   105.66,
+   108.31
+  ]
+ },
+ {
+  "start": 108.43,
+  "end": 108.86,
+  "speaker": "Narator",
+  "text": "Pelan…",
+  "k": 30,
+  "scene": 11,
+  "speech": [
+   108.51,
+   108.74
+  ]
+ },
+ {
+  "start": 108.86,
+  "end": 109.86,
+  "speaker": "Narator",
+  "text": "Semakin cepat…",
+  "k": 31,
+  "scene": 11,
+  "speech": [
+   108.94,
+   109.74
+  ]
+ },
+ {
+  "start": 109.86,
+  "end": 113.43,
+  "speaker": "Narator",
+  "text": "Lalu terdengar suara tawa seorang perempuan.",
+  "k": 32,
+  "scene": 12,
+  "speech": [
+   109.94,
+   113.31
+  ]
+ },
+ {
+  "start": 113.43,
+  "end": 118.0,
+  "speaker": "Narator",
+  "text": "Pagi harinya, pemilik kos menemukan kamar nomor tujuh terbuka.",
+  "k": 33,
+  "scene": 13,
+  "speech": [
+   113.51,
+   117.88
+  ]
+ },
+ {
+  "start": 118.0,
+  "end": 119.99,
+  "speaker": "Narator",
+  "text": "Tidak ada Arga di dalamnya.",
+  "k": 34,
+  "scene": 13,
+  "speech": [
+   118.08,
+   119.87
+  ]
+ },
+ {
+  "start": 119.99,
+  "end": 123.38,
+  "speaker": "Narator",
+  "text": "Hanya ponselnya yang tergeletak di atas kasur.",
+  "k": 35,
+  "scene": 13,
+  "speech": [
+   120.07,
+   123.26
+  ]
+ },
+ {
+  "start": 123.38,
+  "end": 129.57,
+  "speaker": "Narator",
+  "text": "Dan sebuah pesan suara yang belum sempat terkirim kepada ibunya.",
+  "k": 36,
+  "scene": 14,
+  "speech": [
+   123.46,
+   129.45
+  ]
+ },
+ {
+  "start": 129.57,
+  "end": 132.09,
+  "speaker": "Narator",
+  "text": "Isinya hanya satu kalimat…",
+  "k": 37,
+  "scene": 14,
+  "speech": [
+   129.65,
+   131.97
+  ]
+ },
+ {
+  "start": 132.09,
+  "end": 136.97,
+  "speaker": "Arga",
+  "text": "Bu… ternyata yang mengetuk pintu itu bukan hantu yang ingin masuk…",
+  "k": 38,
+  "scene": 15,
+  "speech": [
+   132.17,
+   136.85
+  ]
+ },
+ {
+  "start": 136.97,
+  "end": 139.49,
+  "speaker": "Arga",
+  "text": "Dia adalah aku… yang ingin keluar.",
+  "k": 39,
+  "scene": 15,
+  "speech": [
+   137.05,
+   139.37
+  ]
+ }
+]
