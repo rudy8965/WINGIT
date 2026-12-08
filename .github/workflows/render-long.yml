@@ -30,7 +30,7 @@ jobs:
           CHROME=$(command -v google-chrome || command -v chromium || true)
           mkdir -p out
           for TRY in 1 2 3; do npx remotion render src/index.ts "${{ inputs.composition }}" "out/part${{ matrix.part }}.mp4" --frames=$S-$E \
-            --crf="${{ inputs.crf }}" --timeout=240000 --gl=angle --concurrency=$(( $(nproc) > 3 ? $(nproc) / 2 : 2 )) --browser-executable="$CHROME" --chrome-mode=chrome-for-testing && break || { echo "percobaan $TRY gagal"; sleep 5; }; done; test -f "out/part${{ matrix.part }}.mp4"
+            --crf="${{ inputs.crf }}" --timeout=900000 --gl=angle --concurrency=$(( $(nproc) > 3 ? $(nproc) / 2 : 2 )) --browser-executable="$CHROME" --chrome-mode=chrome-for-testing && break || { echo "percobaan $TRY gagal"; sleep 5; }; done; test -f "out/part${{ matrix.part }}.mp4"
       - uses: actions/upload-artifact@v4
         with: { name: "part${{ matrix.part }}", path: "remotion/out/part${{ matrix.part }}.mp4", retention-days: 14, if-no-files-found: ignore }
   join:
