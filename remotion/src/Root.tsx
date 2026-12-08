@@ -26,6 +26,8 @@ import { ThumbJNG } from './kelir/ThumbJNG';
 import { PanggilEp, JNG_DUR as PAK_DUR } from './pa/Ep';
 import { KamarEp, KK_DUR } from './km/Ep';
 import { ThumbKK } from './km/ThumbKK';
+import { DesaEp, DM_DUR } from './dm/Ep';
+import { ThumbDM } from './dm/ThumbDM';
 import { Room3D } from './kelir/Room3D';
 import { OrangTest } from './kelir/OrangTest';
 import { BubrahEp, BubrahEpWide, BUB_DUR } from './bubrah/Ep';
@@ -76,6 +78,8 @@ export const Root: React.FC = () => (
     <Composition id="ThumbJNG" component={ThumbJNG} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="ThumbPAK" component={ThumbPAK} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="ThumbKK" component={ThumbKK} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="ThumbDM" component={ThumbDM} durationInFrames={1} fps={60} width={1920} height={1080} />
+    <Composition id="DesaMagrib" component={DesaEp} durationInFrames={Math.round(DM_DUR * 60)} fps={60} width={1920} height={1080} />
     <Composition id="KamarKosong" component={KamarEp} durationInFrames={Math.round(KK_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="PanggilKelir" component={PanggilEp} durationInFrames={Math.round(PAK_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="JanganKelir" component={JanganEp} durationInFrames={Math.round(JNG_DUR * 60)} fps={60} width={1080} height={1920} />

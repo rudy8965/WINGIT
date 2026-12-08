@@ -1,0 +1,1806 @@
+[
+ {
+  "start": 0.0,
+  "end": 6.78,
+  "speaker": "Narator",
+  "text": "Pernahkah kalian mendengar cerita tentang sebuah desa yang hanya bisa ditemukan sebelum matahari terbenam?",
+  "k": 0,
+  "speech": [
+   0.1,
+   6.63
+  ]
+ },
+ {
+  "start": 6.78,
+  "end": 15.31,
+  "speaker": "Narator",
+  "text": "Desa yang terlihat biasa saja pada siang hari, tetapi berubah menjadi tempat yang sangat berbeda ketika malam tiba.",
+  "k": 1,
+  "speech": [
+   6.88,
+   15.16
+  ]
+ },
+ {
+  "start": 15.31,
+  "end": 25.15,
+  "speaker": "Narator",
+  "text": "Rumah-rumahnya masih berdiri. Lampu-lampu masih menyala. Bahkan suara orang-orang yang sedang berbincang masih terdengar dari dalam rumah.",
+  "k": 2,
+  "speech": [
+   15.41,
+   25.0
+  ]
+ },
+ {
+  "start": 25.15,
+  "end": 26.5,
+  "speaker": "Narator",
+  "text": "Namun, ada satu hal yang tidak masuk akal.",
+  "k": 3,
+  "speech": [
+   25.25,
+   26.35
+  ]
+ },
+ {
+  "start": 26.5,
+  "end": 33.54,
+  "speaker": "Narator",
+  "text": "Tidak ada satu pun manusia yang benar-benar tinggal di sana.",
+  "k": 4,
+  "speech": [
+   26.6,
+   33.39
+  ]
+ },
+ {
+  "start": 33.54,
+  "end": 44.71,
+  "speaker": "Narator",
+  "text": "Konon, siapa pun yang melewati desa itu setelah magrib, tidak boleh sekali-kali berhenti. Sebab, jika seseorang sampai menginjakkan kaki di sana ketika malam sudah tiba, belum tentu ia bisa menemukan jalan pulang.",
+  "k": 5,
+  "speech": [
+   33.64,
+   44.56
+  ]
+ },
+ {
+  "start": 44.71,
+  "end": 51.46,
+  "speaker": "Narator",
+  "text": "Cerita ini bermula dari seorang sopir bernama Jatmiko.",
+  "k": 6,
+  "speech": [
+   44.81,
+   51.31
+  ]
+ },
+ {
+  "start": 51.46,
+  "end": 66.16,
+  "speaker": "Narator",
+  "text": "Setiap minggu, Jatmiko selalu melewati jalur pegunungan untuk mengantarkan barang ke beberapa kota. Ia sudah sangat mengenal jalan tersebut. Tikungannya, jembatannya, bahkan pohon-pohon besar yang tumbuh di sepanjang perjalanan.",
+  "k": 7,
+  "speech": [
+   51.56,
+   66.01
+  ]
+ },
+ {
+  "start": 66.16,
+  "end": 73.85,
+  "speaker": "Narator",
+  "text": "Namun, pada suatu malam, ia mengalami kejadian yang membuatnya tidak pernah berani melewati jalur itu lagi.",
+  "k": 8,
+  "speech": [
+   66.26,
+   73.7
+  ]
+ },
+ {
+  "start": 73.85,
+  "end": 85.38,
+  "speaker": "Narator",
+  "text": "Malam itu, Jatmiko sedang mengendarai mobil bak terbuka. Jam di dashboard menunjukkan pukul setengah sebelas malam. Hujan baru saja berhenti, menyisakan kabut tebal yang menutupi jalan.",
+  "k": 9,
+  "speech": [
+   73.95,
+   85.23
+  ]
+ },
+ {
+  "start": 85.38,
+  "end": 90.08,
+  "speaker": "Narator",
+  "text": "Karena merasa lelah, Jatmiko memutuskan untuk mencari warung kopi.",
+  "k": 10,
+  "speech": [
+   85.48,
+   89.93
+  ]
+ },
+ {
+  "start": 90.08,
+  "end": 94.31,
+  "speaker": "Narator",
+  "text": "Tidak lama kemudian, ia melihat sebuah desa di pinggir jalan.",
+  "k": 11,
+  "speech": [
+   90.18,
+   94.16
+  ]
+ },
+ {
+  "start": 94.31,
+  "end": 95.68,
+  "speaker": "Narator",
+  "text": "Anehnya, desa itu terlihat sangat ramai.",
+  "k": 12,
+  "speech": [
+   94.41,
+   95.53
+  ]
+ },
+ {
+  "start": 95.68,
+  "end": 109.18,
+  "speaker": "Narator",
+  "text": "Lampu rumah menyala terang. Beberapa orang terlihat duduk di depan rumah. Ada anak-anak yang sedang bermain, sementara beberapa warga tampak sedang berbincang di dekat pos ronda.",
+  "k": 13,
+  "speech": [
+   95.78,
+   109.03
+  ]
+ },
+ {
+  "start": 109.18,
+  "end": 111.05,
+  "speaker": "Narator",
+  "text": "Jatmiko merasa lega.",
+  "k": 14,
+  "speech": [
+   109.28,
+   110.9
+  ]
+ },
+ {
+  "start": 111.05,
+  "end": 114.36,
+  "speaker": "Narator",
+  "text": "Akhirnya ia menemukan tempat untuk beristirahat.",
+  "k": 15,
+  "speech": [
+   111.15,
+   114.21
+  ]
+ },
+ {
+  "start": 114.36,
+  "end": 123.14,
+  "speaker": "Narator",
+  "text": "Ia menghentikan mobil di dekat sebuah warung kecil yang masih buka. Di depan warung itu, seorang nenek sedang duduk sambil mengipasi dirinya.",
+  "k": 16,
+  "speech": [
+   114.46,
+   122.99
+  ]
+ },
+ {
+  "start": 123.14,
+  "end": 124.05,
+  "speaker": "Jatmiko",
+  "text": "Bu, masih ada kopi?",
+  "k": 17,
+  "speech": [
+   123.24,
+   123.9
+  ]
+ },
+ {
+  "start": 124.05,
+  "end": 128.24,
+  "speaker": "Narator",
+  "text": "Nenek itu mengangkat wajahnya perlahan.",
+  "k": 18,
+  "speech": [
+   124.15,
+   128.09
+  ]
+ },
+ {
+  "start": 128.24,
+  "end": 129.47,
+  "speaker": "Nenek",
+  "text": "Ada, Nak. Silakan duduk.",
+  "k": 19,
+  "speech": [
+   128.34,
+   129.32
+  ]
+ },
+ {
+  "start": 129.47,
+  "end": 133.89,
+  "speaker": "Narator",
+  "text": "Jatmiko kemudian memesan kopi hitam dan gorengan.",
+  "k": 20,
+  "speech": [
+   129.57,
+   133.74
+  ]
+ },
+ {
+  "start": 133.89,
+  "end": 138.69,
+  "speaker": "Narator",
+  "text": "Sambil menikmati kopi, ia memperhatikan suasana desa tersebut.",
+  "k": 21,
+  "speech": [
+   133.99,
+   138.54
+  ]
+ },
+ {
+  "start": 138.69,
+  "end": 141.08,
+  "speaker": "Narator",
+  "text": "Ada sesuatu yang terasa aneh.",
+  "k": 22,
+  "speech": [
+   138.79,
+   140.93
+  ]
+ },
+ {
+  "start": 141.08,
+  "end": 151.82,
+  "speaker": "Narator",
+  "text": "Semua orang yang ia lihat sejak tadi memiliki wajah yang sangat pucat. Tidak ada yang tersenyum. Tidak ada suara kendaraan. Bahkan tidak terdengar suara anjing menggonggong seperti desa pada umumnya.",
+  "k": 23,
+  "speech": [
+   141.18,
+   151.67
+  ]
+ },
+ {
+  "start": 151.82,
+  "end": 156.04,
+  "speaker": "Narator",
+  "text": "Tetapi Jatmiko tidak terlalu memikirkannya.",
+  "k": 24,
+  "speech": [
+   151.92,
+   155.89
+  ]
+ },
+ {
+  "start": 156.04,
+  "end": 159.36,
+  "speaker": "Narator",
+  "text": "Ia menganggap mungkin warga desa memang sedang kelelahan.",
+  "k": 25,
+  "speech": [
+   156.14,
+   159.21
+  ]
+ },
+ {
+  "start": 159.36,
+  "end": 165.56,
+  "speaker": "Narator",
+  "text": "Setelah menghabiskan kopi, Jatmiko bertanya kepada nenek pemilik warung.",
+  "k": 26,
+  "speech": [
+   159.46,
+   165.41
+  ]
+ },
+ {
+  "start": 165.56,
+  "end": 168.76,
+  "speaker": "Jatmiko",
+  "text": "Bu, kalau mau keluar dari desa ini lewat mana?",
+  "k": 27,
+  "speech": [
+   165.66,
+   168.61
+  ]
+ },
+ {
+  "start": 168.76,
+  "end": 173.12,
+  "speaker": "Narator",
+  "text": "Nenek itu mendadak berhenti mengelap gelas.",
+  "k": 28,
+  "speech": [
+   168.86,
+   172.97
+  ]
+ },
+ {
+  "start": 173.12,
+  "end": 176.15,
+  "speaker": "Nenek",
+  "text": "Lho, memangnya Nak Jatmiko mau ke mana?",
+  "k": 29,
+  "speech": [
+   173.22,
+   176.0
+  ]
+ },
+ {
+  "start": 176.15,
+  "end": 177.01,
+  "speaker": "Narator",
+  "text": "Jatmiko terkejut.",
+  "k": 30,
+  "speech": [
+   176.25,
+   176.86
+  ]
+ },
+ {
+  "start": 177.01,
+  "end": 179.42,
+  "speaker": "Jatmiko",
+  "text": "Bagaimana Ibu tahu nama saya?",
+  "k": 31,
+  "speech": [
+   177.11,
+   179.27
+  ]
+ },
+ {
+  "start": 179.42,
+  "end": 181.3,
+  "speaker": "Narator",
+  "text": "Nenek itu tidak menjawab.",
+  "k": 32,
+  "speech": [
+   179.52,
+   181.15
+  ]
+ },
+ {
+  "start": 181.3,
+  "end": 185.53,
+  "speaker": "Narator",
+  "text": "Ia hanya menunjuk ke arah jalan di belakang warung.",
+  "k": 33,
+  "speech": [
+   181.4,
+   185.38
+  ]
+ },
+ {
+  "start": 185.53,
+  "end": 188.67,
+  "speaker": "Nenek",
+  "text": "Kalau mau pulang, jangan lewat jalan yang ada pohon beringinnya.",
+  "k": 34,
+  "speech": [
+   185.63,
+   188.52
+  ]
+ },
+ {
+  "start": 188.67,
+  "end": 190.38,
+  "speaker": "Narator",
+  "text": "Jatmiko semakin bingung.",
+  "k": 35,
+  "speech": [
+   188.77,
+   190.23
+  ]
+ },
+ {
+  "start": 190.38,
+  "end": 193.09,
+  "speaker": "Jatmiko",
+  "text": "Kenapa, Bu?",
+  "k": 36,
+  "speech": [
+   190.48,
+   192.94
+  ]
+ },
+ {
+  "start": 193.09,
+  "end": 195.09,
+  "speaker": "Narator",
+  "text": "Nenek itu mendekatkan wajahnya.",
+  "k": 37,
+  "speech": [
+   193.19,
+   194.94
+  ]
+ },
+ {
+  "start": 195.09,
+  "end": 198.62,
+  "speaker": "Nenek",
+  "text": "Karena jalan itu bukan jalan pulang.",
+  "k": 38,
+  "speech": [
+   195.19,
+   198.47
+  ]
+ },
+ {
+  "start": 198.62,
+  "end": 201.62,
+  "speaker": "Narator",
+  "text": "Belum sempat Jatmiko bertanya lebih jauh, terdengar suara seseorang memanggil dari luar warung.",
+  "k": 39,
+  "speech": [
+   198.72,
+   201.47
+  ]
+ },
+ {
+  "start": 201.62,
+  "end": 204.57,
+  "speaker": "Suara",
+  "text": "Jatmiko...",
+  "k": 40,
+  "speech": [
+   201.72,
+   204.42
+  ]
+ },
+ {
+  "start": 204.57,
+  "end": 207.73,
+  "speaker": "Narator",
+  "text": "Suara itu terdengar sangat pelan.",
+  "k": 41,
+  "speech": [
+   204.67,
+   207.58
+  ]
+ },
+ {
+  "start": 207.73,
+  "end": 209.42,
+  "speaker": "Narator",
+  "text": "Jatmiko menoleh.",
+  "k": 42,
+  "speech": [
+   207.83,
+   209.27
+  ]
+ },
+ {
+  "start": 209.42,
+  "end": 213.7,
+  "speaker": "Narator",
+  "text": "Di seberang jalan, seorang laki-laki tua berdiri di bawah lampu jalan.",
+  "k": 43,
+  "speech": [
+   209.52,
+   213.55
+  ]
+ },
+ {
+  "start": 213.7,
+  "end": 218.24,
+  "speaker": "Narator",
+  "text": "Laki-laki itu mengenakan pakaian putih lusuh. Wajahnya tertutup bayangan.",
+  "k": 44,
+  "speech": [
+   213.8,
+   218.09
+  ]
+ },
+ {
+  "start": 218.24,
+  "end": 221.2,
+  "speaker": "Suara",
+  "text": "Jatmiko...",
+  "k": 45,
+  "speech": [
+   218.34,
+   221.05
+  ]
+ },
+ {
+  "start": 221.2,
+  "end": 223.13,
+  "speaker": "Narator",
+  "text": "Kali ini suaranya terdengar lebih jelas.",
+  "k": 46,
+  "speech": [
+   221.3,
+   222.98
+  ]
+ },
+ {
+  "start": 223.13,
+  "end": 224.55,
+  "speaker": "Narator",
+  "text": "Nenek pemilik warung langsung berdiri.",
+  "k": 47,
+  "speech": [
+   223.23,
+   224.4
+  ]
+ },
+ {
+  "start": 224.55,
+  "end": 227.34,
+  "speaker": "Nenek",
+  "text": "Jangan ditanggapi!",
+  "k": 48,
+  "speech": [
+   224.65,
+   227.19
+  ]
+ },
+ {
+  "start": 227.34,
+  "end": 229.61,
+  "speaker": "Narator",
+  "text": "Jatmiko kebingungan.",
+  "k": 49,
+  "speech": [
+   227.44,
+   229.46
+  ]
+ },
+ {
+  "start": 229.61,
+  "end": 232.87,
+  "speaker": "Narator",
+  "text": "Namun, laki-laki itu mulai berjalan mendekat.",
+  "k": 50,
+  "speech": [
+   229.71,
+   232.72
+  ]
+ },
+ {
+  "start": 232.87,
+  "end": 234.1,
+  "speaker": "Suara",
+  "text": "Ayo pulang, Miko.",
+  "k": 51,
+  "speech": [
+   232.97,
+   233.95
+  ]
+ },
+ {
+  "start": 234.1,
+  "end": 236.27,
+  "speaker": "Narator",
+  "text": "Jatmiko langsung merinding.",
+  "k": 52,
+  "speech": [
+   234.2,
+   236.12
+  ]
+ },
+ {
+  "start": 236.27,
+  "end": 243.23,
+  "speaker": "Narator",
+  "text": "Tidak banyak orang yang memanggilnya dengan sebutan Miko. Hanya keluarga dekatnya yang menggunakan panggilan itu.",
+  "k": 53,
+  "speech": [
+   236.37,
+   243.08
+  ]
+ },
+ {
+  "start": 243.23,
+  "end": 246.12,
+  "speaker": "Narator",
+  "text": "Ia berdiri dan mundur beberapa langkah.",
+  "k": 54,
+  "speech": [
+   243.33,
+   245.97
+  ]
+ },
+ {
+  "start": 246.12,
+  "end": 248.63,
+  "speaker": "Jatmiko",
+  "text": "Siapa kamu?",
+  "k": 55,
+  "speech": [
+   246.22,
+   248.48
+  ]
+ },
+ {
+  "start": 248.63,
+  "end": 251.98,
+  "speaker": "Narator",
+  "text": "Nenek itu langsung menarik tangannya.",
+  "k": 56,
+  "speech": [
+   248.73,
+   251.83
+  ]
+ },
+ {
+  "start": 251.98,
+  "end": 253.5,
+  "speaker": "Nenek",
+  "text": "Jangan bertanya!",
+  "k": 57,
+  "speech": [
+   252.08,
+   253.35
+  ]
+ },
+ {
+  "start": 253.5,
+  "end": 257.8,
+  "speaker": "Narator",
+  "text": "Tiba-tiba semua lampu rumah di desa tersebut padam secara bersamaan.",
+  "k": 58,
+  "speech": [
+   253.6,
+   257.65
+  ]
+ },
+ {
+  "start": 257.8,
+  "end": 259.98,
+  "speaker": "Narator",
+  "text": "Suasana berubah gelap gulita.",
+  "k": 59,
+  "speech": [
+   257.9,
+   259.83
+  ]
+ },
+ {
+  "start": 259.98,
+  "end": 262.82,
+  "speaker": "Narator",
+  "text": "Suara anak-anak yang tadi bermain mendadak menghilang.",
+  "k": 60,
+  "speech": [
+   260.08,
+   262.67
+  ]
+ },
+ {
+  "start": 262.82,
+  "end": 268.0,
+  "speaker": "Narator",
+  "text": "Orang-orang yang duduk di depan rumah juga sudah tidak terlihat.",
+  "k": 61,
+  "speech": [
+   262.92,
+   267.85
+  ]
+ },
+ {
+  "start": 268.0,
+  "end": 270.35,
+  "speaker": "Narator",
+  "text": "Jatmiko berlari menuju mobilnya.",
+  "k": 62,
+  "speech": [
+   268.1,
+   270.2
+  ]
+ },
+ {
+  "start": 270.35,
+  "end": 273.62,
+  "speaker": "Narator",
+  "text": "Ia menyalakan mesin dengan tangan gemetar.",
+  "k": 63,
+  "speech": [
+   270.45,
+   273.47
+  ]
+ },
+ {
+  "start": 273.62,
+  "end": 277.98,
+  "speaker": "Narator",
+  "text": "Namun, sebelum sempat menginjak gas, seseorang mengetuk kaca mobilnya.",
+  "k": 64,
+  "speech": [
+   273.72,
+   277.83
+  ]
+ },
+ {
+  "start": 277.98,
+  "end": 280.38,
+  "speaker": "Narator",
+  "text": "Tok... tok... tok...",
+  "k": 65,
+  "speech": [
+   278.08,
+   280.23
+  ]
+ },
+ {
+  "start": 280.38,
+  "end": 284.48,
+  "speaker": "Narator",
+  "text": "Jatmiko menoleh perlahan.",
+  "k": 66,
+  "speech": [
+   280.48,
+   284.33
+  ]
+ },
+ {
+  "start": 284.48,
+  "end": 288.75,
+  "speaker": "Narator",
+  "text": "Di luar jendela, nenek pemilik warung berdiri sambil tersenyum.",
+  "k": 67,
+  "speech": [
+   284.58,
+   288.6
+  ]
+ },
+ {
+  "start": 288.75,
+  "end": 291.18,
+  "speaker": "Narator",
+  "text": "Padahal, beberapa detik sebelumnya, nenek itu masih berada di dalam warung.",
+  "k": 68,
+  "speech": [
+   288.85,
+   291.03
+  ]
+ },
+ {
+  "start": 291.18,
+  "end": 293.34,
+  "speaker": "Nenek",
+  "text": "Jangan lupa, Nak...",
+  "k": 69,
+  "speech": [
+   291.28,
+   293.19
+  ]
+ },
+ {
+  "start": 293.34,
+  "end": 294.67,
+  "speaker": "Narator",
+  "text": "Jatmiko menelan ludah.",
+  "k": 70,
+  "speech": [
+   293.44,
+   294.52
+  ]
+ },
+ {
+  "start": 294.67,
+  "end": 297.08,
+  "speaker": "Jatmiko",
+  "text": "Apa, Bu?",
+  "k": 71,
+  "speech": [
+   294.77,
+   296.93
+  ]
+ },
+ {
+  "start": 297.08,
+  "end": 300.99,
+  "speaker": "Narator",
+  "text": "Nenek itu menunjuk kursi penumpang.",
+  "k": 72,
+  "speech": [
+   297.18,
+   300.84
+  ]
+ },
+ {
+  "start": 300.99,
+  "end": 303.98,
+  "speaker": "Nenek",
+  "text": "Jangan ajak pulang orang yang duduk di sebelahmu.",
+  "k": 73,
+  "speech": [
+   301.09,
+   303.83
+  ]
+ },
+ {
+  "start": 303.98,
+  "end": 306.52,
+  "speaker": "Narator",
+  "text": "Jatmiko langsung menoleh ke kursi penumpang.",
+  "k": 74,
+  "speech": [
+   304.08,
+   306.37
+  ]
+ },
+ {
+  "start": 306.52,
+  "end": 309.6,
+  "speaker": "Narator",
+  "text": "Dan saat itulah napasnya seolah berhenti.",
+  "k": 75,
+  "speech": [
+   306.62,
+   309.45
+  ]
+ },
+ {
+  "start": 309.6,
+  "end": 311.86,
+  "speaker": "Narator",
+  "text": "Ada seorang perempuan duduk di sana.",
+  "k": 76,
+  "speech": [
+   309.7,
+   311.71
+  ]
+ },
+ {
+  "start": 311.86,
+  "end": 318.72,
+  "speaker": "Narator",
+  "text": "Rambutnya panjang menutupi seluruh wajah. Bajunya basah kuyup, seolah baru saja keluar dari sungai.",
+  "k": 77,
+  "speech": [
+   311.96,
+   318.57
+  ]
+ },
+ {
+  "start": 318.72,
+  "end": 321.83,
+  "speaker": "Narator",
+  "text": "Padahal, sejak tadi Jatmiko yakin mobilnya kosong.",
+  "k": 78,
+  "speech": [
+   318.82,
+   321.68
+  ]
+ },
+ {
+  "start": 321.83,
+  "end": 324.95,
+  "speaker": "Narator",
+  "text": "Perempuan itu perlahan mengangkat kepala.",
+  "k": 79,
+  "speech": [
+   321.93,
+   324.8
+  ]
+ },
+ {
+  "start": 324.95,
+  "end": 328.53,
+  "speaker": "Narator",
+  "text": "Kemudian berbisik tepat di telinga Jatmiko.",
+  "k": 80,
+  "speech": [
+   325.05,
+   328.38
+  ]
+ },
+ {
+  "start": 328.53,
+  "end": 330.16,
+  "speaker": "Perempuan",
+  "text": "Akhirnya... kamu datang juga.",
+  "k": 81,
+  "speech": [
+   328.63,
+   330.01
+  ]
+ },
+ {
+  "start": 330.16,
+  "end": 335.84,
+  "speaker": "Narator",
+  "text": "Jatmiko menjerit dan langsung menginjak gas.",
+  "k": 82,
+  "speech": [
+   330.26,
+   335.69
+  ]
+ },
+ {
+  "start": 335.84,
+  "end": 340.3,
+  "speaker": "Narator",
+  "text": "Mobil melaju kencang meninggalkan desa.",
+  "k": 83,
+  "speech": [
+   335.94,
+   340.15
+  ]
+ },
+ {
+  "start": 340.3,
+  "end": 343.98,
+  "speaker": "Narator",
+  "text": "Ia tidak berani melihat ke belakang. Bahkan ketika terdengar suara perempuan itu tertawa dari kursi penumpang.",
+  "k": 84,
+  "speech": [
+   340.4,
+   343.83
+  ]
+ },
+ {
+  "start": 343.98,
+  "end": 348.52,
+  "speaker": "Narator",
+  "text": "Beberapa menit kemudian, Jatmiko berhasil menemukan jalan raya.",
+  "k": 85,
+  "speech": [
+   344.08,
+   348.37
+  ]
+ },
+ {
+  "start": 348.52,
+  "end": 352.92,
+  "speaker": "Narator",
+  "text": "Ia menghentikan mobil di sebuah pom bensin dan langsung turun untuk meminta bantuan.",
+  "k": 86,
+  "speech": [
+   348.62,
+   352.77
+  ]
+ },
+ {
+  "start": 352.92,
+  "end": 356.49,
+  "speaker": "Narator",
+  "text": "Seorang petugas menghampirinya.",
+  "k": 87,
+  "speech": [
+   353.02,
+   356.34
+  ]
+ },
+ {
+  "start": 356.49,
+  "end": 361.25,
+  "speaker": "Petugas",
+  "text": "Kenapa, Pak? Bapak sakit?",
+  "k": 88,
+  "speech": [
+   356.59,
+   361.1
+  ]
+ },
+ {
+  "start": 361.25,
+  "end": 363.35,
+  "speaker": "Narator",
+  "text": "Jatmiko menceritakan semua kejadian yang baru saja dialaminya.",
+  "k": 89,
+  "speech": [
+   361.35,
+   363.2
+  ]
+ },
+ {
+  "start": 363.35,
+  "end": 369.59,
+  "speaker": "Narator",
+  "text": "Namun, ketika ia menyebut nama desa tersebut, petugas itu mendadak terdiam.",
+  "k": 90,
+  "speech": [
+   363.45,
+   369.44
+  ]
+ },
+ {
+  "start": 369.59,
+  "end": 370.59,
+  "speaker": "Petugas",
+  "text": "Desa apa, Pak?",
+  "k": 91,
+  "speech": [
+   369.69,
+   370.44
+  ]
+ },
+ {
+  "start": 370.59,
+  "end": 372.57,
+  "speaker": "Narator",
+  "text": "Jatmiko menyebutkan nama yang tertulis di papan masuk desa tadi.",
+  "k": 92,
+  "speech": [
+   370.69,
+   372.42
+  ]
+ },
+ {
+  "start": 372.57,
+  "end": 374.31,
+  "speaker": "Narator",
+  "text": "Petugas itu menggeleng perlahan.",
+  "k": 93,
+  "speech": [
+   372.67,
+   374.16
+  ]
+ },
+ {
+  "start": 374.31,
+  "end": 375.96,
+  "speaker": "Petugas",
+  "text": "Pak, desa itu sudah tidak ada.",
+  "k": 94,
+  "speech": [
+   374.41,
+   375.81
+  ]
+ },
+ {
+  "start": 375.96,
+  "end": 381.86,
+  "speaker": "Narator",
+  "text": "Jatmiko mengernyit.",
+  "k": 95,
+  "speech": [
+   376.06,
+   381.71
+  ]
+ },
+ {
+  "start": 381.86,
+  "end": 386.3,
+  "speaker": "Jatmiko",
+  "text": "Maksudnya?",
+  "k": 96,
+  "speech": [
+   381.96,
+   386.15
+  ]
+ },
+ {
+  "start": 386.3,
+  "end": 395.4,
+  "speaker": "Narator",
+  "text": "Petugas tersebut kemudian menjelaskan bahwa puluhan tahun lalu, desa itu pernah mengalami sebuah bencana besar. Seluruh wilayahnya ditinggalkan oleh penduduk setelah terjadi peristiwa misterius.",
+  "k": 97,
+  "speech": [
+   386.4,
+   395.25
+  ]
+ },
+ {
+  "start": 395.4,
+  "end": 400.99,
+  "speaker": "Narator",
+  "text": "Sejak saat itu, jalan menuju desa tersebut ditutup.",
+  "k": 98,
+  "speech": [
+   395.5,
+   400.84
+  ]
+ },
+ {
+  "start": 400.99,
+  "end": 405.11,
+  "speaker": "Narator",
+  "text": "Bahkan, tidak ada lagi permukiman yang berdiri di lokasi itu.",
+  "k": 99,
+  "speech": [
+   401.09,
+   404.96
+  ]
+ },
+ {
+  "start": 405.11,
+  "end": 405.47,
+  "speaker": "Narator",
+  "text": "Jatmiko tidak percaya.",
+  "k": 100,
+  "speech": [
+   405.21,
+   405.32
+  ]
+ },
+ {
+  "start": 405.47,
+  "end": 412.17,
+  "speaker": "Narator",
+  "text": "Ia segera mengeluarkan ponsel dan menunjukkan foto papan nama desa yang sempat ia ambil sebelum masuk.",
+  "k": 101,
+  "speech": [
+   405.57,
+   412.02
+  ]
+ },
+ {
+  "start": 412.17,
+  "end": 415.51,
+  "speaker": "Narator",
+  "text": "Petugas itu memperhatikan layar ponsel dengan wajah pucat.",
+  "k": 102,
+  "speech": [
+   412.27,
+   415.36
+  ]
+ },
+ {
+  "start": 415.51,
+  "end": 416.04,
+  "speaker": "Narator",
+  "text": "Kemudian ia bertanya pelan.",
+  "k": 103,
+  "speech": [
+   415.61,
+   415.89
+  ]
+ },
+ {
+  "start": 416.04,
+  "end": 418.05,
+  "speaker": "Petugas",
+  "text": "Pak... ini foto kapan?",
+  "k": 104,
+  "speech": [
+   416.14,
+   417.9
+  ]
+ },
+ {
+  "start": 418.05,
+  "end": 420.79,
+  "speaker": "Jatmiko",
+  "text": "Tadi malam.",
+  "k": 105,
+  "speech": [
+   418.15,
+   420.64
+  ]
+ },
+ {
+  "start": 420.79,
+  "end": 422.92,
+  "speaker": "Narator",
+  "text": "Petugas itu menggeleng.",
+  "k": 106,
+  "speech": [
+   420.89,
+   422.77
+  ]
+ },
+ {
+  "start": 422.92,
+  "end": 425.83,
+  "speaker": "Petugas",
+  "text": "Mustahil.",
+  "k": 107,
+  "speech": [
+   423.02,
+   425.68
+  ]
+ },
+ {
+  "start": 425.83,
+  "end": 427.81,
+  "speaker": "Jatmiko",
+  "text": "Apa yang mustahil?",
+  "k": 108,
+  "speech": [
+   425.93,
+   427.66
+  ]
+ },
+ {
+  "start": 427.81,
+  "end": 430.09,
+  "speaker": "Narator",
+  "text": "Petugas tersebut memperbesar foto itu.",
+  "k": 109,
+  "speech": [
+   427.91,
+   429.94
+  ]
+ },
+ {
+  "start": 430.09,
+  "end": 434.06,
+  "speaker": "Narator",
+  "text": "Di belakang papan nama desa, terlihat banyak orang berdiri berjajar.",
+  "k": 110,
+  "speech": [
+   430.19,
+   433.91
+  ]
+ },
+ {
+  "start": 434.06,
+  "end": 436.67,
+  "speaker": "Narator",
+  "text": "Dan di antara mereka...",
+  "k": 111,
+  "speech": [
+   434.16,
+   436.52
+  ]
+ },
+ {
+  "start": 436.67,
+  "end": 438.88,
+  "speaker": "Narator",
+  "text": "Ada Jatmiko sendiri.",
+  "k": 112,
+  "speech": [
+   436.77,
+   438.73
+  ]
+ },
+ {
+  "start": 438.88,
+  "end": 440.32,
+  "speaker": "Narator",
+  "text": "Ia berdiri dengan pakaian yang sama seperti malam itu.",
+  "k": 113,
+  "speech": [
+   438.98,
+   440.17
+  ]
+ },
+ {
+  "start": 440.32,
+  "end": 444.4,
+  "speaker": "Narator",
+  "text": "Namun, wajahnya terlihat sangat pucat.",
+  "k": 114,
+  "speech": [
+   440.42,
+   444.25
+  ]
+ },
+ {
+  "start": 444.4,
+  "end": 447.06,
+  "speaker": "Narator",
+  "text": "Matanya hitam seluruhnya.",
+  "k": 115,
+  "speech": [
+   444.5,
+   446.91
+  ]
+ },
+ {
+  "start": 447.06,
+  "end": 451.8,
+  "speaker": "Narator",
+  "text": "Dan di sebelahnya, berdiri seorang perempuan berambut panjang yang sedang tersenyum.",
+  "k": 116,
+  "speech": [
+   447.16,
+   451.65
+  ]
+ },
+ {
+  "start": 451.8,
+  "end": 454.77,
+  "speaker": "Narator",
+  "text": "Jatmiko langsung menjatuhkan ponselnya.",
+  "k": 117,
+  "speech": [
+   451.9,
+   454.62
+  ]
+ },
+ {
+  "start": 454.77,
+  "end": 457.13,
+  "speaker": "Narator",
+  "text": "Ia mundur beberapa langkah.",
+  "k": 118,
+  "speech": [
+   454.87,
+   456.98
+  ]
+ },
+ {
+  "start": 457.13,
+  "end": 459.61,
+  "speaker": "Narator",
+  "text": "Petugas pom bensin berusaha menenangkannya.",
+  "k": 119,
+  "speech": [
+   457.23,
+   459.46
+  ]
+ },
+ {
+  "start": 459.61,
+  "end": 465.55,
+  "speaker": "Narator",
+  "text": "Namun, sebelum petugas itu sempat berbicara, ponsel Jatmiko tiba-tiba berdering.",
+  "k": 120,
+  "speech": [
+   459.71,
+   465.4
+  ]
+ },
+ {
+  "start": 465.55,
+  "end": 468.68,
+  "speaker": "Narator",
+  "text": "Ada panggilan masuk dari nomor tidak dikenal.",
+  "k": 121,
+  "speech": [
+   465.65,
+   468.53
+  ]
+ },
+ {
+  "start": 468.68,
+  "end": 473.29,
+  "speaker": "Narator",
+  "text": "Dengan tangan gemetar, Jatmiko mengangkatnya.",
+  "k": 122,
+  "speech": [
+   468.78,
+   473.14
+  ]
+ },
+ {
+  "start": 473.29,
+  "end": 476.33,
+  "speaker": "Narator",
+  "text": "Tidak ada suara selama beberapa detik.",
+  "k": 123,
+  "speech": [
+   473.39,
+   476.18
+  ]
+ },
+ {
+  "start": 476.33,
+  "end": 478.3,
+  "speaker": "Narator",
+  "text": "Kemudian terdengar suara perempuan.",
+  "k": 124,
+  "speech": [
+   476.43,
+   478.15
+  ]
+ },
+ {
+  "start": 478.3,
+  "end": 481.25,
+  "speaker": "Perempuan",
+  "text": "Mas... kenapa kamu meninggalkan aku di desa?",
+  "k": 125,
+  "speech": [
+   478.4,
+   481.1
+  ]
+ },
+ {
+  "start": 481.25,
+  "end": 485.58,
+  "speaker": "Narator",
+  "text": "Jatmiko langsung menjauhkan ponsel dari telinganya.",
+  "k": 126,
+  "speech": [
+   481.35,
+   485.43
+  ]
+ },
+ {
+  "start": 485.58,
+  "end": 487.56,
+  "speaker": "Narator",
+  "text": "Suara itu kembali terdengar.",
+  "k": 127,
+  "speech": [
+   485.68,
+   487.41
+  ]
+ },
+ {
+  "start": 487.56,
+  "end": 488.78,
+  "speaker": "Perempuan",
+  "text": "Kita belum selesai pulang.",
+  "k": 128,
+  "speech": [
+   487.66,
+   488.63
+  ]
+ },
+ {
+  "start": 488.78,
+  "end": 490.88,
+  "speaker": "Narator",
+  "text": "Tiba-tiba, dari arah belakang mobil, terdengar ketukan.",
+  "k": 129,
+  "speech": [
+   488.88,
+   490.73
+  ]
+ },
+ {
+  "start": 490.88,
+  "end": 494.32,
+  "speaker": "Narator",
+  "text": "Tok... tok... tok...",
+  "k": 130,
+  "speech": [
+   490.98,
+   494.17
+  ]
+ },
+ {
+  "start": 494.32,
+  "end": 496.57,
+  "speaker": "Narator",
+  "text": "Jatmiko perlahan menoleh.",
+  "k": 131,
+  "speech": [
+   494.42,
+   496.42
+  ]
+ },
+ {
+  "start": 496.57,
+  "end": 499.95,
+  "speaker": "Narator",
+  "text": "Kaca belakang mobilnya dipenuhi bekas telapak tangan basah.",
+  "k": 132,
+  "speech": [
+   496.67,
+   499.8
+  ]
+ },
+ {
+  "start": 499.95,
+  "end": 501.65,
+  "speaker": "Narator",
+  "text": "Sementara di balik kaca...",
+  "k": 133,
+  "speech": [
+   500.05,
+   501.5
+  ]
+ },
+ {
+  "start": 501.65,
+  "end": 506.81,
+  "speaker": "Narator",
+  "text": "Perempuan berambut panjang itu sedang tersenyum.",
+  "k": 134,
+  "speech": [
+   501.75,
+   506.66
+  ]
+ },
+ {
+  "start": 506.81,
+  "end": 509.88,
+  "speaker": "Narator",
+  "text": "Keesokan paginya, mobil Jatmiko ditemukan terparkir di pinggir jalan menuju pegunungan.",
+  "k": 135,
+  "speech": [
+   506.91,
+   509.73
+  ]
+ },
+ {
+  "start": 509.88,
+  "end": 512.66,
+  "speaker": "Narator",
+  "text": "Pintunya terkunci.",
+  "k": 136,
+  "speech": [
+   509.98,
+   512.51
+  ]
+ },
+ {
+  "start": 512.66,
+  "end": 516.55,
+  "speaker": "Narator",
+  "text": "Mesinnya masih menyala.",
+  "k": 137,
+  "speech": [
+   512.76,
+   516.4
+  ]
+ },
+ {
+  "start": 516.55,
+  "end": 518.23,
+  "speaker": "Narator",
+  "text": "Namun, Jatmiko tidak pernah ditemukan.",
+  "k": 138,
+  "speech": [
+   516.65,
+   518.08
+  ]
+ },
+ {
+  "start": 518.23,
+  "end": 524.41,
+  "speaker": "Narator",
+  "text": "Warga sekitar hanya menemukan ponselnya di atas kursi pengemudi.",
+  "k": 139,
+  "speech": [
+   518.33,
+   524.26
+  ]
+ },
+ {
+  "start": 524.41,
+  "end": 528.36,
+  "speaker": "Narator",
+  "text": "Di dalam ponsel itu terdapat satu rekaman video berdurasi tiga menit.",
+  "k": 140,
+  "speech": [
+   524.51,
+   528.21
+  ]
+ },
+ {
+  "start": 528.36,
+  "end": 531.61,
+  "speaker": "Narator",
+  "text": "Rekaman tersebut memperlihatkan suasana desa yang sama.",
+  "k": 141,
+  "speech": [
+   528.46,
+   531.46
+  ]
+ },
+ {
+  "start": 531.61,
+  "end": 534.16,
+  "speaker": "Narator",
+  "text": "Lampu rumah menyala.",
+  "k": 142,
+  "speech": [
+   531.71,
+   534.01
+  ]
+ },
+ {
+  "start": 534.16,
+  "end": 536.9,
+  "speaker": "Narator",
+  "text": "Orang-orang duduk di depan rumah.",
+  "k": 143,
+  "speech": [
+   534.26,
+   536.75
+  ]
+ },
+ {
+  "start": 536.9,
+  "end": 541.16,
+  "speaker": "Narator",
+  "text": "Dan seorang perempuan sedang berdiri di tengah jalan.",
+  "k": 144,
+  "speech": [
+   537.0,
+   541.01
+  ]
+ },
+ {
+  "start": 541.16,
+  "end": 542.83,
+  "speaker": "Narator",
+  "text": "Perempuan itu kemudian mendekati kamera.",
+  "k": 145,
+  "speech": [
+   541.26,
+   542.68
+  ]
+ },
+ {
+  "start": 542.83,
+  "end": 544.72,
+  "speaker": "Narator",
+  "text": "Wajahnya perlahan terlihat jelas.",
+  "k": 146,
+  "speech": [
+   542.93,
+   544.57
+  ]
+ },
+ {
+  "start": 544.72,
+  "end": 546.4,
+  "speaker": "Narator",
+  "text": "Lalu ia berkata:",
+  "k": 147,
+  "speech": [
+   544.82,
+   546.25
+  ]
+ },
+ {
+  "start": 546.4,
+  "end": 548.87,
+  "speaker": "Perempuan",
+  "text": "Kalau kalian melihat desa ini... jangan berhenti.",
+  "k": 148,
+  "speech": [
+   546.5,
+   548.72
+  ]
+ },
+ {
+  "start": 548.87,
+  "end": 550.78,
+  "speaker": "Narator",
+  "text": "Ia tersenyum lebar.",
+  "k": 149,
+  "speech": [
+   548.97,
+   550.63
+  ]
+ },
+ {
+  "start": 550.78,
+  "end": 555.9,
+  "speaker": "Perempuan",
+  "text": "Karena sekarang... kami sedang mencari teman baru.",
+  "k": 150,
+  "speech": [
+   550.88,
+   555.75
+  ]
+ },
+ {
+  "start": 555.9,
+  "end": 559.14,
+  "speaker": "Narator",
+  "text": "Sejak kejadian itu, beberapa pengendara mengaku pernah melihat sebuah desa kecil di jalur pegunungan tersebut.",
+  "k": 151,
+  "speech": [
+   556.0,
+   558.99
+  ]
+ },
+ {
+  "start": 559.14,
+  "end": 564.23,
+  "speaker": "Narator",
+  "text": "Desa yang tidak pernah muncul di peta.",
+  "k": 152,
+  "speech": [
+   559.24,
+   564.08
+  ]
+ },
+ {
+  "start": 564.23,
+  "end": 571.95,
+  "speaker": "Narator",
+  "text": "Desa yang hanya terlihat setelah matahari terbenam.",
+  "k": 153,
+  "speech": [
+   564.33,
+   571.8
+  ]
+ },
+ {
+  "start": 571.95,
+  "end": 577.66,
+  "speaker": "Narator",
+  "text": "Dan jika kalian kebetulan melewati jalan itu, lalu melihat sebuah warung kecil dengan seorang nenek yang sedang duduk di depannya...",
+  "k": 154,
+  "speech": [
+   572.05,
+   577.51
+  ]
+ },
+ {
+  "start": 577.66,
+  "end": 581.75,
+  "speaker": "Narator",
+  "text": "Jangan pernah berhenti.",
+  "k": 155,
+  "speech": [
+   577.76,
+   581.6
+  ]
+ },
+ {
+  "start": 581.75,
+  "end": 585.53,
+  "speaker": "Narator",
+  "text": "Sebab, bisa jadi nenek itu sedang menunggu seseorang.",
+  "k": 156,
+  "speech": [
+   581.85,
+   585.38
+  ]
+ },
+ {
+  "start": 585.53,
+  "end": 587.01,
+  "speaker": "Narator",
+  "text": "Seseorang yang akan menggantikan Jatmiko.",
+  "k": 157,
+  "speech": [
+   585.63,
+   586.86
+  ]
+ },
+ {
+  "start": 587.01,
+  "end": 590.02,
+  "speaker": "Narator",
+  "text": "Dan satu hal yang paling mengerikan...",
+  "k": 158,
+  "speech": [
+   587.11,
+   589.87
+  ]
+ },
+ {
+  "start": 590.02,
+  "end": 598.96,
+  "speaker": "Narator",
+  "text": "Konon, sampai sekarang, setiap malam Jumat, masih ada sebuah mobil bak terbuka yang melintas tanpa pengemudi.",
+  "k": 159,
+  "speech": [
+   590.12,
+   598.81
+  ]
+ },
+ {
+  "start": 598.96,
+  "end": 602.36,
+  "speaker": "Narator",
+  "text": "Mobil itu selalu berhenti tepat di depan warung tua.",
+  "k": 160,
+  "speech": [
+   599.06,
+   602.21
+  ]
+ },
+ {
+  "start": 602.36,
+  "end": 606.26,
+  "speaker": "Narator",
+  "text": "Lalu terdengar suara laki-laki dari dalamnya.",
+  "k": 161,
+  "speech": [
+   602.46,
+   606.11
+  ]
+ },
+ {
+  "start": 606.26,
+  "end": 607.65,
+  "speaker": "Suara",
+  "text": "Bu... masih ada kopi?",
+  "k": 162,
+  "speech": [
+   606.36,
+   607.5
+  ]
+ },
+ {
+  "start": 607.65,
+  "end": 607.91,
+  "speaker": "Narator",
+  "text": "TAMAT.",
+  "k": 163,
+  "speech": [
+   607.75,
+   607.76
+  ]
+ }
+]
