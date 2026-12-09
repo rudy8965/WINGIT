@@ -275,13 +275,32 @@ def _dir(ang, face):
     return face * math.sin(r), math.cos(r)
 
 
+def _seg(L, a, b, w0, w1):
+    """tapered limb segment with rounded ends."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy) or 1.0
+    px, py = -dy / n, dx / n
+    L.poly([(a[0] + px * w0 / 2, a[1] + py * w0 / 2), (b[0] + px * w1 / 2, b[1] + py * w1 / 2),
+            (b[0] - px * w1 / 2, b[1] - py * w1 / 2), (a[0] - px * w0 / 2, a[1] - py * w0 / 2)])
+    L.ell(a[0], a[1], w0 / 2, w0 / 2)
+    L.ell(b[0], b[1], w1 / 2, w1 / 2)
+
+
+def _rot_ell(L, cx, cy, rx, ry, ang, n=18):
+    ca, sa = math.cos(ang), math.sin(ang)
+    L.poly([(cx + rx * math.cos(2 * math.pi * i / n) * ca - ry * math.sin(2 * math.pi * i / n) * sa,
+             cy + rx * math.cos(2 * math.pi * i / n) * sa + ry * math.sin(2 * math.pi * i / n) * ca) for i in range(n)])
+
+
 def _limb(L, a, a1, l1, a2, l2, face, w1, w2):
+    """two-segment limb with muscle taper: thick near the body, slim at the wrist/ankle."""
     dx, dy = _dir(a1, face)
     b = (a[0] + dx * l1, a[1] + dy * l1)
     dx, dy = _dir(a1 + a2, face)
     c = (b[0] + dx * l2, b[1] + dy * l2)
-    L.line([a, b], w1)
-    L.line([b, c], w2)
+    mid = (w1 + w2) / 2
+    _seg(L, a, b, w1 * 1.12, mid * 0.92)
+    _seg(L, b, c, mid * 1.02, w2 * 0.62)
     return b, c
 
 
@@ -372,7 +391,8 @@ def figure(L, x, y, h, who='man', face=1, pose='stand', ph=0.0, arms=None, legs=
             k, f = _limb(L, hip, th, 0.25 * h, kn, 0.24 * h, face, lw, leg_w * 0.85)
             dfx, _ = _dir(90, face)
             if pose != 'kneel':
-                L.line([f, (f[0] + dfx * 0.05 * h, f[1])], leg_w * 0.6)
+                _rot_ell(L, f[0] + dfx * 0.028 * h, f[1] - 0.006 * h, 0.042 * h, 0.017 * h, 0)
+                L.ell(f[0] - dfx * 0.006 * h, f[1] - 0.016 * h, 0.017 * h, 0.022 * h)
     # ---- torso: tapered, slightly curved chest, rounded shoulders
     hem = 0.07 * h
     sw = 0.072 * h * br
@@ -396,13 +416,15 @@ def figure(L, x, y, h, who='man', face=1, pose='stand', ph=0.0, arms=None, legs=
                 (hip[0] + face * 0.27 * h, y - 0.05 * h if pose == 'sit_stool' else hip[1] + 0.05 * h),
                 (hip[0] - face * hw, hip[1] + 0.06 * h)])
     # neck + head
-    L.line([sh, (sh[0] + dx * neck_l * 0.6, sh[1] + dy * neck_l * 0.6)], 0.05 * h)
+    _seg(L, sh, (sh[0] + dx * neck_l * 0.8, sh[1] + dy * neck_l * 0.8), 0.062 * h, 0.048 * h)
     L.ell(hc[0], hc[1], hr * 0.9, hr)
     L.ell(hc[0] + face * hr * 0.25, hc[1] + hr * 0.35, hr * 0.62, hr * 0.62)
     # nose + chin hint
     nfx = face
     L.poly([(hc[0] + nfx * hr * 0.75, hc[1] - hr * 0.1), (hc[0] + nfx * hr * 1.08, hc[1] + hr * 0.18),
             (hc[0] + nfx * hr * 0.7, hc[1] + hr * 0.35)])
+    if not any(c.get(k) for k in ('helmet', 'cap', 'peci', 'scarf', 'hair_long', 'bun')):
+        L.ell(hc[0] - face * hr * 0.22, hc[1] - hr * 0.42, hr * 0.98, hr * 0.62)
     if c.get('mustache'):
         L.poly([(hc[0] + face * hr * 0.55, hc[1] + hr * 0.28), (hc[0] + face * hr * 1.02, hc[1] + hr * 0.30),
                 (hc[0] + face * hr * 0.95, hc[1] + hr * 0.48), (hc[0] + face * hr * 0.5, hc[1] + hr * 0.42)])
@@ -435,7 +457,10 @@ def figure(L, x, y, h, who='man', face=1, pose='stand', ph=0.0, arms=None, legs=
     ends = []
     for i, (u, fa) in enumerate(am):
         e, hnd = _limb(L, sa, u, 0.17 * h, fa, 0.17 * h, face, arm_w, arm_w * 0.85)
-        L.ell(hnd[0], hnd[1], 0.022 * h, 0.022 * h)
+        ang = math.atan2(hnd[1] - e[1], hnd[0] - e[0])
+        _rot_ell(L, hnd[0] + math.cos(ang) * 0.012 * h, hnd[1] + math.sin(ang) * 0.012 * h, 0.026 * h, 0.017 * h, ang)
+        _rot_ell(L, hnd[0] + math.cos(ang + 0.7 * face) * 0.02 * h, hnd[1] + math.sin(ang + 0.7 * face) * 0.02 * h,
+                 0.016 * h, 0.008 * h, ang + 0.7 * face)  # thumb
         ends.append((e, hnd))
     if sack:
         L.ell(sh[0] - face * 0.07 * h, sh[1] - 0.035 * h, 0.10 * h, 0.06 * h)

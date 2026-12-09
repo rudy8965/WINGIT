@@ -80,6 +80,10 @@ Named characters in silhouette form:
 | `pocong` | ivory shroud, single knot, neck cord, dark face window, bare dark hands and feet |
 | `pak_wardi` | older man, mustache, sarong, carries a lit lantern |
 
+### Figure detail (v1.1)
+
+Limbs are tapered (thick near the body, slim at wrist and ankle) with rounded joints. Hands have a palm and thumb, feet are shoes with a heel. Uncovered heads get a hair mass. In `senja` and `lampu` medium and close shots the focus actor also casts a large soft shadow on the wall behind (a 1.35x copy, blurred, 46 % opacity), as in the reference.
+
 ## 8. Do / don't
 
 * Do keep every new location as silhouettes plus a haze layer, lit from behind.

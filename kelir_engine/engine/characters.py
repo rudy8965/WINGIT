@@ -87,9 +87,9 @@ def pocong(G, D, x, y, h, variant='plain', face=1, t=0.0, lean=0.0):
         for k in range(5):
             sx = hx - face * hr * (0.2 + 0.15 * k)
             D.line([(sx, hy - hr * 0.6), (sx - face * hr * 0.25, hy + hr * (1.6 + 0.3 * (k % 2)))], max(2, hr * 0.12))
+    # tied end at the feet, fold lines in the cloth
+    G.poly([P(0.03, -0.05 * h * w), P(-0.045, -0.085 * h * w), P(-0.03, 0.0), P(-0.045, 0.085 * h * w), P(0.03, 0.05 * h * w)])
     # bare hands and feet
-    hs = 0.03 * h * (1.6 if v.get('big_hands') else 1.0)
-    D.ell(*P(0.5, 0.115 * h * w), hs, hs * 1.1)
     for k in (-1, 1):
         D.ell(x + k * 0.035 * h + face * 0.02 * h, y - 0.005 * h, 0.03 * h, 0.012 * h)
     return dict(head=(hx, hy), hr=hr)
