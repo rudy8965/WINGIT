@@ -32,20 +32,20 @@ Other commands:
 ```text
 judul: Lentera Pak Wardi
 bagian: Bagian 1
-tokoh: Pak Wardi, Dimas, Raka=anak          <- names; "Name=id" maps a new name to a library character
+tokoh: Pak Wardi, Pocong, Raka=anak         <- names; "Name=id" maps a new name to a library character
 penutup: Bersambung | Bagian 2: Yang Takut Gelap
 ---
 [lokasi: pos_ronda] [waktu: malam]           <- optional directives
 Malam itu, Pak Wardi berjaga sendirian di pos ronda.
 PAK WARDI: Siapa yang ronda selain saya?     <- dialogue: NAME: line
-Tiba-tiba, Dimas muncul di depannya.
+Tiba-tiba, sebuah pocong muncul di depannya.
 ```
 
 * Each sentence or dialogue line becomes one shot. Sentences longer than two subtitle lines are split at commas.
 * **Location** comes from keywords (`kuburan`, `hutan`, `sumur`, `warung`, `dapur`…) or from `[lokasi: id]`. A `[lokasi]` directive stays in force until the next `[lokasi]`.
 * **Time** comes from keywords (`malam`, `pagi`, `besoknya`, `senja`, `magrib`…) or from `[waktu: senja|pagi|malam]`. Night interiors automatically use the `lampu` mood.
-* **Who is in the shot**: the names from `tokoh`, generic words (`pocong`, `warga`, `nenek`…), and pronouns (`ia`, `dia`, `-nya`) referring to the last character. A generic word refers to the named cast member of that kind ("pocong itu" means Dimas).
-* **Action** comes from the verb (`berjalan`, `berlari`, `melompat`, `duduk`, `tidur`, `muncul`, `menghilang`, `menatap`…). The pocong turns walking into hopping, and Kiko crawls.
+* **Who is in the shot**: the names from `tokoh`, generic words (`pocong`, `warga`, `nenek`…), and pronouns (`ia`, `dia`, `-nya`) referring to the last character. A generic word refers to the named cast member of that kind ("pocong itu" means the pocong named in `tokoh`).
+* **Action** comes from the verb (`berjalan`, `berlari`, `melompat`, `duduk`, `tidur`, `muncul`, `menghilang`, `menatap`…). The pocong turns walking into hopping.
 * **Shot and camera**: a new location gets a wide shot. Dialogue gets medium or close. Scare words (`tiba-tiba`, `muncul`, `menoleh`, `di belakang`…) get a close push-in or rack focus plus a sound sting. Walking actors get a tracking shot. Object sentences with no character get an insert (lamp, window, hand, footprints, water, door, gravestone).
 * Optional per-line overrides: `[shot: wide|medium|close]`, `[gerak: push_in|pull_out|pan_left|pan_right|track|rack_focus|static]`, `[insert: lampu|jendela|tangan|tanah|air|pintu|nisan]`.
 

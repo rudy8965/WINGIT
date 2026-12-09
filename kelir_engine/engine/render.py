@@ -52,10 +52,7 @@ def _focus_info(scene, T):
     a = acts[min(scene.get('focus', 0), len(acts) - 1)]
     st = actor_state(a, T * 0.5, T)
     h = st['h']
-    kind = CHARACTERS[a['id']]['kind']
-    if kind == 'kiko':
-        head = (st['x'] + st['face'] * 0.42 * h, st['y'] - 0.62 * h)
-    elif st['pose'] in ('sit_stool', 'kneel'):
+    if st['pose'] in ('sit_stool', 'kneel'):
         head = (st['x'], st['y'] - 0.70 * h)
     elif st['pose'] == 'sit_floor':
         head = (st['x'], st['y'] - 0.50 * h)
@@ -210,7 +207,7 @@ def render_scene_frame(plan, scene, t, fi):
         if info and info.get('light'):
             lx, ly, s = info['light']
             ctx.lights.append((lx, ly, 'flame', 0.9))
-        if CHARACTERS[a['id']]['kind'] in ('pocong', 'kiko') and scene['palette'] == 'malam':
+        if CHARACTERS[a['id']]['kind'] == 'pocong' and scene['palette'] == 'malam':
             hx, hy = info['head']
             glow(img, hx, hy + info['hr'] * 2, info['hr'] * 3.5, (60, 70, 90), 0.35 * al, cam=cam)
     _lights(img, ctx, t)

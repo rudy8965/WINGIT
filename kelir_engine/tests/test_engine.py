@@ -12,12 +12,12 @@ from engine import render
 
 STORY = """judul: Uji
 bagian: Bagian 9
-tokoh: Dimas, Pak Wardi, Tono=anak
+tokoh: Pocong, Pak Wardi, Tono=anak
 ---
 [lokasi: hutan_larangan] [waktu: malam]
 Malam itu, Tono berjalan sendirian di hutan bambu.
-Tiba-tiba, Dimas muncul di belakangnya.
-DIMAS: Kamu lihat lampuku?
+Tiba-tiba, Pocong muncul di belakangnya.
+POCONG: Kamu lihat lampuku?
 Besoknya, Pak Wardi duduk di dapur.
 """
 
@@ -38,15 +38,15 @@ def test_story_to_scene():
     s = p['scenes']
     assert len(s) == 4
     assert s[0]['location'] == 'hutan_larangan' and s[0]['actors'][0]['id'] == 'anak' and s[0]['actors'][0]['action'] == 'walk'
-    assert s[1]['actors'][0]['id'] == 'dimas' and s[1]['actors'][0].get('appear') and s[1]['shot'] == 'close'
-    assert s[2]['speaker'] == 'Dimas' and s[2]['actors'][0]['action'] == 'talk'
+    assert s[1]['actors'][0]['id'] == 'pocong' and s[1]['actors'][0].get('appear') and s[1]['shot'] == 'close'
+    assert s[2]['speaker'] == 'Pocong' and s[2]['actors'][0]['action'] == 'talk'
     # explicit [lokasi] persists, so 'dapur' keyword does not override; time switches to pagi
     assert s[3]['time'] == 'pagi'
     assert p['header'] == 'Uji · Bagian 9'
 
 
 def test_keyword_location_without_directive():
-    p = plan_story("tokoh: Dimas\n---\nDimas melompat di kuburan.\nLalu Dimas masuk ke warung.")
+    p = plan_story("tokoh: Pocong\n---\nPocong melompat di kuburan.\nLalu Pocong masuk ke warung.")
     assert [x['location'] for x in p['scenes']] == ['kuburan_keramat', 'warung_malam']
     assert p['scenes'][0]['actors'][0]['action'] == 'hop'
 
@@ -70,7 +70,7 @@ def test_every_location_and_insert_renders():
         pal = 'lampu' if (not ins and LOCATIONS[lid]['interior']) else ['senja', 'pagi', 'malam'][i % 3]
         sc = dict(id=1, start=0, dur=3, kind='insert' if ins else 'location', location=None if ins else lid,
                   insert=lid if ins else None, palette=pal, shot='wide', move='push_in',
-                  actors=[] if ins else [dict(id='dimas', x0=540, ground=1230 if LOCATIONS[lid]['interior'] else 1180, action='hop')])
+                  actors=[] if ins else [dict(id='pocong', x0=540, ground=1230 if LOCATIONS[lid]['interior'] else 1180, action='hop')])
         img = render.render_scene_frame({}, sc, 1.0, 30)
         m = float(img.mean())
         assert 5 < m < 200, (lid, m)

@@ -64,24 +64,20 @@ Shot length is 2.2–6.5 s: words ÷ 2.4 + 0.9 s, lengthened if the narrator's a
 
 ## 6. Motion
 
-Walk cycle 0.75 Hz, run 1.5 Hz, pocong hop 1.1 Hz (bounce of 14 % of height plus a sway), Kiko crawls, idle sway ±1.5°, talking adds a head-bob gesture. Ghosts appear with a 1.2 s fade and vanish with a 1.2 s fade.
+Walk cycle 0.75 Hz, run 1.5 Hz, pocong hop 1.1 Hz (bounce of 14 % of height plus a sway), idle sway ±1.5°, talking adds a head-bob gesture. Ghosts appear with a 1.2 s fade and vanish with a 1.2 s fade.
 
 ## 7. Characters
 
 One builder per family keeps every appearance identical (QC checks the silhouette IoU between scales, which must be at least 0.95):
 
 * Humans: `core.figure()` with the wardrobe table `core.CAST`
-* Pocong: `characters.pocong()` with the variants `dimas`, `melati`, `gondrong`, `plain`
-* Kiko: `characters.kiko()`
+* Pocong: `characters.pocong()` (variant `plain`)
 
-RH POCONG UNIVERSE canon in silhouette form:
+Named characters in silhouette form:
 
 | id | Silhouette signature |
 |---|---|
-| `dimas` | short, chubby, oversized round head, single knot, neck cord, bare dark hands and feet |
-| `melati` | slender, bow-shaped two-lobed knot, neck and waist cord |
-| `gondrong` | tallest, hunched, long dark hair spilling from the hood, big hands |
-| `kiko` | smallest, on all fours, cat face with whiskers, rabbit-ear knot, tail flap |
+| `pocong` | ivory shroud, single knot, neck cord, dark face window, bare dark hands and feet |
 | `pak_wardi` | older man, mustache, sarong, carries a lit lantern |
 
 ## 8. Do / don't

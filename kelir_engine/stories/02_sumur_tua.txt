@@ -1,6 +1,6 @@
 judul: Bisik dari Sumur Tua
 bagian: Bagian 1
-tokoh: Sari=anak_pr, Nenek=nenek, Kiko, Melati
+tokoh: Sari=anak_pr, Nenek=nenek, Pocong
 penutup: Bersambung | Bagian 2: Air yang Memanggil
 ---
 [lokasi: desa_sukamati] [waktu: senja]
@@ -10,7 +10,7 @@ Kucing itu lari ke arah sumur tua.
 Sumur itu sudah lama tidak dipakai.
 Dari dalam sumur, terdengar suara memanggil namanya.
 SARI: Siapa di bawah sana?
-Kiko melompat dari balik akar, telinganya tegak.
+Seekor kucing hitam melompat dari balik akar.
 [lokasi: dapur] [waktu: malam]
 Malamnya, Nenek duduk lama di depan tungku.
 NENEK: Jangan pernah dekati sumur itu, Nduk.
@@ -18,6 +18,6 @@ Sari diam, tapi matanya melihat ke jendela.
 [insert: jendela]
 Di luar, sebuah cahaya kecil bergerak ke arah sumur.
 [lokasi: sumur_tua]
-Melati berdiri di tepi sumur, menunggu.
-MELATI: Dia datang.
+Sebuah pocong berdiri di tepi sumur, menunggu.
+POCONG: Dia datang.
 Dan dari dalam sumur, ada yang mengetuk tiga kali.

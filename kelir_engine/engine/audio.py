@@ -17,10 +17,6 @@ SR = 44100
 VOICES = {
     # id: (espeak pitch 0-99, speed wpm, edge voice)
     'narrator':  (38, 128, 'id-ID-ArdiNeural'),
-    'dimas':     (72, 150, 'id-ID-ArdiNeural'),
-    'melati':    (88, 145, 'id-ID-GadisNeural'),
-    'gondrong':  (18, 112, 'id-ID-ArdiNeural'),
-    'kiko':      (95, 170, 'id-ID-GadisNeural'),
     'pak_wardi': (30, 120, 'id-ID-ArdiNeural'),
     'anak':      (90, 150, 'id-ID-GadisNeural'),
     'anak_pr':   (96, 150, 'id-ID-GadisNeural'),

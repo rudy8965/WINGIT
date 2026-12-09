@@ -4,25 +4,18 @@ Every character is defined ONCE here and drawn by the same code in every
 shot, so silhouettes stay identical between scenes and between episodes.
 
 Human characters use core.figure() (dark silhouette).  Pocong-type characters
-from the RH POCONG UNIVERSE canon are drawn as pale ivory shrouds (the
+are drawn as pale ivory shrouds (the
 DNA's single allowed light accent) with dark skin parts (face, hands, feet).
 """
 import math
 from .core import figure, Layer, lerp, lantern, pelita
 
 # id -> definition.  h = standing height in world px for a WIDE shot
-#   kind: human | pocong | kiko
+#   kind: human | pocong
 #   cast: key into core.CAST (human wardrobe/proportions)
 #   aliases: words the story parser maps to this character
 CHARACTERS = {
-    # ---- RH POCONG UNIVERSE canon (silhouette adaptation of references/CHARACTER_BIBLE.md)
-    'dimas':     dict(kind='pocong', h=250, variant='dimas', label='Dimas',
-                      aliases=['dimas']),
-    'melati':    dict(kind='pocong', h=255, variant='melati', label='Melati',
-                      aliases=['melati']),
-    'gondrong':  dict(kind='pocong', h=380, variant='gondrong', label='Gondrong',
-                      aliases=['gondrong']),
-    'kiko':      dict(kind='kiko', h=135, label='Kiko', aliases=['kiko']),
+    # ---- named characters
     'pak_wardi': dict(kind='human', cast='pak_wardi', h=320, label='Pak Wardi', prop='lantern',
                       aliases=['pak wardi', 'wardi', 'penjaga malam', 'hansip']),
     # ---- generic cast (from the master reference)
@@ -43,9 +36,6 @@ CHARACTERS = {
 
 POCONG_VARIANTS = {
     #           width  head  knot      extra
-    'dimas':    dict(w=1.12, head=0.165, knot='single', hunch=0, hair=False, waist=False),
-    'melati':   dict(w=0.92, head=0.15, knot='bow', hunch=0, hair=False, waist=True),
-    'gondrong': dict(w=0.86, head=0.13, knot='single', hunch=10, hair=True, waist=False, big_hands=True),
     'plain':    dict(w=1.0, head=0.14, knot='single', hunch=0, hair=False, waist=False),
 }
 
@@ -88,7 +78,7 @@ def pocong(G, D, x, y, h, variant='plain', face=1, t=0.0, lean=0.0):
         G.ell(kx, ky + hr * 0.05, hr * 0.2, hr * 0.18)
         G.line([(kx, ky), (kx - hr * 0.25, ky - hr * 0.4)], hr * 0.14)
         G.line([(kx, ky), (kx + hr * 0.2, ky - hr * 0.45)], hr * 0.12)
-    # neck cord (and waist cord for Melati)
+    # neck cord (optional waist cord)
     a, b = P(0.745, -0.075 * h * w), P(0.745, 0.075 * h * w)
     D.line([a, b], max(2, 0.012 * h), cap=False)
     if v['waist']:
@@ -105,26 +95,6 @@ def pocong(G, D, x, y, h, variant='plain', face=1, t=0.0, lean=0.0):
     return dict(head=(hx, hy), hr=hr)
 
 
-def kiko(G, D, x, y, h, face=1, t=0.0, ph=0.0, moving=False):
-    """small cat-faced pocong on all fours, rabbit-ear knot."""
-    bob = (0.05 * h * abs(math.sin(ph))) if moving else 0.02 * h * math.sin(t * 2)
-    by = y - 0.42 * h - bob
-    G.ell(x, by, 0.42 * h, 0.22 * h)
-    hx, hy = x + face * 0.42 * h, by - 0.2 * h
-    G.ell(hx, hy, 0.24 * h, 0.22 * h)
-    for k in (-1, 1):
-        G.poly([(hx - face * 0.05 * h + k * 0.06 * h, hy - 0.15 * h), (hx + k * 0.12 * h, hy - 0.62 * h),
-                (hx + k * 0.16 * h, hy - 0.58 * h), (hx + k * 0.10 * h, hy - 0.12 * h)])
-    D.ell(hx + face * 0.08 * h, hy + 0.03 * h, 0.13 * h, 0.13 * h)
-    for k in (-1, 1):
-        D.line([(hx + face * 0.17 * h, hy + 0.06 * h), (hx + face * 0.38 * h, hy + 0.02 * h + k * 0.06 * h)], max(1.5, 0.012 * h), cap=False)
-    for i, ox in enumerate((-0.28, -0.12, 0.14, 0.3)):
-        sw = 0.08 * h * math.sin(ph + i * math.pi / 2) if moving else 0
-        D.line([(x + face * ox * h, by + 0.15 * h), (x + face * ox * h + sw, y)], max(2, 0.06 * h))
-    G.line([(x - face * 0.4 * h, by - 0.05 * h), (x - face * 0.6 * h, by - 0.3 * h)], 0.05 * h)
-    return dict(head=(hx, hy), hr=0.22 * h)
-
-
 def lying(L, x, y, h, face=1, breath=0.0):
     """a human lying on a mat (sleeping / half asleep)."""
     L.poly([(x - face * 0.5 * h, y - 0.02 * h), (x + face * 0.1 * h, y - 0.06 * h - breath),
@@ -138,8 +108,6 @@ def draw_character(cid, layers, x, y, h, face=1, pose='stand', ph=0.0, t=0.0, le
     L, G, D, Wl = layers['sil'], layers['ghost'], layers['skin'], layers['white']
     if c['kind'] == 'pocong':
         return pocong(G, D, x, y, h, c['variant'], face, t, lean)
-    if c['kind'] == 'kiko':
-        return kiko(G, D, x, y, h, face, t, ph, moving)
     if pose == 'lie':
         lying(L, x, y, h, face, 0.01 * h * math.sin(t * 1.4))
         return dict(head=(x + face * 0.5 * h, y - 0.09 * h), hr=0.07 * h)

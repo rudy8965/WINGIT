@@ -1,6 +1,6 @@
 judul: Lentera Pak Wardi
 bagian: Bagian 1
-tokoh: Pak Wardi, Dimas, Raka=anak
+tokoh: Pak Wardi, Pocong, Raka=anak
 penutup: Bersambung | Bagian 2: Yang Takut Gelap
 ---
 [lokasi: pos_ronda] [waktu: malam]
@@ -15,7 +15,7 @@ RAKA: Pak! Ada yang lompat-lompat di kuburan!
 [lokasi: kuburan_keramat]
 Pak Wardi masuk ke kuburan sambil mengangkat lentera.
 Di balik nisan, sesuatu bergerak.
-Tiba-tiba, Dimas muncul di depannya.
-DIMAS: Pak... jangan dimatikan lampunya.
+Tiba-tiba, sebuah pocong muncul di depannya.
+POCONG: Pak... jangan dimatikan lampunya.
 Ternyata pocong itu takut gelap.
-Malam itu, Pak Wardi dan Dimas duduk berdua sampai subuh.
+Malam itu, Pak Wardi dan pocong itu duduk berdua sampai subuh.

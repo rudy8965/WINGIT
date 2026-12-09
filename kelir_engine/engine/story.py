@@ -4,7 +4,7 @@ Input: a narration text file (Indonesian), e.g.
 
     judul: Pocong di Ujung Jalan
     bagian: Bagian 1
-    tokoh: Dimas, Pak Wardi, Raka=anak
+    tokoh: Pocong, Pak Wardi, Raka=anak
     penutup: Bersambung | Bagian 2: Lentera yang Padam
     ---
     [lokasi: pos_ronda] [waktu: malam]
@@ -72,7 +72,7 @@ def parse_header(raw):
 
 
 def parse_cast(spec):
-    """'Dimas, Pak Wardi, Raka=anak' -> {display_name: library_id}"""
+    """'Pocong, Pak Wardi, Raka=anak' -> {display_name: library_id}"""
     cast = {}
     for item in [s.strip() for s in spec.split(',') if s.strip()]:
         if '=' in item:
@@ -249,7 +249,7 @@ def plan_story(raw, defaults=None):
                 a['appear'] = True
             if k == 0 and action == 'vanish':
                 a['vanish'] = True
-            if CHARACTERS[cid]['kind'] in ('pocong', 'kiko') and k > 0 and action == 'appear':
+            if CHARACTERS[cid]['kind'] == 'pocong' and k > 0 and action == 'appear':
                 a['appear'] = True
             if a['action'] == 'sit' and interior is False:
                 a['action'] = 'sit_floor'
@@ -282,7 +282,7 @@ def plan_story(raw, defaults=None):
         else:
             shot = 'medium' if (shots_hist[-1:] == ['wide']) else 'wide'
         if shot == 'wide' and actors and CHARACTERS[actors[0]['id']]['h'] < 160 and not new_loc:
-            shot = 'medium'   # tiny characters (Kiko) need a closer frame
+            shot = 'medium'   # tiny characters need a closer frame
         if shots_hist[-2:] == [shot, shot] and shot in ('wide', 'medium') and actors:
             shot = 'medium' if shot == 'wide' else 'close'
         if 'gerak' in d:

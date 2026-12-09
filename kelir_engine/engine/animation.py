@@ -18,11 +18,6 @@ def resolve_action(cid, action):
             return 'hop'
         if action in ('sit', 'sit_floor', 'kneel', 'lie', 'crawl', 'reach'):
             return 'stand'
-    if kind == 'kiko':
-        if action in ('walk', 'run', 'hop'):
-            return 'crawl'
-        if action in ('sit', 'sit_floor', 'kneel', 'lie', 'reach', 'talk'):
-            return 'stand'
     if kind == 'human' and action in ('hop', 'crawl'):
         return 'walk'
     return action
