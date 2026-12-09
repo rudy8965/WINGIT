@@ -4,7 +4,7 @@
  "series": "",
  "cast": {
   "Pak Wardi": "pak_wardi",
-  "Dimas": "dimas",
+  "Pocong": "pocong",
   "Raka": "anak"
  },
  "scenes": [
@@ -284,7 +284,7 @@
   {
    "id": 10,
    "start": 39.56,
-   "dur": 3.92,
+   "dur": 4.45,
    "kind": "location",
    "location": "kuburan_keramat",
    "insert": null,
@@ -294,7 +294,7 @@
    "move": "rack_focus",
    "actors": [
     {
-     "id": "dimas",
+     "id": "pocong",
      "x0": 600,
      "ground": 1180,
      "action": "appear",
@@ -303,21 +303,21 @@
     }
    ],
    "focus": 0,
-   "text": "Tiba-tiba, Dimas muncul di depannya.",
+   "text": "Tiba-tiba, sebuah pocong muncul di depannya.",
    "lines": [
-    "Tiba-tiba, Dimas muncul di",
+    "Tiba-tiba, sebuah pocong muncul di",
     "depannya."
    ],
    "speaker": null,
    "scare": true,
    "action": "appear",
    "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_010.wav.npy",
-   "voice_len": 3.17
+   "voice_len": 3.7
   },
   {
    "id": 11,
-   "start": 43.48,
-   "dur": 3.19,
+   "start": 44.01,
+   "dur": 4.65,
    "kind": "location",
    "location": "kuburan_keramat",
    "insert": null,
@@ -327,7 +327,7 @@
    "move": "static",
    "actors": [
     {
-     "id": "dimas",
+     "id": "pocong",
      "x0": 600,
      "ground": 1180,
      "action": "talk",
@@ -339,15 +339,15 @@
    "lines": [
     "Pak... jangan dimatikan lampunya."
    ],
-   "speaker": "Dimas",
+   "speaker": "Pocong",
    "scare": false,
    "action": "talk",
    "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_011.wav.npy",
-   "voice_len": 2.44
+   "voice_len": 3.9
   },
   {
    "id": 12,
-   "start": 46.67,
+   "start": 48.66,
    "dur": 3.32,
    "kind": "location",
    "location": "kuburan_keramat",
@@ -358,7 +358,7 @@
    "move": "push_in",
    "actors": [
     {
-     "id": "dimas",
+     "id": "pocong",
      "x0": 600,
      "ground": 1180,
      "action": "stand",
@@ -378,8 +378,8 @@
   },
   {
    "id": 13,
-   "start": 49.99,
-   "dur": 5.34,
+   "start": 51.98,
+   "dur": 5.6,
    "kind": "location",
    "location": "kuburan_keramat",
    "insert": null,
@@ -396,7 +396,7 @@
      "face": 1
     },
     {
-     "id": "dimas",
+     "id": "pocong",
      "x0": 760,
      "ground": 1180,
      "action": "stand",
@@ -404,24 +404,24 @@
     }
    ],
    "focus": 0,
-   "text": "Malam itu, Pak Wardi dan Dimas duduk berdua sampai subuh.",
+   "text": "Malam itu, Pak Wardi dan pocong itu duduk berdua sampai subuh.",
    "lines": [
-    "Malam itu, Pak Wardi dan Dimas",
-    "duduk berdua sampai subuh."
+    "Malam itu, Pak Wardi dan pocong",
+    "itu duduk berdua sampai subuh."
    ],
    "speaker": null,
    "scare": false,
    "action": "sit",
    "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_013.wav.npy",
-   "voice_len": 4.59
+   "voice_len": 4.85
   }
  ],
  "end_card": {
   "title": "Bersambung",
   "sub": "Bagian 2: Yang Takut Gelap"
  },
- "end_card_start": 55.33,
- "duration": 58.53,
+ "end_card_start": 57.58,
+ "duration": 60.78,
  "header": "Lentera Pak Wardi · Bagian 1",
  "audio_backend": "mbrola"
 }

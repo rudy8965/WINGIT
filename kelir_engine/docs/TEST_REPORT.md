@@ -25,17 +25,17 @@ PASS test_every_location_and_insert_renders   (12 locations + 7 inserts)
 | | Story 1 | Story 2 |
 |---|---|---|
 | File | `stories/01_lentera_pak_wardi.txt` | `stories/02_sumur_tua.txt` |
-| Plot | night watchman meets a pocong who is afraid of the dark | girl, Kiko and Melati at a whispering old well |
-| Cast | Pak Wardi, Dimas, Raka (anak) | Sari (anak_pr), Nenek, Kiko, Melati |
+| Plot | night watchman meets a pocong who is afraid of the dark | girl and a pocong at a whispering old well |
+| Cast | Pak Wardi, Pocong, Raka (anak) | Sari (anak_pr), Nenek, Pocong |
 | Locations | pos_ronda, jalan_desa, kuburan_keramat + nisan insert | desa_sukamati, sumur_tua, dapur + jendela insert |
 | Moods | malam | senja → lampu → malam |
-| Scenes / length | 13 / 58.5 s | 13 / 58.1 s |
+| Scenes / length | 13 / 60.8 s | 13 / 58.7 s |
 | TTS | espeak-ng + MBROLA id1 (offline) | same |
-| Render time | 277 s (4 CPU) | 265 s |
-| **QC** | **47 PASS / 1 WARN / 0 FAIL** | **51 PASS / 0 WARN / 0 FAIL** |
-| Style distance to reference | malam 0.179 | senja 0.075, lampu 0.188, malam 0.131 |
+| Render time | 287 s (4 CPU) | 275 s |
+| **QC** | **47 PASS / 1 WARN / 0 FAIL** | **50 PASS / 0 WARN / 0 FAIL** |
+| Style distance to reference | malam 0.178 | senja 0.084, lampu 0.188, malam 0.140 |
 
-Remaining WARN (story 1, scene 10): close-up of Dimas. Mean luma 60 vs the 22–59 accepted for `malam`,
+Remaining WARN (story 1, scene 10): close-up of the pocong. Mean luma 60 vs the 22–59 accepted for `malam`,
 because the ivory shroud fills the frame. Accepted as a deliberate scare shot.
 
 Previews (540×960) + contact sheets + QC reports + plans are in `samples/`.
@@ -50,7 +50,6 @@ Previews (540×960) + contact sheets + QC reports + plans are in `samples/`.
 | Pocong shroud covered the subtitles in close-ups | ghost drawn full-strength to the frame bottom | shroud fades towards the ground (kelir ghost look) |
 | "pocong itu" spawned a second generic pocong | generic words were not linked to the named cast | generic word → last named cast member of the same kind |
 | `[waktu]` locked the time for the whole story | directive persisted | time directive applies once; keywords (`besoknya`…) still advance time |
-| Kiko tiny in wide shots | 110 px figure | height 135 px + automatic medium framing for small characters |
 | Knocking at a well produced a *door* insert | `mengetuk` was a door keyword | removed; the knock SFX is still triggered by the text |
 
 ## 5. Known limits

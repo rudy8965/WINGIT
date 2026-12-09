@@ -5,8 +5,7 @@
  "cast": {
   "Sari": "anak_pr",
   "Nenek": "nenek",
-  "Kiko": "kiko",
-  "Melati": "melati"
+  "Pocong": "pocong"
  },
  "scenes": [
   {
@@ -155,39 +154,30 @@
   {
    "id": 6,
    "start": 20.98,
-   "dur": 4.69,
+   "dur": 4.48,
    "kind": "location",
    "location": "sumur_tua",
    "insert": null,
    "time": "senja",
    "palette": "senja",
-   "shot": "medium",
-   "move": "track",
-   "actors": [
-    {
-     "id": "kiko",
-     "x0": 650.0,
-     "ground": 1180,
-     "action": "hop",
-     "x1": 910.0,
-     "face": 1
-    }
-   ],
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
    "focus": 0,
-   "text": "Kiko melompat dari balik akar, telinganya tegak.",
+   "text": "Seekor kucing hitam melompat dari balik akar.",
    "lines": [
-    "Kiko melompat dari balik akar,",
-    "telinganya tegak."
+    "Seekor kucing hitam melompat dari",
+    "balik akar."
    ],
    "speaker": null,
    "scare": false,
    "action": "hop",
    "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_006.wav.npy",
-   "voice_len": 3.94
+   "voice_len": 3.73
   },
   {
    "id": 7,
-   "start": 25.67,
+   "start": 25.46,
    "dur": 4.37,
    "kind": "location",
    "location": "dapur",
@@ -219,7 +209,7 @@
   },
   {
    "id": 8,
-   "start": 30.04,
+   "start": 29.83,
    "dur": 4.37,
    "kind": "location",
    "location": "dapur",
@@ -251,7 +241,7 @@
   },
   {
    "id": 9,
-   "start": 34.41,
+   "start": 34.2,
    "dur": 4.35,
    "kind": "location",
    "location": "dapur",
@@ -283,7 +273,7 @@
   },
   {
    "id": 10,
-   "start": 38.76,
+   "start": 38.55,
    "dur": 5.23,
    "kind": "insert",
    "location": "dapur",
@@ -307,8 +297,8 @@
   },
   {
    "id": 11,
-   "start": 43.99,
-   "dur": 4.05,
+   "start": 43.78,
+   "dur": 4.6,
    "kind": "location",
    "location": "sumur_tua",
    "insert": null,
@@ -318,7 +308,7 @@
    "move": "push_in",
    "actors": [
     {
-     "id": "melati",
+     "id": "pocong",
      "x0": 780,
      "ground": 1180,
      "action": "stand",
@@ -326,21 +316,21 @@
     }
    ],
    "focus": 0,
-   "text": "Melati berdiri di tepi sumur, menunggu.",
+   "text": "Sebuah pocong berdiri di tepi sumur, menunggu.",
    "lines": [
-    "Melati berdiri di tepi sumur,",
-    "menunggu."
+    "Sebuah pocong berdiri di tepi",
+    "sumur, menunggu."
    ],
    "speaker": null,
    "scare": false,
    "action": "stand",
    "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_011.wav.npy",
-   "voice_len": 3.3
+   "voice_len": 3.85
   },
   {
    "id": 12,
-   "start": 48.04,
-   "dur": 2.2,
+   "start": 48.38,
+   "dur": 2.41,
    "kind": "location",
    "location": "sumur_tua",
    "insert": null,
@@ -350,7 +340,7 @@
    "move": "push_in",
    "actors": [
     {
-     "id": "melati",
+     "id": "pocong",
      "x0": 780,
      "ground": 1180,
      "action": "talk",
@@ -362,15 +352,15 @@
    "lines": [
     "Dia datang."
    ],
-   "speaker": "Melati",
+   "speaker": "Pocong",
    "scare": false,
    "action": "talk",
    "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_012.wav.npy",
-   "voice_len": 1.05
+   "voice_len": 1.66
   },
   {
    "id": 13,
-   "start": 50.24,
+   "start": 50.79,
    "dur": 4.71,
    "kind": "location",
    "location": "sumur_tua",
@@ -397,8 +387,8 @@
   "title": "Bersambung",
   "sub": "Bagian 2: Air yang Memanggil"
  },
- "end_card_start": 54.95,
- "duration": 58.15,
+ "end_card_start": 55.5,
+ "duration": 58.7,
  "header": "Bisik dari Sumur Tua · Bagian 1",
  "audio_backend": "mbrola"
 }
