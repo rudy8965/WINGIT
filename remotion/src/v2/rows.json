@@ -1,0 +1,2558 @@
+[
+{
+"no": 1,
+"kal": "0",
+"set": "A",
+"cam": "DOLLY-IN pelan dari wide",
+"isi": "matahari oranye menyentuh punggung bukit, desa kecil di lembah",
+"tr": "GELAP naik",
+"r": [
+0.0,
+1.0
+]
+},
+{
+"no": 2,
+"kal": "1a",
+"set": "A",
+"cam": "PAN kiri→kanan, PARALAKS bukit",
+"isi": "cahaya sore menyorot atap-atap, siang yang biasa",
+"tr": "MATCH (matahari)",
+"r": [
+1.0,
+1.5
+]
+},
+{
+"no": 3,
+"kal": "1b",
+"set": "A",
+"cam": "TILT atas→bawah",
+"isi": "matahari tenggelam, langit ungu, lampu pertama menyala",
+"tr": "DISOLV",
+"r": [
+1.5,
+2.0
+]
+},
+{
+"no": 4,
+"kal": "2a",
+"set": "C",
+"cam": "DOLLY-IN sejajar teras",
+"isi": "rumah panggung berdiri, jendela menyala hangat",
+"tr": "PUSH",
+"r": [
+2.0,
+2.3333
+]
+},
+{
+"no": 5,
+"kal": "2b",
+"set": "C",
+"cam": "PAN kanan menyusuri jendela",
+"isi": "siluet bayangan bercakap di balik tirai",
+"tr": "MATCH (jendela)",
+"r": [
+2.3333,
+2.6667
+]
+},
+{
+"no": 6,
+"kal": "2c",
+"set": "C",
+"cam": "RACK ke satu jendela",
+"isi": "bayangan dua orang bicara, uap dari dapur",
+"tr": "DISOLV",
+"r": [
+2.6667,
+3.0
+]
+},
+{
+"no": 7,
+"kal": "3",
+"set": "C",
+"cam": "STATIK",
+"isi": "jendela, lalu semua bayangan berhenti serentak",
+"tr": "HARD",
+"r": [
+3.0,
+4.0
+]
+},
+{
+"no": 8,
+"kal": "4a",
+"set": "F",
+"cam": "DOLLY-OUT dari ujung jalan",
+"isi": "jalan desa kosong, kursi teras kosong, lampu menyala",
+"tr": "DISOLV",
+"r": [
+4.0,
+4.5
+]
+},
+{
+"no": 9,
+"kal": "4b",
+"set": "F",
+"cam": "PAN pelan, kursi bergoyang sendiri",
+"isi": "kursi goyang, kipas anyaman jatuh di tanah",
+"tr": "PUSH",
+"r": [
+4.5,
+5.0
+]
+},
+{
+"no": 10,
+"kal": "5a",
+"set": "B",
+"cam": "DOLLY-IN ke papan nama",
+"isi": "papan \"Selamat Datang\" kayu lapuk, obor",
+"tr": "KABUT",
+"r": [
+5.0,
+5.3333
+]
+},
+{
+"no": 11,
+"kal": "5b",
+"set": "A",
+"cam": "DOLLY-OUT sangat lebar",
+"isi": "desa kecil di lembah, kabut naik, malam turun",
+"tr": "MATCH (obor→lampu desa)",
+"r": [
+5.3333,
+5.6667
+]
+},
+{
+"no": 12,
+"kal": "5c",
+"set": "B",
+"cam": "ORBIT pelan mengitari papan",
+"isi": "jejak kaki berhenti di batas desa",
+"tr": "DISOLV",
+"r": [
+5.6667,
+6.0
+]
+},
+{
+"no": 13,
+"kal": "6",
+"set": "D",
+"cam": "DOLLY-IN dari bawah",
+"isi": "truk kecil merayap di tikungan, lampu depan",
+"tr": "GELAP naik",
+"r": [
+6.0,
+7.0
+]
+},
+{
+"no": 14,
+"kal": "7a",
+"set": "D",
+"cam": "PAN ikut truk",
+"isi": "mobil bak melewati tikungan tajam",
+"tr": "PUSH",
+"r": [
+7.0,
+7.25
+]
+},
+{
+"no": 15,
+"kal": "7b",
+"set": "D",
+"cam": "TILT naik",
+"isi": "jembatan batu, sungai kecil di bawah",
+"tr": "MATCH (lengkung)",
+"r": [
+7.25,
+7.5
+]
+},
+{
+"no": 16,
+"kal": "7c",
+"set": "D",
+"cam": "DOLLY-OUT",
+"isi": "pohon besar berjajar, truk kecil di antaranya",
+"tr": "DISOLV",
+"r": [
+7.5,
+7.75
+]
+},
+{
+"no": 17,
+"kal": "7d",
+"set": "E",
+"cam": "STATIK sudut sopir",
+"isi": "tangan Jatmiko di setir, ia hafal jalan",
+"tr": "DISOLV",
+"r": [
+7.75,
+8.0
+]
+},
+{
+"no": 18,
+"kal": "8a",
+"set": "D",
+"cam": "PUSH-ZOOM lambat",
+"isi": "tikungan sama, kini gelap, firasat",
+"tr": "GELAP",
+"r": [
+8.0,
+8.5
+]
+},
+{
+"no": 19,
+"kal": "8b",
+"set": "D",
+"cam": "DOLLY-OUT",
+"isi": "siluet truk menjauh, ia tak akan kembali",
+"tr": "KABUT",
+"r": [
+8.5,
+9.0
+]
+},
+{
+"no": 20,
+"kal": "9a",
+"set": "K",
+"cam": "PAN kiri→kanan",
+"isi": "mobil bak terbuka berjalan di jalan basah, genangan",
+"tr": "KABUT keluar",
+"r": [
+9.0,
+9.3333
+]
+},
+{
+"no": 21,
+"kal": "9b",
+"set": "E",
+"cam": "DOLLY-IN ke dashboard",
+"isi": "jam digital 22.30, cahaya hijau",
+"tr": "MATCH (cahaya jam)",
+"r": [
+9.3333,
+9.6667
+]
+},
+{
+"no": 22,
+"kal": "9c",
+"set": "D",
+"cam": "DOLLY-IN",
+"isi": "hujan baru berhenti, kabut tebal menutup jalan",
+"tr": "DISOLV",
+"r": [
+9.6667,
+10.0
+]
+},
+{
+"no": 23,
+"kal": "10a",
+"set": "E",
+"cam": "PUSH-ZOOM wajah dari samping",
+"isi": "Jatmiko mengusap mata, lelah",
+"tr": "DISOLV",
+"r": [
+10.0,
+10.5
+]
+},
+{
+"no": 24,
+"kal": "10b",
+"set": "D",
+"cam": "PAN kanan",
+"isi": "mencari warung, papan \"warung kopi\" tidak ada",
+"tr": "PUSH",
+"r": [
+10.5,
+11.0
+]
+},
+{
+"no": 25,
+"kal": "11a",
+"set": "D",
+"cam": "TILT dari kabut ke lembah",
+"isi": "cahaya hangat jauh di pinggir jalan",
+"tr": "MATCH (cahaya)",
+"r": [
+11.0,
+11.5
+]
+},
+{
+"no": 26,
+"kal": "11b",
+"set": "A",
+"cam": "DOLLY-IN dari wide",
+"isi": "desa muncul dari kabut, atap dan lampu",
+"tr": "LAMPU",
+"r": [
+11.5,
+12.0
+]
+},
+{
+"no": 27,
+"kal": "12",
+"set": "B",
+"cam": "PUSH ke gerbang",
+"isi": "gerbang desa, obor, jalan masuk terang",
+"tr": "KABUT",
+"r": [
+12.0,
+13.0
+]
+},
+{
+"no": 28,
+"kal": "13a",
+"set": "C",
+"cam": "DOLLY-IN sejajar",
+"isi": "rumah-rumah menyala terang",
+"tr": "PUSH",
+"r": [
+13.0,
+13.25
+]
+},
+{
+"no": 29,
+"kal": "13b",
+"set": "F",
+"cam": "PAN kiri→kanan",
+"isi": "orang duduk di teras, siluet minum teh",
+"tr": "MATCH",
+"r": [
+13.25,
+13.5
+]
+},
+{
+"no": 30,
+"kal": "13c",
+"set": "F",
+"cam": "RACK ke depan",
+"isi": "anak-anak berlari main gobak sodor",
+"tr": "DISOLV",
+"r": [
+13.5,
+13.75
+]
+},
+{
+"no": 31,
+"kal": "13d",
+"set": "F",
+"cam": "DOLLY-OUT dari pos ronda",
+"isi": "warga berbincang di pos ronda, kentongan",
+"tr": "DISOLV",
+"r": [
+13.75,
+14.0
+]
+},
+{
+"no": 32,
+"kal": "14",
+"set": "E",
+"cam": "STATIK",
+"isi": "bahu Jatmiko turun, ia menghela napas lega",
+"tr": "PUSH",
+"r": [
+14.0,
+15.0
+]
+},
+{
+"no": 33,
+"kal": "15",
+"set": "F",
+"cam": "DOLLY-IN",
+"isi": "cahaya hangat jalan desa menyambut",
+"tr": "DISOLV",
+"r": [
+15.0,
+16.0
+]
+},
+{
+"no": 34,
+"kal": "16a",
+"set": "K",
+"cam": "PAN ikut mobil",
+"isi": "mobil bak berhenti di bawah tiang lampu",
+"tr": "MATCH",
+"r": [
+16.0,
+16.3333
+]
+},
+{
+"no": 35,
+"kal": "16b",
+"set": "G",
+"cam": "DOLLY-IN dari samping",
+"isi": "warung kecil, petromak, tungku, asap",
+"tr": "DISOLV",
+"r": [
+16.3333,
+16.6667
+]
+},
+{
+"no": 36,
+"kal": "16c",
+"set": "G",
+"cam": "RACK ke nenek",
+"isi": "nenek duduk mengipas diri, kipas bergerak",
+"tr": "DISOLV",
+"r": [
+16.6667,
+17.0
+]
+},
+{
+"no": 37,
+"kal": "17",
+"set": "G",
+"cam": "PUSH-ZOOM dari belakang Jatmiko",
+"isi": "Jatmiko di depan warung, bertanya",
+"tr": "PUSH",
+"r": [
+17.0,
+18.0
+]
+},
+{
+"no": 38,
+"kal": "18",
+"set": "G",
+"cam": "DOLLY-IN ke wajah nenek",
+"isi": "nenek mengangkat wajah perlahan",
+"tr": "DISOLV",
+"r": [
+18.0,
+19.0
+]
+},
+{
+"no": 39,
+"kal": "19",
+"set": "G",
+"cam": "STATIK",
+"isi": "nenek menunjuk bangku, ramah",
+"tr": "DISOLV",
+"r": [
+19.0,
+20.0
+]
+},
+{
+"no": 40,
+"kal": "20a",
+"set": "G",
+"cam": "DOLLY-OUT",
+"isi": "Jatmiko duduk di bangku kayu",
+"tr": "PUSH",
+"r": [
+20.0,
+20.3333
+]
+},
+{
+"no": 41,
+"kal": "20b",
+"set": "H",
+"cam": "DOLLY-IN",
+"isi": "tangan nenek meracik kopi hitam, uap",
+"tr": "MATCH (uap)",
+"r": [
+20.3333,
+20.6667
+]
+},
+{
+"no": 42,
+"kal": "20c",
+"set": "H",
+"cam": "TILT turun",
+"isi": "gorengan di piring, gelas diletakkan",
+"tr": "DISOLV",
+"r": [
+20.6667,
+21.0
+]
+},
+{
+"no": 43,
+"kal": "21",
+"set": "G",
+"cam": "ORBIT pelan",
+"isi": "Jatmiko menyeruput kopi, melihat sekeliling",
+"tr": "DISOLV",
+"r": [
+21.0,
+22.0
+]
+},
+{
+"no": 44,
+"kal": "22",
+"set": "F",
+"cam": "PAN pelan",
+"isi": "pandangan Jatmiko berhenti di jalan",
+"tr": "RACK",
+"r": [
+22.0,
+23.0
+]
+},
+{
+"no": 45,
+"kal": "23a",
+"set": "F",
+"cam": "DOLLY-IN",
+"isi": "wajah warga pucat seperti kapur, siluet",
+"tr": "DISOLV",
+"r": [
+23.0,
+23.25
+]
+},
+{
+"no": 46,
+"kal": "23b",
+"set": "F",
+"cam": "STATIK",
+"isi": "tak ada yang tersenyum",
+"tr": "HARD tipis",
+"r": [
+23.25,
+23.5
+]
+},
+{
+"no": 47,
+"kal": "23c",
+"set": "F",
+"cam": "PAN kiri",
+"isi": "jalan tanpa kendaraan",
+"tr": "PUSH",
+"r": [
+23.5,
+23.75
+]
+},
+{
+"no": 48,
+"kal": "23d",
+"set": "F",
+"cam": "TILT ke tanah",
+"isi": "tak ada anjing, hanya kandang kosong",
+"tr": "DISOLV",
+"r": [
+23.75,
+24.0
+]
+},
+{
+"no": 49,
+"kal": "24",
+"set": "G",
+"cam": "STATIK",
+"isi": "Jatmiko menggeleng, menepis",
+"tr": "DISOLV",
+"r": [
+24.0,
+25.0
+]
+},
+{
+"no": 50,
+"kal": "25",
+"set": "G",
+"cam": "DOLLY-OUT",
+"isi": "warung, desa ramai, ia mencoba tenang",
+"tr": "MATCH",
+"r": [
+25.0,
+26.0
+]
+},
+{
+"no": 51,
+"kal": "26",
+"set": "H",
+"cam": "DOLLY-IN",
+"isi": "gelas kosong, tangan Jatmiko",
+"tr": "MATCH",
+"r": [
+26.0,
+27.0
+]
+},
+{
+"no": 52,
+"kal": "27",
+"set": "G",
+"cam": "STATIK dua-orang",
+"isi": "Jatmiko bertanya, nenek mengelap gelas",
+"tr": "DISOLV",
+"r": [
+27.0,
+28.0
+]
+},
+{
+"no": 53,
+"kal": "28a",
+"set": "H",
+"cam": "PUSH-ZOOM",
+"isi": "tangan nenek berhenti di gelas",
+"tr": "DISOLV",
+"r": [
+28.0,
+28.5
+]
+},
+{
+"no": 54,
+"kal": "28b",
+"set": "G",
+"cam": "DOLLY-IN",
+"isi": "wajah nenek menoleh pelan",
+"tr": "PUSH",
+"r": [
+28.5,
+29.0
+]
+},
+{
+"no": 55,
+"kal": "29",
+"set": "G",
+"cam": "STATIK",
+"isi": "nenek bertanya balik, datar",
+"tr": "DISOLV",
+"r": [
+29.0,
+30.0
+]
+},
+{
+"no": 56,
+"kal": "30",
+"set": "G",
+"cam": "PUSH-ZOOM wajah Jatmiko",
+"isi": "ia tersentak",
+"tr": "RACK",
+"r": [
+30.0,
+31.0
+]
+},
+{
+"no": 57,
+"kal": "31",
+"set": "G",
+"cam": "DOLLY-IN",
+"isi": "ia mencondongkan badan, bertanya",
+"tr": "DISOLV",
+"r": [
+31.0,
+32.0
+]
+},
+{
+"no": 58,
+"kal": "32",
+"set": "G",
+"cam": "STATIK",
+"isi": "nenek diam, uap petromak",
+"tr": "GELAP tipis",
+"r": [
+32.0,
+33.0
+]
+},
+{
+"no": 59,
+"kal": "33a",
+"set": "G",
+"cam": "PAN ikut tangan nenek",
+"isi": "nenek menunjuk ke belakang warung",
+"tr": "PUSH",
+"r": [
+33.0,
+33.5
+]
+},
+{
+"no": 60,
+"kal": "33b",
+"set": "I",
+"cam": "DOLLY-IN",
+"isi": "jalan gelap di belakang warung",
+"tr": "DISOLV",
+"r": [
+33.5,
+34.0
+]
+},
+{
+"no": 61,
+"kal": "34a",
+"set": "I",
+"cam": "TILT naik",
+"isi": "pohon beringin besar di ujung jalan",
+"tr": "MATCH",
+"r": [
+34.0,
+34.5
+]
+},
+{
+"no": 62,
+"kal": "34b",
+"set": "G",
+"cam": "STATIK",
+"isi": "nenek memperingatkan",
+"tr": "DISOLV",
+"r": [
+34.5,
+35.0
+]
+},
+{
+"no": 63,
+"kal": "35",
+"set": "G",
+"cam": "PUSH-ZOOM",
+"isi": "Jatmiko bingung",
+"tr": "DISOLV",
+"r": [
+35.0,
+36.0
+]
+},
+{
+"no": 64,
+"kal": "36",
+"set": "G",
+"cam": "STATIK",
+"isi": "Jatmiko bertanya",
+"tr": "PUSH",
+"r": [
+36.0,
+37.0
+]
+},
+{
+"no": 65,
+"kal": "37",
+"set": "G",
+"cam": "DOLLY-IN dari samping",
+"isi": "wajah nenek mendekat",
+"tr": "DISOLV",
+"r": [
+37.0,
+38.0
+]
+},
+{
+"no": 66,
+"kal": "38",
+"set": "G",
+"cam": "PUSH-ZOOM mata nenek",
+"isi": "\"bukan jalan pulang\"",
+"tr": "HARD",
+"r": [
+38.0,
+39.0
+]
+},
+{
+"no": 67,
+"kal": "39",
+"set": "G",
+"cam": "PAN ke luar warung",
+"isi": "suara dari luar, jalan gelap",
+"tr": "KABUT",
+"r": [
+39.0,
+40.0
+]
+},
+{
+"no": 68,
+"kal": "40",
+"set": "J",
+"cam": "STATIK jauh",
+"isi": "siluet berdiri samar di bawah lampu",
+"tr": "DISOLV",
+"r": [
+40.0,
+41.0
+]
+},
+{
+"no": 69,
+"kal": "41",
+"set": "G",
+"cam": "STATIK",
+"isi": "Jatmiko membeku, suara pelan",
+"tr": "DISOLV",
+"r": [
+41.0,
+42.0
+]
+},
+{
+"no": 70,
+"kal": "42",
+"set": "G",
+"cam": "DOLLY-IN",
+"isi": "Jatmiko menoleh",
+"tr": "PUSH",
+"r": [
+42.0,
+43.0
+]
+},
+{
+"no": 71,
+"kal": "43a",
+"set": "J",
+"cam": "PAN kanan",
+"isi": "di seberang jalan, tiang lampu",
+"tr": "MATCH",
+"r": [
+43.0,
+43.5
+]
+},
+{
+"no": 72,
+"kal": "43b",
+"set": "J",
+"cam": "DOLLY-IN",
+"isi": "lelaki tua berdiri di bawah lampu",
+"tr": "DISOLV",
+"r": [
+43.5,
+44.0
+]
+},
+{
+"no": 73,
+"kal": "44a",
+"set": "J",
+"cam": "TILT naik",
+"isi": "baju putih lusuh",
+"tr": "DISOLV",
+"r": [
+44.0,
+44.5
+]
+},
+{
+"no": 74,
+"kal": "44b",
+"set": "J",
+"cam": "PUSH-ZOOM",
+"isi": "wajah tertutup bayangan",
+"tr": "DISOLV",
+"r": [
+44.5,
+45.0
+]
+},
+{
+"no": 75,
+"kal": "45",
+"set": "J",
+"cam": "STATIK",
+"isi": "memanggil lagi",
+"tr": "HARD tipis",
+"r": [
+45.0,
+46.0
+]
+},
+{
+"no": 76,
+"kal": "46",
+"set": "G",
+"cam": "DOLLY-IN",
+"isi": "Jatmiko menegang",
+"tr": "DISOLV",
+"r": [
+46.0,
+47.0
+]
+},
+{
+"no": 77,
+"kal": "47",
+"set": "G",
+"cam": "PAN ikut nenek",
+"isi": "nenek berdiri tiba-tiba",
+"tr": "PUSH",
+"r": [
+47.0,
+48.0
+]
+},
+{
+"no": 78,
+"kal": "48",
+"set": "G",
+"cam": "PUSH-ZOOM",
+"isi": "nenek berseru, tangan terangkat",
+"tr": "HARD tipis",
+"r": [
+48.0,
+49.0
+]
+},
+{
+"no": 79,
+"kal": "49",
+"set": "G",
+"cam": "STATIK",
+"isi": "Jatmiko bingung",
+"tr": "DISOLV",
+"r": [
+49.0,
+50.0
+]
+},
+{
+"no": 80,
+"kal": "50a",
+"set": "J",
+"cam": "DOLLY-OUT",
+"isi": "lelaki itu melangkah mendekat",
+"tr": "MATCH",
+"r": [
+50.0,
+50.5
+]
+},
+{
+"no": 81,
+"kal": "50b",
+"set": "J",
+"cam": "RACK",
+"isi": "langkah di jalan, bayangan memanjang",
+"tr": "DISOLV",
+"r": [
+50.5,
+51.0
+]
+},
+{
+"no": 82,
+"kal": "51",
+"set": "J",
+"cam": "PUSH-ZOOM",
+"isi": "\"Ayo pulang, Miko\"",
+"tr": "HARD",
+"r": [
+51.0,
+52.0
+]
+},
+{
+"no": 83,
+"kal": "52",
+"set": "G",
+"cam": "PUSH-ZOOM bahu Jatmiko",
+"isi": "bulu kuduk berdiri",
+"tr": "DISOLV",
+"r": [
+52.0,
+53.0
+]
+},
+{
+"no": 84,
+"kal": "53a",
+"set": "G",
+"cam": "DOLLY-IN wajah",
+"isi": "ia terdiam mengingat",
+"tr": "DISOLV",
+"r": [
+53.0,
+53.5
+]
+},
+{
+"no": 85,
+"kal": "53b",
+"set": "G",
+"cam": "STATIK",
+"isi": "foto keluarga di dompet",
+"tr": "DISOLV",
+"r": [
+53.5,
+54.0
+]
+},
+{
+"no": 86,
+"kal": "54",
+"set": "G",
+"cam": "DOLLY-OUT",
+"isi": "ia berdiri dan mundur",
+"tr": "PUSH",
+"r": [
+54.0,
+55.0
+]
+},
+{
+"no": 87,
+"kal": "55",
+"set": "G",
+"cam": "STATIK",
+"isi": "\"Siapa kamu?\"",
+"tr": "DISOLV",
+"r": [
+55.0,
+56.0
+]
+},
+{
+"no": 88,
+"kal": "56",
+"set": "G",
+"cam": "PAN ikut tangan",
+"isi": "nenek menarik tangan Jatmiko",
+"tr": "PUSH",
+"r": [
+56.0,
+57.0
+]
+},
+{
+"no": 89,
+"kal": "57",
+"set": "G",
+"cam": "PUSH-ZOOM",
+"isi": "\"Jangan bertanya!\"",
+"tr": "HARD",
+"r": [
+57.0,
+58.0
+]
+},
+{
+"no": 90,
+"kal": "58a",
+"set": "C",
+"cam": "STATIK wide",
+"isi": "semua jendela menyala",
+"tr": "PUSH",
+"r": [
+58.0,
+58.5
+]
+},
+{
+"no": 91,
+"kal": "58b",
+"set": "C",
+"cam": "STATIK",
+"isi": "lampu mati serentak, satu per satu cepat",
+"tr": "GELAP",
+"r": [
+58.5,
+59.0
+]
+},
+{
+"no": 92,
+"kal": "59",
+"set": "F",
+"cam": "DOLLY-OUT",
+"isi": "gelap gulita, hanya bulan",
+"tr": "STATIK",
+"r": [
+59.0,
+60.0
+]
+},
+{
+"no": 93,
+"kal": "60",
+"set": "F",
+"cam": "PAN pelan",
+"isi": "tempat anak bermain kosong, bola menggelinding",
+"tr": "KABUT",
+"r": [
+60.0,
+61.0
+]
+},
+{
+"no": 94,
+"kal": "61a",
+"set": "F",
+"cam": "DOLLY-IN",
+"isi": "teras kosong, kursi kosong",
+"tr": "DISOLV",
+"r": [
+61.0,
+61.5
+]
+},
+{
+"no": 95,
+"kal": "61b",
+"set": "F",
+"cam": "PAN",
+"isi": "pos ronda kosong, kentongan bergoyang",
+"tr": "DISOLV",
+"r": [
+61.5,
+62.0
+]
+},
+{
+"no": 96,
+"kal": "62",
+"set": "G",
+"cam": "WHIP kanan",
+"isi": "Jatmiko berlari dari warung",
+"tr": "WHIP",
+"r": [
+62.0,
+63.0
+]
+},
+{
+"no": 97,
+"kal": "63a",
+"set": "K",
+"cam": "HANDHELD",
+"isi": "ia membuka pintu mobil",
+"tr": "PUSH",
+"r": [
+63.0,
+63.5
+]
+},
+{
+"no": 98,
+"kal": "63b",
+"set": "E",
+"cam": "PUSH-ZOOM tangan",
+"isi": "tangan gemetar memutar kunci",
+"tr": "MATCH",
+"r": [
+63.5,
+64.0
+]
+},
+{
+"no": 99,
+"kal": "64",
+"set": "E",
+"cam": "DOLLY-OUT",
+"isi": "sebelum gas, ketukan di kaca",
+"tr": "HARD",
+"r": [
+64.0,
+65.0
+]
+},
+{
+"no": 100,
+"kal": "65",
+"set": "K",
+"cam": "STATIK",
+"isi": "kaca samping, \"tok tok tok\"",
+"tr": "HARD tipis",
+"r": [
+65.0,
+66.0
+]
+},
+{
+"no": 101,
+"kal": "66",
+"set": "E",
+"cam": "DOLLY-IN",
+"isi": "ia menoleh perlahan",
+"tr": "RACK",
+"r": [
+66.0,
+67.0
+]
+},
+{
+"no": 102,
+"kal": "67a",
+"set": "K",
+"cam": "DOLLY-IN",
+"isi": "di luar jendela, nenek tersenyum",
+"tr": "DISOLV",
+"r": [
+67.0,
+67.5
+]
+},
+{
+"no": 103,
+"kal": "67b",
+"set": "K",
+"cam": "PUSH-ZOOM",
+"isi": "senyum lebar, mata kosong",
+"tr": "HARD tipis",
+"r": [
+67.5,
+68.0
+]
+},
+{
+"no": 104,
+"kal": "68",
+"set": "G",
+"cam": "PAN",
+"isi": "warung kosong di belakang",
+"tr": "DISOLV",
+"r": [
+68.0,
+69.0
+]
+},
+{
+"no": 105,
+"kal": "69",
+"set": "K",
+"cam": "STATIK",
+"isi": "\"Jangan lupa, Nak...\"",
+"tr": "DISOLV",
+"r": [
+69.0,
+70.0
+]
+},
+{
+"no": 106,
+"kal": "70",
+"set": "E",
+"cam": "PUSH-ZOOM leher",
+"isi": "ia menelan ludah",
+"tr": "DISOLV",
+"r": [
+70.0,
+71.0
+]
+},
+{
+"no": 107,
+"kal": "71",
+"set": "E",
+"cam": "STATIK",
+"isi": "\"Apa, Bu?\"",
+"tr": "DISOLV",
+"r": [
+71.0,
+72.0
+]
+},
+{
+"no": 108,
+"kal": "72",
+"set": "K",
+"cam": "PAN ikut tangan",
+"isi": "nenek menunjuk kursi penumpang",
+"tr": "PUSH",
+"r": [
+72.0,
+73.0
+]
+},
+{
+"no": 109,
+"kal": "73",
+"set": "K",
+"cam": "DOLLY-IN",
+"isi": "peringatan nenek",
+"tr": "DISOLV",
+"r": [
+73.0,
+74.0
+]
+},
+{
+"no": 110,
+"kal": "74",
+"set": "E",
+"cam": "PAN lambat ke kursi",
+"isi": "Jatmiko menoleh ke penumpang",
+"tr": "RACK",
+"r": [
+74.0,
+75.0
+]
+},
+{
+"no": 111,
+"kal": "75",
+"set": "E",
+"cam": "PUSH-ZOOM",
+"isi": "napasnya berhenti, wajahnya",
+"tr": "HARD tipis",
+"r": [
+75.0,
+76.0
+]
+},
+{
+"no": 112,
+"kal": "76",
+"set": "E",
+"cam": "DOLLY-IN",
+"isi": "siluet perempuan di kursi",
+"tr": "HARD",
+"r": [
+76.0,
+77.0
+]
+},
+{
+"no": 113,
+"kal": "77a",
+"set": "E",
+"cam": "TILT naik",
+"isi": "rambut panjang menutup wajah",
+"tr": "DISOLV",
+"r": [
+77.0,
+77.5
+]
+},
+{
+"no": 114,
+"kal": "77b",
+"set": "E",
+"cam": "PUSH-ZOOM",
+"isi": "baju basah, tetes air di jok",
+"tr": "DISOLV",
+"r": [
+77.5,
+78.0
+]
+},
+{
+"no": 115,
+"kal": "78",
+"set": "E",
+"cam": "DOLLY-OUT",
+"isi": "kursi sebelumnya kosong",
+"tr": "DISOLV",
+"r": [
+78.0,
+79.0
+]
+},
+{
+"no": 116,
+"kal": "79",
+"set": "E",
+"cam": "PUSH-ZOOM lambat",
+"isi": "ia mengangkat kepala",
+"tr": "RACK",
+"r": [
+79.0,
+80.0
+]
+},
+{
+"no": 117,
+"kal": "80",
+"set": "E",
+"cam": "DOLLY-IN ke telinga",
+"isi": "ia berbisik",
+"tr": "MATCH",
+"r": [
+80.0,
+81.0
+]
+},
+{
+"no": 118,
+"kal": "81",
+"set": "E",
+"cam": "STATIK",
+"isi": "\"Akhirnya... kamu datang juga\"",
+"tr": "HARD",
+"r": [
+81.0,
+82.0
+]
+},
+{
+"no": 119,
+"kal": "82a",
+"set": "E",
+"cam": "HANDHELD",
+"isi": "Jatmiko menjerit",
+"tr": "WHIP",
+"r": [
+82.0,
+82.5
+]
+},
+{
+"no": 120,
+"kal": "82b",
+"set": "K",
+"cam": "WHIP",
+"isi": "mobil melesat, ban memercik",
+"tr": "PUSH",
+"r": [
+82.5,
+83.0
+]
+},
+{
+"no": 121,
+"kal": "83a",
+"set": "D",
+"cam": "PAN cepat",
+"isi": "mobil melaju meninggalkan desa",
+"tr": "LAMPU",
+"r": [
+83.0,
+83.5
+]
+},
+{
+"no": 122,
+"kal": "83b",
+"set": "D",
+"cam": "DOLLY-OUT dari belakang",
+"isi": "lampu desa mengecil di kaca belakang",
+"tr": "DISOLV",
+"r": [
+83.5,
+84.0
+]
+},
+{
+"no": 123,
+"kal": "84a",
+"set": "E",
+"cam": "HANDHELD pelan",
+"isi": "Jatmiko tak berani menengok",
+"tr": "DISOLV",
+"r": [
+84.0,
+84.5
+]
+},
+{
+"no": 124,
+"kal": "84b",
+"set": "E",
+"cam": "STATIK",
+"isi": "tawa perempuan dari kursi, bayangan bergetar",
+"tr": "DISOLV",
+"r": [
+84.5,
+85.0
+]
+},
+{
+"no": 125,
+"kal": "85",
+"set": "D",
+"cam": "DOLLY-IN",
+"isi": "jalan raya, lampu kota jauh",
+"tr": "LAMPU",
+"r": [
+85.0,
+86.0
+]
+},
+{
+"no": 126,
+"kal": "86a",
+"set": "L",
+"cam": "DOLLY-IN",
+"isi": "pom bensin, neon kanopi",
+"tr": "DISOLV",
+"r": [
+86.0,
+86.5
+]
+},
+{
+"no": 127,
+"kal": "86b",
+"set": "L",
+"cam": "PAN ikut",
+"isi": "Jatmiko turun dari mobil, meminta bantuan",
+"tr": "PUSH",
+"r": [
+86.5,
+87.0
+]
+},
+{
+"no": 128,
+"kal": "87",
+"set": "L",
+"cam": "DOLLY-IN",
+"isi": "petugas keluar dari kantor kaca",
+"tr": "DISOLV",
+"r": [
+87.0,
+88.0
+]
+},
+{
+"no": 129,
+"kal": "88",
+"set": "L",
+"cam": "STATIK",
+"isi": "\"Kenapa, Pak?\"",
+"tr": "DISOLV",
+"r": [
+88.0,
+89.0
+]
+},
+{
+"no": 130,
+"kal": "89",
+"set": "L",
+"cam": "ORBIT",
+"isi": "Jatmiko bercerita dengan gestur",
+"tr": "DISOLV",
+"r": [
+89.0,
+90.0
+]
+},
+{
+"no": 131,
+"kal": "90",
+"set": "L",
+"cam": "PUSH-ZOOM petugas",
+"isi": "petugas terdiam ketika nama desa disebut",
+"tr": "RACK",
+"r": [
+90.0,
+91.0
+]
+},
+{
+"no": 132,
+"kal": "91",
+"set": "L",
+"cam": "STATIK",
+"isi": "\"Desa apa, Pak?\"",
+"tr": "DISOLV",
+"r": [
+91.0,
+92.0
+]
+},
+{
+"no": 133,
+"kal": "92",
+"set": "L",
+"cam": "DOLLY-IN",
+"isi": "ia menyebut nama desa",
+"tr": "DISOLV",
+"r": [
+92.0,
+93.0
+]
+},
+{
+"no": 134,
+"kal": "93",
+"set": "L",
+"cam": "STATIK",
+"isi": "petugas menggeleng",
+"tr": "DISOLV",
+"r": [
+93.0,
+94.0
+]
+},
+{
+"no": 135,
+"kal": "94",
+"set": "L",
+"cam": "PUSH-ZOOM",
+"isi": "\"Desa itu sudah tidak ada\"",
+"tr": "HARD tipis",
+"r": [
+94.0,
+95.0
+]
+},
+{
+"no": 136,
+"kal": "95",
+"set": "L",
+"cam": "PUSH-ZOOM Jatmiko",
+"isi": "ia mengernyit",
+"tr": "DISOLV",
+"r": [
+95.0,
+96.0
+]
+},
+{
+"no": 137,
+"kal": "96",
+"set": "L",
+"cam": "STATIK",
+"isi": "\"Maksudnya?\"",
+"tr": "DISOLV",
+"r": [
+96.0,
+97.0
+]
+},
+{
+"no": 138,
+"kal": "97a",
+"set": "L",
+"cam": "DOLLY-IN",
+"isi": "petugas menjelaskan, kanopi, serangga",
+"tr": "DISOLV",
+"r": [
+97.0,
+97.5
+]
+},
+{
+"no": 139,
+"kal": "97b",
+"set": "A",
+"cam": "DOLLY-OUT",
+"isi": "kilas: desa lama diterpa bencana, dari kejauhan",
+"tr": "KABUT",
+"r": [
+97.5,
+98.0
+]
+},
+{
+"no": 140,
+"kal": "98",
+"set": "N",
+"cam": "PAN",
+"isi": "kilas: jalan ditutup palang kayu",
+"tr": "KABUT",
+"r": [
+98.0,
+99.0
+]
+},
+{
+"no": 141,
+"kal": "99",
+"set": "A",
+"cam": "TILT turun",
+"isi": "kilas: lokasi kosong, hanya semak",
+"tr": "DISOLV",
+"r": [
+99.0,
+100.0
+]
+},
+{
+"no": 142,
+"kal": "100",
+"set": "L",
+"cam": "PUSH-ZOOM",
+"isi": "Jatmiko tak percaya",
+"tr": "RACK",
+"r": [
+100.0,
+101.0
+]
+},
+{
+"no": 143,
+"kal": "101a",
+"set": "M",
+"cam": "DOLLY-IN",
+"isi": "ponsel, foto papan nama",
+"tr": "MATCH",
+"r": [
+101.0,
+101.5
+]
+},
+{
+"no": 144,
+"kal": "101b",
+"set": "L",
+"cam": "STATIK",
+"isi": "ia menyodorkan ponsel",
+"tr": "DISOLV",
+"r": [
+101.5,
+102.0
+]
+},
+{
+"no": 145,
+"kal": "102",
+"set": "L",
+"cam": "PUSH-ZOOM",
+"isi": "wajah petugas memucat",
+"tr": "DISOLV",
+"r": [
+102.0,
+103.0
+]
+},
+{
+"no": 146,
+"kal": "103",
+"set": "L",
+"cam": "STATIK",
+"isi": "ia bertanya pelan",
+"tr": "DISOLV",
+"r": [
+103.0,
+104.0
+]
+},
+{
+"no": 147,
+"kal": "104",
+"set": "M",
+"cam": "STATIK",
+"isi": "\"Foto kapan?\"",
+"tr": "DISOLV",
+"r": [
+104.0,
+105.0
+]
+},
+{
+"no": 148,
+"kal": "105",
+"set": "L",
+"cam": "STATIK",
+"isi": "\"Tadi malam\"",
+"tr": "DISOLV",
+"r": [
+105.0,
+106.0
+]
+},
+{
+"no": 149,
+"kal": "106",
+"set": "L",
+"cam": "STATIK",
+"isi": "petugas menggeleng",
+"tr": "DISOLV",
+"r": [
+106.0,
+107.0
+]
+},
+{
+"no": 150,
+"kal": "107",
+"set": "L",
+"cam": "PUSH-ZOOM",
+"isi": "\"Mustahil\"",
+"tr": "HARD tipis",
+"r": [
+107.0,
+108.0
+]
+},
+{
+"no": 151,
+"kal": "108",
+"set": "L",
+"cam": "STATIK",
+"isi": "\"Apa yang mustahil?\"",
+"tr": "DISOLV",
+"r": [
+108.0,
+109.0
+]
+},
+{
+"no": 152,
+"kal": "109",
+"set": "M",
+"cam": "PUSH-ZOOM",
+"isi": "jari memperbesar foto",
+"tr": "MATCH",
+"r": [
+109.0,
+110.0
+]
+},
+{
+"no": 153,
+"kal": "110",
+"set": "M",
+"cam": "DOLLY-IN",
+"isi": "di belakang papan, banyak orang berjajar",
+"tr": "RACK",
+"r": [
+110.0,
+111.0
+]
+},
+{
+"no": 154,
+"kal": "111",
+"set": "M",
+"cam": "PUSH-ZOOM",
+"isi": "di antara mereka...",
+"tr": "STATIK",
+"r": [
+111.0,
+112.0
+]
+},
+{
+"no": 155,
+"kal": "112",
+"set": "M",
+"cam": "PUSH-ZOOM",
+"isi": "ada Jatmiko sendiri",
+"tr": "HARD",
+"r": [
+112.0,
+113.0
+]
+},
+{
+"no": 156,
+"kal": "113",
+"set": "M",
+"cam": "TILT",
+"isi": "pakaian yang sama",
+"tr": "DISOLV",
+"r": [
+113.0,
+114.0
+]
+},
+{
+"no": 157,
+"kal": "114",
+"set": "M",
+"cam": "PUSH-ZOOM",
+"isi": "wajah sangat pucat",
+"tr": "DISOLV",
+"r": [
+114.0,
+115.0
+]
+},
+{
+"no": 158,
+"kal": "115",
+"set": "M",
+"cam": "PUSH-ZOOM",
+"isi": "mata hitam seluruhnya",
+"tr": "HARD",
+"r": [
+115.0,
+116.0
+]
+},
+{
+"no": 159,
+"kal": "116",
+"set": "M",
+"cam": "PAN kanan",
+"isi": "perempuan berambut panjang tersenyum di sebelahnya",
+"tr": "HARD tipis",
+"r": [
+116.0,
+117.0
+]
+},
+{
+"no": 160,
+"kal": "117",
+"set": "L",
+"cam": "HANDHELD",
+"isi": "ponsel jatuh ke aspal",
+"tr": "WHIP",
+"r": [
+117.0,
+118.0
+]
+},
+{
+"no": 161,
+"kal": "118",
+"set": "L",
+"cam": "DOLLY-OUT",
+"isi": "Jatmiko mundur",
+"tr": "PUSH",
+"r": [
+118.0,
+119.0
+]
+},
+{
+"no": 162,
+"kal": "119",
+"set": "L",
+"cam": "STATIK",
+"isi": "petugas menenangkan",
+"tr": "DISOLV",
+"r": [
+119.0,
+120.0
+]
+},
+{
+"no": 163,
+"kal": "120",
+"set": "M",
+"cam": "PUSH-ZOOM",
+"isi": "ponsel berdering di aspal",
+"tr": "HARD",
+"r": [
+120.0,
+121.0
+]
+},
+{
+"no": 164,
+"kal": "121",
+"set": "M",
+"cam": "STATIK",
+"isi": "nomor tidak dikenal",
+"tr": "DISOLV",
+"r": [
+121.0,
+122.0
+]
+},
+{
+"no": 165,
+"kal": "122",
+"set": "L",
+"cam": "DOLLY-IN",
+"isi": "tangan gemetar mengangkat",
+"tr": "MATCH",
+"r": [
+122.0,
+123.0
+]
+},
+{
+"no": 166,
+"kal": "123",
+"set": "L",
+"cam": "STATIK",
+"isi": "hening, jangkrik",
+"tr": "GELAP tipis",
+"r": [
+123.0,
+124.0
+]
+},
+{
+"no": 167,
+"kal": "124",
+"set": "L",
+"cam": "PUSH-ZOOM",
+"isi": "suara perempuan",
+"tr": "DISOLV",
+"r": [
+124.0,
+125.0
+]
+},
+{
+"no": 168,
+"kal": "125",
+"set": "M",
+"cam": "STATIK",
+"isi": "\"Mas... kenapa kamu meninggalkan aku?\"",
+"tr": "HARD tipis",
+"r": [
+125.0,
+126.0
+]
+},
+{
+"no": 169,
+"kal": "126",
+"set": "L",
+"cam": "DOLLY-OUT",
+"isi": "ponsel dijauhkan dari telinga",
+"tr": "DISOLV",
+"r": [
+126.0,
+127.0
+]
+},
+{
+"no": 170,
+"kal": "127",
+"set": "L",
+"cam": "STATIK",
+"isi": "suara masih terdengar",
+"tr": "DISOLV",
+"r": [
+127.0,
+128.0
+]
+},
+{
+"no": 171,
+"kal": "128",
+"set": "M",
+"cam": "PUSH-ZOOM",
+"isi": "\"Kita belum selesai pulang\"",
+"tr": "HARD",
+"r": [
+128.0,
+129.0
+]
+},
+{
+"no": 172,
+"kal": "129",
+"set": "K",
+"cam": "PAN ke belakang mobil",
+"isi": "ketukan dari arah belakang",
+"tr": "WHIP",
+"r": [
+129.0,
+130.0
+]
+},
+{
+"no": 173,
+"kal": "130",
+"set": "K",
+"cam": "STATIK",
+"isi": "\"tok tok tok\" di kaca belakang",
+"tr": "HARD tipis",
+"r": [
+130.0,
+131.0
+]
+},
+{
+"no": 174,
+"kal": "131",
+"set": "L",
+"cam": "DOLLY-IN",
+"isi": "Jatmiko menoleh perlahan",
+"tr": "RACK",
+"r": [
+131.0,
+132.0
+]
+},
+{
+"no": 175,
+"kal": "132",
+"set": "K",
+"cam": "PUSH-ZOOM",
+"isi": "kaca belakang penuh telapak tangan basah",
+"tr": "DISOLV",
+"r": [
+132.0,
+133.0
+]
+},
+{
+"no": 176,
+"kal": "133",
+"set": "K",
+"cam": "DOLLY-IN",
+"isi": "di balik kaca...",
+"tr": "STATIK",
+"r": [
+133.0,
+134.0
+]
+},
+{
+"no": 177,
+"kal": "134",
+"set": "K",
+"cam": "PUSH-ZOOM",
+"isi": "perempuan tersenyum, rambut menetes",
+"tr": "HARD",
+"r": [
+134.0,
+135.0
+]
+},
+{
+"no": 178,
+"kal": "135a",
+"set": "N",
+"cam": "DOLLY-IN",
+"isi": "mobil bak di pinggir jalan gunung pagi",
+"tr": "GELAP naik",
+"r": [
+135.0,
+135.5
+]
+},
+{
+"no": 179,
+"kal": "135b",
+"set": "N",
+"cam": "PAN",
+"isi": "embun di kaca, kabut menipis",
+"tr": "MATCH",
+"r": [
+135.5,
+136.0
+]
+},
+{
+"no": 180,
+"kal": "136",
+"set": "N",
+"cam": "PUSH-ZOOM gagang",
+"isi": "pintu terkunci",
+"tr": "DISOLV",
+"r": [
+136.0,
+137.0
+]
+},
+{
+"no": 181,
+"kal": "137",
+"set": "N",
+"cam": "STATIK",
+"isi": "mesin menyala, asap knalpot",
+"tr": "DISOLV",
+"r": [
+137.0,
+138.0
+]
+},
+{
+"no": 182,
+"kal": "138",
+"set": "N",
+"cam": "DOLLY-OUT",
+"isi": "tak ada Jatmiko",
+"tr": "DISOLV",
+"r": [
+138.0,
+139.0
+]
+},
+{
+"no": 183,
+"kal": "139a",
+"set": "N",
+"cam": "PAN",
+"isi": "warga menemukan ponsel di kursi",
+"tr": "DISOLV",
+"r": [
+139.0,
+139.5
+]
+},
+{
+"no": 184,
+"kal": "139b",
+"set": "E",
+"cam": "PUSH-ZOOM",
+"isi": "ponsel di jok pengemudi",
+"tr": "MATCH",
+"r": [
+139.5,
+140.0
+]
+},
+{
+"no": 185,
+"kal": "140",
+"set": "O",
+"cam": "DOLLY-IN",
+"isi": "layar ponsel, rekaman 03:00",
+"tr": "MATCH",
+"r": [
+140.0,
+141.0
+]
+},
+{
+"no": 186,
+"kal": "141",
+"set": "O",
+"cam": "STATIK bingkai ponsel",
+"isi": "desa yang sama dari tengah jalan",
+"tr": "DISOLV",
+"r": [
+141.0,
+142.0
+]
+},
+{
+"no": 187,
+"kal": "142",
+"set": "O",
+"cam": "PAN",
+"isi": "lampu rumah menyala",
+"tr": "DISOLV",
+"r": [
+142.0,
+143.0
+]
+},
+{
+"no": 188,
+"kal": "143",
+"set": "O",
+"cam": "PAN",
+"isi": "orang-orang duduk di teras",
+"tr": "DISOLV",
+"r": [
+143.0,
+144.0
+]
+},
+{
+"no": 189,
+"kal": "144a",
+"set": "O",
+"cam": "DOLLY-IN",
+"isi": "perempuan berdiri di tengah jalan",
+"tr": "DISOLV",
+"r": [
+144.0,
+144.5
+]
+},
+{
+"no": 190,
+"kal": "144b",
+"set": "O",
+"cam": "PUSH-ZOOM",
+"isi": "ia menghadap kamera",
+"tr": "RACK",
+"r": [
+144.5,
+145.0
+]
+},
+{
+"no": 191,
+"kal": "145",
+"set": "O",
+"cam": "DOLLY-IN",
+"isi": "ia mendekat",
+"tr": "PUSH",
+"r": [
+145.0,
+146.0
+]
+},
+{
+"no": 192,
+"kal": "146",
+"set": "O",
+"cam": "PUSH-ZOOM",
+"isi": "wajahnya terlihat jelas",
+"tr": "HARD tipis",
+"r": [
+146.0,
+147.0
+]
+},
+{
+"no": 193,
+"kal": "147",
+"set": "O",
+"cam": "STATIK",
+"isi": "ia berkata:",
+"tr": "STATIK",
+"r": [
+147.0,
+148.0
+]
+},
+{
+"no": 194,
+"kal": "148",
+"set": "O",
+"cam": "PUSH-ZOOM",
+"isi": "\"Kalau kalian melihat desa ini, jangan berhenti\"",
+"tr": "DISOLV",
+"r": [
+148.0,
+149.0
+]
+},
+{
+"no": 195,
+"kal": "149",
+"set": "O",
+"cam": "STATIK",
+"isi": "ia tersenyum lebar",
+"tr": "HARD tipis",
+"r": [
+149.0,
+150.0
+]
+},
+{
+"no": 196,
+"kal": "150",
+"set": "O",
+"cam": "PUSH-ZOOM",
+"isi": "\"Kami sedang mencari teman baru\"",
+"tr": "HARD",
+"r": [
+150.0,
+151.0
+]
+},
+{
+"no": 197,
+"kal": "151",
+"set": "D",
+"cam": "DOLLY-IN",
+"isi": "pengendara melihat desa kecil di tikungan",
+"tr": "GELAP naik",
+"r": [
+151.0,
+152.0
+]
+},
+{
+"no": 198,
+"kal": "152",
+"set": "A",
+"cam": "PAN",
+"isi": "peta lipat tanpa desa itu",
+"tr": "DISOLV",
+"r": [
+152.0,
+153.0
+]
+},
+{
+"no": 199,
+"kal": "153a",
+"set": "A",
+"cam": "DOLLY-OUT",
+"isi": "desa muncul saat matahari tenggelam",
+"tr": "MATCH",
+"r": [
+153.0,
+153.5
+]
+},
+{
+"no": 200,
+"kal": "153b",
+"set": "A",
+"cam": "TILT",
+"isi": "senja jadi malam",
+"tr": "DISOLV",
+"r": [
+153.5,
+154.0
+]
+},
+{
+"no": 201,
+"kal": "154a",
+"set": "G",
+"cam": "DOLLY-IN",
+"isi": "warung kecil dan nenek duduk di depan",
+"tr": "KABUT",
+"r": [
+154.0,
+154.5
+]
+},
+{
+"no": 202,
+"kal": "154b",
+"set": "G",
+"cam": "RACK ke nenek",
+"isi": "nenek menatap jalan",
+"tr": "DISOLV",
+"r": [
+154.5,
+155.0
+]
+},
+{
+"no": 203,
+"kal": "155",
+"set": "G",
+"cam": "PUSH-ZOOM",
+"isi": "\"Jangan pernah berhenti\"",
+"tr": "HARD tipis",
+"r": [
+155.0,
+156.0
+]
+},
+{
+"no": 204,
+"kal": "156",
+"set": "G",
+"cam": "STATIK",
+"isi": "nenek menunggu seseorang",
+"tr": "DISOLV",
+"r": [
+156.0,
+157.0
+]
+},
+{
+"no": 205,
+"kal": "157",
+"set": "G",
+"cam": "DOLLY-IN",
+"isi": "bangku kosong di sebelah nenek",
+"tr": "DISOLV",
+"r": [
+157.0,
+158.0
+]
+},
+{
+"no": 206,
+"kal": "158",
+"set": "P",
+"cam": "PAN",
+"isi": "hal paling mengerikan, jalan malam Jumat",
+"tr": "GELAP",
+"r": [
+158.0,
+159.0
+]
+},
+{
+"no": 207,
+"kal": "159a",
+"set": "P",
+"cam": "DOLLY-IN",
+"isi": "mobil bak melintas tanpa pengemudi",
+"tr": "MATCH",
+"r": [
+159.0,
+159.5
+]
+},
+{
+"no": 208,
+"kal": "159b",
+"set": "P",
+"cam": "PAN ikut",
+"isi": "kabin kosong, setir bergerak sendiri",
+"tr": "DISOLV",
+"r": [
+159.5,
+160.0
+]
+},
+{
+"no": 209,
+"kal": "160a",
+"set": "P",
+"cam": "DOLLY-IN",
+"isi": "mobil berhenti tepat di depan warung",
+"tr": "DISOLV",
+"r": [
+160.0,
+160.5
+]
+},
+{
+"no": 210,
+"kal": "160b",
+"set": "P",
+"cam": "STATIK",
+"isi": "lampu mobil menyorot warung tua",
+"tr": "DISOLV",
+"r": [
+160.5,
+161.0
+]
+},
+{
+"no": 211,
+"kal": "161",
+"set": "P",
+"cam": "PUSH-ZOOM",
+"isi": "suara dari dalam kabin",
+"tr": "DISOLV",
+"r": [
+161.0,
+162.0
+]
+},
+{
+"no": 212,
+"kal": "162",
+"set": "P",
+"cam": "STATIK",
+"isi": "\"Bu... masih ada kopi?\"",
+"tr": "HARD",
+"r": [
+162.0,
+163.0
+]
+},
+{
+"no": 213,
+"kal": "163",
+"set": "P",
+"cam": "STATIK",
+"isi": "layar gelap, TAMAT",
+"tr": "GELAP",
+"r": [
+163.0,
+164.0
+]
+}
+]
