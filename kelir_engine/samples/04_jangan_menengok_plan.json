@@ -1,0 +1,1938 @@
+{
+ "title": "Jangan Menengok Saat Ada yang Memanggil Namamu di Hutan",
+ "part": "",
+ "series": "",
+ "cast": {
+  "Ardi": "ardi",
+  "Perempuan": "kuntilanak",
+  "Ibu": "ibu"
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.6,
+   "dur": 1.957,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Pukul sebelas malam,",
+   "lines": [
+    "Pukul sebelas malam,"
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 1,
+   "voice_len": 0
+  },
+  {
+   "id": 2,
+   "start": 2.557,
+   "dur": 6.165,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 860.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 220.0,
+     "face": -1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi sedang dalam perjalanan pulang melewati sebuah jalan hutan",
+   "lines": [
+    "Ardi sedang dalam perjalanan",
+    "pulang melewati sebuah jalan hutan"
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 1,
+   "voice_len": 0
+  },
+  {
+   "id": 3,
+   "start": 8.722,
+   "dur": 3.718,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "yang sudah lama tidak digunakan warga.",
+   "lines": [
+    "yang sudah lama tidak digunakan",
+    "warga."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 1,
+   "voice_len": 0
+  },
+  {
+   "id": 4,
+   "start": 12.44,
+   "dur": 2.77,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Jalan itu sebenarnya bisa dihindari.",
+   "lines": [
+    "Jalan itu sebenarnya bisa",
+    "dihindari."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 2,
+   "voice_len": 0
+  },
+  {
+   "id": 5,
+   "start": 15.21,
+   "dur": 4.29,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Namun, karena ingin cepat sampai rumah,",
+   "lines": [
+    "Namun, karena ingin cepat sampai",
+    "rumah,"
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 3,
+   "voice_len": 0
+  },
+  {
+   "id": 6,
+   "start": 19.5,
+   "dur": 4.84,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi memilih melewati jalan pintas tersebut.",
+   "lines": [
+    "Ardi memilih melewati jalan pintas",
+    "tersebut."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 3,
+   "voice_len": 0
+  },
+  {
+   "id": 7,
+   "start": 24.34,
+   "dur": 3.79,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Awalnya tidak ada yang aneh.",
+   "lines": [
+    "Awalnya tidak ada yang aneh."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 4,
+   "voice_len": 0
+  },
+  {
+   "id": 8,
+   "start": 28.13,
+   "dur": 2.499,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Hanya suara jangkrik, angin,",
+   "lines": [
+    "Hanya suara jangkrik, angin,"
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "ride",
+   "sent": 5,
+   "voice_len": 0
+  },
+  {
+   "id": 9,
+   "start": 30.629,
+   "dur": 3.571,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "dan gesekan dedaunan di sepanjang jalan.",
+   "lines": [
+    "dan gesekan dedaunan di sepanjang",
+    "jalan."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 5,
+   "voice_len": 0
+  },
+  {
+   "id": 10,
+   "start": 34.2,
+   "dur": 2.96,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "rack_focus",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Sampai tiba-tiba...",
+   "lines": [
+    "Sampai tiba-tiba..."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "ride",
+   "sent": 6,
+   "voice_len": 0
+  },
+  {
+   "id": 11,
+   "start": 37.16,
+   "dur": 4.51,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Terdengar suara seorang perempuan memanggil dari belakang.",
+   "lines": [
+    "Terdengar suara seorang perempuan",
+    "memanggil dari belakang."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "ride",
+   "sent": 7,
+   "voice_len": 0
+  },
+  {
+   "id": 12,
+   "start": 41.67,
+   "dur": 2.38,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Ardi...",
+   "lines": [
+    "Ardi..."
+   ],
+   "speaker": "Perempuan",
+   "scare": false,
+   "action": "stand",
+   "sent": 8,
+   "voice_len": 0
+  },
+  {
+   "id": 13,
+   "start": 44.05,
+   "dur": 2.73,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi menghentikan motornya.",
+   "lines": [
+    "Ardi menghentikan motornya."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 9,
+   "voice_len": 0
+  },
+  {
+   "id": 14,
+   "start": 46.78,
+   "dur": 4.88,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ia menoleh sebentar, tetapi tidak melihat siapa pun.",
+   "lines": [
+    "Ia menoleh sebentar, tetapi tidak",
+    "melihat siapa pun."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "park",
+   "sent": 10,
+   "voice_len": 0
+  },
+  {
+   "id": 15,
+   "start": 51.66,
+   "dur": 3.03,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "'Mungkin cuma perasaanku,' gumamnya.",
+   "lines": [
+    "'Mungkin cuma perasaanku,'",
+    "gumamnya."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 11,
+   "voice_len": 0
+  },
+  {
+   "id": 16,
+   "start": 54.69,
+   "dur": 5.66,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 860.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 220.0,
+     "face": -1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Ia kembali menyalakan motor dan melanjutkan perjalanan.",
+   "lines": [
+    "Ia kembali menyalakan motor dan",
+    "melanjutkan perjalanan."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 12,
+   "voice_len": 0
+  },
+  {
+   "id": 17,
+   "start": 60.35,
+   "dur": 4.81,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Belum sampai lima menit, suara itu terdengar lagi.",
+   "lines": [
+    "Belum sampai lima menit, suara itu",
+    "terdengar lagi."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "ride",
+   "sent": 13,
+   "voice_len": 0
+  },
+  {
+   "id": 18,
+   "start": 65.16,
+   "dur": 1.76,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Ardi... tunggu...",
+   "lines": [
+    "Ardi... tunggu..."
+   ],
+   "speaker": "Perempuan",
+   "scare": false,
+   "action": "stand",
+   "sent": 14,
+   "voice_len": 0
+  },
+  {
+   "id": 19,
+   "start": 66.92,
+   "dur": 5.17,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Kali ini suaranya terdengar lebih dekat.",
+   "lines": [
+    "Kali ini suaranya terdengar lebih",
+    "dekat."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "ride",
+   "sent": 15,
+   "voice_len": 0
+  },
+  {
+   "id": 20,
+   "start": 72.09,
+   "dur": 2.29,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi mulai merinding.",
+   "lines": [
+    "Ardi mulai merinding."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "park",
+   "sent": 16,
+   "voice_len": 0
+  },
+  {
+   "id": 21,
+   "start": 74.38,
+   "dur": 2.59,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ia teringat pesan kakeknya dulu.",
+   "lines": [
+    "Ia teringat pesan kakeknya dulu."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 17,
+   "voice_len": 0
+  },
+  {
+   "id": 22,
+   "start": 76.97,
+   "dur": 2.663,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Kalau melewati jalan hutan pada malam hari,",
+   "lines": [
+    "Kalau melewati jalan hutan pada",
+    "malam hari,"
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 18,
+   "voice_len": 0
+  },
+  {
+   "id": 23,
+   "start": 79.633,
+   "dur": 3.467,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "jangan pernah menanggapi suara yang memanggil nama kita.",
+   "lines": [
+    "jangan pernah menanggapi suara",
+    "yang memanggil nama kita."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "park",
+   "sent": 18,
+   "voice_len": 0
+  },
+  {
+   "id": 24,
+   "start": 83.1,
+   "dur": 3.42,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Apalagi jika suara itu berasal dari belakang.",
+   "lines": [
+    "Apalagi jika suara itu berasal",
+    "dari belakang."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "park",
+   "sent": 19,
+   "voice_len": 0
+  },
+  {
+   "id": 25,
+   "start": 86.52,
+   "dur": 2.51,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi mempercepat motornya.",
+   "lines": [
+    "Ardi mempercepat motornya."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 20,
+   "voice_len": 0
+  },
+  {
+   "id": 26,
+   "start": 89.03,
+   "dur": 3.94,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Namun, tiba-tiba mesin motornya mati.",
+   "lines": [
+    "Namun, tiba-tiba mesin motornya",
+    "mati."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "park",
+   "sent": 21,
+   "voice_len": 0
+  },
+  {
+   "id": 27,
+   "start": 92.97,
+   "dur": 5.09,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Di tengah gelapnya jalan, ia mencoba menyalakan mesin berkali-kali.",
+   "lines": [
+    "Di tengah gelapnya jalan, ia mencoba",
+    "menyalakan mesin berkali-kali."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 22,
+   "voice_len": 0
+  },
+  {
+   "id": 28,
+   "start": 98.06,
+   "dur": 2.88,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Tetapi motor itu tidak mau hidup.",
+   "lines": [
+    "Tetapi motor itu tidak mau hidup."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 23,
+   "voice_len": 0
+  },
+  {
+   "id": 29,
+   "start": 100.94,
+   "dur": 3.91,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 720.0,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 0.95
+    },
+    {
+     "id": "kuntilanak",
+     "x0": -150.0,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Lalu terdengar suara langkah kaki dari arah belakang.",
+   "lines": [
+    "Lalu terdengar suara langkah kaki",
+    "dari arah belakang."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "park",
+   "sent": 24,
+   "voice_len": 0
+  },
+  {
+   "id": 30,
+   "start": 104.85,
+   "dur": 1.69,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 720.0,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 0.95
+    },
+    {
+     "id": "kuntilanak",
+     "x0": 40.0,
+     "ground": 1180,
+     "action": "walk",
+     "face": 1,
+     "scale": 0.95,
+     "x1": 130.0
+    }
+   ],
+   "focus": 0,
+   "text": "Perlahan...",
+   "lines": [
+    "Perlahan..."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 25,
+   "voice_len": 0
+  },
+  {
+   "id": 31,
+   "start": 106.54,
+   "dur": 1.89,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 720.0,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 0.95
+    },
+    {
+     "id": "kuntilanak",
+     "x0": 160.0,
+     "ground": 1180,
+     "action": "walk",
+     "face": 1,
+     "scale": 0.95,
+     "x1": 250.0
+    }
+   ],
+   "focus": 0,
+   "text": "Satu langkah...",
+   "lines": [
+    "Satu langkah..."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 26,
+   "voice_len": 0
+  },
+  {
+   "id": 32,
+   "start": 108.43,
+   "dur": 1.86,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 720.0,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 0.95
+    },
+    {
+     "id": "kuntilanak",
+     "x0": 280.0,
+     "ground": 1180,
+     "action": "walk",
+     "face": 1,
+     "scale": 0.95,
+     "x1": 370.0
+    }
+   ],
+   "focus": 0,
+   "text": "Dua langkah...",
+   "lines": [
+    "Dua langkah..."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 27,
+   "voice_len": 0
+  },
+  {
+   "id": 33,
+   "start": 110.29,
+   "dur": 4.21,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 700.0,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.2
+    },
+    {
+     "id": "kuntilanak",
+     "x0": 420.0,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.2
+    }
+   ],
+   "focus": 0,
+   "text": "Kemudian suara perempuan itu berbisik tepat di dekat telinganya.",
+   "lines": [
+    "Kemudian suara perempuan itu berbisik",
+    "tepat di dekat telinganya."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "park",
+   "sent": 28,
+   "voice_len": 0
+  },
+  {
+   "id": 34,
+   "start": 114.5,
+   "dur": 3.08,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "kuntilanak",
+     "x0": 600.0,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.0
+    }
+   ],
+   "focus": 0,
+   "text": "Kenapa kamu meninggalkan aku?",
+   "lines": [
+    "Kenapa kamu meninggalkan aku?"
+   ],
+   "speaker": "Perempuan",
+   "scare": false,
+   "action": "park",
+   "sent": 29,
+   "voice_len": 0
+  },
+  {
+   "id": 35,
+   "start": 117.58,
+   "dur": 2.5,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi langsung gemetar.",
+   "lines": [
+    "Ardi langsung gemetar."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 30,
+   "voice_len": 0
+  },
+  {
+   "id": 36,
+   "start": 120.08,
+   "dur": 5.02,
+   "kind": "insert",
+   "location": "hutan_larangan",
+   "insert": "lampu",
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Dengan sisa keberanian, ia mengambil ponsel dan menyalakan lampunya.",
+   "lines": [
+    "Dengan sisa keberanian, ia mengambil",
+    "ponsel dan menyalakan lampunya."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 31,
+   "voice_len": 0
+  },
+  {
+   "id": 37,
+   "start": 125.1,
+   "dur": 3.03,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 760.0,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 0.95
+    },
+    {
+     "id": "kuntilanak",
+     "x0": 330.0,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Saat cahaya ponsel diarahkan ke belakang...",
+   "lines": [
+    "Saat cahaya ponsel diarahkan ke",
+    "belakang..."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 32,
+   "voice_len": 0
+  },
+  {
+   "id": 38,
+   "start": 128.13,
+   "dur": 3.4,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 760.0,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 0.95
+    },
+    {
+     "id": "kuntilanak",
+     "x0": 330.0,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Ia melihat seorang perempuan berdiri beberapa meter darinya.",
+   "lines": [
+    "Ia melihat seorang perempuan",
+    "berdiri beberapa meter darinya."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 33,
+   "voice_len": 0
+  },
+  {
+   "id": 39,
+   "start": 131.53,
+   "dur": 2.49,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "kuntilanak",
+     "x0": 560.0,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.1
+    }
+   ],
+   "focus": 0,
+   "text": "Rambutnya panjang menutupi wajah.",
+   "lines": [
+    "Rambutnya panjang menutupi wajah."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "sent": 34,
+   "voice_len": 0
+  },
+  {
+   "id": 40,
+   "start": 134.02,
+   "dur": 4.93,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "kuntilanak",
+     "x0": 560.0,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.1
+    }
+   ],
+   "focus": 0,
+   "text": "Bajunya putih lusuh, dan kedua kakinya tidak menyentuh tanah.",
+   "lines": [
+    "Bajunya putih lusuh, dan kedua",
+    "kakinya tidak menyentuh tanah."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "sent": 35,
+   "voice_len": 0
+  },
+  {
+   "id": 41,
+   "start": 138.95,
+   "dur": 2.9,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi langsung berusaha menyalakan motor.",
+   "lines": [
+    "Ardi langsung berusaha menyalakan",
+    "motor."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 36,
+   "voice_len": 0
+  },
+  {
+   "id": 42,
+   "start": 141.85,
+   "dur": 1.99,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 540,
+     "ground": 1180,
+     "action": "park",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Kali ini mesin berhasil hidup.",
+   "lines": [
+    "Kali ini mesin berhasil hidup."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "park",
+   "sent": 37,
+   "voice_len": 0
+  },
+  {
+   "id": 43,
+   "start": 143.84,
+   "dur": 4.43,
+   "kind": "location",
+   "location": "hutan_larangan",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "close",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 220.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 860.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Ia menarik gas sekencang-kencangnya tanpa berani menoleh lagi.",
+   "lines": [
+    "Ia menarik gas sekencang-kencangnya",
+    "tanpa berani menoleh lagi."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "ride",
+   "sent": 38,
+   "voice_len": 0
+  },
+  {
+   "id": 44,
+   "start": 148.27,
+   "dur": 4.6,
+   "kind": "location",
+   "location": "desa_sukamati",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "track",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 200.0,
+     "ground": 1180,
+     "action": "ride",
+     "x1": 840.0,
+     "face": 1,
+     "scale": 0.95
+    }
+   ],
+   "focus": 0,
+   "text": "Beberapa menit kemudian, ia akhirnya sampai di rumah.",
+   "lines": [
+    "Beberapa menit kemudian, ia",
+    "akhirnya sampai di rumah."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "ride",
+   "sent": 39,
+   "voice_len": 0
+  },
+  {
+   "id": 45,
+   "start": 152.87,
+   "dur": 1.799,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 420.0,
+     "ground": 1230,
+     "action": "talk",
+     "face": 1,
+     "scale": 1.1
+    },
+    {
+     "id": "ibu",
+     "x0": 740.0,
+     "ground": 1230,
+     "action": "stand",
+     "face": -1,
+     "scale": 1.1
+    }
+   ],
+   "focus": 0,
+   "text": "Dengan napas terengah-engah,",
+   "lines": [
+    "Dengan napas terengah-engah,"
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "talk",
+   "sent": 40,
+   "voice_len": 0
+  },
+  {
+   "id": 46,
+   "start": 154.669,
+   "dur": 2.891,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 480,
+     "ground": 1230,
+     "action": "talk",
+     "face": 1,
+     "scale": 1.1
+    },
+    {
+     "id": "ibu",
+     "x0": 640,
+     "ground": 1230,
+     "action": "stand",
+     "face": -1,
+     "scale": 1.1
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi menceritakan kejadian itu kepada ibunya.",
+   "lines": [
+    "Ardi menceritakan kejadian itu",
+    "kepada ibunya."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "talk",
+   "sent": 40,
+   "voice_len": 0
+  },
+  {
+   "id": 47,
+   "start": 157.56,
+   "dur": 3.06,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ibu",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Namun, wajah ibunya mendadak pucat.",
+   "lines": [
+    "Namun, wajah ibunya mendadak",
+    "pucat."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "sent": 41,
+   "voice_len": 0
+  },
+  {
+   "id": 48,
+   "start": 160.62,
+   "dur": 3.35,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ibu",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ibunya bertanya dengan suara gemetar.",
+   "lines": [
+    "Ibunya bertanya dengan suara",
+    "gemetar."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "stand",
+   "sent": 42,
+   "voice_len": 0
+  },
+  {
+   "id": 49,
+   "start": 163.97,
+   "dur": 3.32,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ibu",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Di... tadi kamu pulang sendirian?",
+   "lines": [
+    "Di... tadi kamu pulang sendirian?"
+   ],
+   "speaker": "Ibu",
+   "scare": false,
+   "action": "stand",
+   "sent": 43,
+   "voice_len": 0
+  },
+  {
+   "id": 50,
+   "start": 167.29,
+   "dur": 1.73,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi mengangguk.",
+   "lines": [
+    "Ardi mengangguk."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "sent": 44,
+   "voice_len": 0
+  },
+  {
+   "id": 51,
+   "start": 169.02,
+   "dur": 3.59,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "ibu",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "reach",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ibunya kemudian menunjuk ke arah pintu belakang rumah.",
+   "lines": [
+    "Ibunya kemudian menunjuk ke arah",
+    "pintu belakang rumah."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "reach",
+   "sent": 45,
+   "voice_len": 0
+  },
+  {
+   "id": 52,
+   "start": 172.61,
+   "dur": 5.76,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ibu",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "reach",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Kalau kamu memang pulang sendirian... lalu siapa yang tadi ikut turun dari motormu?",
+   "lines": [
+    "Kalau kamu memang pulang sendirian... lalu",
+    "siapa yang tadi ikut turun dari motormu?"
+   ],
+   "speaker": "Ibu",
+   "scare": false,
+   "action": "reach",
+   "sent": 46,
+   "voice_len": 0
+  },
+  {
+   "id": 53,
+   "start": 178.37,
+   "dur": 2.02,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "ardi",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "look",
+     "face": 1,
+     "scale": 1.25
+    }
+   ],
+   "focus": 0,
+   "text": "Ardi perlahan menoleh.",
+   "lines": [
+    "Ardi perlahan menoleh."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "look",
+   "sent": 47,
+   "voice_len": 0
+  },
+  {
+   "id": 54,
+   "start": 180.39,
+   "dur": 2.8,
+   "kind": "insert",
+   "location": "rumah_dalam",
+   "insert": "pintu",
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Dan di balik pintu yang sedikit terbuka...",
+   "lines": [
+    "Dan di balik pintu yang sedikit",
+    "terbuka..."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "sent": 48,
+   "voice_len": 0
+  },
+  {
+   "id": 55,
+   "start": 183.19,
+   "dur": 6.44,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "kuntilanak",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.15
+    }
+   ],
+   "focus": 0,
+   "text": "Perempuan berambut panjang itu sedang berdiri sambil tersenyum.",
+   "lines": [
+    "Perempuan berambut panjang itu",
+    "sedang berdiri sambil tersenyum."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "sent": 49,
+   "voice_len": 0
+  },
+  {
+   "id": 56,
+   "start": 189.63,
+   "dur": 1.75,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Lalu terdengar bisikan pelan...",
+   "lines": [
+    "Lalu terdengar bisikan pelan..."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "sent": 50,
+   "voice_len": 0
+  },
+  {
+   "id": 57,
+   "start": 191.38,
+   "dur": 2.12,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "kuntilanak",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.0
+    }
+   ],
+   "focus": 0,
+   "text": "Akhirnya... aku sampai juga.",
+   "lines": [
+    "Akhirnya... aku sampai juga."
+   ],
+   "speaker": "Perempuan",
+   "scare": false,
+   "action": "stand",
+   "sent": 51,
+   "voice_len": 0
+  }
+ ],
+ "end_card": {
+  "title": "TAMAT",
+  "sub": ""
+ },
+ "end_card_start": 193.5,
+ "duration": 196.7,
+ "header": "Jangan Menengok Saat Ada yang Memanggil Namamu di Hutan",
+ "audio_backend": "none",
+ "narration": {
+  "wav": "/root/.claude/uploads/1e8246c8-53bf-54d6-9875-5e8d0b0a9b65/c76e9ed5-Generated_Audio_December_09__2026_-_10_46PM_1.wav",
+  "t0": 0.0,
+  "t1": 192.9
+ }
+}

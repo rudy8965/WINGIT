@@ -8,11 +8,13 @@ M = DNA['motion']
 TWO_PI = 2 * math.pi
 
 # story verbs -> canonical actions
-ACTIONS = ['stand', 'talk', 'walk', 'run', 'hop', 'crawl', 'sit', 'sit_floor', 'kneel', 'lie', 'appear', 'vanish', 'look', 'reach']
+ACTIONS = ['stand', 'talk', 'walk', 'run', 'hop', 'crawl', 'sit', 'sit_floor', 'kneel', 'lie', 'appear', 'vanish', 'look', 'reach', 'ride', 'park']
 
 
 def resolve_action(cid, action):
     kind = CHARACTERS[cid]['kind']
+    if kind == 'pocong' and CHARACTERS[cid].get('variant') == 'kunti':
+        return 'walk' if action in ('walk', 'run', 'hop') else 'stand'      # glides, never hops
     if kind == 'pocong':
         if action in ('walk', 'run'):
             return 'hop'
@@ -29,14 +31,16 @@ def actor_state(a, t, T):
     c = CHARACTERS[cid]
     h = c['h'] * a.get('scale', 1.0)
     act = resolve_action(cid, a.get('action', 'stand'))
-    moving = act in ('walk', 'run', 'hop', 'crawl')
+    moving = act in ('walk', 'run', 'hop', 'crawl', 'ride')
     u = t / max(T, 1e-3)
     x = lerp(a['x0'], a.get('x1', a['x0']), u if moving else 0.0)
     face = a.get('face') or (1 if a.get('x1', a['x0']) >= a['x0'] else -1)
     st = dict(x=x, y=a.get('ground', 1180), h=h, face=face, pose='stand', ph=0.0, lean=0.0,
               alpha=1.0, arms=None, moving=moving)
     sway = M['idle_sway_deg'] * math.sin(t * 1.3 + a['x0'] * 0.01)
-    if act == 'walk':
+    if act in ('ride', 'park'):
+        st.update(pose='ride', ph=t * TWO_PI * 2.2 if act == 'ride' else 0.0)
+    elif act == 'walk':
         st.update(pose='walk', ph=t * TWO_PI * M['walk_cycle_hz'])
     elif act == 'run':
         st.update(pose='run', ph=t * TWO_PI * M['run_cycle_hz'])

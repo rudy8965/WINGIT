@@ -268,7 +268,9 @@ def frame(plan, fi):
     img *= clamp(t / 0.5) * (1 - 0.85 * ease((t - (end0 - 0.6)) / 0.6) if t < end0 else 1)
     hd = TY['header']
     ha = hd['alpha'] * (1 - clamp((t - end0 + 0.3) / 0.3))
-    draw_text(img, [(plan['header'].lower(), F_HDR, hd['y'], hd['tracking_em'] * hd['size'])], tuple(hd['color']), ha, 0.4)
+    hl = wrap(plan['header'].lower(), 30) if len(plan['header']) > 34 else [plan['header'].lower()]     # long titles: 2 lines
+    draw_text(img, [(l, F_HDR, hd['y'] + 40 * i, hd['tracking_em'] * hd['size']) for i, l in enumerate(hl[:2])],
+              tuple(hd['color']), ha, 0.4)
     st = TY['subtitle']
     for s in scenes:
         if not s.get('text'):

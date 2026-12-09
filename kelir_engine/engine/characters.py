@@ -21,6 +21,8 @@ CHARACTERS = {
                       aliases=['pak wardi', 'wardi', 'penjaga malam', 'hansip']),
     # ---- generic cast (from the master reference)
     'pocong':    dict(kind='pocong', h=300, variant='plain', label='Pocong', aliases=['pocong', 'sosok putih']),
+    'ardi':      dict(kind='human', cast='pemuda', h=335, label='Ardi', aliases=['ardi']),
+    'kuntilanak': dict(kind='pocong', h=330, variant='kunti', label='Perempuan', aliases=['perempuan', 'sosok perempuan']),
     'bapak':     dict(kind='human', cast='man', h=330, label='Bapak', aliases=['bapak', 'ayah', 'pak ']),
     'kuli':      dict(kind='human', cast='sarmin', h=330, label='Kuli', aliases=['kuli', 'pekerja', 'tukang']),
     'mandor':    dict(kind='human', cast='joko', h=335, label='Mandor', aliases=['mandor']),
@@ -36,6 +38,7 @@ CHARACTERS = {
 }
 
 POCONG_VARIANTS = {
+    'kunti':    dict(w=0.8, head=0.12, knot='single', hunch=0, hair=True, waist=False),
     #           width  head  knot      extra
     'plain':    dict(w=1.0, head=0.14, knot='single', hunch=0, hair=False, waist=False),
 }
@@ -96,6 +99,77 @@ def pocong(G, D, x, y, h, variant='plain', face=1, t=0.0, lean=0.0):
     return dict(head=(hx, hy), hr=hr)
 
 
+def kunti(G, D, x, y, h, face=1, t=0.0, lean=0.0):
+    """long-haired woman in a tattered white dress, floating above the ground, face hidden by her hair."""
+    sway = 0.05 * math.sin(t * 1.7)
+    fl = 0.07 * h + 0.012 * h * math.sin(t * 1.3)          # floats
+    y = y - fl
+
+    def P(u, off):
+        return (x + face * off + sway * u * u * h * 0.6 + math.radians(lean) * u * u * h * 0.5, y - u * h)
+
+    prof = [(0.0, 0.085), (0.10, 0.075), (0.30, 0.060), (0.50, 0.062), (0.66, 0.072), (0.74, 0.062), (0.78, 0.030)]
+    right = [P(u, r * h * 1.45) for u, r in prof]
+    left = [P(u, -r * h * 1.45) for u, r in prof]
+    G.poly(right + left[::-1])
+    for k in range(6):                                      # ragged hem
+        a0 = (-0.085 + k * 0.034) * 1.45
+        G.poly([P(0.02, a0 * h), P(-0.05 - 0.02 * (k % 2), (a0 + 0.025) * h), P(0.02, (a0 + 0.049) * h)])
+    hx, hy = P(0.86, 0)
+    hr = 0.062 * h
+    G.ell(hx, hy, hr, hr * 1.1)
+    for sgn in (-1, 1):                                     # thin arms hanging
+        G.line([P(0.72, sgn * 0.065 * h), P(0.46, sgn * 0.085 * h + face * 0.01 * h), P(0.30, sgn * 0.07 * h + face * 0.04 * h)],
+               0.032 * h)
+    # hair: covers the face and falls past the waist
+    D.ell(hx, hy - hr * 0.1, hr * 1.18, hr * 1.2)
+    wob = 0.012 * h * math.sin(t * 2.0)
+    D.poly([P(0.93, -0.085 * h), P(0.93, 0.085 * h), P(0.62, 0.105 * h + wob), P(0.50, 0.075 * h), P(0.47 + wob / h, 0.03 * h),
+            P(0.50, -0.02 * h), P(0.45, -0.06 * h), P(0.52, -0.10 * h - wob), P(0.66, -0.095 * h)])   # hair curtain over face and chest
+    return dict(head=(hx, hy), hr=hr * 1.2)
+
+
+def motorbike(layers, x, y, h, face, ph, t, who, moving):
+    """motorcycle in profile with a seated rider (cast entry `who`); (x,y) = ground under the middle."""
+    L, Wl = layers['sil'], layers['white']
+    f = face
+    R = 0.19 * h
+    wb = 0.74 * h
+    rear = (x - f * wb / 2, y - R)
+    front = (x + f * wb / 2, y - R)
+    bob = 0.006 * h * math.sin(ph * 2) if moving else 0.0
+    for cx_, cy_ in (rear, front):
+        L.ring(cx_, cy_, R, R, 0.04 * h)
+        L.ell(cx_, cy_, 0.035 * h, 0.035 * h)
+        for k in range(4):
+            a = ph * (3.0 if moving else 0.0) + k * math.pi / 4
+            L.line([(cx_ - R * math.cos(a), cy_ - R * math.sin(a)), (cx_ + R * math.cos(a), cy_ + R * math.sin(a))], 0.008 * h)
+    # fork, handlebar, headlight
+    top = (front[0] - f * 0.07 * h, y - 0.60 * h - bob)
+    L.line([front, top], 0.03 * h)
+    L.line([top, (top[0] - f * 0.05 * h, top[1] - 0.035 * h)], 0.024 * h)
+    L.ell(front[0] + f * 0.01 * h, top[1] + 0.03 * h, 0.034 * h, 0.04 * h)
+    # mudguards
+    L.poly([(front[0] - f * 0.12 * h, front[1] - R * 1.12), (front[0] + f * 0.12 * h, front[1] - R * 1.05),
+            (front[0] + f * 0.12 * h, front[1] - R * 0.9), (front[0] - f * 0.12 * h, front[1] - R * 0.98)])
+    L.poly([(rear[0] - f * 0.14 * h, rear[1] - R * 1.0), (rear[0] + f * 0.1 * h, rear[1] - R * 1.08),
+            (rear[0] + f * 0.1 * h, rear[1] - R * 0.92), (rear[0] - f * 0.14 * h, rear[1] - R * 0.84)])
+    # frame, tank, seat, engine, exhaust
+    L.poly([(rear[0], rear[1] - 0.02 * h), (x - f * 0.16 * h, y - 0.44 * h - bob), (x + f * 0.10 * h, y - 0.51 * h - bob),
+            (top[0], top[1] + 0.02 * h), (front[0] - f * 0.03 * h, front[1] + 0.02 * h), (x + f * 0.05 * h, y - 0.17 * h),
+            (x - f * 0.12 * h, y - 0.18 * h)])
+    L.ell(x + f * 0.02 * h, y - 0.24 * h, 0.12 * h, 0.09 * h)
+    L.poly([(x - f * 0.20 * h, y - 0.42 * h - bob), (x - f * 0.02 * h, y - 0.44 * h - bob), (x - f * 0.02 * h, y - 0.48 * h - bob),
+            (x - f * 0.20 * h, y - 0.47 * h - bob)])
+    L.line([(x - f * 0.05 * h, y - 0.12 * h), (rear[0] - f * 0.2 * h, y - 0.12 * h)], 0.03 * h)
+    # rider
+    info = figure(L, x - f * 0.06 * h, y - 0.19 * h - bob, h, who, face=face, pose='sit_stool', ph=0.0,
+                  arms=[(70, -20), (66, -18)], legs=[(88, -78), (80, -74)], lean=16, Wl=Wl, Dl=layers['detail'], t=t)
+    info['light'] = (front[0] + f * 0.045 * h, top[1] + 0.03 * h, 0.0016 * h)
+    info['head'] = info.get('head')
+    return info
+
+
 def lying(L, x, y, h, face=1, breath=0.0):
     """a human lying on a mat (sleeping / half asleep)."""
     L.poly([(x - face * 0.5 * h, y - 0.02 * h), (x + face * 0.1 * h, y - 0.06 * h - breath),
@@ -108,7 +182,11 @@ def draw_character(cid, layers, x, y, h, face=1, pose='stand', ph=0.0, t=0.0, le
     c = CHARACTERS[cid]
     L, G, D, Wl = layers['sil'], layers['ghost'], layers['skin'], layers['white']
     if c['kind'] == 'pocong':
+        if c['variant'] == 'kunti':
+            return kunti(G, D, x, y, h, face, t, lean)
         return pocong(G, D, x, y, h, c['variant'], face, t, lean)
+    if pose == 'ride':
+        return motorbike(layers, x, y, h, face, ph, t, c['cast'], moving)
     if pose != 'lie':
         from .sprites import draw as _sprite
         info = _sprite(cid, pose, layers, x, y, h, face, ph, moving)

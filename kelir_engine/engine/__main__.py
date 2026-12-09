@@ -26,13 +26,18 @@ def _name(path):
     return os.path.splitext(os.path.basename(path))[0]
 
 
-def cmd_plan(story, tts='auto', log=print):
+def cmd_plan(story, tts='auto', log=print, narasi=None):
     from .audio import detect_backend, voice_scenes
     raw = open(story, encoding='utf-8').read()
     plan = plan_story(raw)
     out = _outdir(_name(story))
-    backend = detect_backend(None if tts == 'auto' else tts)
-    voice_scenes(plan, os.path.join(out, 'voice'), backend, log)
+    if narasi:                       # an existing narration recording replaces the synthetic voice
+        from .align import align_scenes
+        voice_scenes(plan, os.path.join(out, 'voice'), 'none', log)
+        align_scenes(plan, os.path.abspath(narasi), log)
+    else:
+        backend = detect_backend(None if tts == 'auto' else tts)
+        voice_scenes(plan, os.path.join(out, 'voice'), backend, log)
     finalize(plan)
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1, ensure_ascii=False)
     log(f'  plan: {len(plan["scenes"])} scenes, {plan["duration"]:.1f}s -> {out}/plan.json')
@@ -77,6 +82,7 @@ def main():
     ap = argparse.ArgumentParser(prog='python -m engine', description='KELIR ENGINE: narasi -> video kelir')
     ap.add_argument('cmd', choices=['produce', 'plan', 'render', 'preview', 'library'])
     ap.add_argument('path', nargs='?')
+    ap.add_argument('--narasi', default=None, help='existing narration .wav: scenes are timed to it')
     ap.add_argument('--tts', default='auto', help='auto | edge | mbrola | espeak | none')
     a = ap.parse_args()
     t0 = time.time()
@@ -89,12 +95,12 @@ def main():
         plan = json.load(open(a.path)); out = os.path.dirname(os.path.abspath(a.path))
         cmd_render(plan, out)
     elif a.cmd == 'plan':
-        cmd_plan(a.path, a.tts)
+        cmd_plan(a.path, a.tts, narasi=a.narasi)
     elif a.cmd == 'preview':
         plan, out = cmd_plan(a.path, 'none')
         cmd_preview(plan, out)
     else:
-        plan, out = cmd_plan(a.path, a.tts)
+        plan, out = cmd_plan(a.path, a.tts, narasi=a.narasi)
         cmd_render(plan, out)
     print(f'done in {time.time() - t0:.0f}s')
 

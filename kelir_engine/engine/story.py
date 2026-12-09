@@ -94,9 +94,14 @@ def parse_cast(spec):
 
 
 def split_sentences(text):
+    return [p for p, _ in split_sentences_ex(text)]
+
+
+def split_sentences_ex(text):
+    """(part, index of the source sentence): long sentences are cut into subtitle-sized parts."""
     parts = re.split(r'(?<=[.!?…])\s+(?=[A-Z"\'“(\[])', text.strip())
     out = []
-    for p in parts:
+    for si, p in enumerate(parts):
         p = p.strip()
         if not p:
             continue
@@ -105,9 +110,9 @@ def split_sentences(text):
             cut = p.rfind(', ', 0, MAXC * 2)
             if cut < 12:
                 cut = p.rfind(' ', 0, MAXC * 2)
-            out.append(p[:cut + 1].strip())
+            out.append((p[:cut + 1].strip(), si))
             p = p[cut + 1:].strip()
-        out.append(p)
+        out.append((p, si))
     return out
 
 
@@ -133,12 +138,22 @@ def plan_story(raw, defaults=None):
     names_sorted = sorted(cast, key=len, reverse=True)
     beats = []
     directives = {}
+    sticky = {}
+    sid = 0
     for line in body.splitlines():
         line = line.strip()
         if not line:
             continue
         for k, v in re.findall(r'\[(\w+)\s*:\s*([^\]]+)\]', line):
-            directives[k.lower()] = v.strip()
+            if k.lower() == 'tetap':          # [tetap: hanya=Ardi ; aksi=park] stays until [tetap: -]
+                if v.strip() == '-':
+                    sticky.clear()
+                for item in v.split(';'):
+                    kk, _, vv = item.partition('=')
+                    if vv:
+                        sticky[kk.strip().lower()] = vv.strip()
+            else:
+                directives[k.lower()] = v.strip()
         line = re.sub(r'\[[^\]]*\]', '', line).strip()
         if not line:
             continue
@@ -150,11 +165,15 @@ def plan_story(raw, defaults=None):
                 if n.lower() == nm.lower():
                     speaker = n
         if speaker:
-            beats.append(dict(text=m.group(2).strip().strip('"“”'), speaker=speaker, dir=dict(directives)))
+            sid += 1
+            beats.append(dict(text=m.group(2).strip().strip('"“”'), speaker=speaker, dir={**sticky, **directives}, sent=sid))
             directives = {k: v for k, v in directives.items() if k == 'lokasi'}
         else:
-            for s in split_sentences(line):
-                beats.append(dict(text=s, speaker=None, dir=dict(directives)))
+            parts = split_sentences_ex(line)
+            base = sid
+            for s_, si in parts:
+                sid = base + si + 1
+                beats.append(dict(text=s_, speaker=None, dir={**sticky, **directives}, sent=sid))
                 directives = {k: v for k, v in directives.items() if k == 'lokasi'}
 
     location, time_of_day = 'desa_sukamati', 'malam'
@@ -194,7 +213,7 @@ def plan_story(raw, defaults=None):
             if n not in present and re.search(r'(?<![a-z])' + re.escape(n.lower()) + r'(?![a-z])', low):
                 present.append(n)
         generic = []
-        for cid in ('pocong', 'warga', 'anak', 'ibu', 'nenek', 'ustadz', 'kakek', 'pemuda', 'gadis'):
+        for cid in ('pocong', 'kuntilanak', 'warga', 'anak', 'ibu', 'nenek', 'ustadz', 'kakek', 'pemuda', 'gadis'):
             if cid in cast.values():
                 continue
             if any((' ' + al.strip() + ' ') in low or (' ' + al.strip() + '-') in low for al in CHARACTERS[cid]['aliases']):
@@ -210,6 +229,9 @@ def plan_story(raw, defaults=None):
                     present.append(pick)
         if not present and not generic and last_focus and any(p in low for p in PRONOUNS):
             present = [last_focus]
+        if 'hanya' in d:           # [hanya: Ardi, Ibu] / [hanya: -]: exactly who is in the shot
+            present = [n.strip() for n in d['hanya'].split(',') if n.strip() in cast]
+            generic = []
         # ---------- action
         action = 'stand'
         for act, words in VERBS:
@@ -218,6 +240,8 @@ def plan_story(raw, defaults=None):
                 break
         if b['speaker']:
             action = 'talk'
+        if 'aksi' in d:
+            action = d['aksi'].split(',')[0].strip()
         backward = bool(_find_all(text, BACKWARD))
         scare = bool(_find_all(text, SCARE))
         # ---------- insert shots (object close-ups) when nobody is named
@@ -235,8 +259,8 @@ def plan_story(raw, defaults=None):
         for k, cid in enumerate(ids):
             x = slots[k % len(slots)]
             a = dict(id=cid, x0=x, ground=ground, action=action if k == 0 else 'stand')
-            if k == 0 and action in ('walk', 'run', 'hop'):
-                span = 260 if action != 'run' else 420
+            if k == 0 and action in ('walk', 'run', 'hop', 'ride'):
+                span = {'run': 420, 'ride': 640}.get(action, 260)
                 dirn = -1 if backward else 1
                 a['x0'], a['x1'] = x - dirn * span / 2, x + dirn * span / 2
                 a['face'] = dirn
@@ -261,15 +285,31 @@ def plan_story(raw, defaults=None):
             elif a['action'] != 'look':
                 last_act[(cid, location)] = a['action']
             actors.append(a)
-        # director overrides: [skala: 2.2] scales every actor, [x: 540, 700] places them (world px)
+        # director overrides: [skala: 1.3] scales every actor, [x: 380, 640>900] places them (a>b = moves from a to b),
+        # [hadap: 1, -1] sets facing, [aksi: walk, park] sets one action per actor
         if 'skala' in d:
             for a in actors:
                 a['scale'] = float(d['skala'])
         if 'x' in d:
-            for a, xv in zip(actors, [float(v) for v in d['x'].split(',')]):
-                if a.get('x1') is not None:
-                    a['x1'] += xv - a['x0']
-                a['x0'] = xv
+            for a, xv in zip(actors, [v.strip() for v in d['x'].split(',')]):
+                if '>' in xv:
+                    a['x0'], a['x1'] = [float(q) for q in xv.split('>')]
+                else:
+                    if a.get('x1') is not None:
+                        a['x1'] += float(xv) - a['x0']
+                    a['x0'] = float(xv)
+        for k, a in enumerate(actors):
+            if k > 0 and 'x' in d and 'hadap' not in d:
+                a['face'] = 1 if a['x0'] < actors[0]['x0'] else -1
+        if 'hadap' in d:
+            for a, fv in zip(actors, d['hadap'].split(',')):
+                a['face'] = int(fv)
+        if 'aksi' in d and ',' in d['aksi']:
+            for a, ac in zip(actors, [v.strip() for v in d['aksi'].split(',')]):
+                a['action'] = ac
+                if ac in ('walk', 'run', 'hop', 'ride') and a.get('x1') is None:
+                    span = {'run': 420, 'ride': 640}.get(ac, 260)
+                    a['x1'] = a['x0'] + (a.get('face') or 1) * span
         # ghosts that "appear" in a sentence about someone else
         if action == 'appear' and actors and CHARACTERS[actors[0]['id']]['kind'] == 'human':
             for a in actors[1:]:
@@ -291,7 +331,7 @@ def plan_story(raw, defaults=None):
             shot = 'close' if (text.endswith('?') or text.endswith('!') or len(text) < 22) else 'medium'
         elif scare:
             shot = 'close'
-        elif action in ('run', 'walk', 'hop') and len(shots_hist) and shots_hist[-1] != 'wide':
+        elif action in ('run', 'walk', 'hop', 'ride') and len(shots_hist) and shots_hist[-1] != 'wide':
             shot = 'wide'
         else:
             shot = 'medium' if (shots_hist[-1:] == ['wide']) else 'wide'
@@ -317,7 +357,7 @@ def plan_story(raw, defaults=None):
         sc = dict(id=len(scenes) + 1, start=None, dur=round(dur, 2), kind='insert' if insert else 'location',
                   location=location, insert=insert, time=time_of_day, palette=pal, shot='wide' if insert else shot,
                   move=move, actors=actors, focus=0, text=text, lines=wrap(text),
-                  speaker=b['speaker'], scare=scare, action=action)
+                  speaker=b['speaker'], scare=scare, action=action, sent=b['sent'])
         if insert and insert == 'jendela':
             sc['palette'] = 'malam' if pal != 'pagi' else pal
         scenes.append(sc)

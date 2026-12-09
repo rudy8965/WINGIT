@@ -113,6 +113,14 @@ def voice_scenes(plan, workdir, backend, log=print):
     return plan
 
 
+def _read_narration(path):
+    from .align import read_wav
+    x, sr = read_wav(path)
+    if sr != SR:
+        x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x).astype(np.float32)
+    return x, SR
+
+
 # ------------------------------------------------------------------ synthesis helpers
 def _noise(n, seed, a=0.05):
     r = np.random.default_rng(seed).standard_normal(n).astype(np.float32)
@@ -238,6 +246,13 @@ def build_mix(plan, out_wav, log=print):
         if s.get('voice') and os.path.exists(s['voice']):
             x = np.load(s['voice'])
             _place(voice, x * 0.9, a + 0.2)
+    nar = plan.get('narration')
+    if nar:                                   # one continuous recording, aligned so that its first phrase meets scene 1
+        x, sr0 = _read_narration(nar['wav'])
+        off = plan['scenes'][0]['start'] - nar['t0']
+        i0 = max(0, int(off * SR))
+        x = x[:max(0, N - i0)]
+        voice[i0:i0 + len(x)] += x * 0.9
     # end card sting
     _place(sfx, thud(41, 2.5, 0.5), plan['end_card_start'])
     # duck music/ambience under the voice
