@@ -330,7 +330,7 @@ def pose_params(pose, ph):
     if pose == 'walk':
         legs = [(24 * s(ph), -(30 * max(0, s(ph - 1.57)) + 6)),
                 (24 * s(ph + math.pi), -(30 * max(0, s(ph + math.pi - 1.57)) + 6))]
-        arms = [(-18 * s(ph), 14), (-18 * s(ph + math.pi), 14)]
+        arms = [(-30 * s(ph), 10 + 16 * max(0, s(ph + 1.2))), (-30 * s(ph + math.pi), 10 + 16 * max(0, s(ph + math.pi + 1.2)))]
         return legs, arms, 3, 0.5 - 0.008 * abs(math.cos(ph))
     if pose == 'run':
         legs = [(42 * s(ph), -(75 * max(0, s(ph - 1.3)) + 18)),
@@ -373,7 +373,7 @@ def figure(L, x, y, h, who='man', face=1, pose='stand', ph=0.0, arms=None, legs=
     hr = c['head'] * h
     br = c.get('broad', 1.0)
     px, py = -dy, dx  # perpendicular
-    sw, hw = 0.085 * h * br, 0.06 * h * br
+    sw, hw = 0.085 * h * br, 0.052 * h * br
     # ---- legs
     leg_w = 0.055 * h
     if pose == 'sit_floor':
@@ -424,7 +424,7 @@ def figure(L, x, y, h, who='man', face=1, pose='stand', ph=0.0, arms=None, legs=
     L.poly([(hc[0] + nfx * hr * 0.75, hc[1] - hr * 0.1), (hc[0] + nfx * hr * 1.08, hc[1] + hr * 0.18),
             (hc[0] + nfx * hr * 0.7, hc[1] + hr * 0.35)])
     if not any(c.get(k) for k in ('helmet', 'cap', 'peci', 'scarf', 'hair_long', 'bun')):
-        L.ell(hc[0] - face * hr * 0.22, hc[1] - hr * 0.42, hr * 0.98, hr * 0.62)
+        L.ell(hc[0] - face * hr * 0.30, hc[1] - hr * 0.50, hr * 0.78, hr * 0.52)
     if c.get('mustache'):
         L.poly([(hc[0] + face * hr * 0.55, hc[1] + hr * 0.28), (hc[0] + face * hr * 1.02, hc[1] + hr * 0.30),
                 (hc[0] + face * hr * 0.95, hc[1] + hr * 0.48), (hc[0] + face * hr * 0.5, hc[1] + hr * 0.42)])

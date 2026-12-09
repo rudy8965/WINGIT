@@ -190,7 +190,7 @@ def render_scene_frame(plan, scene, t, fi):
     comp(img, ctx.sil, sil, 1, 1.0)
     _cutouts(img, ctx, p)
     # kelir signature: a large soft shadow of the actor cast on the wall behind (lit palettes, close framing)
-    if scene['palette'] in ('senja', 'lampu') and scene.get('shot') in ('medium', 'close') and scene.get('actors'):
+    if scene['palette'] in ('senja', 'lampu', 'malam') and scene.get('shot') in ('medium', 'close') and scene.get('actors'):
         for a in scene['actors'][:1]:
             if CHARACTERS[a['id']]['kind'] != 'human':
                 continue
@@ -202,7 +202,7 @@ def render_scene_frame(plan, scene, t, fi):
             draw_character(a['id'], {k: sh for k in ('sil', 'ghost', 'skin', 'white', 'detail')},
                            st['x'] + side * 0.30 * W / cam.z, st['y'] + 0.06 * st['h'], st['h'] * 1.35, st['face'], st['pose'], st['ph'], t,
                            st['lean'], st['arms'], st['moving'])
-            comp(img, sh, sil, 0.46 * st['alpha'], 14)
+            comp(img, sh, sil, (0.46 if scene['palette'] != 'malam' else 0.30) * st['alpha'], 14)
     # actors
     for a in scene.get('actors', []):
         st = actor_state(a, t, T)
