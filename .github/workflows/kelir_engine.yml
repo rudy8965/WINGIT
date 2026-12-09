@@ -1,0 +1,37 @@
+name: Kelir Engine tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'kelir_engine/**'
+      - '.github/workflows/kelir_engine.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng mbrola mbrola-id1
+          pip install numpy pillow
+      - name: Unit tests
+        working-directory: kelir_engine
+        run: python3 tests/test_engine.py
+      - name: Story preview (plan + one still per scene)
+        working-directory: kelir_engine
+        run: |
+          python3 -m engine preview stories/01_lentera_pak_wardi.txt
+          python3 -m engine preview stories/02_sumur_tua.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kelir-previews
+          path: kelir_engine/output/*/preview_sheet.jpg

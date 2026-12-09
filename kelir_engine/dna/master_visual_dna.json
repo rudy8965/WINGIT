@@ -1,0 +1,539 @@
+{
+ "name": "KELIR MASTER VISUAL DNA",
+ "version": "1.0",
+ "source": "Master reference: 'Minta Kepala - Bagian 1' (81.8 s, 1080x1920, 30 fps). Measured with frame-difference + colour statistics, see reference_stats.json.",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "codec": "h264 yuv420p",
+  "audio": "aac 44.1 kHz stereo"
+ },
+ "silhouette": {
+  "color": [
+   22,
+   10,
+   4
+  ],
+  "night_color": [
+   14,
+   12,
+   12
+  ],
+  "edge_softness_px": 1.0,
+  "accent_white": [
+   236,
+   230,
+   216
+  ],
+  "ghost_shroud": [
+   214,
+   206,
+   188
+  ],
+  "rules": [
+   "Characters and props are flat silhouettes; no facial features except profile nose/chin.",
+   "Only white accents are allowed on silhouettes: helmets, watch faces, shrouds of supernatural beings.",
+   "Background architecture far away is a haze layer (same hue, 40-60% opacity, blurred).",
+   "Light comes from behind the scene (backlit paper / kelir screen)."
+  ]
+ },
+ "palettes": {
+  "senja": {
+   "desc": "Sunset orange. Outdoors before maghrib.",
+   "stops": [
+    [
+     0.0,
+     [
+      30,
+      10,
+      3
+     ]
+    ],
+    [
+     0.12,
+     [
+      62,
+      22,
+      6
+     ]
+    ],
+    [
+     0.33,
+     [
+      150,
+      60,
+      18
+     ]
+    ],
+    [
+     0.52,
+     [
+      196,
+      88,
+      28
+     ]
+    ],
+    [
+     0.64,
+     [
+      130,
+      52,
+      16
+     ]
+    ],
+    [
+     0.7,
+     [
+      52,
+      21,
+      8
+     ]
+    ],
+    [
+     1.0,
+     [
+      12,
+      5,
+      2
+     ]
+    ]
+   ],
+   "glow": [
+    0.42,
+    0.46,
+    440,
+    [
+     255,
+     135,
+     45
+    ],
+    0.65
+   ],
+   "haze": [
+    72,
+    28,
+    8
+   ],
+   "ground": [
+    38,
+    16,
+    6
+   ],
+   "sil": "color",
+   "mist": null
+  },
+  "pagi": {
+   "desc": "Pale sepia morning / daylight village.",
+   "stops": [
+    [
+     0.0,
+     [
+      70,
+      62,
+      50
+     ]
+    ],
+    [
+     0.18,
+     [
+      130,
+      118,
+      95
+     ]
+    ],
+    [
+     0.45,
+     [
+      205,
+      190,
+      155
+     ]
+    ],
+    [
+     0.57,
+     [
+      185,
+      172,
+      145
+     ]
+    ],
+    [
+     0.585,
+     [
+      60,
+      50,
+      38
+     ]
+    ],
+    [
+     1.0,
+     [
+      14,
+      11,
+      8
+     ]
+    ]
+   ],
+   "glow": [
+    0.42,
+    0.45,
+    380,
+    [
+     60,
+     55,
+     40
+    ],
+    0.7
+   ],
+   "haze": [
+    95,
+    85,
+    68
+   ],
+   "ground": [
+    30,
+    25,
+    20
+   ],
+   "sil": [
+    30,
+    25,
+    20
+   ],
+   "mist": [
+    70,
+    85,
+    100
+   ]
+  },
+  "lampu": {
+   "desc": "Night interior lit by a pelita / lantern: amber plank wall, black ceiling band.",
+   "stops": [
+    [
+     0.0,
+     [
+      90,
+      55,
+      20
+     ]
+    ],
+    [
+     0.22,
+     [
+      160,
+      100,
+      40
+     ]
+    ],
+    [
+     0.4,
+     [
+      205,
+      145,
+      66
+     ]
+    ],
+    [
+     0.6,
+     [
+      192,
+      128,
+      54
+     ]
+    ],
+    [
+     0.64,
+     [
+      28,
+      13,
+      5
+     ]
+    ],
+    [
+     1.0,
+     [
+      8,
+      4,
+      2
+     ]
+    ]
+   ],
+   "glow": [
+    0.8,
+    0.36,
+    300,
+    [
+     255,
+     190,
+     90
+    ],
+    0.25
+   ],
+   "haze": [
+    130,
+    75,
+    28
+   ],
+   "ground": [
+    25,
+    11,
+    5
+   ],
+   "sil": "color",
+   "mist": null,
+   "note": "ceiling band and floor are drawn in world space by the environment so they follow the camera"
+  },
+  "malam": {
+   "desc": "Cold grey night outdoors with warm practical lamps and blue mist.",
+   "stops": [
+    [
+     0.0,
+     [
+      13,
+      11,
+      10
+     ]
+    ],
+    [
+     0.2,
+     [
+      40,
+      36,
+      33
+     ]
+    ],
+    [
+     0.4,
+     [
+      56,
+      52,
+      47
+     ]
+    ],
+    [
+     0.6,
+     [
+      44,
+      41,
+      40
+     ]
+    ],
+    [
+     0.615,
+     [
+      22,
+      19,
+      17
+     ]
+    ],
+    [
+     1.0,
+     [
+      6,
+      5,
+      4
+     ]
+    ]
+   ],
+   "glow": [
+    0.45,
+    0.38,
+    420,
+    [
+     30,
+     27,
+     22
+    ],
+    0.9
+   ],
+   "haze": [
+    42,
+    34,
+    28
+   ],
+   "ground": [
+    14,
+    12,
+    12
+   ],
+   "sil": "night_color",
+   "mist": [
+    60,
+    75,
+    100
+   ],
+   "note": "darkened after QC: v1 night scenes measured luma 60-77 vs reference 40"
+  },
+  "malam_jendela": {
+   "desc": "Night sky seen through windows.",
+   "stops": [
+    [
+     0.0,
+     [
+      12,
+      18,
+      36
+     ]
+    ],
+    [
+     0.4,
+     [
+      22,
+      32,
+      60
+     ]
+    ],
+    [
+     0.62,
+     [
+      42,
+      58,
+      92
+     ]
+    ],
+    [
+     1.0,
+     [
+      30,
+      40,
+      70
+     ]
+    ]
+   ]
+  }
+ },
+ "typography": {
+  "header": {
+   "font": "AlegreyaSC-Regular.ttf",
+   "size": 41,
+   "y": 136,
+   "tracking_em": 0.2,
+   "color": [
+    206,
+    172,
+    124
+   ],
+   "alpha": 0.78,
+   "lowercase_for_smallcaps": true
+  },
+  "subtitle": {
+   "font": "AlegreyaSans-Medium.ttf",
+   "size": 52,
+   "baseline_center_y": 1440,
+   "line_gap": 64,
+   "max_chars_per_line": 34,
+   "max_lines": 2,
+   "color": [
+    246,
+    238,
+    224
+   ],
+   "shadow_alpha": 0.75,
+   "fade_s": 0.18
+  },
+  "dialogue": {
+   "color": [
+    234,
+    160,
+    78
+   ],
+   "speaker_font": "AlegreyaSC-Regular.ttf",
+   "speaker_size": 30,
+   "speaker_color": [
+    204,
+    132,
+    66
+   ],
+   "speaker_offset_y": -58
+  },
+  "end_card": {
+   "title_font": "Alegreya-Italic[wght].ttf",
+   "title_size": 82,
+   "title_y": 852,
+   "sub_font": "AlegreyaSC-Regular.ttf",
+   "sub_size": 34,
+   "sub_y": 964,
+   "title_color": [
+    236,
+    218,
+    190
+   ],
+   "sub_color": [
+    186,
+    152,
+    110
+   ]
+  }
+ },
+ "layout": {
+  "world_ground_y": 1180,
+  "scene_band": [
+   0.07,
+   0.66
+  ],
+  "subtitle_band": [
+   0.68,
+   0.8
+  ],
+  "bottom_is_ground": "dark ground/vignette below the action holds the subtitles",
+  "vignette_strength": 0.42,
+  "grain_sigma": 4.5,
+  "grain_cycle_frames": 6
+ },
+ "camera": {
+  "shot_sizes": {
+   "wide": {
+    "zoom": 1.0,
+    "focus": "scene"
+   },
+   "medium": {
+    "zoom": 2.1,
+    "focus": "actor_torso"
+   },
+   "close": {
+    "zoom": 3.8,
+    "focus": "actor_head"
+   },
+   "insert": {
+    "zoom": 1.0,
+    "focus": "object"
+   }
+  },
+  "moves": [
+   "static",
+   "push_in",
+   "pull_out",
+   "pan_left",
+   "pan_right",
+   "track",
+   "rack_focus"
+  ],
+  "default_push": 0.035,
+  "parallax_far": 0.45,
+  "cuts": "hard cuts; fade to black only at sequence ends",
+  "shot_length_s": [
+   2.0,
+   5.5
+  ]
+ },
+ "timing": {
+  "words_per_second": 2.4,
+  "pad_s": 0.9,
+  "min_shot_s": 2.2,
+  "max_shot_s": 6.5,
+  "subtitle_lead_s": 0.15,
+  "end_card_s": 3.2
+ },
+ "motion": {
+  "walk_cycle_hz": 0.75,
+  "run_cycle_hz": 1.5,
+  "hop_hz": 1.1,
+  "idle_sway_deg": 1.5,
+  "flame_flicker": [
+   13,
+   7.3
+  ],
+  "dust_motes": true
+ }
+}

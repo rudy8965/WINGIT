@@ -1,0 +1,25 @@
+  2.0s  luma-corr=+0.76  mean-colour-diff=  7.1
+  5.0s  luma-corr=-0.02  mean-colour-diff= 20.8
+  7.0s  luma-corr=+0.12  mean-colour-diff=  3.5
+ 10.0s  luma-corr=+0.79  mean-colour-diff=  5.9
+ 13.0s  luma-corr=+0.68  mean-colour-diff= 22.2
+ 16.0s  luma-corr=+0.35  mean-colour-diff= 12.1
+ 19.5s  luma-corr=+0.87  mean-colour-diff=  7.9
+ 22.5s  luma-corr=+0.78  mean-colour-diff=  8.0
+ 25.0s  luma-corr=+0.64  mean-colour-diff= 15.7
+ 29.0s  luma-corr=+0.82  mean-colour-diff= 10.8
+ 33.0s  luma-corr=+0.59  mean-colour-diff= 14.3
+ 35.0s  luma-corr=+0.70  mean-colour-diff=  2.0
+ 37.5s  luma-corr=+0.67  mean-colour-diff=  1.8
+ 41.0s  luma-corr=+0.59  mean-colour-diff=  1.0
+ 45.0s  luma-corr=+0.78  mean-colour-diff=  8.2
+ 49.0s  luma-corr=+0.51  mean-colour-diff=  5.4
+ 51.5s  luma-corr=+0.75  mean-colour-diff=  4.1
+ 54.5s  luma-corr=+0.57  mean-colour-diff=  9.2
+ 58.0s  luma-corr=+0.85  mean-colour-diff=  5.8
+ 61.0s  luma-corr=+0.69  mean-colour-diff=  8.2
+ 64.0s  luma-corr=+0.61  mean-colour-diff= 19.8
+ 68.5s  luma-corr=+0.41  mean-colour-diff=  5.2
+ 72.0s  luma-corr=+0.69  mean-colour-diff=  2.9
+ 76.0s  luma-corr=+0.67  mean-colour-diff= 10.6
+mean corr 0.6200082967234699 mean colour diff 8.844711528048515
