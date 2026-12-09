@@ -9,10 +9,11 @@ import './dress3';
 import { SETS } from './registry';
 
 export const V2_DUR = 611.2;
-type TT = { k: number; start: number; end: number; text: string; speaker: string; speech: [number, number] };
+type TT = { wt: [number, number][]; k: number; start: number; end: number; text: string; speaker: string; speech: [number, number] };
 const T = timings as unknown as TT[];
 const SHOTS: Shot[] = build();
-const sA = (k: number) => { const i = Math.min(T.length - 1, Math.floor(k)), a = T[i]; return a.start + (k - i) * (a.end - a.start); };
+const tAt = (a: TT, f: number) => { const w = a.wt; if (f <= 0) return w[0][1]; for (let j = 1; j < w.length; j++) if (f <= w[j][0]) { const u = (f - w[j - 1][0]) / Math.max(1e-6, w[j][0] - w[j - 1][0]); return w[j - 1][1] + u * (w[j][1] - w[j - 1][1]); } return w[w.length - 1][1]; };
+const sA = (k: number) => { const i = Math.min(T.length - 1, Math.floor(k)), a = T[i], f = k - i; return f < 1e-6 ? a.start : tAt(a, f); };
 export const SPAN: [number, number][] = SHOTS.map((s) => [sA(s.r[0]), s.r[1] >= T.length ? 607.91 : sA(s.r[1])]);
 const OPAQ = (i: number) => SHOTS[i]?.tr ?? 'HARD';
 
@@ -33,7 +34,7 @@ const ShotView: React.FC<{ s: Shot; t: number; a: number; b: number }> = ({ s, t
 const wrap = (s: string): string[] => { if (s.length <= 64) return [s]; const w = s.split(' '), n = Math.ceil(s.length / 62), tgt = s.length / n, o: string[] = []; let x = ''; for (const a of w) { if (x && (x + ' ' + a).length > tgt + 4 && o.length < n - 1) { o.push(x); x = a; } else x = (x + ' ' + a).trim(); } if (x) o.push(x); return o; };
 const MAXC = 112;
 const chunks = (s: string): string[] => { if (s.length <= MAXC) return [s]; const parts: string[] = []; let rest = s; while (rest.length > MAXC) { let cut = -1; for (const m of rest.matchAll(/[.,;:…!?] /g)) { const i = (m.index ?? 0) + 1; if (i >= 36 && i <= MAXC) cut = i; } if (cut < 0) cut = rest.lastIndexOf(' ', MAXC); parts.push(rest.slice(0, cut).trim()); rest = rest.slice(cut).trim(); } if (rest) parts.push(rest); return parts; };
-const cueAt = (c: TT, t: number) => { const ps = chunks(c.text), tot = ps.reduce((a, b) => a + b.length, 0), a0 = c.speech[0] - 0.1, a1 = c.speech[1] + 0.4, span = Math.max(0.3, a1 - a0); let acc = 0, idx = 0; for (let i = 0; i < ps.length; i++) { if (t >= a0 + (acc / tot) * span) idx = i; acc += ps[i].length; } const pre = ps.slice(0, idx).reduce((a, b) => a + b.length, 0), st = a0 + (pre / tot) * span, en = idx === ps.length - 1 ? a1 : a0 + ((pre + ps[idx].length) / tot) * span, last = idx === ps.length - 1, first = idx === 0; return { text: ps[idx], op: (first ? cl((t - a0) / 0.15) : cl((t - st) / 0.08)) * (last ? cl((a1 - t) / 0.18) : cl((en - t) / 0.08)) }; };
+const cueAt = (c: TT, t: number) => { const ps = chunks(c.text), tot = ps.reduce((a, b) => a + b.length, 0), a0 = c.speech[0] - 0.1, a1 = c.speech[1] + 0.4, span = Math.max(0.3, a1 - a0); const ct = (acc: number) => (acc <= 0 ? a0 : tAt(c, acc / tot) - 0.05); let acc = 0, idx = 0; for (let i = 0; i < ps.length; i++) { if (t >= ct(acc)) idx = i; acc += ps[i].length; } const pre = ps.slice(0, idx).reduce((a, b) => a + b.length, 0), st = ct(pre), en = idx === ps.length - 1 ? a1 : ct(pre + ps[idx].length), last = idx === ps.length - 1, first = idx === 0; return { text: ps[idx], op: (first ? cl((t - a0) / 0.15) : cl((t - st) / 0.08)) * (last ? cl((a1 - t) / 0.18) : cl((en - t) / 0.08)) }; };
 const LABELS: Record<string, string> = { Jatmiko: 'JATMIKO', Nenek: 'NENEK WARUNG', Petugas: 'PETUGAS', Suara: 'SUARA', Perempuan: 'PEREMPUAN' };
 
 export const DesaV2: React.FC = () => {
