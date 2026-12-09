@@ -15,8 +15,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "track",
    "actors": [
@@ -27,7 +27,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -48,8 +48,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "track",
    "actors": [
@@ -60,7 +60,7 @@
      "action": "ride",
      "x1": 220.0,
      "face": -1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -82,8 +82,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -94,7 +94,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -116,8 +116,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "track",
    "actors": [
@@ -128,7 +128,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -150,8 +150,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -162,7 +162,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -184,8 +184,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "track",
    "actors": [
@@ -196,7 +196,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -218,8 +218,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "track",
    "actors": [
@@ -230,7 +230,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -251,8 +251,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "push_in",
    "actors": [
@@ -263,7 +263,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -284,8 +284,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -296,7 +296,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -318,8 +318,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "rack_focus",
    "actors": [
@@ -330,7 +330,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -351,8 +351,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "push_in",
    "actors": [
@@ -363,7 +363,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -385,8 +385,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [],
@@ -408,8 +408,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "static",
    "actors": [
@@ -419,7 +419,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -440,8 +440,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "push_in",
    "actors": [
@@ -451,7 +451,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -473,8 +473,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "push_in",
    "actors": [
@@ -484,7 +484,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -506,8 +506,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "track",
    "actors": [
@@ -518,7 +518,7 @@
      "action": "ride",
      "x1": 220.0,
      "face": -1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -540,8 +540,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "track",
    "actors": [
@@ -552,7 +552,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -574,8 +574,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [],
@@ -597,8 +597,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "track",
    "actors": [
@@ -609,7 +609,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -631,8 +631,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "push_in",
    "actors": [
@@ -642,7 +642,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -663,8 +663,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -674,7 +674,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -695,8 +695,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "push_in",
    "actors": [
@@ -706,7 +706,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -728,8 +728,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "push_in",
    "actors": [
@@ -739,7 +739,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -761,8 +761,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "push_in",
    "actors": [
@@ -772,7 +772,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -794,8 +794,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "track",
    "actors": [
@@ -806,7 +806,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -827,8 +827,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "push_in",
    "actors": [
@@ -838,7 +838,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -860,8 +860,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "static",
    "actors": [
@@ -871,7 +871,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -893,8 +893,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -904,7 +904,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -925,8 +925,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -936,7 +936,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     },
     {
      "id": "kuntilanak",
@@ -944,7 +944,7 @@
      "ground": 1180,
      "action": "stand",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -966,8 +966,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -977,7 +977,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     },
     {
      "id": "kuntilanak",
@@ -985,7 +985,7 @@
      "ground": 1180,
      "action": "walk",
      "face": 1,
-     "scale": 0.95,
+     "scale": 1.5,
      "x1": 130.0
     }
    ],
@@ -1007,8 +1007,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -1018,7 +1018,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     },
     {
      "id": "kuntilanak",
@@ -1026,7 +1026,7 @@
      "ground": 1180,
      "action": "walk",
      "face": 1,
-     "scale": 0.95,
+     "scale": 1.5,
      "x1": 250.0
     }
    ],
@@ -1048,8 +1048,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -1059,7 +1059,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     },
     {
      "id": "kuntilanak",
@@ -1067,7 +1067,7 @@
      "ground": 1180,
      "action": "walk",
      "face": 1,
-     "scale": 0.95,
+     "scale": 1.5,
      "x1": 370.0
     }
    ],
@@ -1089,8 +1089,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "static",
    "actors": [
@@ -1130,8 +1130,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "push_in",
    "actors": [
@@ -1162,8 +1162,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "push_in",
    "actors": [
@@ -1173,7 +1173,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1194,8 +1194,8 @@
    "kind": "insert",
    "location": "hutan_larangan",
    "insert": "lampu",
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -1205,7 +1205,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1227,8 +1227,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -1238,7 +1238,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     },
     {
      "id": "kuntilanak",
@@ -1246,7 +1246,7 @@
      "ground": 1180,
      "action": "stand",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -1268,8 +1268,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "push_in",
    "actors": [
@@ -1279,7 +1279,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     },
     {
      "id": "kuntilanak",
@@ -1287,7 +1287,7 @@
      "ground": 1180,
      "action": "stand",
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -1309,8 +1309,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "push_in",
    "actors": [
@@ -1341,8 +1341,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "push_in",
    "actors": [
@@ -1374,8 +1374,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "static",
    "actors": [
@@ -1385,7 +1385,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1407,8 +1407,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "medium",
    "move": "push_in",
    "actors": [
@@ -1418,7 +1418,7 @@
      "ground": 1180,
      "action": "park",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1439,8 +1439,8 @@
    "kind": "location",
    "location": "hutan_larangan",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "close",
    "move": "track",
    "actors": [
@@ -1451,7 +1451,7 @@
      "action": "ride",
      "x1": 860.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -1473,8 +1473,8 @@
    "kind": "location",
    "location": "desa_sukamati",
    "insert": null,
-   "time": "malam",
-   "palette": "malam",
+   "time": "senja",
+   "palette": "senja",
    "shot": "wide",
    "move": "track",
    "actors": [
@@ -1485,7 +1485,7 @@
      "action": "ride",
      "x1": 840.0,
      "face": 1,
-     "scale": 0.95
+     "scale": 1.5
     }
    ],
    "focus": 0,
@@ -1507,7 +1507,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "medium",
    "move": "static",
@@ -1547,7 +1547,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "wide",
    "move": "push_in",
@@ -1588,7 +1588,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "close",
    "move": "push_in",
@@ -1599,7 +1599,7 @@
      "ground": 1230,
      "action": "stand",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1621,7 +1621,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "close",
    "move": "push_in",
@@ -1632,7 +1632,7 @@
      "ground": 1230,
      "action": "stand",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1654,7 +1654,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "close",
    "move": "push_in",
@@ -1665,7 +1665,7 @@
      "ground": 1230,
      "action": "stand",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1686,7 +1686,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "medium",
    "move": "push_in",
@@ -1697,7 +1697,7 @@
      "ground": 1230,
      "action": "stand",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1718,7 +1718,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "medium",
    "move": "static",
@@ -1729,7 +1729,7 @@
      "ground": 1230,
      "action": "reach",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1751,7 +1751,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "close",
    "move": "push_in",
@@ -1762,7 +1762,7 @@
      "ground": 1230,
      "action": "reach",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1784,7 +1784,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "close",
    "move": "push_in",
@@ -1795,7 +1795,7 @@
      "ground": 1230,
      "action": "look",
      "face": 1,
-     "scale": 1.25
+     "scale": 1.3
     }
    ],
    "focus": 0,
@@ -1816,7 +1816,7 @@
    "kind": "insert",
    "location": "rumah_dalam",
    "insert": "pintu",
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "wide",
    "move": "push_in",
@@ -1840,7 +1840,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "medium",
    "move": "static",
@@ -1873,7 +1873,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "wide",
    "move": "push_in",
@@ -1896,7 +1896,7 @@
    "kind": "location",
    "location": "rumah_dalam",
    "insert": null,
-   "time": "malam",
+   "time": "senja",
    "palette": "lampu",
    "shot": "close",
    "move": "push_in",

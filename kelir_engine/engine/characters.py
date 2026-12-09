@@ -123,9 +123,16 @@ def kunti(G, D, x, y, h, face=1, t=0.0, lean=0.0):
                0.032 * h)
     # hair: covers the face and falls past the waist
     D.ell(hx, hy - hr * 0.1, hr * 1.18, hr * 1.2)
-    wob = 0.012 * h * math.sin(t * 2.0)
-    D.poly([P(0.93, -0.085 * h), P(0.93, 0.085 * h), P(0.62, 0.105 * h + wob), P(0.50, 0.075 * h), P(0.47 + wob / h, 0.03 * h),
-            P(0.50, -0.02 * h), P(0.45, -0.06 * h), P(0.52, -0.10 * h - wob), P(0.66, -0.095 * h)])   # hair curtain over face and chest
+    wob = 0.01 * h * math.sin(t * 2.0)
+    top = [P(0.93, -0.07 * h), P(0.95, 0.0), P(0.93, 0.07 * h)]
+    side_r = [P(0.80, 0.085 * h), P(0.62, 0.08 * h)]
+    tips = []                                               # long pointed strands ending around the waist
+    for k in range(6):
+        off = (0.07 - k * 0.028) * h
+        ln = 0.44 + 0.05 * ((k * 7) % 3) + 0.01 * math.sin(t * 2.0 + k)
+        tips += [P(ln + 0.03, off - 0.012 * h + wob * (k % 2)), P(ln - 0.03 * (k % 2), off - 0.028 * h)]
+    side_l = [P(0.62, -0.08 * h), P(0.80, -0.085 * h)]
+    D.poly(top + side_r + tips + side_l)                   # hair curtain over face and chest
     return dict(head=(hx, hy), hr=hr * 1.2)
 
 

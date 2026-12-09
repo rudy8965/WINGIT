@@ -47,6 +47,7 @@ Stories 1 and 2 re-rendered with the sprites in place: QC 47 PASS / 1 WARN / 0 F
 
 `stories/04_jangan_menengok.txt` is a horror story told to an external narration recording (`--narasi`, 193 s of audio, 51 sentences, 57 scenes, 196.7 s video). New in this episode: motorbike with rider (`pose ride`), the long-haired woman (`kuntilanak`), two-line headers for long titles.
 QC **178 PASS / 1 WARN / 1 FAIL**. The FAIL (scene 52, orange dialogue subtitle, visible-text ratio 0.062) is a measurement at the threshold: the subtitle is legible in the frame. The WARN is the lit doorway insert (luma 23 vs 45-120 for `lampu`), a deliberate dark shot.
+Look measured against the reference (mean of 24 frames, scene area only): reference luma 75.5 / contrast 41.0 / saturation 0.67; first version of this episode (grey `malam` forest) 44.8 / 25.4 / 0.35; after switching the forest to the warm backlit `senja` look and enlarging the figures 61.6 / 40.7 / 0.82. The `00_minta_kepala` retelling measures 73.1 / 40.7 / 0.71.
 Scene timing is derived from pauses and text length, not from recognising the words, so a sentence boundary can land on the wrong pause if the recording differs from the text.
 
 Previews (540×960) + contact sheets + QC reports + plans are in `samples/`.

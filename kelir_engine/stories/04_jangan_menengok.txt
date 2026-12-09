@@ -3,8 +3,8 @@ bagian:
 tokoh: Ardi=ardi, Perempuan=kuntilanak, Ibu=ibu
 penutup: TAMAT
 ---
-[lokasi: hutan_larangan] [waktu: malam]
-[tetap: hanya=Ardi ; aksi=ride ; skala=0.95]
+[lokasi: hutan_larangan]
+[tetap: hanya=Ardi ; aksi=ride ; skala=1.5 ; waktu=senja]
 [gerak: track]
 Pukul sebelas malam, Ardi sedang dalam perjalanan pulang melewati sebuah jalan hutan yang sudah lama tidak digunakan warga.
 [gerak: track]
@@ -16,14 +16,14 @@ Terdengar suara seorang perempuan memanggil dari belakang.
 [tetap: hanya=- ; aksi=stand]
 [shot: wide]
 PEREMPUAN: Ardi...
-[tetap: hanya=Ardi ; aksi=park ; skala=1.25]
+[tetap: hanya=Ardi ; aksi=park ; skala=1.3]
 [shot: medium]
 Ardi menghentikan motornya.
 [shot: medium]
 Ia menoleh sebentar, tetapi tidak melihat siapa pun.
 [shot: close]
 'Mungkin cuma perasaanku,' gumamnya.
-[tetap: hanya=Ardi ; aksi=ride ; skala=0.95]
+[tetap: hanya=Ardi ; aksi=ride ; skala=1.5]
 [gerak: track]
 Ia kembali menyalakan motor dan melanjutkan perjalanan.
 [gerak: track]
@@ -32,22 +32,22 @@ Belum sampai lima menit, suara itu terdengar lagi.
 PEREMPUAN: Ardi... tunggu...
 [gerak: track]
 Kali ini suaranya terdengar lebih dekat.
-[tetap: hanya=Ardi ; aksi=park ; skala=1.25]
+[tetap: hanya=Ardi ; aksi=park ; skala=1.3]
 [shot: medium]
 Ardi mulai merinding. Ia teringat pesan kakeknya dulu.
 [shot: close]
 Kalau melewati jalan hutan pada malam hari, jangan pernah menanggapi suara yang memanggil nama kita.
 [shot: medium]
 Apalagi jika suara itu berasal dari belakang.
-[tetap: hanya=Ardi ; aksi=ride ; skala=0.95]
+[tetap: hanya=Ardi ; aksi=ride ; skala=1.5]
 [gerak: track]
 Ardi mempercepat motornya.
-[tetap: hanya=Ardi ; aksi=park ; skala=1.25]
+[tetap: hanya=Ardi ; aksi=park ; skala=1.3]
 [shot: medium]
 Namun, tiba-tiba mesin motornya mati.
 [shot: medium]
 Di tengah gelapnya jalan, ia mencoba menyalakan mesin berkali-kali. Tetapi motor itu tidak mau hidup.
-[tetap: hanya=Ardi, Perempuan ; aksi=park, stand ; skala=0.95]
+[tetap: hanya=Ardi, Perempuan ; aksi=park, stand ; skala=1.5]
 [shot: wide] [x: 720, -150]
 Lalu terdengar suara langkah kaki dari arah belakang.
 [shot: wide] [x: 720, 40>130] [aksi: park, walk]
@@ -61,12 +61,12 @@ Dua langkah...
 Kemudian suara perempuan itu berbisik tepat di dekat telinganya.
 [hanya: Perempuan] [shot: close] [skala: 1.0] [x: 600]
 PEREMPUAN: Kenapa kamu meninggalkan aku?
-[tetap: hanya=Ardi ; aksi=park ; skala=1.25]
+[tetap: hanya=Ardi ; aksi=park ; skala=1.3]
 [shot: close]
 Ardi langsung gemetar.
 [insert: lampu]
 Dengan sisa keberanian, ia mengambil ponsel dan menyalakan lampunya.
-[tetap: hanya=Ardi, Perempuan ; aksi=park, stand ; skala=0.95]
+[tetap: hanya=Ardi, Perempuan ; aksi=park, stand ; skala=1.5]
 [shot: wide] [x: 760, 330] [hadap: 1, 1]
 Saat cahaya ponsel diarahkan ke belakang...
 [shot: wide] [x: 760, 330] [hadap: 1, 1]
@@ -76,12 +76,12 @@ Ia melihat seorang perempuan berdiri beberapa meter darinya.
 Rambutnya panjang menutupi wajah.
 [shot: medium] [x: 560]
 Bajunya putih lusuh, dan kedua kakinya tidak menyentuh tanah.
-[tetap: hanya=Ardi ; aksi=park ; skala=1.25]
+[tetap: hanya=Ardi ; aksi=park ; skala=1.3]
 [shot: medium]
 Ardi langsung berusaha menyalakan motor.
 [shot: medium]
 Kali ini mesin berhasil hidup.
-[tetap: hanya=Ardi ; aksi=ride ; skala=0.95]
+[tetap: hanya=Ardi ; aksi=ride ; skala=1.5]
 [gerak: track]
 Ia menarik gas sekencang-kencangnya tanpa berani menoleh lagi.
 [lokasi: desa_sukamati]
@@ -91,22 +91,22 @@ Beberapa menit kemudian, ia akhirnya sampai di rumah.
 [tetap: hanya=Ardi, Ibu ; aksi=talk, stand ; skala=1.1]
 [shot: medium] [x: 420, 740] [hadap: 1, -1]
 Dengan napas terengah-engah, Ardi menceritakan kejadian itu kepada ibunya.
-[tetap: hanya=Ibu ; aksi=stand ; skala=1.25]
+[tetap: hanya=Ibu ; aksi=stand ; skala=1.3]
 [shot: close] [x: 600]
 Namun, wajah ibunya mendadak pucat.
 [shot: close] [x: 600]
 Ibunya bertanya dengan suara gemetar.
 [shot: close] [x: 600]
 IBU: Di... tadi kamu pulang sendirian?
-[tetap: hanya=Ardi ; aksi=stand ; skala=1.25]
+[tetap: hanya=Ardi ; aksi=stand ; skala=1.3]
 [shot: medium] [x: 600]
 Ardi mengangguk.
-[tetap: hanya=Ibu ; aksi=reach ; skala=1.25]
+[tetap: hanya=Ibu ; aksi=reach ; skala=1.3]
 [shot: medium] [x: 600]
 Ibunya kemudian menunjuk ke arah pintu belakang rumah.
 [shot: close] [x: 600]
 IBU: Kalau kamu memang pulang sendirian... lalu siapa yang tadi ikut turun dari motormu?
-[tetap: hanya=Ardi ; aksi=look ; skala=1.25]
+[tetap: hanya=Ardi ; aksi=look ; skala=1.3]
 [shot: close] [x: 600]
 Ardi perlahan menoleh.
 [tetap: -]
