@@ -159,6 +159,7 @@ def plan_story(raw, defaults=None):
 
     location, time_of_day = 'desa_sukamati', 'malam'
     last_focus, prev_loc, shots_hist, last_named = None, None, [], {}
+    last_act = {}
     scenes, t = [], 0.6
     for i, b in enumerate(beats):
         text, d = b['text'], b['dir']
@@ -255,7 +256,20 @@ def plan_story(raw, defaults=None):
                 a['action'] = 'sit_floor'
                 if location == 'pos_ronda':
                     a['ground'] = 1042
+            if k == 0 and a['action'] in ('talk', 'stand') and last_act.get((cid, location)) in ('sit', 'sit_floor'):
+                a['action'] = last_act[(cid, location)]       # keeps sitting while talking
+            elif a['action'] != 'look':
+                last_act[(cid, location)] = a['action']
             actors.append(a)
+        # director overrides: [skala: 2.2] scales every actor, [x: 540, 700] places them (world px)
+        if 'skala' in d:
+            for a in actors:
+                a['scale'] = float(d['skala'])
+        if 'x' in d:
+            for a, xv in zip(actors, [float(v) for v in d['x'].split(',')]):
+                if a.get('x1') is not None:
+                    a['x1'] += xv - a['x0']
+                a['x0'] = xv
         # ghosts that "appear" in a sentence about someone else
         if action == 'appear' and actors and CHARACTERS[actors[0]['id']]['kind'] == 'human':
             for a in actors[1:]:
@@ -283,7 +297,7 @@ def plan_story(raw, defaults=None):
             shot = 'medium' if (shots_hist[-1:] == ['wide']) else 'wide'
         if shot == 'wide' and actors and CHARACTERS[actors[0]['id']]['h'] < 160 and not new_loc:
             shot = 'medium'   # tiny characters need a closer frame
-        if shots_hist[-2:] == [shot, shot] and shot in ('wide', 'medium') and actors:
+        if 'shot' not in d and shots_hist[-2:] == [shot, shot] and shot in ('wide', 'medium') and actors:
             shot = 'medium' if shot == 'wide' else 'close'
         if 'gerak' in d:
             move = d['gerak']

@@ -47,6 +47,7 @@ Tiba-tiba, sebuah pocong muncul di depannya.
 * **Who is in the shot**: the names from `tokoh`, generic words (`pocong`, `warga`, `nenek`…), and pronouns (`ia`, `dia`, `-nya`) referring to the last character. A generic word refers to the named cast member of that kind ("pocong itu" means the pocong named in `tokoh`).
 * **Action** comes from the verb (`berjalan`, `berlari`, `melompat`, `duduk`, `tidur`, `muncul`, `menghilang`, `menatap`…). The pocong turns walking into hopping.
 * **Shot and camera**: a new location gets a wide shot. Dialogue gets medium or close. Scare words (`tiba-tiba`, `muncul`, `menoleh`, `di belakang`…) get a close push-in or rack focus plus a sound sting. Walking actors get a tracking shot. Object sentences with no character get an insert (lamp, window, hand, footprints, water, door, gravestone).
+* Director overrides per line: `[skala: 1.3]` scales the actors, `[x: 380, 640]` places them (world px, one value per actor). Together with `[shot]` and `[gerak]` they let a story be directed shot by shot, as in `stories/00_minta_kepala.txt`, which re-tells the reference video through the engine.
 * Optional per-line overrides: `[shot: wide|medium|close]`, `[gerak: push_in|pull_out|pan_left|pan_right|track|rack_focus|static]`, `[insert: lampu|jendela|tangan|tanah|air|pintu|nisan]`.
 
 ## Architecture (the 9 engines)

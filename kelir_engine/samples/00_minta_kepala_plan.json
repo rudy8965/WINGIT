@@ -1,0 +1,785 @@
+{
+ "title": "Minta Kepala",
+ "part": "Bagian 1",
+ "series": "",
+ "cast": {
+  "Kuli": "kuli",
+  "Pak Sarmin": "sarmin",
+  "Ilham": "anak",
+  "Mbah Rasimah": "nenek",
+  "Joko": "mandor",
+  "Ibu": "ibu"
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.6,
+   "dur": 2.89,
+   "kind": "location",
+   "location": "proyek_jembatan",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Jembatan itu belum jadi.",
+   "lines": [
+    "Jembatan itu belum jadi."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_001.wav.npy",
+   "voice_len": 2.14
+  },
+  {
+   "id": 2,
+   "start": 3.49,
+   "dur": 2.97,
+   "kind": "location",
+   "location": "proyek_jembatan",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Tapi sudah minta kepala.",
+   "lines": [
+    "Tapi sudah minta kepala."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_002.wav.npy",
+   "voice_len": 2.22
+  },
+  {
+   "id": 3,
+   "start": 6.46,
+   "dur": 4.66,
+   "kind": "location",
+   "location": "proyek_jembatan",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "medium",
+   "move": "track",
+   "actors": [
+    {
+     "id": "kuli",
+     "x0": 540.0,
+     "ground": 1180,
+     "action": "walk",
+     "x1": 800.0,
+     "face": 1,
+     "scale": 1.3
+    }
+   ],
+   "focus": 0,
+   "text": "Sang kuli berjalan membawa karung di atas perancah.",
+   "lines": [
+    "Sang kuli berjalan membawa karung",
+    "di atas perancah."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "walk",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_003.wav.npy",
+   "voice_len": 3.91
+  },
+  {
+   "id": 4,
+   "start": 11.12,
+   "dur": 3.51,
+   "kind": "insert",
+   "location": "proyek_jembatan",
+   "insert": "tangan",
+   "time": "senja",
+   "palette": "senja",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "kuli",
+     "x0": 250,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1
+    }
+   ],
+   "focus": 0,
+   "text": "Jam tangannya tidak pernah lepas.",
+   "lines": [
+    "Jam tangannya tidak pernah lepas."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_004.wav.npy",
+   "voice_len": 2.76
+  },
+  {
+   "id": 5,
+   "start": 14.63,
+   "dur": 4.6,
+   "kind": "location",
+   "location": "desa_sukamati",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "kuli",
+     "x0": 520,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1
+    }
+   ],
+   "focus": 0,
+   "text": "Waktu tiang pertama dipasang, warga slametan.",
+   "lines": [
+    "Waktu tiang pertama dipasang,",
+    "warga slametan."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_005.wav.npy",
+   "voice_len": 3.85
+  },
+  {
+   "id": 6,
+   "start": 19.23,
+   "dur": 3.54,
+   "kind": "location",
+   "location": "proyek_jembatan",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "kuli",
+     "x0": 250,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1
+    }
+   ],
+   "focus": 0,
+   "text": "Kepala kerbau ditanam di bawahnya.",
+   "lines": [
+    "Kepala kerbau ditanam di bawahnya."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_006.wav.npy",
+   "voice_len": 2.79
+  },
+  {
+   "id": 7,
+   "start": 22.77,
+   "dur": 3.77,
+   "kind": "location",
+   "location": "proyek_jembatan",
+   "insert": null,
+   "time": "pagi",
+   "palette": "pagi",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "kuli",
+     "x0": 250,
+     "ground": 1180,
+     "action": "vanish",
+     "face": 1,
+     "vanish": true
+    }
+   ],
+   "focus": 0,
+   "text": "Paginya, kepala kerbau itu hilang.",
+   "lines": [
+    "Paginya, kepala kerbau itu hilang."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "vanish",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_007.wav.npy",
+   "voice_len": 3.02
+  },
+  {
+   "id": 8,
+   "start": 26.54,
+   "dur": 2.2,
+   "kind": "location",
+   "location": "proyek_jembatan",
+   "insert": null,
+   "time": "pagi",
+   "palette": "pagi",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "kuli",
+     "x0": 250,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1
+    }
+   ],
+   "focus": 0,
+   "text": "Tiangnya retak.",
+   "lines": [
+    "Tiangnya retak."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_008.wav.npy",
+   "voice_len": 1.38
+  },
+  {
+   "id": 9,
+   "start": 28.74,
+   "dur": 3.15,
+   "kind": "location",
+   "location": "proyek_jembatan",
+   "insert": null,
+   "time": "pagi",
+   "palette": "pagi",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "mandor",
+     "x0": 560.0,
+     "ground": 1180,
+     "action": "stand",
+     "face": 1,
+     "scale": 1.35
+    }
+   ],
+   "focus": 0,
+   "text": "Joko berdiri di dekat tiang.",
+   "lines": [
+    "Joko berdiri di dekat tiang."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_009.wav.npy",
+   "voice_len": 2.4
+  },
+  {
+   "id": 10,
+   "start": 31.89,
+   "dur": 2.79,
+   "kind": "location",
+   "location": "proyek_jembatan",
+   "insert": null,
+   "time": "pagi",
+   "palette": "pagi",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "mandor",
+     "x0": 560.0,
+     "ground": 1180,
+     "action": "talk",
+     "face": 1,
+     "scale": 1.35
+    }
+   ],
+   "focus": 0,
+   "text": "Nggak mau kepala kerbau.",
+   "lines": [
+    "Nggak mau kepala kerbau."
+   ],
+   "speaker": "Joko",
+   "scare": false,
+   "action": "talk",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_010.wav.npy",
+   "voice_len": 2.04
+  },
+  {
+   "id": 11,
+   "start": 34.68,
+   "dur": 5.85,
+   "kind": "location",
+   "location": "dapur",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "nenek",
+     "x0": 640.0,
+     "ground": 1230,
+     "action": "sit",
+     "face": 1,
+     "scale": 1.3
+    }
+   ],
+   "focus": 0,
+   "text": "Malamnya, Mbah Rasimah duduk lama di depan tungku yang sudah dingin.",
+   "lines": [
+    "Malamnya, Mbah Rasimah duduk lama",
+    "di depan tungku yang sudah dingin."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "sit",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_011.wav.npy",
+   "voice_len": 5.1
+  },
+  {
+   "id": 12,
+   "start": 40.53,
+   "dur": 3.25,
+   "kind": "location",
+   "location": "dapur",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "anak",
+     "x0": 660,
+     "ground": 1230,
+     "action": "lie",
+     "face": 1
+    }
+   ],
+   "focus": 0,
+   "text": "Ilham setengah tidur di tikar.",
+   "lines": [
+    "Ilham setengah tidur di tikar."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "lie",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_012.wav.npy",
+   "voice_len": 2.5
+  },
+  {
+   "id": 13,
+   "start": 43.78,
+   "dur": 5.64,
+   "kind": "location",
+   "location": "dapur",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "nenek",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "sit",
+     "face": 1,
+     "scale": 1.0
+    }
+   ],
+   "focus": 0,
+   "text": "Lalu Mbah Rasimah bicara pelan sekali, entah kepada siapa.",
+   "lines": [
+    "Lalu Mbah Rasimah bicara pelan",
+    "sekali, entah kepada siapa."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_013.wav.npy",
+   "voice_len": 4.89
+  },
+  {
+   "id": 14,
+   "start": 49.42,
+   "dur": 3.67,
+   "kind": "location",
+   "location": "dapur",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "close",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "nenek",
+     "x0": 600.0,
+     "ground": 1230,
+     "action": "sit",
+     "face": 1,
+     "scale": 1.0
+    }
+   ],
+   "focus": 0,
+   "text": "Jembatan itu minta kepala rumah.",
+   "lines": [
+    "Jembatan itu minta kepala rumah."
+   ],
+   "speaker": "Mbah Rasimah",
+   "scare": false,
+   "action": "talk",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_014.wav.npy",
+   "voice_len": 2.92
+  },
+  {
+   "id": 15,
+   "start": 53.09,
+   "dur": 5.11,
+   "kind": "location",
+   "location": "desa_sukamati",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Esok hari, desas-desus menyebar ke seluruh kampung.",
+   "lines": [
+    "Esok hari, desas-desus menyebar ke",
+    "seluruh kampung."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_015.wav.npy",
+   "voice_len": 4.36
+  },
+  {
+   "id": 16,
+   "start": 58.2,
+   "dur": 3.56,
+   "kind": "location",
+   "location": "desa_sukamati",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "medium",
+   "move": "track",
+   "actors": [
+    {
+     "id": "anak",
+     "x0": 380.0,
+     "ground": 1180,
+     "action": "walk",
+     "x1": 120.0,
+     "face": -1,
+     "scale": 1.35
+    },
+    {
+     "id": "ibu",
+     "x0": 640.0,
+     "ground": 1180,
+     "action": "stand",
+     "face": -1,
+     "scale": 1.35
+    }
+   ],
+   "focus": 0,
+   "text": "Ibu berjalan menarik Ilham pulang.",
+   "lines": [
+    "Ibu berjalan menarik Ilham pulang."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "walk",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_016.wav.npy",
+   "voice_len": 2.81
+  },
+  {
+   "id": 17,
+   "start": 61.76,
+   "dur": 3.01,
+   "kind": "location",
+   "location": "desa_sukamati",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Jembatan itu minta kepala.",
+   "lines": [
+    "Jembatan itu minta kepala."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_017.wav.npy",
+   "voice_len": 2.26
+  },
+  {
+   "id": 18,
+   "start": 64.77,
+   "dur": 3.96,
+   "kind": "location",
+   "location": "desa_sukamati",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Anak-anak disuruh pulang sebelum magrib.",
+   "lines": [
+    "Anak-anak disuruh pulang sebelum",
+    "magrib."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "walk",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_018.wav.npy",
+   "voice_len": 3.21
+  },
+  {
+   "id": 19,
+   "start": 68.73,
+   "dur": 4.3,
+   "kind": "location",
+   "location": "jalan_desa",
+   "insert": null,
+   "time": "senja",
+   "palette": "senja",
+   "shot": "medium",
+   "move": "track",
+   "actors": [
+    {
+     "id": "anak",
+     "x0": 330.0,
+     "ground": 1180,
+     "action": "run",
+     "x1": 750.0,
+     "face": 1,
+     "scale": 1.35
+    }
+   ],
+   "focus": 0,
+   "text": "Ilham ikut berlari, lewat tiang yang retak.",
+   "lines": [
+    "Ilham ikut berlari, lewat tiang",
+    "yang retak."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "run",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_019.wav.npy",
+   "voice_len": 3.55
+  },
+  {
+   "id": 20,
+   "start": 73.03,
+   "dur": 3.15,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "anak",
+     "x0": 700.0,
+     "ground": 1230,
+     "action": "talk",
+     "face": 1,
+     "scale": 1.3
+    }
+   ],
+   "focus": 0,
+   "text": "Pak... kepalaku nanti diambil?",
+   "lines": [
+    "Pak... kepalaku nanti diambil?"
+   ],
+   "speaker": "Ilham",
+   "scare": false,
+   "action": "talk",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_020.wav.npy",
+   "voice_len": 2.4
+  },
+  {
+   "id": 21,
+   "start": 76.18,
+   "dur": 4.13,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "sarmin",
+     "x0": 480.0,
+     "ground": 1230,
+     "action": "talk",
+     "face": 1,
+     "scale": 1.3
+    }
+   ],
+   "focus": 0,
+   "text": "Nggak ada yang bakal ambil kepalamu, Le.",
+   "lines": [
+    "Nggak ada yang bakal ambil",
+    "kepalamu, Le."
+   ],
+   "speaker": "Pak Sarmin",
+   "scare": false,
+   "action": "talk",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_021.wav.npy",
+   "voice_len": 3.38
+  },
+  {
+   "id": 22,
+   "start": 80.31,
+   "dur": 4.1,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "push_in",
+   "actors": [
+    {
+     "id": "sarmin",
+     "x0": 560.0,
+     "ground": 1230,
+     "action": "sit",
+     "face": 1,
+     "scale": 1.3
+    },
+    {
+     "id": "anak",
+     "x0": 640,
+     "ground": 1230,
+     "action": "stand",
+     "face": -1,
+     "scale": 1.3
+    }
+   ],
+   "focus": 0,
+   "text": "Pak Sarmin duduk mengusap kepala Ilham.",
+   "lines": [
+    "Pak Sarmin duduk mengusap kepala",
+    "Ilham."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "sit",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_022.wav.npy",
+   "voice_len": 3.35
+  },
+  {
+   "id": 23,
+   "start": 84.41,
+   "dur": 5.49,
+   "kind": "location",
+   "location": "rumah_dalam",
+   "insert": null,
+   "time": "malam",
+   "palette": "lampu",
+   "shot": "medium",
+   "move": "static",
+   "actors": [
+    {
+     "id": "sarmin",
+     "x0": 560.0,
+     "ground": 1230,
+     "action": "sit",
+     "face": 1,
+     "scale": 1.3
+    }
+   ],
+   "focus": 0,
+   "text": "Lama, tapi Pak Sarmin tidak melepas matanya dari jembatan.",
+   "lines": [
+    "Lama, tapi Pak Sarmin tidak",
+    "melepas matanya dari jembatan."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_023.wav.npy",
+   "voice_len": 4.74
+  },
+  {
+   "id": 24,
+   "start": 89.9,
+   "dur": 5.37,
+   "kind": "location",
+   "location": "sungai",
+   "insert": null,
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Malam itu, dari bawah tiang yang retak, terdengar sesuatu.",
+   "lines": [
+    "Malam itu, dari bawah tiang yang",
+    "retak, terdengar sesuatu."
+   ],
+   "speaker": null,
+   "scare": false,
+   "action": "stand",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_024.wav.npy",
+   "voice_len": 4.62
+  },
+  {
+   "id": 25,
+   "start": 95.27,
+   "dur": 2.39,
+   "kind": "insert",
+   "location": "sungai",
+   "insert": "air",
+   "time": "malam",
+   "palette": "malam",
+   "shot": "wide",
+   "move": "push_in",
+   "actors": [],
+   "focus": 0,
+   "text": "Ada yang memanggil.",
+   "lines": [
+    "Ada yang memanggil."
+   ],
+   "speaker": null,
+   "scare": true,
+   "action": "talk",
+   "voice": "/home/user/wingit/kelir_engine/output/00_minta_kepala/voice/line_025.wav.npy",
+   "voice_len": 1.64
+  }
+ ],
+ "end_card": {
+  "title": "Bersambung",
+  "sub": "Bagian 2: Dipanggil dari Sungai"
+ },
+ "end_card_start": 97.66,
+ "duration": 100.86,
+ "header": "Minta Kepala · Bagian 1",
+ "audio_backend": "mbrola"
+}

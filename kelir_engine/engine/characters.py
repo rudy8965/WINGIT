@@ -16,6 +16,7 @@ from .core import figure, Layer, lerp, lantern, pelita
 #   aliases: words the story parser maps to this character
 CHARACTERS = {
     # ---- named characters
+    'sarmin':    dict(kind='human', cast='man', h=330, label='Pak Sarmin', aliases=['pak sarmin']),   # Sarmin at home (no helmet)
     'pak_wardi': dict(kind='human', cast='pak_wardi', h=320, label='Pak Wardi', prop='lantern',
                       aliases=['pak wardi', 'wardi', 'penjaga malam', 'hansip']),
     # ---- generic cast (from the master reference)

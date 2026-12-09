@@ -1,0 +1,50 @@
+judul: Minta Kepala
+bagian: Bagian 1
+tokoh: Kuli=kuli, Pak Sarmin=sarmin, Ilham=anak, Mbah Rasimah=nenek, Joko=mandor, Ibu=ibu
+penutup: Bersambung | Bagian 2: Dipanggil dari Sungai
+---
+[lokasi: proyek_jembatan] [waktu: senja]
+Jembatan itu belum jadi. Tapi sudah minta kepala.
+[skala: 1.3] [shot: medium] [gerak: track] [x: 540]
+Sang kuli berjalan membawa karung di atas perancah.
+[insert: tangan]
+Jam tangannya tidak pernah lepas.
+[lokasi: desa_sukamati]
+Waktu tiang pertama dipasang, warga slametan.
+[lokasi: proyek_jembatan]
+Kepala kerbau ditanam di bawahnya.
+[waktu: pagi]
+Paginya, kepala kerbau itu hilang. Tiangnya retak.
+[skala: 1.35] [shot: medium] [x: 560]
+Joko berdiri di dekat tiang.
+[skala: 1.35] [shot: medium] [x: 560]
+JOKO: Nggak mau kepala kerbau.
+[lokasi: dapur] [waktu: malam]
+[skala: 1.3] [shot: medium] [x: 640]
+Malamnya, Mbah Rasimah duduk lama di depan tungku yang sudah dingin.
+Ilham setengah tidur di tikar.
+[skala: 1.0] [shot: close] [x: 600]
+Lalu Mbah Rasimah bicara pelan sekali, entah kepada siapa.
+[skala: 1.0] [shot: close] [x: 600]
+MBAH RASIMAH: Jembatan itu minta kepala rumah.
+[lokasi: desa_sukamati] [waktu: senja]
+Esok hari, desas-desus menyebar ke seluruh kampung.
+[skala: 1.35] [shot: medium] [x: 380, 640]
+Ibu berjalan menarik Ilham pulang. Jembatan itu minta kepala.
+Anak-anak disuruh pulang sebelum magrib.
+[lokasi: jalan_desa]
+[skala: 1.35] [shot: medium] [gerak: track]
+Ilham ikut berlari, lewat tiang yang retak.
+[lokasi: rumah_dalam] [waktu: malam]
+[skala: 1.3] [shot: medium] [x: 700]
+ILHAM: Pak... kepalaku nanti diambil?
+[skala: 1.3] [shot: medium] [x: 480]
+PAK SARMIN: Nggak ada yang bakal ambil kepalamu, Le.
+[skala: 1.3] [shot: medium] [x: 560]
+Pak Sarmin duduk mengusap kepala Ilham.
+[skala: 1.3] [shot: medium] [x: 560]
+Lama, tapi Pak Sarmin tidak melepas matanya dari jembatan.
+[lokasi: sungai]
+Malam itu, dari bawah tiang yang retak, terdengar sesuatu.
+[insert: air]
+Ada yang memanggil.

@@ -20,9 +20,11 @@ SPRITE_MAP = {
     'mandor': [(('stand', 'talk', 'look', 'reach'), 'joko', 1.0, 0.0)],
     'anak':   [(('walk', 'run'), 'ilham_walk', 1.0, 0.0)],
     'ibu':    [(('stand', 'talk', 'look', 'walk'), 'ibu', 1.0, 0.0)],
-    'kuli':   [(('walk', 'run'), 'sarmin_walk', 1.0, 0.0)],
+    'kuli':   [(('walk', 'run'), 'sarmin_walk', 1.0, 0.0),
+               (('sit_stool', 'sit_floor', 'kneel', 'talk'), 'sarmin_sit', 0.66, 0.26)],
+    'sarmin': [(('stand', 'talk', 'look', 'reach', 'sit_stool', 'sit_floor', 'kneel'), 'sarmin_sit', 0.66, 0.26)],
     'bapak':  [(('sit_stool', 'sit_floor', 'kneel', 'talk'), 'sarmin_sit', 0.66, 0.26)],
-    'nenek':  [(('sit_stool', 'sit_floor', 'kneel'), 'mbah', 0.62, 0.27)],
+    'nenek':  [(('sit_stool', 'sit_floor', 'kneel', 'sit'), 'mbah', 0.62, 0.27)],
 }
 
 # busts end at the hip: a skirt / lap mass (left, right edge as fractions of sprite width) joins them to the ground
