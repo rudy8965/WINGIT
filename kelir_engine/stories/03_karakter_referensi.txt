@@ -1,0 +1,18 @@
+judul: Karakter dari Referensi
+bagian: Bagian 1
+tokoh: Joko=mandor, Sarmin=kuli, Ilham=anak, Ibu=ibu, Mbah=nenek, Bapak=bapak
+penutup: Bersambung
+---
+[lokasi: proyek_jembatan] [waktu: senja]
+Joko berdiri di dekat tiang yang retak.
+JOKO: Nggak mau kepala kerbau.
+Sarmin berjalan membawa karung di atas papan.
+[lokasi: jalan_desa]
+Ilham berlari pulang sebelum magrib.
+Ibu berjalan menyusul Ilham.
+[lokasi: dapur] [waktu: malam]
+Mbah duduk lama di depan tungku.
+MBAH: Jembatan itu minta kepala rumah.
+[lokasi: rumah_dalam]
+Bapak duduk di lantai bersama Ilham.
+BAPAK: Nggak ada yang bakal ambil kepalamu, Le.

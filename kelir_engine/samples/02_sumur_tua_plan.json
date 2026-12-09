@@ -38,7 +38,7 @@
    "speaker": null,
    "scare": false,
    "action": "run",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_001.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_001.wav.npy",
    "voice_len": 4.74
   },
   {
@@ -61,7 +61,7 @@
    "speaker": null,
    "scare": false,
    "action": "run",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_002.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_002.wav.npy",
    "voice_len": 2.81
   },
   {
@@ -85,7 +85,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_003.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_003.wav.npy",
    "voice_len": 2.93
   },
   {
@@ -117,7 +117,7 @@
    "speaker": null,
    "scare": true,
    "action": "talk",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_004.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_004.wav.npy",
    "voice_len": 4.07
   },
   {
@@ -148,7 +148,7 @@
    "speaker": "Sari",
    "scare": false,
    "action": "talk",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_005.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_005.wav.npy",
    "voice_len": 1.58
   },
   {
@@ -172,7 +172,7 @@
    "speaker": null,
    "scare": false,
    "action": "hop",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_006.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_006.wav.npy",
    "voice_len": 3.73
   },
   {
@@ -204,7 +204,7 @@
    "speaker": null,
    "scare": false,
    "action": "sit",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_007.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_007.wav.npy",
    "voice_len": 3.62
   },
   {
@@ -236,7 +236,7 @@
    "speaker": "Nenek",
    "scare": false,
    "action": "talk",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_008.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_008.wav.npy",
    "voice_len": 3.62
   },
   {
@@ -268,7 +268,7 @@
    "speaker": null,
    "scare": true,
    "action": "look",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_009.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_009.wav.npy",
    "voice_len": 3.6
   },
   {
@@ -292,7 +292,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_010.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_010.wav.npy",
    "voice_len": 4.48
   },
   {
@@ -324,7 +324,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_011.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_011.wav.npy",
    "voice_len": 3.85
   },
   {
@@ -355,7 +355,7 @@
    "speaker": "Pocong",
    "scare": false,
    "action": "talk",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_012.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_012.wav.npy",
    "voice_len": 1.66
   },
   {
@@ -379,7 +379,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/02_sumur_tua/voice/line_013.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/02_sumur_tua/voice/line_013.wav.npy",
    "voice_len": 3.96
   }
  ],

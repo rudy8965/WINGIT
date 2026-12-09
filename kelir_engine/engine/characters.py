@@ -108,6 +108,11 @@ def draw_character(cid, layers, x, y, h, face=1, pose='stand', ph=0.0, t=0.0, le
     L, G, D, Wl = layers['sil'], layers['ghost'], layers['skin'], layers['white']
     if c['kind'] == 'pocong':
         return pocong(G, D, x, y, h, c['variant'], face, t, lean)
+    if pose != 'lie':
+        from .sprites import draw as _sprite
+        info = _sprite(cid, pose, layers, x, y, h, face, ph, moving)
+        if info:
+            return info
     if pose == 'lie':
         lying(L, x, y, h, face, 0.01 * h * math.sin(t * 1.4))
         return dict(head=(x + face * 0.5 * h, y - 0.09 * h), hr=0.07 * h)

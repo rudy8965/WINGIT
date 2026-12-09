@@ -86,6 +86,16 @@ class Layer:
             for a, b in (P[0], P[-1]):
                 self.d.ellipse([a - r, b - r, a + r, b + r], fill=f)
 
+    def paste(self, alpha, cx, bottom, w, h, face=1, f=255):
+        """paste a sprite mask (L image) with its bottom-centre at world (cx, bottom), size w x h world px."""
+        z = self.c.z
+        sw, sh = max(1, int(round(w * z))), max(1, int(round(h * z)))
+        im = alpha.resize((sw, sh), Image.LANCZOS)
+        if face < 0:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        x0, y0 = self.c.p(cx - w / 2, bottom - h)
+        self.m.paste(f, (int(round(x0)), int(round(y0))), im)
+
     def taper(self, pts, w0, w1, f=255):
         """polyline whose width tapers from w0 to w1 (cracks, arms)."""
         n = len(pts) - 1

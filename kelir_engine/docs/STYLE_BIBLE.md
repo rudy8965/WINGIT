@@ -80,6 +80,21 @@ Named characters in silhouette form:
 | `pocong` | ivory shroud, single knot, neck cord, dark face window, bare dark hands and feet |
 | `pak_wardi` | older man, mustache, sarong, carries a lit lantern |
 
+### Reference sprites (v1.2)
+
+The real silhouettes of the master reference are the character source of truth. They are cut out of the video by `tools/extract_sprites.py` and stored in `assets/sprites/*.png` (alpha = silhouette, green channel = white accents such as the helmet and watch face):
+
+| sprite | source | used for |
+|---|---|---|
+| `joko` | 24.5 s | `mandor` standing / talking (arms folded) |
+| `ilham_walk` | 55.0 s | `anak` walking / running |
+| `ibu` | 49.0 s | `ibu` standing / walking (kerudung, long skirt) |
+| `sarmin_walk` | 7.5 s | `kuli` walking (white helmet, sack on shoulder) |
+| `sarmin_sit` | 60.5 s | `bapak` sitting / talking (outstretched arm, watch) |
+| `mbah` | 36.0 s | `nenek` sitting (hair bun, bust joined to a skirt mass) |
+
+Each sprite is one fixed pose. It is scaled to the character height and mirrored when the actor faces left. Poses without a sprite use the procedural `figure()`.
+
 ### Figure detail (v1.1)
 
 Limbs are tapered (thick near the body, slim at wrist and ankle) with rounded joints. Hands have a palm and thumb, feet are shoes with a heel. Uncovered heads get a hair mass. In `senja`, `lampu` (46 % opacity) and `malam` (30 %) medium and close shots the focus actor also casts a large soft shadow on the wall behind (a 1.35x copy, blurred, 46 % opacity), as in the reference.

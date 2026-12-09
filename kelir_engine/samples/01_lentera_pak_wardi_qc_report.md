@@ -23,13 +23,13 @@ PASS 47 / WARN 1 / FAIL 0
 | scene5.motion | PASS | mean abs diff 25%->75%: 2.67 |
 | scene5.subtitle | PASS | 2 line(s), visible-text ratio 0.042 |
 | scene6.palette[malam] | PASS | luma 37 (ref 40, ok 22-59), warmth 9 (ref 17) |
-| scene6.motion | PASS | mean abs diff 25%->75%: 3.07 |
+| scene6.motion | PASS | mean abs diff 25%->75%: 2.90 |
 | scene6.subtitle | PASS | 2 line(s), visible-text ratio 0.041 |
 | scene7.palette[malam] | PASS | luma 34 (ref 40, ok 22-59), warmth 8 (ref 17) |
-| scene7.motion | PASS | mean abs diff 25%->75%: 1.33 |
+| scene7.motion | PASS | mean abs diff 25%->75%: 1.34 |
 | scene7.subtitle | PASS | 2 line(s), visible-text ratio 0.031 |
 | scene8.palette[malam] | PASS | luma 35 (ref 40, ok 22-59), warmth 7 (ref 17) |
-| scene8.motion | PASS | mean abs diff 25%->75%: 2.47 |
+| scene8.motion | PASS | mean abs diff 25%->75%: 2.46 |
 | scene8.subtitle | PASS | 2 line(s), visible-text ratio 0.044 |
 | scene9.palette[malam] | PASS | luma 42 (ref 40, ok 22-59), warmth 7 (ref 17) |
 | scene9.motion | PASS | mean abs diff 25%->75%: 0.95 |
@@ -49,6 +49,6 @@ PASS 47 / WARN 1 / FAIL 0
 | character.anak | PASS | IoU wide/close 0.962, silhouette hash 3d60298d1507 |
 | character.pak_wardi | PASS | IoU wide/close 0.974, silhouette hash a6b0457a07e6 |
 | character.pocong | PASS | IoU wide/close 0.979, silhouette hash ba5bb9afcf38 |
-| style.malam | PASS | histogram distance to reference 0.175 (0=identical) |
+| style.malam | PASS | histogram distance to reference 0.174 (0=identical) |
 | audio.level | PASS | rms 0.082, peak 0.78 |
 | audio.voice_per_scene | PASS | every subtitled scene has voice |

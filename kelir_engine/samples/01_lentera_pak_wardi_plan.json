@@ -37,7 +37,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_001.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_001.wav.npy",
    "voice_len": 4.35
   },
   {
@@ -69,7 +69,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_002.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_002.wav.npy",
    "voice_len": 2.61
   },
   {
@@ -93,7 +93,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_003.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_003.wav.npy",
    "voice_len": 4.61
   },
   {
@@ -124,7 +124,7 @@
    "speaker": "Pak Wardi",
    "scare": false,
    "action": "talk",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_004.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_004.wav.npy",
    "voice_len": 2.61
   },
   {
@@ -157,7 +157,7 @@
    "speaker": null,
    "scare": false,
    "action": "walk",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_005.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_005.wav.npy",
    "voice_len": 3.78
   },
   {
@@ -190,7 +190,7 @@
    "speaker": null,
    "scare": false,
    "action": "run",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_006.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_006.wav.npy",
    "voice_len": 3.96
   },
   {
@@ -222,7 +222,7 @@
    "speaker": "Raka",
    "scare": false,
    "action": "talk",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_007.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_007.wav.npy",
    "voice_len": 3.05
   },
   {
@@ -255,7 +255,7 @@
    "speaker": null,
    "scare": false,
    "action": "walk",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_008.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_008.wav.npy",
    "voice_len": 4.18
   },
   {
@@ -278,7 +278,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_009.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_009.wav.npy",
    "voice_len": 3.06
   },
   {
@@ -311,7 +311,7 @@
    "speaker": null,
    "scare": true,
    "action": "appear",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_010.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_010.wav.npy",
    "voice_len": 3.7
   },
   {
@@ -342,7 +342,7 @@
    "speaker": "Pocong",
    "scare": false,
    "action": "talk",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_011.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_011.wav.npy",
    "voice_len": 3.9
   },
   {
@@ -373,7 +373,7 @@
    "speaker": null,
    "scare": false,
    "action": "stand",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_012.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_012.wav.npy",
    "voice_len": 2.57
   },
   {
@@ -412,7 +412,7 @@
    "speaker": null,
    "scare": false,
    "action": "sit",
-   "voice": "/home/user/pocong/kelir_engine/output/01_lentera_pak_wardi/voice/line_013.wav.npy",
+   "voice": "/home/user/wingit/kelir_engine/output/01_lentera_pak_wardi/voice/line_013.wav.npy",
    "voice_len": 4.85
   }
  ],

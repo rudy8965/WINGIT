@@ -38,6 +38,10 @@ PASS test_every_location_and_insert_renders   (12 locations + 7 inserts)
 Remaining WARN (story 1, scene 10): close-up of the pocong. Mean luma 60 vs the 22–59 accepted for `malam`,
 because the ivory shroud fills the frame. Accepted as a deliberate scare shot.
 
+A third story, `stories/03_karakter_referensi.txt`, uses the characters cut from the reference video
+(Joko, Sarmin, Ilham, Ibu, Mbah, Bapak): 9 scenes / 36.5 s, QC **40 PASS / 0 WARN / 0 FAIL**.
+Stories 1 and 2 re-rendered with the sprites in place: QC 47 PASS / 1 WARN / 0 FAIL and 50 PASS / 0 WARN / 0 FAIL.
+
 Previews (540×960) + contact sheets + QC reports + plans are in `samples/`.
 
 ## 4. Errors found by QC and fixed before sign-off

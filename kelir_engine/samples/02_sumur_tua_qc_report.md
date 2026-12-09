@@ -25,11 +25,11 @@ PASS 50 / WARN 0 / FAIL 0
 | scene6.palette[senja] | PASS | luma 77 (ref 72, ok 39-104), warmth 112 (ref 97) |
 | scene6.motion | PASS | mean abs diff 25%->75%: 1.78 |
 | scene6.subtitle | PASS | 2 line(s), visible-text ratio 0.036 |
-| scene7.palette[lampu] | PASS | luma 88 (ref 83, ok 45-120), warmth 86 (ref 82) |
+| scene7.palette[lampu] | PASS | luma 87 (ref 83, ok 45-120), warmth 86 (ref 82) |
 | scene7.motion | PASS | mean abs diff 25%->75%: 1.85 |
 | scene7.subtitle | PASS | 2 line(s), visible-text ratio 0.038 |
 | scene8.palette[lampu] | PASS | luma 99 (ref 83, ok 45-120), warmth 99 (ref 82) |
-| scene8.motion | PASS | mean abs diff 25%->75%: 2.19 |
+| scene8.motion | PASS | mean abs diff 25%->75%: 2.18 |
 | scene8.subtitle | PASS | 2 line(s), visible-text ratio 0.029 |
 | scene9.palette[lampu] | PASS | luma 101 (ref 83, ok 45-120), warmth 101 (ref 82) |
 | scene9.motion | PASS | mean abs diff 25%->75%: 2.41 |
@@ -50,7 +50,7 @@ PASS 50 / WARN 0 / FAIL 0
 | character.nenek | PASS | IoU wide/close 0.971, silhouette hash cfc2c08d772f |
 | character.pocong | PASS | IoU wide/close 0.979, silhouette hash ba5bb9afcf38 |
 | style.senja | PASS | histogram distance to reference 0.088 (0=identical) |
-| style.lampu | PASS | histogram distance to reference 0.165 (0=identical) |
+| style.lampu | PASS | histogram distance to reference 0.163 (0=identical) |
 | style.malam | PASS | histogram distance to reference 0.140 (0=identical) |
 | audio.level | PASS | rms 0.090, peak 0.84 |
 | audio.voice_per_scene | PASS | every subtitled scene has voice |
