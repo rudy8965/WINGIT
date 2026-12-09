@@ -4,6 +4,17 @@ Platform produksi animasi horor siluet wayang Indonesia: naskah + audio narasi �
 
 **Status: alur naskah → video MP4 (long dan Shorts) + subtitle + thumbnail + QC sudah berjalan dari ujung ke ujung, tetapi jumlah aset masih jauh di bawah target (12 dari 80 karakter, 14 dari 320 lokasi, 0 dari 100 properti). Belum "selesai" menurut Definition of Done; lihat [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md).** Lihat [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) untuk rincian jujur apa yang ada dan apa yang belum.
 
+## Kelir Engine (Python): video bergaya referensi "Minta Kepala"
+
+Folder [`kelir_engine/`](kelir_engine/README.md) berisi mesin produksi video terpisah (Python, tanpa Node) yang membuat video siluet kelir 1080×1920 dari file cerita teks: karakter siluet dari video referensi, 12 lokasi, kamera, suara offline, subtitle, dan QC otomatis.
+
+```
+cd kelir_engine
+pip install numpy pillow          # plus: ffmpeg, espeak-ng, mbrola-id1 (lihat kelir_engine/README.md)
+python3 tests/test_engine.py
+python3 -m engine produce stories/03_karakter_referensi.txt
+```
+
 ## Menjalankan
 
 Butuh Node.js 20+. Tidak ada dependensi eksternal.
