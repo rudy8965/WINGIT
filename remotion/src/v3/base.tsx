@@ -43,3 +43,26 @@ export const Rumput: React.FC<{ x0: number; x1: number; y: number; col: string; 
 export const Orang: React.FC<{ x: number; y: number; s?: number; col: string; dir?: 1 | -1; pose?: 'berdiri' | 'duduk' | 'jalan'; t?: number; pucat?: boolean; topi?: boolean; who?: string }> = ({ x, y, s = 1, dir = 1, pose = 'berdiri', t = 0, topi }) => (
   <Tokoh {...PRE[topi ? 'petugas' : 'warga']} x={x} y={y} s={s * 0.19} dir={dir} t={t} sit={pose === 'duduk'} walk={pose === 'jalan' ? 1 : 0} />
 );
+
+/** Lampu minyak (pelita) bergaya nyata: api bentuk tetesan dengan inti putih-kuning, sumbu, kaca cerobong, tabung minyak, nyala bergoyang dan berkedip tak beraturan. glow: jari-jari cahaya sekitar */
+export const LampuMinyak: React.FC<{ x: number; y: number; s?: number; t: number; id: string; glow?: number; gantung?: boolean }> = ({ x, y, s = 1, t, id, glow = 520, gantung }) => {
+  const f = 0.86 + 0.07 * sn(t * 11.3) + 0.05 * sn(t * 23.7 + 1.3) + 0.03 * sn(t * 41 + 4), sway = 3.2 * sn(t * 3.1) + 1.6 * sn(t * 7.7 + 2), hgt = 44 * (0.92 + 0.12 * sn(t * 9 + 0.5) + 0.05 * sn(t * 19));
+  const flame = `M 0 0 C -10 -8 -10 ${-hgt * 0.55} ${sway * 0.4} ${-hgt} C ${10 + sway * 0.2} ${-hgt * 0.55} 10 -8 0 0 Z`;
+  return (<g transform={`translate(${x} ${y}) scale(${s})`}>
+    <defs>
+      <radialGradient id={id + 'l'} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ffe9b0" stopOpacity="0.95" /><stop offset="0.18" stopColor="#ffbe5a" stopOpacity="0.55" /><stop offset="0.5" stopColor="#ff9030" stopOpacity="0.16" /><stop offset="1" stopColor="#ff7a20" stopOpacity="0" /></radialGradient>
+      <radialGradient id={id + 'f'} cx="50%" cy="78%" r="70%"><stop offset="0" stopColor="#fffdf0" /><stop offset="0.35" stopColor="#ffe48a" /><stop offset="0.75" stopColor="#ff9f2e" /><stop offset="1" stopColor="#e8601a" stopOpacity="0.85" /></radialGradient>
+      <filter id={id + 'b'} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.4" /></filter>
+    </defs>
+    <circle cx={0} cy={-hgt * 0.45} r={glow * (0.94 + 0.06 * f)} fill={`url(#${id}l)`} opacity={f} />
+    {/* tabung minyak */}
+    <path d="M -34 40 Q -44 14 -22 8 L 22 8 Q 44 14 34 40 Z" fill="#0a0503" /><path d="M -18 8 L 18 8 L 14 0 L -14 0 Z" fill="#150a05" />
+    <ellipse cx={-14} cy={22} rx={6} ry={9} fill="#ffcf80" opacity={0.18 * f} />
+    {/* kaca cerobong */}
+    <path d="M -16 0 Q -22 -34 -12 -62 Q -8 -92 -4 -96 L 4 -96 Q 8 -92 12 -62 Q 22 -34 16 0 Z" fill="#ffe0a0" opacity={0.13 + 0.05 * f} stroke="#ffe0a0" strokeOpacity={0.35} strokeWidth={1.4} />
+    <rect x={-1.6} y={-4} width={3.2} height={7} fill="#1a0d06" />
+    <ellipse cx={0} cy={-5} rx={5} ry={3.2} fill="#6f8fff" opacity={0.55} />
+    <g filter={`url(#${id}b)`}><path d={flame} fill={`url(#${id}f)`} transform="translate(0 -3)" /></g>
+    {gantung && <rect x={-1.5} y={-420} width={3} height={324} fill="#0a0503" />}
+  </g>);
+};

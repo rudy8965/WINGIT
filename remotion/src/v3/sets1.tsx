@@ -1,5 +1,5 @@
 import React from 'react';
-import { W, H, PAL, Sky, Ridge, Rumah, Rumput, Orang, R, sn, mix, cl, sm, Mood } from './base';
+import { W, H, PAL, Sky, Ridge, Rumah, Rumput, Orang, R, sn, mix, cl, sm, Mood, LampuMinyak } from './base';
 export type SP = { t: number; o: Record<string, any> };
 const Ground: React.FC<{ y: number; col: string }> = ({ y, col }) => (<g><rect x={-400} y={y} width={W + 800} height={H} fill={col} /></g>);
 const Jalan: React.FC<{ x0: number; y0: number; x1: number; y1: number; w0: number; w1: number; col: string; op?: number; bend?: number }> = ({ x0, y0, x1, y1, w0, w1, col, op = 0.5, bend = 160 }) => (<path d={`M ${x0 - w0} ${y0} C ${x0 - w0 + bend} ${(y0 + y1) / 2 + 60} ${x1 - w1 - bend} ${(y0 + y1) / 2 - 60} ${x1 - w1} ${y1} L ${x1 + w1} ${y1} C ${x1 + w1 - bend} ${(y0 + y1) / 2 - 60} ${x0 + w0 + bend} ${(y0 + y1) / 2 + 60} ${x0 + w0} ${y0} Z`} fill={col} opacity={op} />);
@@ -55,7 +55,7 @@ export const S03: React.FC<SP> = ({ t, o }) => {
       <rect x={254} y={284} width={572} height={732} fill="url(#wg)" opacity={0.25} />
       <rect x={210} y={1020} width={660} height={26} fill="#0a0503" />
       {/* lampu minyak di ambang jendela */}
-      <g transform="translate(700 1020)"><path d="M -34 0 L -26 -30 L 26 -30 L 34 0 Z" fill="#0a0503" /><path d="M -18 -30 Q -24 -86 0 -112 Q 24 -86 18 -30 Z" fill="#0a0503" opacity={0.85} /><ellipse cx={0} cy={-70} rx={8} ry={22 * (0.9 + 0.1 * sn(t * 9))} fill="#fff3c8" /></g>
+      <LampuMinyak x={700} y={1020} s={2.2} t={t} id="lj" glow={640} />
       <rect y={1360} width={W} height={H} fill="#060302" />
     </g>);
   }
