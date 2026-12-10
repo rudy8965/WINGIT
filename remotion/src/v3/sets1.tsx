@@ -1,5 +1,5 @@
 import React from 'react';
-import { W, H, PAL, Sky, Ridge, Rumah, Rumput, Orang, R, sn, mix, cl, sm, Mood, LampuMinyak } from './base';
+import { W, H, PAL, Sky, Ridge, Rumah, Rumput, Orang, R, sn, mix, cl, sm, Mood, LampuMinyak, PohonDepan } from './base';
 export type SP = { t: number; o: Record<string, any> };
 const Ground: React.FC<{ y: number; col: string }> = ({ y, col }) => (<g><rect x={-400} y={y} width={W + 800} height={H} fill={col} /></g>);
 const Jalan: React.FC<{ x0: number; y0: number; x1: number; y1: number; w0: number; w1: number; col: string; op?: number; bend?: number }> = ({ x0, y0, x1, y1, w0, w1, col, op = 0.5, bend = 160 }) => (<path d={`M ${x0 - w0} ${y0} C ${x0 - w0 + bend} ${(y0 + y1) / 2 + 60} ${x1 - w1 - bend} ${(y0 + y1) / 2 - 60} ${x1 - w1} ${y1} L ${x1 + w1} ${y1} C ${x1 + w1 - bend} ${(y0 + y1) / 2 - 60} ${x0 + w0 + bend} ${(y0 + y1) / 2 + 60} ${x0 + w0} ${y0} Z`} fill={col} opacity={op} />);
@@ -18,7 +18,7 @@ export const S01: React.FC<SP> = ({ t, o }) => {
     <Jalan x0={500} y0={1430} x1={520} y1={1110} w0={140} w1={14} col={sun ? '#a05a2a' : '#6b5a40'} op={0.45} />
     <Ground y={1360} col={p.ink} />
     <g opacity={0.0} />
-    <Rumput x0={-20} x1={420} y={1362} col={p.ink} seed={3} h={52} /><Rumput x0={640} x1={1100} y={1362} col={p.ink} seed={9} h={44} />
+    <PohonDepan x={-30} y={1380} s={1.35} col={p.ink} seed={2} /><PohonDepan x={1130} y={1380} s={1.1} col={p.ink} flip seed={6} /><Rumput x0={-20} x1={420} y={1362} col={p.ink} seed={3} h={52} /><Rumput x0={640} x1={1100} y={1362} col={p.ink} seed={9} h={44} />
     {v === 'jalan' && <Jalan x0={540} y0={1700} x1={520} y1={1130} w0={200} w1={16} col="#b4742f" op={0.42} bend={220} />}
   </g>);
 };
@@ -32,7 +32,7 @@ export const S02: React.FC<SP> = ({ t, o }) => {
     <Ridge seed={9} y={1090} amp={80} col={p.mid2} step={120} x0={-800} x1={W + 1000} />
     {xs.map((x, i) => <Rumah key={i} x={x} y={1190 + 10 * (i % 3)} s={0.46 + 0.06 * (i % 3)} col={p.near} lit={cl(lit * 7 - i * 0.9, 0, 1)} seed={i} asap={i % 3 === 0 ? 1 : 0} t={t} flip={i % 2 === 1} />)}
     <rect x={-800} y={1290} width={W + 1800} height={H} fill={p.ink} />
-    <Rumput x0={-500} x1={1500} y={1292} col={p.ink} seed={4} h={46} />
+    <PohonDepan x={-20} y={1300} s={1.2} col={p.ink} seed={3} /><PohonDepan x={1100} y={1300} s={1.0} col={p.ink} flip seed={8} /><Rumput x0={-500} x1={1500} y={1292} col={p.ink} seed={4} h={46} />
   </g>);
 };
 const Dinding: React.FC<{ y0: number; y1: number; col: string; line: string; step?: number }> = ({ y0, y1, col, line, step = 96 }) => (<g><rect x={-300} y={y0} width={W + 600} height={y1 - y0} fill={col} />{Array.from({ length: 16 }, (_, i) => <rect key={i} x={-300 + i * step} y={y0} width={3} height={y1 - y0} fill={line} opacity={0.35} />)}</g>);

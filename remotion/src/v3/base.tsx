@@ -14,12 +14,31 @@ export const PAL: Record<Mood, { stops: [number, string][]; top: string; mid: st
   dalam: { stops: [[0, '#5A3714'], [0.2, '#A06428'], [0.4, '#CD9142'], [0.6, '#C08036'], [0.8, '#1C0D05'], [1, '#080402']], top: '#A06428', mid: '#CD9142', low: '#C08036', glow: '#FFBE5A', far: '#7a4418', mid2: '#1C0D05', near: '#080402', ink: '#080402', kabut: '#5A3714' },
   malam: { stops: [[0, '#0D0B0A'], [0.2, '#282421'], [0.4, '#38342F'], [0.6, '#2C2928'], [0.8, '#16130F'], [1, '#060504']], top: '#282421', mid: '#38342F', low: '#2C2928', glow: '#3C4B64', far: '#2C2928', mid2: '#16130F', near: '#060504', ink: '#060504', kabut: '#3C4B64' },
 };
-export const Sky: React.FC<{ mood: Mood; sx?: number; sy?: number; r?: number; h?: number; id?: string }> = ({ mood, sx = 700, sy = 900, r = 700, h = 1500, id = 'sk' }) => {
+export const Sky: React.FC<{ mood: Mood; sx?: number; sy?: number; r?: number; h?: number; id?: string; lapis?: boolean }> = ({ mood, sx = 700, sy = 900, r = 700, h = 1500, id = 'sk', lapis = true }) => {
   const p = PAL[mood];
   return (<g><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1">{p.stops.map(([o, c], i) => <stop key={i} offset={o} stopColor={c} />)}</linearGradient>
     <radialGradient id={id + 'g'} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor={p.glow} stopOpacity="0.95" /><stop offset="0.25" stopColor={p.mid} stopOpacity="0.55" /><stop offset="1" stopColor={p.mid} stopOpacity="0" /></radialGradient></defs>
-    <rect x={-400} y={-300} width={W + 800} height={h + 300} fill={`url(#${id})`} /><circle cx={sx} cy={sy} r={r} fill={`url(#${id}g)`} /></g>);
+    <rect x={-400} y={-300} width={W + 800} height={h + 300} fill={`url(#${id})`} /><circle cx={sx} cy={sy} r={r} fill={`url(#${id}g)`} />
+    {lapis && <Jauh mood={mood} />}</g>);
 };
+/** lapisan jauh: dua punggung bukit berkabut, deretan pohon, dusun kecil dengan jendela menyala, pita kabut */
+export const Jauh: React.FC<{ mood: Mood }> = ({ mood }) => {
+  const p = PAL[mood], night = mood === 'malam', haze = night ? '#2a3550' : mood === 'siang' ? '#a89878' : mood === 'dalam' ? '#9a6a30' : '#b25a22';
+  const trees = Array.from({ length: 34 }, (_, i) => { const x = -60 + i * 36 + 14 * R(i, 1), y = 872 - 10 * sn(i * 0.7) - 6 * R(i, 2), h = 26 + 22 * R(i, 3); return <g key={i}><rect x={x - 1.2} y={y - h * 0.3} width={2.4} height={h * 0.5} fill={p.mid2} /><ellipse cx={x} cy={y - h * 0.55} rx={9 + 5 * R(i, 4)} ry={h * 0.55} fill={p.mid2} /></g>; });
+  return (<g>
+    <Ridge seed={31} y={820} amp={70} col={haze} step={170} x0={-800} x1={W + 1000} op={night ? 0.35 : 0.42} />
+    <Ridge seed={33} y={880} amp={55} col={haze} step={140} x0={-800} x1={W + 1000} op={night ? 0.5 : 0.55} />
+    <g opacity={0.8}>{trees}</g>
+    {[120, 190, 250, 610, 680, 760, 930].map((x, i) => <Rumah key={i} x={x + 10 * R(i, 5)} y={880 + 6 * R(i, 6)} s={0.2} col={p.mid2} lit={night ? 1 : mood === 'dalam' ? 0 : 0.5} seed={i + 40} />)}
+    <rect x={-400} y={850} width={W + 800} height={90} fill={haze} opacity={night ? 0.12 : 0.16} style={{ mixBlendMode: 'screen' }} />
+  </g>);
+};
+/** pohon besar di tepi bingkai (lapisan depan) */
+export const PohonDepan: React.FC<{ x: number; y: number; s?: number; col: string; flip?: boolean; seed?: number }> = ({ x, y, s = 1, col, flip, seed = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} fill={col}>
+    <path d="M -26 0 Q -20 -240 -10 -480 L 12 -480 Q 22 -240 30 0 Z" /><path d="M 0 -300 Q 70 -340 130 -420 L 138 -412 Q 80 -340 8 -270 Z" /><path d="M -2 -380 Q -70 -420 -120 -500 L -112 -508 Q -60 -440 4 -350 Z" />
+    {[[0, -560, 150, 100], [-110, -500, 100, 76], [120, -480, 110, 80], [60, -640, 90, 66], [-60, -620, 86, 62]].map(([cx, cy, rx, ry], i) => <ellipse key={i} cx={cx + 6 * R(seed + i, 1)} cy={cy} rx={rx} ry={ry} />)}
+  </g>);
 /** punggung bukit halus */
 export const Ridge: React.FC<{ seed: number; y: number; amp: number; col: string; x0?: number; x1?: number; step?: number; op?: number }> = ({ seed, y, amp, col, x0 = -500, x1 = W + 500, step = 140, op = 1 }) => {
   const pts: [number, number][] = []; for (let x = x0; x <= x1 + step; x += step) pts.push([x, y - amp * (0.25 + 0.75 * R(seed + x / step, 3)) - amp * 0.4 * sn(x / 260 + seed)]);
@@ -41,7 +60,7 @@ export const Rumah: React.FC<{ x: number; y: number; s?: number; col: string; li
 export const Rumput: React.FC<{ x0: number; x1: number; y: number; col: string; seed?: number; h?: number }> = ({ x0, x1, y, col, seed = 1, h = 40 }) => (<g stroke={col} strokeWidth={2.4} fill="none" strokeLinecap="round">{Array.from({ length: Math.round((x1 - x0) / 14) }, (_, i) => { const x = x0 + i * 14 + R(i, seed) * 10, hh = h * (0.5 + R(i, seed + 3)); return <path key={i} d={`M ${x} ${y} Q ${x + 4} ${y - hh * 0.6} ${x + (R(i, seed + 5) - 0.5) * 16} ${y - hh}`} />; })}</g>);
 /** orang siluet kecil */
 export const Orang: React.FC<{ x: number; y: number; s?: number; col: string; dir?: 1 | -1; pose?: 'berdiri' | 'duduk' | 'jalan'; t?: number; pucat?: boolean; topi?: boolean; who?: string }> = ({ x, y, s = 1, dir = 1, pose = 'berdiri', t = 0, topi }) => (
-  <Tokoh {...PRE[topi ? 'petugas' : 'warga']} x={x} y={y} s={s * 0.19} dir={dir} t={t} sit={pose === 'duduk'} walk={pose === 'jalan' ? 1 : 0} />
+  <g style={{ filter: 'brightness(0.32) contrast(1.15)' }}><Tokoh {...PRE[topi ? 'petugas' : 'warga']} x={x} y={y} s={s * 0.19} dir={dir} t={t} sit={pose === 'duduk'} walk={pose === 'jalan' ? 1 : 0} /></g>
 );
 
 /** Lampu minyak (pelita) bergaya nyata: api bentuk tetesan dengan inti putih-kuning, sumbu, kaca cerobong, tabung minyak, nyala bergoyang dan berkedip tak beraturan. glow: jari-jari cahaya sekitar */

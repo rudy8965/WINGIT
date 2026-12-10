@@ -6,9 +6,26 @@ import type { SP } from './sets1';
 const INK = '#0a0503';
 const Glow: React.FC<{ id: string; cx: number; cy: number; r: number; c?: string; op?: number }> = ({ id, cx, cy, r, c = '#ffe0a0', op = 0.8 }) => (<g><defs><radialGradient id={id}><stop offset="0" stopColor={c} stopOpacity="0.95" /><stop offset="0.35" stopColor="#ffb458" stopOpacity="0.4" /><stop offset="1" stopColor="#ff9030" stopOpacity="0" /></radialGradient></defs><circle cx={cx} cy={cy} r={r} fill={`url(#${id})`} opacity={op} /></g>);
 /** kepala siluet profil menghadap kanan, pusat kepala di (0,0); ukuran dasar tinggi kepala ~170 */
-export const Profil: React.FC<{ x: number; y: number; s?: number; col?: string; flip?: boolean; topi?: boolean; rot?: number; mulut?: number; children?: React.ReactNode }> = ({ x, y, s = 1, flip }) => (
-  <Tokoh {...PRE.jat} x={x} y={y + 1486 * s} s={1.6 * s} dir={flip ? -1 : 1} arm={[0, 0]} />
-);
+const HEAD_P = 'M -42 -938 C -40 -968 -8 -984 22 -980 C 50 -976 60 -954 60 -934 C 60 -924 64 -918 68 -910 L 72 -902 C 68 -898 60 -898 60 -894 C 64 -890 64 -886 60 -884 C 62 -880 60 -876 56 -874 C 58 -864 52 -852 38 -844 L 8 -838 C -20 -838 -38 -862 -42 -892 Z';
+/** sopir tampak samping memakai Tokoh repo; wajah diberi detail cahaya hangat (garis profil, mata, alis, bibir, telinga) agar terbaca saat di-zoom */
+export const Profil: React.FC<{ x: number; y: number; s?: number; col?: string; flip?: boolean; topi?: boolean; rot?: number; mulut?: number; children?: React.ReactNode }> = ({ x, y, s = 1, flip, mulut = 0 }) => {
+  const k = 1.6 * s, d = flip ? -1 : 1, id = 'pf' + Math.round(x + y);
+  return (<g>
+    <g style={{ filter: 'brightness(0.32) contrast(1.15)' }}><Tokoh {...PRE.jat} x={x} y={y + 1486 * s} s={k} dir={d} arm={[0, 0]} /></g>
+    <g transform={`translate(${x} ${y + 1486 * s}) scale(${d * k} ${k})`}>
+      <defs><linearGradient id={id + "g"} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" /><stop offset="0.45" stopColor="#555" /><stop offset="1" stopColor="#fff" /></linearGradient><mask id={id} maskUnits="userSpaceOnUse" x={-60} y={-1000} width={160} height={170}><rect x={-60} y={-1000} width={160} height={170} fill={`url(#${id}g)`} /></mask><filter id={id + 'b'} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.5" /></filter></defs>
+      <g filter={`url(#${id}b)`}>
+        <path d={HEAD_P} fill="none" stroke="#f0a850" strokeWidth={2.4} opacity={0.85} mask={`url(#${id})`} />
+        <path d="M 62 -930 Q 66 -918 70 -910" fill="none" stroke="#ffd58a" strokeWidth={2} opacity={0.8} />
+        <path d="M 22 -939 Q 34 -948 48 -939 Q 36 -931 22 -939 Z" fill="#e8d2a8" opacity={0.9} /><circle cx={36} cy={-939} r={3.6} fill="#120a06" /><circle cx={37.5} cy={-940.4} r={1.1} fill="#fff1c8" />
+        <path d="M 18 -952 Q 34 -961 54 -951" fill="none" stroke="#5a3418" strokeWidth={3.4} strokeLinecap="round" opacity={0.9} />
+        <path d="M 54 -884 Q 46 -880 36 -883" fill="none" stroke="#ffb458" strokeWidth={2} opacity={0.7} /><path d={`M 36 -883 Q 44 ${-880 + mulut * 0.2} 56 -884`} fill="none" stroke="#2a1208" strokeWidth={1.6} opacity={0.7} />
+        <path d="M 54 -870 Q 40 -852 20 -846" fill="none" stroke="#c98a3e" strokeWidth={1.6} opacity={0.45} />
+        <ellipse cx={-8} cy={-918} rx={7} ry={13} fill="none" stroke="#c98a3e" strokeWidth={1.6} opacity={0.4} />
+      </g>
+    </g>
+  </g>);
+};
 /** setir mobil besar dengan tangan menggenggam bagian atas */
 const Setir: React.FC<{ x: number; y: number; s?: number; tangan?: boolean }> = ({ x, y, s = 1, tangan = true }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
