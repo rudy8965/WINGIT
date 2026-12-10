@@ -3,7 +3,7 @@ import { Tokoh } from '../kelir/tokoh';
 import { cl, mixc } from './base';
 // Pemeran V2: dipakai lewat o.cast pada tiap shot. x bisa [awal, akhir] yang bergerak selama shot.
 export type CastD = { who: 'jat' | 'nenek' | 'petugas' | 'tua' | 'perempuan' | 'warga'; x: number | [number, number]; y: number; s?: number; [k: string]: any };
-const PRE: Record<string, any> = {
+export const PRE: Record<string, any> = {
   jat: { utama: true, shirt: '#1a1c26', rambut: 'pendek', umur: 38 },
   nenek: { w: true, umur: 72, tall: 0.9, lean: 8, rambut: 'uban', hold: 'none' },
   petugas: { hat: 'peci', shirt: '#1c2a40', umur: 34 },

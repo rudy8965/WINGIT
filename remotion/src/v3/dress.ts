@@ -1,0 +1,31 @@
+// Penyesuaian per shot V3: set, kamera, opsi tampilan. Kunci = nomor shot di DESA_V3.shotlist.md
+export type Cam = { z: [number, number]; f: [number, number]; pan: [number, number, number, number]; ease?: 'io' | 'lin' };
+export type Dress = { o?: Record<string, any>; cam?: Partial<Cam> };
+export const DRESS: Record<number, Dress> = {
+  1: { o: { mood: 'senja', v: 'wide' }, cam: { f: [620, 1000] } },
+  2: { o: { mood: 'siang', v: 'wide' }, cam: { z: [1.12, 1.16], f: [540, 900], pan: [0, -90, 0, 90], ease: 'lin' } },
+  3: { o: { mood: 'senja', litR: [0.05, 0.95] }, cam: { z: [1.12, 1.17], f: [540, 1000], pan: [-240, 0, 240, 0], ease: 'lin' } },
+  4: { o: { v: 'row' }, cam: { f: [540, 1150] } },
+  5: { o: { v: 'jendela' }, cam: { f: [540, 700] } },
+  6: { o: { v: 'jendela' }, cam: { f: [540, 700] } },
+  7: { o: { v: 'jalan' }, cam: { f: [540, 1000] } },
+  8: { o: { v: 'kursi' }, cam: { f: [540, 800] } },
+  9: { o: { v: 'papan' }, cam: { z: [1.12, 1.15], f: [540, 900], pan: [0, -110, 0, 70], ease: 'lin' } },
+  10: { o: { v: 'sandal' }, cam: { f: [540, 1300] } },
+  12: { o: {}, cam: { f: [540, 700] } },
+  13: { o: { v: 'truk' }, cam: { f: [540, 1000] } },
+  14: { o: { v: 'roda' }, cam: { f: [560, 1300] } },
+  15: { o: {}, cam: { f: [540, 1000] } },
+  16: { o: { v: 'lampu' }, cam: { f: [540, 1000] } },
+  17: { o: { v: 'jam' }, cam: { f: [540, 760] } },
+  18: { o: { v: 'tangan' }, cam: { f: [540, 700] } },
+  19: { o: { v: 'kaca' }, cam: { f: [540, 800] } },
+  20: { o: { v: 'sopir' }, cam: { f: [540, 600] } },
+  21: { o: { v: 'jauh' }, cam: { f: [540, 1000] } },
+  22: { o: { v: 'ramai' }, cam: { f: [540, 1000] } },
+  23: { o: { v: 'row' }, cam: { f: [540, 1000] } },
+  24: { o: { v: 'anak' }, cam: { f: [540, 900] } },
+  25: { o: { v: 'pos' }, cam: { f: [540, 800] } },
+  26: { o: { v: 'sopir' }, cam: { f: [540, 600] } },
+  11: { o: { mood: 'senja', v: 'jalan' }, cam: { f: [540, 1100] } },
+};
