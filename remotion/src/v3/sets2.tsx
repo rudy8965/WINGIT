@@ -8,22 +8,41 @@ const Glow: React.FC<{ id: string; cx: number; cy: number; r: number; c?: string
 /** kepala siluet profil menghadap kanan, pusat kepala di (0,0); ukuran dasar tinggi kepala ~170 */
 const HEAD_P = 'M -42 -938 C -40 -968 -8 -984 22 -980 C 50 -976 60 -954 60 -934 C 60 -924 64 -918 68 -910 L 72 -902 C 68 -898 60 -898 60 -894 C 64 -890 64 -886 60 -884 C 62 -880 60 -876 56 -874 C 58 -864 52 -852 38 -844 L 8 -838 C -20 -838 -38 -862 -42 -892 Z';
 /** sopir tampak samping memakai Tokoh repo; wajah diberi detail cahaya hangat (garis profil, mata, alis, bibir, telinga) agar terbaca saat di-zoom */
+/** wajah Jatmiko (tokoh utama) dalam koordinat Tokoh: dipasang di atas kepala Tokoh preset jat. lelah: 0..1 (kelopak berat, kantung mata) */
+export const WajahJat: React.FC<{ id: string; mulut?: number; lelah?: number }> = ({ id, mulut = 0, lelah = 0.6 }) => {
+  const lid = 2 + 3 * lelah, dots = Array.from({ length: 26 }, (_, i) => ({ x: 22 + (i % 7) * 6.2 + 2 * R(i, 1), y: -872 + Math.floor(i / 7) * 6.5 + 2 * R(i, 2) }));
+  return (<g>
+    <defs><linearGradient id={id + 'g'} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" /><stop offset="0.45" stopColor="#555" /><stop offset="1" stopColor="#fff" /></linearGradient><mask id={id} maskUnits="userSpaceOnUse" x={-60} y={-1000} width={160} height={170}><rect x={-60} y={-1000} width={160} height={170} fill={`url(#${id}g)`} /></mask><filter id={id + 'b'} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.45" /></filter></defs>
+    <g filter={`url(#${id}b)`}>
+      <path d={HEAD_P} fill="none" stroke="#f0a850" strokeWidth={2.4} opacity={0.85} mask={`url(#${id})`} />
+      <path d="M 62 -930 Q 66 -918 70 -910" fill="none" stroke="#ffd58a" strokeWidth={2} opacity={0.8} />
+      <ellipse cx={46} cy={-922} rx={9} ry={14} fill="#f0a850" opacity={0.1} />
+      {/* dahi berkerut */}
+      <path d="M 14 -968 Q 30 -974 48 -967" fill="none" stroke="#c98a3e" strokeWidth={1.4} opacity={0.35} /><path d="M 18 -960 Q 32 -965 50 -959" fill="none" stroke="#c98a3e" strokeWidth={1.2} opacity={0.28} />
+      {/* mata lelah: putih mata, iris, kelopak atas berat */}
+      <path d="M 22 -939 Q 34 -948 48 -939 Q 36 -931 22 -939 Z" fill="#e8d2a8" opacity={0.92} /><circle cx={37} cy={-939} r={3.6} fill="#120a06" /><circle cx={38.4} cy={-940.4} r={1.1} fill="#fff1c8" />
+      <path d={`M 20 -940 Q 34 ${-950 + lid} 50 -940 L 50 ${-947 + lid * 0.6} Q 34 ${-958 + lid} 20 ${-947 + lid * 0.6} Z`} fill="#0a0503" />
+      <path d="M 20 -940 Q 34 -948 50 -940" fill="none" stroke="#ffb458" strokeWidth={1} opacity={0.5} />
+      <path d="M 24 -930 Q 36 -924 48 -930" fill="none" stroke="#7a4a22" strokeWidth={1.8} opacity={0.5 + 0.3 * lelah} />
+      <path d="M 18 -952 Q 34 -961 54 -951" fill="none" stroke="#5a3418" strokeWidth={3.6} strokeLinecap="round" opacity={0.9} />
+      {/* hidung dan cuping */}
+      <path d="M 60 -910 Q 56 -902 58 -899" fill="none" stroke="#ffb458" strokeWidth={1.6} opacity={0.6} /><ellipse cx={55} cy={-899} rx={2.4} ry={1.6} fill="#000" opacity={0.7} />
+      {/* bibir, garis senyum, kumis tipis */}
+      <path d="M 54 -884 Q 46 -880 36 -883" fill="none" stroke="#ffb458" strokeWidth={2} opacity={0.7} /><path d={`M 36 -883 Q 44 ${-880 + mulut * 0.2} 56 -884`} fill="none" stroke="#2a1208" strokeWidth={1.6} opacity={0.7} />
+      <path d="M 48 -893 Q 38 -889 28 -890" fill="none" stroke="#3a2412" strokeWidth={2.2} opacity={0.6} /><path d="M 44 -906 Q 38 -894 40 -884" fill="none" stroke="#c98a3e" strokeWidth={1.2} opacity={0.3} />
+      {/* janggut tipis dan rahang */}
+      {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={0.9} fill="#c98a3e" opacity={0.35} />)}
+      <path d="M 54 -870 Q 40 -852 20 -846" fill="none" stroke="#c98a3e" strokeWidth={1.6} opacity={0.45} />
+      <ellipse cx={-8} cy={-918} rx={7} ry={13} fill="none" stroke="#c98a3e" strokeWidth={1.6} opacity={0.4} />
+    </g>
+  </g>);
+};
+/** sopir tampak samping memakai Tokoh repo; wajah Jatmiko diberi detail agar terbaca saat di-zoom */
 export const Profil: React.FC<{ x: number; y: number; s?: number; col?: string; flip?: boolean; topi?: boolean; rot?: number; mulut?: number; children?: React.ReactNode }> = ({ x, y, s = 1, flip, mulut = 0 }) => {
   const k = 1.6 * s, d = flip ? -1 : 1, id = 'pf' + Math.round(x + y);
   return (<g>
     <g style={{ filter: 'brightness(0.32) contrast(1.15)' }}><Tokoh {...PRE.jat} x={x} y={y + 1486 * s} s={k} dir={d} arm={[0, 0]} /></g>
-    <g transform={`translate(${x} ${y + 1486 * s}) scale(${d * k} ${k})`}>
-      <defs><linearGradient id={id + "g"} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" /><stop offset="0.45" stopColor="#555" /><stop offset="1" stopColor="#fff" /></linearGradient><mask id={id} maskUnits="userSpaceOnUse" x={-60} y={-1000} width={160} height={170}><rect x={-60} y={-1000} width={160} height={170} fill={`url(#${id}g)`} /></mask><filter id={id + 'b'} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.5" /></filter></defs>
-      <g filter={`url(#${id}b)`}>
-        <path d={HEAD_P} fill="none" stroke="#f0a850" strokeWidth={2.4} opacity={0.85} mask={`url(#${id})`} />
-        <path d="M 62 -930 Q 66 -918 70 -910" fill="none" stroke="#ffd58a" strokeWidth={2} opacity={0.8} />
-        <path d="M 22 -939 Q 34 -948 48 -939 Q 36 -931 22 -939 Z" fill="#e8d2a8" opacity={0.9} /><circle cx={36} cy={-939} r={3.6} fill="#120a06" /><circle cx={37.5} cy={-940.4} r={1.1} fill="#fff1c8" />
-        <path d="M 18 -952 Q 34 -961 54 -951" fill="none" stroke="#5a3418" strokeWidth={3.4} strokeLinecap="round" opacity={0.9} />
-        <path d="M 54 -884 Q 46 -880 36 -883" fill="none" stroke="#ffb458" strokeWidth={2} opacity={0.7} /><path d={`M 36 -883 Q 44 ${-880 + mulut * 0.2} 56 -884`} fill="none" stroke="#2a1208" strokeWidth={1.6} opacity={0.7} />
-        <path d="M 54 -870 Q 40 -852 20 -846" fill="none" stroke="#c98a3e" strokeWidth={1.6} opacity={0.45} />
-        <ellipse cx={-8} cy={-918} rx={7} ry={13} fill="none" stroke="#c98a3e" strokeWidth={1.6} opacity={0.4} />
-      </g>
-    </g>
+    <g transform={`translate(${x} ${y + 1486 * s}) scale(${d * k} ${k})`}><WajahJat id={id} mulut={mulut} /></g>
   </g>);
 };
 /** setir mobil besar dengan tangan menggenggam bagian atas */
