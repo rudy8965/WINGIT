@@ -18,21 +18,21 @@
     3178,
     3488
    ],
-   "skala": 0.5
+   "skala": 0.5 
   },
   {
    "komposisi": "SampulKendi",
    "still": [
     0
    ],
-   "skala": 0.5
+   "skala": 0.5 
   },
   {
    "komposisi": "LembarAsetStudio",
    "still": [
     30
    ],
-   "skala": 0.5
+   "skala": 0.5 
   }
  ]
 }
