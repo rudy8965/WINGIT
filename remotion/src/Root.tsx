@@ -42,6 +42,7 @@ import { CeritaVideo, durasiCerita } from './studio/Cerita';
 import { KENDI } from './studio/kendi/Ep';
 import { SampulKendi } from './studio/kendi/Sampul';
 import { LembarAset } from './studio/LembarAset';
+import { LembarAset2 } from './studio/LembarAset2';
 const KendiEp: React.FC = () => <CeritaVideo c={KENDI} />;
 import { SiulEp, SIUL_DUR } from './siul/Ep';
 import { Composition, staticFile } from 'remotion';
@@ -136,6 +137,7 @@ export const Root: React.FC = () => (
     <Composition id="KendiDepanTangga" component={KendiEp} durationInFrames={Math.round(durasiCerita(KENDI) * 60)} fps={60} width={1080} height={1920} />
     <Composition id="SampulKendi" component={SampulKendi} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="LembarAsetStudio" component={LembarAset} durationInFrames={120} fps={60} width={1080} height={1920} />
+    <Composition id="LembarAsetStudio2" component={LembarAset2} durationInFrames={120} fps={60} width={1080} height={1920} />
     <Composition id="Episode" component={Episode} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ data: empty }}
       calculateMetadata={async () => {
         const data: EpisodeData = await (await fetch(staticFile('episode/episode.json'))).json();

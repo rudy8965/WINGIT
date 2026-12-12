@@ -1,13 +1,18 @@
 {
  "pekerjaan": [
   {
-   "komposisi": "KendiDepanTangga",
-   "klip": [
-    1380,
-    2460
+   "komposisi": "LembarAsetStudio2",
+   "still": [
+    30
    ],
-   "skala": 0.5,
-   "konkurensi": 2
+   "skala": 1
+  },
+  {
+   "komposisi": "LembarAsetStudio",
+   "still": [
+    30
+   ],
+   "skala": 1
   }
  ]
 }
