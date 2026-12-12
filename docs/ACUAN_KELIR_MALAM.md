@@ -48,3 +48,10 @@ Aset ada di `remotion/src/studio/aset.tsx` (Ruang, Bayang, Siluet, Pelita, props
 Beringin, RumahPanggung, AtapGenteng, Tanah, Kabut, GarisCahaya, BersamaTokoh + Selendang).
 Mesin cerita: `remotion/src/studio/Cerita.tsx`; contoh lengkap: `remotion/src/studio/kendi/`.
 Pratinjau: ubah `pratinjau.json`, push ke cabang kerja, workflow Pratinjau merender dan meng-commit `pratinjau/`.
+
+Aset bagian 2 ada di `remotion/src/studio/aset2.tsx`, versi WINGIT sendiri (tidak menyalin gambar mereka):
+- Kampung modern malam: LampuJalan (laron), TiangListrik, MenaraListrik, Motor, PosRonda (kentongan), Kucing, Bambu, PagarBambu.
+- Dalam rumah: RumahPotong (penampang), LayarKelir (layar dalam layar), Rak, Gelas, Ember, TaliGulung, Sisir, Paku, Tangan, Jendela (bayangan tangan), CoretanArang, Kerikil.
+- Laut dan nelayan: Laut (pantulan bulan), Perahu, BaskomKepiting, Sumur, Jemuran.
+- Hutan dan makam: PohonHutan, JalanSetapak, Nisan.
+Lembar contoh: komposisi `LembarAsetStudio` dan `LembarAsetStudio2`.
