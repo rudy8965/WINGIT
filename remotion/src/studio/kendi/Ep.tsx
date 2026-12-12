@@ -3,12 +3,12 @@ import { Tokoh } from '../../kelir/tokoh';
 import { PoseTidur } from '../../kelir/tokoh2';
 import { Cerita, SP } from '../tipe';
 import { perkiraanWaktu } from '../waktu';
-import { PAL, Ruang, Bayang, Pelita, MejaRendah, Kendi, Tikar, Kasur, JamDinding, PintuPapan, PanciGantung, Rembes, Selendang, Langit, Bukit, Kelapa, Pisang, RumahPanggung, Tanah, Kabut, INK } from '../aset';
+import { PAL, Ruang, Bayang, Pelita, MejaRendah, Kendi, Tikar, Kasur, JamDinding, PintuPapan, PanciGantung, Rembes, Selendang, BersamaTokoh, Dingklik, Langit, Bukit, Kelapa, Pisang, RumahPanggung, Tanah, Kabut, INK } from '../aset';
 
 // Episode contoh studio WINGIT: "Kendi di Depan Tangga", bagian 1. Cerita dan semua adegan baru; tokoh dari mesin Tokoh.
 const LANTAI = 1180;
 const Laras: React.FC<{ x: number; y: number; s?: number; t: number; dir?: 1 | -1; sit?: boolean; arm?: [number, number]; fear?: number; aksi?: 'takut' | 'menoleh' | 'none'; look?: number; rim?: boolean }> = ({ s = 0.36, ...p }) => <Tokoh {...p} s={s} w rambut="kuncir" umur={19} />;
-const Nenek: React.FC<{ x: number; y: number; s?: number; t: number; dir?: 1 | -1; lean?: number; arm?: [number, number]; rim?: boolean }> = ({ s = 0.32, t, ...p }) => <Tokoh {...p} t={t} s={s} w rambut="uban" umur={72} tall={0.94} extra={<Selendang t={t} />} />;
+const Nenek: React.FC<{ x: number; y: number; s?: number; t: number; dir?: 1 | -1; lean?: number; arm?: [number, number]; rim?: boolean }> = ({ s = 0.32, t, ...p }) => <g><Tokoh {...p} t={t} s={s} w rambut="uban" umur={72} tall={0.94} /><BersamaTokoh x={p.x} y={p.y} s={s} dir={p.dir} tall={0.94}><Selendang t={t} /></BersamaTokoh></g>;
 
 /** Luar: rumah panggung di bawah bulan, kebun kelapa dan pisang, bukit berkabut berlapis. pagi = fajar kelabu, kendi penuh. */
 const Luar: React.FC<SP> = ({ t, o }) => { const pal = o.pagi ? PAL.fajar : PAL.amber; return (<g>
@@ -37,12 +37,12 @@ const KendiDekat: React.FC<SP> = ({ t, o }) => { const pal = o.pagi ? PAL.fajar 
   </Ruang>); };
 
 /** Ruang tengah: dinding anyaman, pelita di meja rendah, Laras duduk di tikar, bayangannya besar di dinding */
-const Dalam: React.FC<SP> = ({ t, o }) => { const lx = 640, ly = 1000; const laras = <Laras x={430} y={LANTAI} s={0.38} t={t} dir={1} sit arm={[62, 40]} />; return (
-  <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} tiang={[110]} terang={o.redup ? 0.7 : 1} bayang={<Bayang lx={lx} k={2.2} op={0.5} geser={-60}>{laras}</Bayang>}>
+const Dalam: React.FC<SP> = ({ t, o }) => { const lx = 640, ly = 1000; const laras = (rim = true) => <Laras x={430} y={LANTAI - 10} s={0.38} t={t} dir={1} sit arm={[62, 40]} rim={rim} />; return (
+  <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} tiang={[110]} terang={o.redup ? 0.7 : 1} bayang={<Bayang lx={lx} k={1.7} geser={-30}><Dingklik x={418} y={LANTAI - 10} h={128} />{laras(false)}</Bayang>}>
     <PanciGantung x={150} y={250} n={3} /><JamDinding x={880} y={640} s={0.7} t={t} />
     <Tikar x={480} y={LANTAI} w={620} h={80} /><MejaRendah x={650} y={LANTAI + 10} s={0.8} />
     <Pelita x={650} y={LANTAI - 68} s={0.9} t={t} miring={o.miring ?? 0} />
-    {laras}
+    <Dingklik x={418} y={LANTAI - 10} h={128} />{laras()}
     <Kendi x={940} y={LANTAI + 30} s={0.5} />
   </Ruang>); };
 
@@ -57,20 +57,20 @@ const Kamar: React.FC<SP> = ({ t }) => { const lx = 220, ly = 1060; return (
   </Ruang>); };
 
 /** Pintu depan dari dalam: papan berceliah cahaya bulan, palang, pelita kecil di lantai. ketuk = getar, rembes = air masuk */
-const Pintu: React.FC<SP> = ({ t, o }) => { const lx = 230, ly = 1100, ket = o.ketuk ? (sinPulse(t) * o.ketuk) : 0; const laras = o.laras ? <Laras x={780} y={LANTAI} s={0.4} t={t} dir={-1} arm={[110, 20]} /> : null; return (
-  <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} dinding="papan" celah={o.biru ? '#7fa8cc' : '#5c7a96'} terang={o.redup ? 0.7 : 0.9} bayang={laras && <Bayang lx={lx} k={1.8} op={0.45} geser={80}>{laras}</Bayang>}>
+const Pintu: React.FC<SP> = ({ t, o }) => { const lx = 230, ly = 1100, ket = o.ketuk ? (sinPulse(t) * o.ketuk) : 0; const laras = (rim = true) => o.laras ? <Laras x={780} y={LANTAI} s={0.4} t={t} dir={-1} arm={[110, 20]} rim={rim} /> : null; return (
+  <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} dinding="papan" celah={o.biru ? '#7fa8cc' : '#5c7a96'} terang={o.redup ? 0.7 : 0.9} bayang={o.laras && <Bayang lx={lx} k={1.5} geser={40}>{laras(false)}</Bayang>}>
     <PintuPapan x={560} y={LANTAI} w={380} h={800} t={t} ketuk={ket} celah={o.biru ? '#a8cdea' : '#7e9fbc'} />
     {o.biru && <rect x={360} y={360} width={400} height={830} fill="#9cc4e4" opacity={0.08 + 0.06 * Math.sin(t * 2)} style={{ mixBlendMode: 'screen' }} />}
     <Rembes x={560} y={LANTAI + 4} p={o.rembes ?? 0} t={t} />
     <Pelita x={230} y={LANTAI + 20} s={0.7} t={t} miring={o.miring ?? 0} sumbu="pelita" />
-    {laras}
+    {laras()}
   </Ruang>); };
 const sinPulse = (t: number) => { const ph = (t * 1.25) % 1; return ph < 0.08 || (ph > 0.16 && ph < 0.24) || (ph > 0.32 && ph < 0.4) ? 1 : 0; };
 
 /** Wajah dekat: siluet kepala Laras memenuhi bingkai, cahaya pelita dari kanan, bayangan raksasa di dinding */
-const Wajah: React.FC<SP> = ({ t, o }) => { const lx = 1020, ly = 980; const kep = <Laras x={450} y={2020} s={1.55} t={t} dir={1} aksi="menoleh" fear={0.6} look={o.look ?? 0} />; return (
-  <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} lantaiY={1320} bayang={<Bayang lx={lx} lantaiY={1320} k={1.35} op={0.55} geser={-140} blur={22}>{kep}</Bayang>}>
-    {kep}
+const Wajah: React.FC<SP> = ({ t, o }) => { const lx = 1020, ly = 980; const kep = (rim = true) => <Laras x={450} y={2020} s={1.55} t={t} dir={1} aksi="menoleh" fear={0.6} look={o.look ?? 0} rim={rim} />; return (
+  <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} lantaiY={1320} bayang={<Bayang lx={lx} lantaiY={1320} k={1.35} op={0.55} geser={-140} blur={22}>{kep(false)}</Bayang>}>
+    {kep()}
     <Pelita x={980} y={1360} s={1.4} t={t} miring={-0.3} />
   </Ruang>); };
 
@@ -81,10 +81,10 @@ const Api: React.FC<SP> = ({ t, o }) => (<Ruang pal={PAL.amber} lx={540} ly={960
 </Ruang>);
 
 /** Bayangan tumbuh: Laras kecil di lantai, pelita di dekat kaki, bayangannya di dinding meninggi (k) */
-const Tumbuh: React.FC<SP> = ({ t, o }) => { const lx = 790, ly = 1150, laras = <Laras x={640} y={LANTAI} s={0.32} t={t} dir={1} sit arm={[40, 60]} fear={0.5} />; return (
-  <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} tiang={[60, 1010]} bayang={<Bayang lx={lx} k={o.k ?? 2.6} op={0.62} geser={-120} blur={12}>{laras}</Bayang>}>
+const Tumbuh: React.FC<SP> = ({ t, o }) => { const lx = 790, ly = 1150, laras = (rim = true) => <g><Dingklik x={630} y={LANTAI} h={108} w={110} /><Laras x={640} y={LANTAI} s={0.32} t={t} dir={1} sit arm={[40, 60]} fear={0.5} rim={rim} /></g>; return (
+  <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} tiang={[60, 1010]} bayang={<Bayang lx={lx} k={o.k ?? 2.6} op={0.8} geser={-60} blur={10}>{laras(false)}</Bayang>}>
     <Tikar x={600} y={LANTAI} w={480} h={70} />
-    {laras}
+    {laras()}
     <Pelita x={790} y={LANTAI + 14} s={0.7} t={t} miring={-0.2} />
   </Ruang>); };
 

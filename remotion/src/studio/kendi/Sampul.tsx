@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, staticFile } from 'remotion';
 import { Tokoh } from '../../kelir/tokoh';
-import { PAL, Langit, Bukit, Kabut, Kelapa, Pisang, RumahPanggung, Tanah, Kendi, Selendang, GarisCahaya } from '../aset';
+import { PAL, Langit, Bukit, Kabut, Kelapa, Pisang, RumahPanggung, Tanah, Kendi, Selendang, BersamaTokoh, GarisCahaya } from '../aset';
 
 // Sampul khas WINGIT (bukan potongan adegan): ilustrasi sendiri, judul Special Elite, tokoh bergaris tepi putih tipis bercahaya.
 export const SampulKendi: React.FC = () => { const pal = PAL.amber, t = 1.3; return (<AbsoluteFill style={{ background: '#050302' }}>
@@ -14,7 +14,7 @@ export const SampulKendi: React.FC = () => { const pal = PAL.amber, t = 1.3; ret
     <RumahPanggung x={690} y={1380} s={0.72} c={pal.siluet[3]} t={t} />
     <Pisang x={1010} y={1400} s={0.9} c={pal.siluet[3]} t={t} />
     <Tanah y={1380} c={pal.siluet[3]} t={t} />
-    <GarisCahaya tebal={3}><Tokoh x={330} y={1560} s={0.62} t={t} w rambut="uban" umur={72} tall={0.94} dir={1} lean={10} arm={[40, 46]} rim={false} extra={<Selendang t={t} />} /></GarisCahaya>
+    <GarisCahaya tebal={3}><Tokoh x={330} y={1560} s={0.62} t={t} w rambut="uban" umur={72} tall={0.94} dir={1} lean={10} arm={[40, 46]} rim={false} /><BersamaTokoh x={330} y={1560} s={0.62} dir={1} tall={0.94}><Selendang t={t} /></BersamaTokoh></GarisCahaya>
     <GarisCahaya tebal={3}><Kendi x={520} y={1560} s={0.72} c="#140a05" kilau="#cfe0ff" /></GarisCahaya>
     <rect y={1560} width={1080} height={360} fill="#050302" />
     <defs><linearGradient id="sk-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#050302" stopOpacity="0.85" /><stop offset="0.25" stopColor="#050302" stopOpacity="0" /></linearGradient></defs>
