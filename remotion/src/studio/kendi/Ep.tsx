@@ -25,15 +25,16 @@ const Luar: React.FC<SP> = ({ t, o }) => { const pal = o.pagi ? PAL.fajar : PAL.
   <Kelapa x={-40} y={1500} s={1.5} t={t} c="#050302" condong={6} />
 </g>); };
 
-/** Kendi dekat: anak tangga, dinding rumah kabur dengan jendela menyala, kilau bulan di bibir kendi */
-const KendiDekat: React.FC<SP> = ({ t, o }) => { const pal = o.pagi ? PAL.fajar : PAL.amber; return (<g>
-  <Langit pal={pal} H={1200} t={t} />
-  <g opacity={0.9}><rect x={-40} y={120} width={1200} height={980} fill={pal.siluet[2]} />{!o.pagi && <rect x={600} y={300} width={260} height={320} fill="#ffc06a" opacity={0.55} />}{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 130} y={120} width={6} height={980} fill="#000" opacity={0.4} />)}</g>
-  <g fill={pal.siluet[3]}>{[0, 1, 2].map((i) => <rect key={i} x={120 - i * 70} y={760 + i * 140} width={560} height={30} />)}<path d="M 140 700 L -40 1180 M 660 700 L 480 1180" stroke={pal.siluet[3]} strokeWidth={36} /></g>
-  <Tanah y={1150} c={pal.siluet[3]} t={t} />
-  <Kendi x={620} y={1170} s={1.9} c="#1a0d06" kilau={o.pagi ? '#f0ece2' : '#bcd6f2'} isi={o.isi ?? 0} t={t} />
-  {o.isi && <g>{Array.from({ length: 3 }, (_, i) => <path key={i} d={`M ${560 + i * 40} 760 l 0 ${30 + i * 12}`} stroke="#cfe6f4" strokeWidth={3} opacity={0.5} />)}</g>}
-</g>); };
+/** Kendi dekat: kendi di anak tangga paling bawah, dinding papan rumah disinari jendela, tiang tangga di kiri-kanan */
+const KendiDekat: React.FC<SP> = ({ t, o }) => { const pal = o.pagi ? PAL.fajar : PAL.amber; return (
+  <Ruang pal={pal} lx={o.pagi ? 540 : 760} ly={o.pagi ? 300 : 420} t={t} dinding="papan" lantaiY={1150} terang={o.pagi ? 1.3 : 1}>
+    {!o.pagi && <g><rect x={640} y={240} width={260} height={330} fill="#ffc46e" opacity={0.85 * (0.94 + 0.06 * Math.sin(t * 9))} /><path d="M 770 240 L 770 570 M 640 405 L 900 405" stroke={INK} strokeWidth={12} /><rect x={620} y={220} width={300} height={370} fill="none" stroke={INK} strokeWidth={22} /></g>}
+    <rect x={90} y={0} width={46} height={1150} fill={INK} /><rect x={944} y={0} width={46} height={1150} fill={INK} />
+    {[0, 1, 2].map((i) => <rect key={i} x={90} y={300 + i * 290} width={900} height={34} fill={INK} />)}
+    <rect x={40} y={1090} width={1000} height={60} fill="#1a0d06" /><rect x={40} y={1090} width={1000} height={6} fill={o.pagi ? '#c8c6be' : '#ffb866'} opacity={0.3} />
+    <Kendi x={540} y={1094} s={1.85} c="#1c0e07" kilau={o.pagi ? '#f0ece2' : '#ffc070'} isi={o.isi ?? 0} t={t} />
+    {o.isi && Array.from({ length: 4 }, (_, i) => <circle key={i} cx={520 + i * 18} cy={1110 + ((t * 20 + i * 7) % 30)} r={3} fill="#cfe6f4" opacity={0.5} />)}
+  </Ruang>); };
 
 /** Ruang tengah: dinding anyaman, pelita di meja rendah, Laras duduk di tikar, bayangannya besar di dinding */
 const Dalam: React.FC<SP> = ({ t, o }) => { const lx = 640, ly = 1000; const laras = <Laras x={430} y={LANTAI} s={0.38} t={t} dir={1} sit arm={[62, 40]} />; return (
@@ -49,8 +50,8 @@ const Dalam: React.FC<SP> = ({ t, o }) => { const lx = 640, ly = 1000; const lar
 const Kamar: React.FC<SP> = ({ t }) => { const lx = 220, ly = 1060; return (
   <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} dinding="gedek" terang={0.85} tiang={[980]}>
     <rect x={700} y={420} width={180} height={240} fill="#2c3e52" /><path d="M 790 420 L 790 660 M 700 540 L 880 540" stroke={INK} strokeWidth={14} /><rect x={680} y={400} width={220} height={280} fill="none" stroke={INK} strokeWidth={22} />
-    <Kasur x={640} y={LANTAI + 6} w={620} /><PoseTidur x={600} y={LANTAI - 64} s={0.34} dir={-1} />
-    <path d="M 380 1110 C 520 1080 760 1080 940 1100 L 950 1140 L 370 1140 Z" fill="#cfc4ac" opacity={0.85} />
+    <Kasur x={640} y={LANTAI + 6} w={640} bantal={false} /><ellipse cx={815} cy={LANTAI - 84} rx={80} ry={24} fill="#d8ccb4" opacity={0.8} /><PoseTidur x={650} y={LANTAI - 62} s={0.5} dir={1} />
+    <path d="M 330 1112 C 480 1090 620 1094 720 1112 L 730 1140 L 320 1140 Z" fill="#cfc4ac" opacity={0.8} />
     <Pelita x={220} y={LANTAI} s={0.75} t={t} sumbu="pelita" />
     <Kendi x={110} y={LANTAI + 40} s={0.55} kilau="#ffb866" />
   </Ruang>); };

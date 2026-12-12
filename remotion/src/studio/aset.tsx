@@ -46,18 +46,18 @@ export const Ruang: React.FC<{ pal?: Pal; lx: number; ly: number; t: number; lan
     </g> : <rect width={W} height={lantaiY} fill={`url(#${id}${dinding === 'gedek' ? 'g' : 'a'})`} />}
     {tiang.map((x, i) => <g key={i}><rect x={x - 26} y={0} width={52} height={lantaiY} fill={pal.garis} /><rect x={x - 26} y={0} width={9} height={lantaiY} fill={pal.sorot} opacity={0.18} /></g>)}
     <rect y={lantaiY - 40} width={W} height={18} fill={pal.garis} opacity={0.75} />
-    {bayang}
     <rect width={W} height={lantaiY} fill={`url(#${id}l)`} />
+    <rect width={W} height={lantaiY + 80} fill={`url(#${id}h)`} style={{ mixBlendMode: 'screen' }} />
+    {bayang}
     <rect y={lantaiY - 2} width={W} height={H - lantaiY + 2} fill={`url(#${id}f)`} />
     <ellipse cx={lx} cy={lantaiY + 16} rx={420 * f} ry={34} fill={pal.cahaya} opacity={0.07 * f} />
     {children}
-    <rect width={W} height={lantaiY + 80} fill={`url(#${id}h)`} style={{ mixBlendMode: 'screen' }} />
   </g>);
 };
 
 /** Bayangan besar kabur dari isi (biasanya <Tokoh>), diproyeksikan dari lampu ke dinding: membesar k kali dari kaki di lantaiY,
  *  bergeser menjauhi lampu. Isi digambar ulang sebagai bayang gelap, jadi bentuk tokoh tidak berubah. */
-export const Bayang: React.FC<{ lx: number; lantaiY?: number; k?: number; blur?: number; op?: number; geser?: number; children: React.ReactNode }> = ({ lx, lantaiY = 1180, k = 2, blur = 16, op = 0.55, geser = 0, children }) => {
+export const Bayang: React.FC<{ lx: number; lantaiY?: number; k?: number; blur?: number; op?: number; geser?: number; children: React.ReactNode }> = ({ lx, lantaiY = 1180, k = 2, blur = 14, op = 0.72, geser = 0, children }) => {
   const id = uid();
   return (<g><defs><filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feColorMatrix type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.015  0 0 0 0 0.008  0 0 0 1 0" /><feGaussianBlur stdDeviation={blur} /></filter></defs>
     <g filter={`url(#${id})`} opacity={op} transform={`translate(${geser} 0) translate(${lx} ${lantaiY - 60}) scale(${k}) translate(${-lx} ${-(lantaiY - 60)})`}>{children}</g></g>);
@@ -94,7 +94,7 @@ export const Kendi: React.FC<{ x: number; y: number; s?: number; c?: string; kil
   <path d="M -26 -218 L 26 -218 L 22 -178 C 70 -170 96 -120 94 -78 C 92 -26 52 0 0 0 C -52 0 -92 -26 -94 -78 C -96 -120 -70 -170 -22 -178 Z" fill={c} />
   <path d="M 70 -120 C 104 -126 124 -142 140 -166 L 150 -158 C 138 -128 112 -104 80 -96 Z" fill={c} />
   <ellipse cx={0} cy={-218} rx={30} ry={7} fill="#0a0503" />
-  <path d="M -72 -120 C -78 -80 -64 -40 -34 -22" stroke={kilau} strokeWidth={5} fill="none" opacity={0.45} strokeLinecap="round" />
+  <path d="M -72 -120 C -78 -80 -64 -40 -34 -22" stroke={kilau} strokeWidth={5} fill="none" opacity={0.28} strokeLinecap="round" />
   <path d="M -60 -150 C -40 -164 -10 -170 10 -168" stroke={kilau} strokeWidth={2.4} fill="none" opacity={0.3} />
   {isi > 0 && <g><ellipse cx={0} cy={-216} rx={22 * isi} ry={4 * isi} fill="#9fc4d8" opacity={0.6} /><ellipse cx={0} cy={-216} rx={10 + 8 * ((t * 0.7) % 1)} ry={2 + 1.5 * ((t * 0.7) % 1)} fill="none" stroke="#e8f4ff" strokeWidth={1.2} opacity={0.6 * (1 - ((t * 0.7) % 1))} /></g>}
 </g>);
