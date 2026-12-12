@@ -160,8 +160,23 @@ const poseDiam = (pose: Pose, p: GerakIn): Gerak => {
 const RENDAH: Record<Pose, number> = { berdiri: 0, jalan: 0, duduk: 0.6, lesehan: 1, jongkok: 1, tidur: 1 };
 const mixP = (a: P, b: P, u: number): P => [mix(a[0], b[0], u), mix(a[1], b[1], u)];
 
+/** Kepala hidup: tiap tokoh melirik naik/turun pelan bergantian (sasaran berganti tiap beberapa detik, beda per tokoh),
+ *  bergetar kecil saat bernapas, dan mengangguk mengikuti tiap langkah saat jalan/lari. Saat berbaring hampir diam. */
+const acak = (k: number) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+export const kepalaHidup = (p: GerakIn, G: Gerak) => {
+  const t = p.t ?? 0, seed = (p.umur ?? 30) * 0.613 + (p.fat ?? 1) * 3.7 + (p.w ? 1.9 : 0);
+  const seg = 3.6 + 2.4 * acak(seed), q = (t + seed * 1.3) / seg, k = Math.floor(q), u = (q - k) * seg;
+  const sasaran = (i: number) => (acak(i + seed * 7.3) * 2 - 1) * 12 + 2;
+  const lirik = mix(sasaran(k - 1), sasaran(k), sm(cl(u / 0.9)));
+  const napas = 1.1 * Math.sin(t * 1.7 + seed) + 0.6 * Math.sin(t * 0.63 + seed * 2);
+  const angguk = G.jalan ? (2.4 + 2.2 * G.run) * Math.sin(4 * Math.PI * (G.ph - 0.08)) : 0;
+  const bobot = (G.jalan ? 0.6 * (1 - 0.6 * G.run) : 1) * (1 - 0.85 * G.baring);
+  return (lirik + napas) * bobot + angguk * (1 - G.baring);
+};
+
 /** Hitung kerangka satu frame: jalan/lari, berdiri, pose diam, dan perpindahan halus di antaranya. */
-export const gerakTokoh = (p: GerakIn): Gerak => {
+export const gerakTokoh = (p: GerakIn): Gerak => { const G = gerakInti(p); return { ...G, head: G.head + kepalaHidup(p, G) }; };
+const gerakInti = (p: GerakIn): Gerak => {
   const tujuan: Pose = p.pose ?? (p.sit ? 'duduk' : p.walk && p.walk > 0 ? 'jalan' : 'berdiri');
   const kr = (q: Pose) => (q === 'berdiri' ? gerakDasar({ ...p, walk: 0, sit: false }) : q === 'jalan' ? gerakDasar({ ...p, sit: false, walk: p.walk && p.walk > 0 ? p.walk : 0.8 }) : poseDiam(q, p));
   const B = kr(tujuan);

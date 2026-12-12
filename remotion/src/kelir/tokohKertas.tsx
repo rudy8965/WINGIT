@@ -121,6 +121,11 @@ export const TokohKertas: React.FC<TokohKertasP> = ({ x, y, s = 0.42, dir = 1, t
         : <path d="M -16 -9 L 12 -9 L 44 20 L 44 26 L -18 26 Z" />}</g></g>;
     // kain kertas kaku: digantung di pinggang, sedikit berayun; saat duduk/tidur membungkus kaki
     const sw = G.kainRantai ? 0 : cl(-ayun * 0.35 + (G.jalan ? 2 * G.lag : 0), -6, 6);
+    // ujung kain ikut bergerak: tertinggal saat berjalan, bergoyang pelan oleh angin saat diam (pinggang tetap)
+    const angin = G.kainRantai ? 0 : cl((G.jalan ? -Math.min(8, G.spd * 0.012) + 2.5 * G.lag : 0) + 2.2 * Math.sin(t * 1.1 + umur) + Math.sin(t * 2.3 + 1), -10, 10);
+    // rambut panjang dan kuncir berayun dari akarnya
+    const ayunR = cl(ayun * 0.9 + (G.jalan ? 3 * G.lag : 0) + 2.5 * Math.sin(t * 1.5 + umur * 0.3), -12, 12);
+    const AKAR: Record<string, P> = { kuncir: [-50, -940], panjang: [-32, -984], tergerai: [-32, -984] };
     // panjang kain: Raka/sarung sampai betis, perempuan sampai mata kaki, lelaki bercelana memakai baju kurung sampai paha
     const jenisRok = w ? 'w' : sarung || bentukRaka ? 'r' : 'c';
     const ROK = { r: 'M -80 -488 L 70 -488 L 82 -470 L 105 -100 L 116 -42 L 30 -78 L -103 -84 L -100 -110 L -84 -470 Z',
@@ -131,7 +136,7 @@ export const TokohKertas: React.FC<TokohKertasP> = ({ x, y, s = 0.42, dir = 1, t
         {hl('M -92 -300 L 96 -300', 2.4, 0.5)}{hl('M -94 -262 L 98 -262', 2.4, 0.5)}{hl('M -100 -100 L 104 -96', 2, 0.4)}</g>
       : jenisRok === 'w' ? <g>{hl('M -40 -470 C -48 -300 -44 -160 -56 -42', 2, 0.4)}{hl('M 72 -420 L 96 -40', 2.2, 0.55)}{hl('M 58 -420 L 80 -36', 2.2, 0.5)}{hl('M 44 -420 L 64 -38', 2.2, 0.45)}{hl('M -96 -60 L 100 -48', 2, 0.4)}</g>
       : <g>{hl('M -40 -470 C -44 -420 -46 -370 -52 -322', 2, 0.45)}{hl('M -94 -322 L 102 -306', 2.6, 0.6)}{hl('M 94 -334 L 86 -390', 2, 0.5)}</g>;
-    const rok = G.kainRantai ? <g fill={warnaKain}>{kain()}</g> : <g transform={`translate(${G.dx} ${G.dy}) rotate(${sw} 0 -476)`} fill={warnaKain}><path d={ROK} />{rinciRok}</g>;
+    const rok = G.kainRantai ? <g fill={warnaKain}>{kain()}</g> : <g transform={`translate(${G.dx} ${G.dy}) rotate(${sw} 0 -476) translate(0 -476) skewX(${angin}) translate(0 476)`} fill={warnaKain}><path d={ROK} />{rinciRok}</g>;
     const bawahRok = jenisRok === 'w' ? -60 : jenisRok === 'r' ? -130 : -2000;
     const kh = umur < 13 ? 1.28 : umur < 18 ? 1.08 : 1;
     const rbK = rambut ?? (w ? 'sanggul' : 'pendek');
@@ -146,8 +151,8 @@ export const TokohKertas: React.FC<TokohKertasP> = ({ x, y, s = 0.42, dir = 1, t
       {hijab && hl('M 56 -930 C 60 -900 58 -876 44 -856', 2, 0.5)}</g>;
     const warnaTopi = rinci && hat === 'kopiah' ? '#d8d0bc' : rinci && hat === 'sorban' ? '#cfc7b2' : undefined;
     const kepalaK = bentukRaka || (!rinci && rbK === 'pendek' && hat === 'none' && !hijab) ? <path d={KEPALA_RAKA} />
-      : <g><path d={rinci ? KEPALA_RINCI : KEPALA_K} />{hijab ? <path d={HIJAB_K} /> : <g>
-          {hat !== 'none' && hat !== 'caping' ? null : (RAMBUT_K[rbK] ?? [TOPI_RAMBUT]).map((d, i) => <path key={i} d={d} />)}
+      : <g><path d={rinci ? KEPALA_RINCI : KEPALA_K} />{hijab ? <g><path d={HIJAB_K} /><path d="M -60 -884 C -82 -850 -90 -808 -84 -772 L -58 -792 C -60 -820 -58 -850 -52 -874 Z" transform={`rotate(${ayunR * 0.8} -58 -880)`} /></g> : <g>
+          {hat !== 'none' && hat !== 'caping' ? null : (RAMBUT_K[rbK] ?? [TOPI_RAMBUT]).map((d, i) => i > 0 && AKAR[rbK] ? <path key={i} d={d} transform={`rotate(${ayunR} ${AKAR[rbK][0]} ${AKAR[rbK][1]})`} /> : <path key={i} d={d} />)}
           {!hat || hat === 'none' ? (rbK === 'sanggul' ? <ellipse cx={-66 + Math.min(0, ayun) * 0.4} cy={-944} rx={34} ry={30} /> : null) : null}
           {hat === 'caping' ? <path transform={`rotate(${90 * G.baring} 10 -960)`} d="M -150 -946 L 6 -1050 L 166 -946 C 80 -934 -66 -934 -150 -946 Z" /> : TOPI_K[hat] ? <path d={TOPI_K[hat]} fill={warnaTopi} /> : null}</g>}{wajah}</g>;
     const tongkatK = hold === 'tongkat' && G.baring < 0.5 ? (() => { const hW = ub(q1), tanam: P = G.cane ?? [hW[0] + 14, G.gy - 2];
