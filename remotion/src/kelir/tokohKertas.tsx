@@ -11,6 +11,10 @@ const rad = (d: number) => (d * Math.PI) / 180;
 const cl = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const mix = (a: number, b: number, u: number) => a + (b - a) * u;
 export const KERTAS = '#1b120c';
+/** hitam pekat dan garis rinci seperti karakter lama (tokoh.tsx) */
+export const INK_K = '#120a06';
+const HLK = '#6b4a2c';
+const hl = (d: string, w = 3, op = 0.8, warna = HLK) => <path d={d} fill="none" stroke={warna} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={op} />;
 
 /** batang kaku dengan ujung membulat */
 const Batang: React.FC<{ a: P; b: P; r: number; r2?: number }> = ({ a, b, r, r2 = r }) => {
@@ -26,6 +30,26 @@ const KEPALA_W = 'M -40 -902 C -42 -958 -18 -988 12 -988 C 42 -988 58 -964 58 -9
 // badan kotak, kain kertas kaku memanjang ke betis, lengan batang lurus berengsel di tengah badan, tangan bulat).
 const KEPALA_RAKA = 'M 46 -996 L 63 -979 L 65 -954 L 58 -950 L 60 -944 C 64 -934 68 -924 69 -912 C 70 -900 64 -892 58 -886 C 54 -872 44 -862 32 -858 C 28 -852 26 -850 24 -846 L 24 -800 L -24 -800 L -24 -854 C -38 -862 -48 -872 -49 -882 L -50 -922 L -62 -922 C -64 -950 -60 -972 -44 -982 C -30 -996 -12 -1001 4 -1001 C 22 -1001 36 -1000 46 -996 Z';
 const BADAN_RAKA = 'M -73 -481 L -81 -614 C -84 -650 -88 -690 -88 -725 L -88 -770 Q -88 -797 -64 -804 L 18 -806 C 46 -804 60 -786 70 -762 C 78 -748 84 -734 84 -722 L 81 -660 L 78 -590 L 70 -481 Z';
+// Varian kepala gaya kertas untuk tokoh lain (wajah sama dengan Raka, rambut/topi berbeda)
+const KEPALA_K = 'M -50 -930 C -52 -966 -28 -992 6 -992 C 36 -992 56 -976 60 -950 C 64 -934 68 -924 69 -912 C 70 -900 64 -892 58 -886 C 54 -872 44 -862 32 -858 C 28 -852 26 -850 24 -846 L 24 -800 L -24 -800 L -24 -854 C -38 -862 -48 -872 -49 -882 Z';
+// kepala rinci: dahi, alis menonjol, hidung, bibir, dagu, rahang (untuk karakter lama bentuk kertas)
+const KEPALA_RINCI = 'M -50 -930 C -52 -966 -28 -992 6 -992 C 36 -992 54 -978 58 -958 L 61 -946 L 57 -938 C 62 -928 70 -918 74 -908 L 63 -902 L 66 -895 L 60 -890 L 65 -884 C 64 -874 60 -864 52 -860 C 44 -856 36 -856 28 -852 L 24 -846 L 24 -800 L -24 -800 L -24 -854 C -38 -862 -48 -872 -49 -882 Z';
+const TOPI_RAMBUT = 'M 46 -996 L 60 -975 C 30 -972 -20 -966 -50 -930 L -58 -930 C -62 -956 -58 -974 -44 -984 C -30 -996 -12 -1001 4 -1001 C 22 -1001 36 -1000 46 -996 Z';
+const RAMBUT_K: Record<string, string[]> = {
+  poni: ['M 46 -996 L 63 -979 L 66 -938 L 50 -944 C 20 -956 -20 -952 -50 -922 L -62 -922 C -64 -950 -60 -972 -44 -982 C -30 -996 -12 -1001 4 -1001 C 22 -1001 36 -1000 46 -996 Z'],
+  kuncir: [TOPI_RAMBUT, 'M -48 -962 C -92 -962 -112 -930 -114 -884 C -98 -904 -82 -926 -52 -934 Z'],
+  panjang: [TOPI_RAMBUT, 'M -38 -990 C -70 -972 -74 -900 -72 -816 L -34 -816 C -44 -876 -44 -938 -22 -982 Z'],
+  keriting: ['M -56 -930 C -76 -950 -64 -984 -40 -988 C -34 -1012 -2 -1018 12 -1004 C 30 -1020 62 -1006 60 -982 C 76 -972 72 -952 60 -948 C 30 -962 -20 -958 -56 -930 Z'],
+  uban: [TOPI_RAMBUT], cepak: [TOPI_RAMBUT], gundul: [], botak: [],
+  sanggul: [TOPI_RAMBUT], tergerai: [TOPI_RAMBUT, 'M -38 -990 C -72 -960 -78 -860 -74 -700 L -34 -700 C -42 -820 -44 -930 -22 -982 Z'],
+};
+const TOPI_K: Record<string, string> = {
+  peci: 'M -54 -950 L 58 -958 L 54 -1022 Q 2 -1032 -50 -1016 Z',
+  kopiah: 'M -56 -948 C -60 -1014 58 -1022 60 -954 Z',
+  sorban: 'M -62 -936 C -76 -1012 66 -1026 68 -950 C 40 -938 -30 -932 -62 -936 Z',
+  blangkon: 'M -54 -930 C -58 -990 -30 -1012 8 -1012 C 44 -1012 64 -994 64 -960 L 58 -950 C 30 -962 -10 -960 -44 -940 Z',
+};
+const HIJAB_K = 'M -64 -872 C -78 -956 -42 -1010 10 -1008 C 50 -1006 70 -980 64 -946 L 58 -932 L 60 -904 C 62 -882 52 -862 40 -852 C 56 -832 66 -812 74 -794 C 40 -778 -26 -780 -62 -796 C -60 -828 -64 -850 -64 -872 Z';
 const RAMBUT: Record<string, string> = {
   cepak: 'M -52 -908 C -56 -976 -30 -1010 10 -1010 C 46 -1010 66 -994 68 -966 L 52 -964 L 46 -936 L 38 -964 C 10 -970 -20 -964 -34 -948 L -42 -904 Z',
   gundul: 'M -46 -930 C -46 -970 -22 -996 10 -996 C 38 -996 56 -980 60 -960 C 30 -972 -10 -968 -46 -930 Z',
@@ -34,13 +58,13 @@ const RAMBUT: Record<string, string> = {
 };
 
 export type TokohKertasP = { x: number; y: number; s?: number; dir?: 1 | -1; t?: number; walk?: number; arm?: [number, number]; lean?: number; look?: number;
-  w?: boolean; sarung?: boolean; umur?: number; fat?: number; tall?: number; rambut?: 'cepak' | 'gundul' | 'sanggul' | 'tergerai'; hat?: 'caping' | 'blangkon' | 'none'; hold?: 'tongkat' | 'none';
+  w?: boolean; sarung?: boolean; umur?: number; fat?: number; tall?: number; rambut?: 'cepak' | 'gundul' | 'sanggul' | 'tergerai' | 'pendek' | 'poni' | 'kuncir' | 'panjang' | 'keriting' | 'uban' | 'botak'; hat?: 'caping' | 'blangkon' | 'peci' | 'kopiah' | 'sorban' | 'none'; hijab?: boolean; hold?: 'tongkat' | 'none';
   aksi?: 'menoleh' | 'takut' | 'none'; ap?: number; jarak?: number; laju?: number; pose?: Pose; dari?: Pose; alih?: number; bangku?: number;
-  walkDari?: number; jarakDari?: number; lajuDari?: number; menenteng?: boolean; bentuk?: 'baku' | 'raka'; warna?: string; lembut?: number;
+  walkDari?: number; jarakDari?: number; lajuDari?: number; menenteng?: boolean; bentuk?: 'baku' | 'raka' | 'kertas'; warna?: string; lembut?: number; /** cahaya tepi tipis seperti karakter lama */ rim?: boolean;
   pakaian?: React.ReactNode | ((b: Busana) => React.ReactNode); /** pakaian di belakang badan (mis. rambut panjang, bakul) */ belakang?: (b: Busana) => React.ReactNode };
 
 export const TokohKertas: React.FC<TokohKertasP> = ({ x, y, s = 0.42, dir = 1, t = 0, walk = 0, arm = [4, 10], lean = 0, look = 0, w = false, sarung = false, umur = 30, fat = 1, tall = 1,
-  rambut, hat = 'none', hold = 'none', aksi = 'none', ap = 0, jarak, laju, pose, dari, alih, bangku, walkDari, jarakDari, lajuDari, menenteng = false, bentuk = 'baku', warna = KERTAS, lembut = 1.3, pakaian, belakang }) => {
+  rambut, hat = 'none', hijab = false, hold = 'none', aksi = 'none', ap = 0, jarak, laju, pose, dari, alih, bangku, walkDari, jarakDari, lajuDari, menenteng = false, bentuk = 'baku', warna = KERTAS, lembut = 1.3, rim = false, pakaian, belakang }) => {
   const fid = 'kts' + useId().replace(/:/g, '');
   const sk = w || sarung;
   const G = gerakTokoh({ s, t, walk, w, sarung, umur, fat, jarak, laju, bawa: menenteng ? 1 : 0, tongkat: hold === 'tongkat', pose, dari, alih, bangku, walkDari, jarakDari, lajuDari });
@@ -75,35 +99,81 @@ export const TokohKertas: React.FC<TokohKertasP> = ({ x, y, s = 0.42, dir = 1, t
   const tip: P = (() => { const hW = ub(h1), tanam: P = G.cane ?? [hW[0] + 14, G.gy - 2]; return [mix(tanam[0], hW[0] + 130, G.caneLift), mix(tanam[1], hW[1] + 250, G.caneLift)]; })();
   const rb = rambut ?? (w ? 'sanggul' : 'cepak');
   const pk = typeof pakaian === 'function' ? pakaian(bus) : pakaian;
-  const defs = <defs><filter id={fid} x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation={lembut / Math.max(0.05, s)} /></filter></defs>;
-  if (bentuk === 'raka') {
+  const pakaiFilter = lembut > 0 || rim;
+  const defs = pakaiFilter ? <defs><filter id={fid} x="-25%" y="-10%" width="150%" height="120%">{lembut > 0 && <feGaussianBlur in="SourceGraphic" stdDeviation={lembut} result="g" />}
+    {rim && <><feMorphology in="SourceAlpha" operator="dilate" radius={1.4} result="d" /><feGaussianBlur in="d" stdDeviation={1} result="b" /><feFlood floodColor="#e8e4d0" floodOpacity="0.45" /><feComposite in2="b" operator="in" result="rim" />
+      <feMerge><feMergeNode in="rim" /><feMergeNode in={lembut > 0 ? 'g' : 'SourceGraphic'} /></feMerge></>}</filter></defs> : null;
+  const flt = pakaiFilter ? `url(#${fid})` : undefined;
+  if (bentuk === 'raka' || bentuk === 'kertas') {
+    const bentukRaka = bentuk === 'raka', rinci = bentuk === 'kertas';
     // lengan batang lurus dari engsel di tengah badan, seperti wayang kertas
     const pv: P = [10, -643 - br * 2], LR = 262;
     const lurus = (a: number, b: number) => { const g = a + 0.35 * b; return [pv, [pv[0] + LR * Math.sin(rad(g)), pv[1] + LR * Math.cos(rad(g))]] as [P, P]; };
     const [p1, q1] = lurus(B1, B2), [p2, q2] = lurus(B3 + 22 * (1 - G.baring), B4);
-    const tg = (a: P, b: P) => { const g = Math.atan2(b[1] - a[1], b[0] - a[0]), c: P = [b[0] + Math.cos(g) * 16, b[1] + Math.sin(g) * 16]; return <ellipse cx={c[0]} cy={c[1]} rx={34} ry={28} transform={`rotate(${(g * 180) / Math.PI} ${c[0]} ${c[1]})`} />; };
-    const kk = (k: P, an: P, ang: number) => <g><Batang a={hip} b={k} r={14} r2={12} /><Batang a={k} b={an} r={12} r2={10} />
-      <g transform={`translate(${an[0]} ${an[1]}) rotate(${ang})`}><path d="M -16 -9 L 12 -9 L 44 20 L 44 26 L -18 26 Z" /></g></g>;
+    const tg = (a: P, b: P) => { const g = Math.atan2(b[1] - a[1], b[0] - a[0]), c: P = [b[0] + Math.cos(g) * 16, b[1] + Math.sin(g) * 16];
+      // tangan rinci: telapak, ibu jari, garis jari, ujung lengan baju
+      if (rinci) return <g transform={`translate(${b[0]} ${b[1]}) rotate(${(g * 180) / Math.PI})`}><path d="M -8 -22 C 18 -30 44 -24 60 -10 C 70 0 66 18 52 22 C 32 28 8 26 -8 20 Z" /><path d="M 8 -18 C 20 -36 38 -40 46 -32 C 42 -22 30 -16 20 -8 Z" />
+        {hl('M 42 -6 L 60 -4', 2, 0.75)}{hl('M 42 5 L 60 8', 2, 0.75)}{hl('M 38 15 L 52 19', 2, 0.75)}{hl('M 6 -14 C 14 -10 18 -4 20 2', 1.8, 0.6)}{hl('M -16 -17 L -16 17', 2.4, 0.55)}</g>;
+      return <ellipse cx={c[0]} cy={c[1]} rx={34} ry={28} transform={`rotate(${(g * 180) / Math.PI} ${c[0]} ${c[1]})`} />; };
+    const tb = w || sarung || bentukRaka ? 1 : 1.45;
+    const kk = (k: P, an: P, ang: number) => <g><Batang a={hip} b={k} r={14 * tb} r2={12 * tb} /><Batang a={k} b={an} r={12 * tb} r2={10 * tb} />
+      <g transform={`translate(${an[0]} ${an[1]}) rotate(${ang})`}>{rinci ? <g><path d="M -18 -10 L 14 -10 C 40 -4 56 10 56 22 L 56 28 L -20 28 Z" />{hl('M -8 2 L 26 6', 2, 0.6)}{hl('M -18 24 L 54 24', 1.6, 0.45)}</g>
+        : <path d="M -16 -9 L 12 -9 L 44 20 L 44 26 L -18 26 Z" />}</g></g>;
     // kain kertas kaku: digantung di pinggang, sedikit berayun; saat duduk/tidur membungkus kaki
     const sw = G.kainRantai ? 0 : cl(-ayun * 0.35 + (G.jalan ? 2 * G.lag : 0), -6, 6);
-    const rok = G.kainRantai ? kain() : <g transform={`translate(${G.dx} ${G.dy}) rotate(${sw} 0 -476)`}><path d="M -80 -488 L 70 -488 L 82 -470 L 105 -100 L 116 -42 L 30 -78 L -103 -84 L -100 -110 L -84 -470 Z" /></g>;
+    // panjang kain: Raka/sarung sampai betis, perempuan sampai mata kaki, lelaki bercelana memakai baju kurung sampai paha
+    const jenisRok = w ? 'w' : sarung || bentukRaka ? 'r' : 'c';
+    const ROK = { r: 'M -80 -488 L 70 -488 L 82 -470 L 105 -100 L 116 -42 L 30 -78 L -103 -84 L -100 -110 L -84 -470 Z',
+      w: 'M -80 -488 L 70 -488 L 82 -470 L 102 -60 L 112 -22 L 30 -40 L -100 -38 L -96 -100 L -84 -470 Z',
+      c: 'M -80 -488 L 70 -488 L 82 -470 L 96 -330 L 104 -300 L 20 -318 L -96 -316 L -92 -340 L -84 -470 Z' }[jenisRok];
+    const warnaKain = rinci && sarung && !w ? '#2c2418' : undefined;
+    const rinciRok = !rinci ? null : jenisRok === 'r' ? <g>{hl('M -82 -462 C -30 -452 30 -452 76 -462', 2.4, 0.6)}{['M -50 -476 L -58 -84', 'M -10 -478 L -10 -82', 'M 30 -478 L 38 -80', 'M 64 -478 L 84 -90'].map((d, i) => <g key={i}>{hl(d, 2, 0.35)}</g>)}
+        {hl('M -92 -300 L 96 -300', 2.4, 0.5)}{hl('M -94 -262 L 98 -262', 2.4, 0.5)}{hl('M -100 -100 L 104 -96', 2, 0.4)}</g>
+      : jenisRok === 'w' ? <g>{hl('M -40 -470 C -48 -300 -44 -160 -56 -42', 2, 0.4)}{hl('M 72 -420 L 96 -40', 2.2, 0.55)}{hl('M 58 -420 L 80 -36', 2.2, 0.5)}{hl('M 44 -420 L 64 -38', 2.2, 0.45)}{hl('M -96 -60 L 100 -48', 2, 0.4)}</g>
+      : <g>{hl('M -40 -470 C -44 -420 -46 -370 -52 -322', 2, 0.45)}{hl('M -94 -322 L 102 -306', 2.6, 0.6)}{hl('M 94 -334 L 86 -390', 2, 0.5)}</g>;
+    const rok = G.kainRantai ? <g fill={warnaKain}>{kain()}</g> : <g transform={`translate(${G.dx} ${G.dy}) rotate(${sw} 0 -476)`} fill={warnaKain}><path d={ROK} />{rinciRok}</g>;
+    const bawahRok = jenisRok === 'w' ? -60 : jenisRok === 'r' ? -130 : -2000;
+    const kh = umur < 13 ? 1.28 : umur < 18 ? 1.08 : 1;
+    const rbK = rambut ?? (w ? 'sanggul' : 'pendek');
+    const adaRambut = !hijab && (hat === 'none' || hat === 'caping') && rbK !== 'botak' && rbK !== 'gundul';
+    const wajah = !rinci ? null : <g>{!hijab && hl('M -2 -914 C -16 -918 -18 -892 -4 -886', 2.6, 0.8)}{!hijab && hl('M -6 -906 C -10 -902 -10 -896 -6 -894', 1.8, 0.6)}
+      {hl('M 30 -944 C 40 -948 48 -948 56 -945', 3, 0.8)}{hl('M 36 -930 C 42 -933 48 -933 53 -930', 2.2, 0.75)}{hl('M 64 -903 C 60 -905 57 -903 56 -899', 1.8, 0.6)}{hl('M 50 -888 L 61 -889', 2, 0.6)}
+      {hl('M 22 -846 C 18 -832 18 -818 21 -804', 1.8, 0.5)}{hl('M 4 -872 C 16 -862 28 -858 40 -858', 1.6, 0.4)}
+      {umur > 55 && <g>{hl('M 24 -962 L 46 -966', 1.6, 0.6)}{hl('M 26 -954 L 44 -957', 1.6, 0.5)}{hl('M 34 -892 C 40 -880 48 -876 56 -880', 1.8, 0.6)}{hl('M 38 -922 C 44 -918 50 -918 54 -922', 1.6, 0.55)}</g>}
+      {adaRambut && (rbK === 'uban' ? <g>{hl('M -44 -972 C -20 -988 14 -994 44 -990', 3, 0.9, '#9a9684')}{hl('M -50 -950 C -34 -970 -10 -978 20 -980', 2.4, 0.8, '#9a9684')}</g>
+        : <g>{hl('M -44 -972 C -20 -988 14 -994 44 -990', 2, 0.45)}{hl('M -50 -948 C -36 -966 -14 -974 10 -976', 1.8, 0.35)}</g>)}
+      {hat === 'peci' && hl('M -52 -964 L 56 -972', 2.5, 0.6)}{hat === 'sorban' && <g>{hl('M -60 -950 C -20 -980 30 -990 66 -966', 2.4, 0.8, '#9a9480')}{hl('M -56 -978 C -20 -1000 30 -1006 62 -990', 2.4, 0.8, '#9a9480')}</g>}
+      {hijab && hl('M 56 -930 C 60 -900 58 -876 44 -856', 2, 0.5)}</g>;
+    const warnaTopi = rinci && hat === 'kopiah' ? '#d8d0bc' : rinci && hat === 'sorban' ? '#cfc7b2' : undefined;
+    const kepalaK = bentukRaka || (!rinci && rbK === 'pendek' && hat === 'none' && !hijab) ? <path d={KEPALA_RAKA} />
+      : <g><path d={rinci ? KEPALA_RINCI : KEPALA_K} />{hijab ? <path d={HIJAB_K} /> : <g>
+          {hat !== 'none' && hat !== 'caping' ? null : (RAMBUT_K[rbK] ?? [TOPI_RAMBUT]).map((d, i) => <path key={i} d={d} />)}
+          {!hat || hat === 'none' ? (rbK === 'sanggul' ? <ellipse cx={-66 + Math.min(0, ayun) * 0.4} cy={-944} rx={34} ry={30} /> : null) : null}
+          {hat === 'caping' ? <path transform={`rotate(${90 * G.baring} 10 -960)`} d="M -150 -946 L 6 -1050 L 166 -946 C 80 -934 -66 -934 -150 -946 Z" /> : TOPI_K[hat] ? <path d={TOPI_K[hat]} fill={warnaTopi} /> : null}</g>}{wajah}</g>;
+    const tongkatK = hold === 'tongkat' && G.baring < 0.5 ? (() => { const hW = ub(q1), tanam: P = G.cane ?? [hW[0] + 14, G.gy - 2];
+      const tp: P = [mix(tanam[0], hW[0] + 130, G.caneLift), mix(tanam[1], hW[1] + 250, G.caneLift)]; return <Batang a={hW} b={tp} r={10} />; })() : null;
     // kaki hanya tampak di bawah kain kertas (lutut tidak menembus sisi kain)
-    const kd = <defs><clipPath id={`${fid}k`}><rect x={-2000} y={G.dy - 130} width={4000} height={2000} /></clipPath></defs>;
-    return (<g transform={`translate(${x} ${y}) scale(${dir * s * fat} ${s * tall})`}>{defs}{kd}
-      <g filter={`url(#${fid})`} fill={warna}>
+    const kd = <defs><clipPath id={`${fid}k`}><rect x={-2000} y={G.dy + bawahRok} width={4000} height={4000} /></clipPath></defs>;
+    // blur dipasang di luar skala (skala x dan y bisa beda karena fat/tall) supaya kelembutan tepi seragam
+    return (<g transform={`translate(${x} ${y})`}>{defs}<g filter={flt}><g transform={`scale(${dir * s * fat} ${s * tall})`}>{kd}
+      <g fill={warna}>
         {belakang && <g transform={UB}>{belakang(bus)}</g>}
         <g transform={UB}><Batang a={p2} b={q2} r={17} r2={16} />{tg(p2, q2)}</g>
         {G.kainRantai ? <g>{kk(G.k2, G.a2, G.f2)}{kk(G.k1, G.a1, G.f1)}</g>
           : <g clipPath={`url(#${fid}k)`}>{kk(G.k2, G.a2, G.f2)}{kk(G.k1, G.a1, G.f1)}</g>}
-        <g transform={UB}><path d={BADAN_RAKA} /><g transform={`rotate(${headRot} 0 -820)`}><path d={KEPALA_RAKA} /></g></g>
+        <g transform={UB}><path d={BADAN_RAKA} fill={rinci && w ? '#2a1810' : undefined} />{rinci && (w ? <g>{hl('M -40 -800 C -16 -770 6 -740 24 -700', 2.6, 0.7)}{hl('M 52 -800 C 44 -770 34 -740 24 -700', 2.6, 0.7)}
+            {[-690, -640, -590].map((yy) => <circle key={yy} cx={24 + (yy + 690) * -0.02} cy={yy} r={4} fill={HLK} opacity={0.75} />)}{hl('M -74 -520 C -20 -540 30 -540 78 -522', 2.2, 0.5)}{hl('M -62 -720 C -56 -680 -58 -640 -66 -600', 1.8, 0.4)}</g>
+          : <g>{hl('M -46 -802 C -24 -786 0 -778 14 -786 C 26 -796 38 -800 52 -796', 3, 0.8)}{hl('M 14 -786 L 20 -500', 2, 0.6)}{[-750, -690, -630, -570].map((yy) => <circle key={yy} cx={16 + (yy + 786) * 0.016} cy={yy} r={3.2} fill={HLK} opacity={0.8} />)}
+            {hl('M 40 -720 L 66 -720 L 66 -674 L 40 -674', 2, 0.65)}{hl('M -74 -506 C -20 -498 30 -498 72 -506', 3, 0.65)}{hl('M -62 -744 C -52 -704 -54 -664 -66 -624', 1.8, 0.45)}{hl('M 52 -772 C 64 -742 68 -714 64 -682', 1.8, 0.4)}</g>)}<g transform={`rotate(${headRot} 0 -820) translate(0 -820) scale(${kh}) translate(0 820)`}>{kepalaK}</g></g>
         {rok}
         <g transform={UB}><Batang a={p1} b={q1} r={18} r2={17} />{tg(p1, q1)}{pk}</g>
+        {tongkatK}
       </g>
-    </g>);
+    </g></g></g>);
   }
-  return (<g transform={`translate(${x} ${y}) scale(${dir * s * fat} ${s * tall})`}>
-    {defs}
-    <g filter={`url(#${fid})`} fill={warna}>
+  return (<g transform={`translate(${x} ${y})`}>
+    {defs}<g filter={flt}><g transform={`scale(${dir * s * fat} ${s * tall})`}>
+    <g fill={warna}>
       {belakang && <g transform={UB}>{belakang(bus)}</g>}
       {rb === 'tergerai' && <g transform={UB}><path d={`M -40 -960 C -70 -900 ${-74 + ayun * 2} -780 ${-70 + ayun * 6} -640 L ${-30 + ayun * 6} -650 C -30 -760 -24 -880 -10 -940 Z`} /></g>}
       <g transform={UB}><Batang a={sh} b={e2} r={17} /><Batang a={e2} b={h2} r={16} />{tangan(e2, h2)}</g>
@@ -119,5 +189,5 @@ export const TokohKertas: React.FC<TokohKertasP> = ({ x, y, s = 0.42, dir = 1, t
       <g transform={UB}><Batang a={sh} b={e1} r={18} /><Batang a={e1} b={h1} r={17} />{tangan(e1, h1)}{pk}</g>
       {hold === 'tongkat' && G.baring < 0.5 && <Batang a={ub([h1[0], h1[1] + 20])} b={tip} r={9} />}
     </g>
-  </g>);
+  </g></g></g>);
 };
