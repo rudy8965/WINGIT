@@ -1,2 +1,3 @@
-2026-12-12T06:13:24.507Z
-OK   KendiDepanTangga {"komposisi":"KendiDepanTangga","klip":[1380,2460],"skala":0.5,"konkurensi":2}
+2026-12-12T06:23:58.714Z
+OK   LembarAsetStudio2 {"komposisi":"LembarAsetStudio2","still":[30],"skala":1}
+OK   LembarAsetStudio {"komposisi":"LembarAsetStudio","still":[30],"skala":1}
