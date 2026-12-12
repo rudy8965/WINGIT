@@ -130,7 +130,13 @@ export const Rembes: React.FC<{ x: number; y: number; p: number; t: number; c?: 
 
 /** Kerudung/selendang putih longgar untuk tokoh perempuan, dalam koordinat lokal Tokoh. Pakai lewat <BersamaTokoh>,
  *  karena Tokoh perempuan tidak menggambar prop extra. */
-export const Selendang: React.FC<{ t?: number; c?: string }> = ({ t = 0, c = '#e9e1cf' }) => { const w = 6 * sn(t * 1.1); return (<g><path d={`M -58 -930 C -56 -1000 74 -1004 78 -930 C 90 -880 92 -820 ${96 + w} -760 L ${110 + w} -700 C 60 -710 -40 -712 ${-86 + w * 0.6} -690 C -70 -760 -70 -860 -58 -930 Z`} fill={c} /><path d={`M -40 -900 C -36 -830 -40 -760 ${-60 + w * 0.5} -700`} stroke="#8c8270" strokeWidth={3} fill="none" opacity={0.5} /><path d="M 60 -900 C 66 -850 70 -800 80 -740" stroke="#fffaf0" strokeWidth={3} fill="none" opacity={0.6} /></g>); };
+export const Selendang: React.FC<{ t?: number; c?: string }> = ({ t = 0, c = '#e9e1cf' }) => { const w = 5 * sn(t * 1.1); return (<g>
+  <path d={`M 46 -968 C 30 -1004 -44 -1006 -62 -950 C -76 -900 -72 -840 -86 -790 C -98 -740 -106 -690 ${-112 + w} -636 L ${-72 + w} -646 C -62 -700 -42 -760 -24 -800 C -12 -830 -26 -880 -14 -920 C -2 -950 28 -958 46 -968 Z`} fill={c} />
+  <path d={`M -40 -930 C -50 -870 -56 -810 ${-80 + w * 0.6} -700`} stroke="#8c8270" strokeWidth={4} fill="none" opacity={0.45} />
+  <path d="M 30 -982 C 0 -996 -36 -990 -52 -956" stroke="#fffaf0" strokeWidth={4} fill="none" opacity={0.7} /></g>); };
+
+/** Ratakan isi menjadi siluet hitam pekat (gaya kelir), dengan garis cahaya hangat setipis rambut di tepinya. */
+export const Siluet: React.FC<{ rim?: string; r?: number; warna?: string; children: React.ReactNode }> = ({ rim = '#f0c88a', r = 1.4, warna = INK, children }) => { const id = uid(); return (<g><defs><filter id={id} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feFlood floodColor={warna} result="k" /><feComposite in="k" in2="SourceAlpha" operator="in" result="f" /><feMorphology in="SourceAlpha" operator="dilate" radius={r} result="d" /><feFlood floodColor={rim} floodOpacity={0.5} /><feComposite in2="d" operator="in" result="rr" /><feGaussianBlur in="rr" stdDeviation={r * 0.7} result="rb" /><feMerge><feMergeNode in="rb" /><feMergeNode in="f" /></feMerge></filter></defs><g filter={`url(#${id})`}>{children}</g></g>); };
 
 // ───────────────────────── LUAR ─────────────────────────
 /** Langit malam/senja bergradasi dengan cahaya bulan atau cakrawala */

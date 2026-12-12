@@ -3,12 +3,12 @@ import { Tokoh } from '../../kelir/tokoh';
 import { PoseTidur } from '../../kelir/tokoh2';
 import { Cerita, SP } from '../tipe';
 import { perkiraanWaktu } from '../waktu';
-import { PAL, Ruang, Bayang, Pelita, MejaRendah, Kendi, Tikar, Kasur, JamDinding, PintuPapan, PanciGantung, Rembes, Selendang, BersamaTokoh, Dingklik, Langit, Bukit, Kelapa, Pisang, RumahPanggung, Tanah, Kabut, INK } from '../aset';
+import { PAL, Ruang, Bayang, Pelita, MejaRendah, Kendi, Tikar, Kasur, JamDinding, PintuPapan, PanciGantung, Rembes, Selendang, BersamaTokoh, Dingklik, Siluet, Langit, Bukit, Kelapa, Pisang, RumahPanggung, Tanah, Kabut, INK } from '../aset';
 
 // Episode contoh studio WINGIT: "Kendi di Depan Tangga", bagian 1. Cerita dan semua adegan baru; tokoh dari mesin Tokoh.
 const LANTAI = 1180;
-const Laras: React.FC<{ x: number; y: number; s?: number; t: number; dir?: 1 | -1; sit?: boolean; arm?: [number, number]; fear?: number; aksi?: 'takut' | 'menoleh' | 'none'; look?: number; rim?: boolean }> = ({ s = 0.36, ...p }) => <Tokoh {...p} s={s} w rambut="kuncir" umur={19} />;
-const Nenek: React.FC<{ x: number; y: number; s?: number; t: number; dir?: 1 | -1; lean?: number; arm?: [number, number]; rim?: boolean }> = ({ s = 0.32, t, ...p }) => <g><Tokoh {...p} t={t} s={s} w rambut="uban" umur={72} tall={0.94} /><BersamaTokoh x={p.x} y={p.y} s={s} dir={p.dir} tall={0.94}><Selendang t={t} /></BersamaTokoh></g>;
+const Laras: React.FC<{ x: number; y: number; s?: number; t: number; dir?: 1 | -1; sit?: boolean; arm?: [number, number]; fear?: number; aksi?: 'takut' | 'menoleh' | 'none'; look?: number; rim?: boolean }> = ({ s = 0.36, rim = true, ...p }) => { const tk = <Tokoh {...p} s={s} w rambut="kuncir" umur={19} rim={false} />; return rim ? <Siluet r={Math.max(1.2, s * 2.4)}>{tk}</Siluet> : tk; };
+const Nenek: React.FC<{ x: number; y: number; s?: number; t: number; dir?: 1 | -1; lean?: number; arm?: [number, number]; rim?: boolean }> = ({ s = 0.32, t, ...p }) => <g><Siluet><Tokoh {...p} t={t} s={s} w rambut="uban" umur={72} tall={0.94} rim={false} /></Siluet><BersamaTokoh x={p.x} y={p.y} s={s} dir={p.dir} tall={0.94}><Selendang t={t} /></BersamaTokoh></g>;
 
 /** Luar: rumah panggung di bawah bulan, kebun kelapa dan pisang, bukit berkabut berlapis. pagi = fajar kelabu, kendi penuh. */
 const Luar: React.FC<SP> = ({ t, o }) => { const pal = o.pagi ? PAL.fajar : PAL.amber; return (<g>
@@ -50,7 +50,7 @@ const Dalam: React.FC<SP> = ({ t, o }) => { const lx = 640, ly = 1000; const lar
 const Kamar: React.FC<SP> = ({ t }) => { const lx = 220, ly = 1060; return (
   <Ruang pal={PAL.amber} lx={lx} ly={ly} t={t} dinding="gedek" terang={0.85} tiang={[980]}>
     <rect x={700} y={420} width={180} height={240} fill="#2c3e52" /><path d="M 790 420 L 790 660 M 700 540 L 880 540" stroke={INK} strokeWidth={14} /><rect x={680} y={400} width={220} height={280} fill="none" stroke={INK} strokeWidth={22} />
-    <Kasur x={640} y={LANTAI + 6} w={640} bantal={false} /><ellipse cx={815} cy={LANTAI - 84} rx={80} ry={24} fill="#d8ccb4" opacity={0.8} /><PoseTidur x={650} y={LANTAI - 62} s={0.5} dir={1} />
+    <Kasur x={640} y={LANTAI + 6} w={640} bantal={false} /><ellipse cx={815} cy={LANTAI - 84} rx={80} ry={24} fill="#d8ccb4" opacity={0.8} /><Siluet><PoseTidur x={650} y={LANTAI - 62} s={0.5} dir={1} /></Siluet>
     <path d="M 330 1112 C 480 1090 620 1094 720 1112 L 730 1140 L 320 1140 Z" fill="#cfc4ac" opacity={0.8} />
     <Pelita x={220} y={LANTAI} s={0.75} t={t} sumbu="pelita" />
     <Kendi x={110} y={LANTAI + 40} s={0.55} kilau="#ffb866" />
