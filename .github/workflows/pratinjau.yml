@@ -1,0 +1,33 @@
+name: Pratinjau
+# Merender pratinjau (still, klip pendek, contact sheet) setiap kali pratinjau.json berubah, lalu meng-commit
+# hasilnya ke folder pratinjau/ di branch yang sama. Hasil bisa dilihat langsung di GitHub (juga dari ponsel),
+# tanpa mengunduh artifact.
+on:
+  push:
+    paths: ['pratinjau.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pratinjau-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pratinjau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - working-directory: remotion
+        run: npm ci
+      - name: Render pratinjau
+        run: node scripts/pratinjau.mjs pratinjau.json
+      - name: Simpan ke branch
+        if: always()
+        run: |
+          git config user.name "pratinjau-bot"; git config user.email "pratinjau-bot@users.noreply.github.com"
+          git add pratinjau/
+          git commit -m "Pratinjau dari ${GITHUB_SHA::7} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

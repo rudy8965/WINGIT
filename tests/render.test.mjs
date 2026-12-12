@@ -161,11 +161,14 @@ test('thumbnail dibuat setelah video ada; teks terukur di dalam area aman; QC ga
 test('render tidak membocorkan memori native: 40 frame 1920×1080 menambah RSS < 250 MB', async (t) => {
   if (needTools(t)) return;
   const sb = createStoryboard(understanding), one = { ...sb, scenes: [sb.scenes[0]] }, ctx = mk('long', one), dir = tmp();
-  await renderVideo(ctx, { tools, fps: 24, cacheDir: path.join(dir, 'c'), out: path.join(dir, 'a.mp4'), maxFrames: 4 }); // pemanasan
+  // Pemanasan dengan jumlah frame yang sama: alokator native mencapai puncak (high-water) di render pertama.
+  // Yang diukur adalah kenaikan pada render kedua yang identik; kebocoran ±9 MB/frame tetap terlihat (≈360 MB),
+  // sedangkan puncak alokator dan tes lain yang berjalan paralel tidak lagi membuat tes ini gagal acak di CI.
+  await renderVideo(ctx, { tools, fps: 24, cacheDir: path.join(dir, 'c'), out: path.join(dir, 'a.mp4'), maxFrames: 40 });
   await settle(); const before = process.memoryUsage().rss;
   await renderVideo(ctx, { tools, fps: 24, cacheDir: path.join(dir, 'c2'), out: path.join(dir, 'b.mp4'), maxFrames: 40 });
   await settle(); const growth = (process.memoryUsage().rss - before) / 1048576;
-  assert.ok(growth < 250, `RSS naik ${growth.toFixed(0)} MB (kebocoran ±9 MB/frame akan ≈360 MB)`);
+  assert.ok(growth < 250, `RSS naik ${growth.toFixed(0)} MB pada render kedua (kebocoran ±9 MB/frame akan ≈360 MB)`);
 });
 
 test('kuantisasi frame: durasi scene = kelipatan 1/fps, total sama dengan jumlah frame, selisih ≤ setengah frame', () => {

@@ -1,0 +1,47 @@
+{
+ "pekerjaan": [
+  {
+   "komposisi": "KendiDepanTangga",
+   "still": [
+    185,
+    485,
+    753,
+    1073,
+    1332,
+    1486,
+    1660,
+    1841,
+    2047,
+    2319,
+    2603,
+    2897,
+    3178,
+    3488
+   ],
+   "skala": 0.5
+  },
+  {
+   "komposisi": "SampulKendi",
+   "still": [
+    0
+   ],
+   "skala": 0.5
+  },
+  {
+   "komposisi": "LembarAsetStudio",
+   "still": [
+    30
+   ],
+   "skala": 0.5
+  },
+  {
+   "komposisi": "KendiDepanTangga",
+   "klip": [
+    1366,
+    1901
+   ],
+   "skala": 0.5,
+   "konkurensi": 2
+  }
+ ]
+}

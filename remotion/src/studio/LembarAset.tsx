@@ -1,0 +1,13 @@
+import React from 'react';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { Tokoh } from '../kelir/tokoh';
+import { PAL, Ruang, Bayang, Pelita, MejaRendah, Kendi, Tikar, Kasur, JamDinding, PintuPapan, Gayung, KalengBiskuit, Ayunan, PanciGantung, Tungku, GarisGaram, Lidi, Selendang, Langit, Bukit, Kabut, Kelapa, Pisang, Beringin, RumahPanggung, AtapGenteng, Tanah } from './aset';
+
+// Lembar pratinjau semua aset studio: 4 panel (dalam anyaman, dalam papan, luar malam, luar beringin).
+const Panel: React.FC<{ x: number; y: number; children: React.ReactNode }> = ({ x, y, children }) => <g transform={`translate(${x} ${y}) scale(0.5)`}><svg width={1080} height={1920} viewBox="0 0 1080 1920" overflow="hidden">{children}</svg></g>;
+export const LembarAset: React.FC = () => { const t = useCurrentFrame() / 60 + 1; const tk = <Tokoh x={360} y={1180} s={0.38} t={t} w rambut="uban" umur={70} sit extra={<Selendang t={t} />} />; return (<AbsoluteFill style={{ background: '#000' }}><svg width={1080} height={1920}>
+  <Panel x={0} y={0}><Ruang pal={PAL.amber} lx={600} ly={1000} t={t} tiang={[80]} bayang={<Bayang lx={600} k={2.2} geser={-60}>{tk}</Bayang>}><PanciGantung x={140} y={240} /><JamDinding x={880} y={620} s={0.7} t={t} /><Tikar x={460} y={1180} /><MejaRendah x={620} y={1190} s={0.8} /><Pelita x={620} y={1112} s={0.9} t={t} />{tk}<Kendi x={940} y={1210} s={0.5} /><GarisGaram x={540} y={1300} w={700} /></Ruang></Panel>
+  <Panel x={540} y={0}><Ruang pal={PAL.amber} lx={300} ly={1050} t={t} dinding="papan" celah="#6d8fae"><PintuPapan x={720} y={1180} w={300} h={700} t={t} /><Ayunan x={360} y={900} s={0.8} t={t} /><Tungku x={200} y={1200} s={0.7} t={t} /><Gayung x={520} y={1210} /><KalengBiskuit x={880} y={1260} s={0.8} /><Kasur x={540} y={1400} w={500} /><Lidi x={300} y={1420} r={-60} /><Pelita x={300} y={1200} s={0.7} t={t} sumbu="pelita" /></Ruang></Panel>
+  <Panel x={0} y={960}><Langit pal={PAL.amber} bulan={[800, 300]} t={t} /><Bukit y={760} lapis={0} t={t} /><Kabut y={800} t={t} /><Bukit y={900} lapis={1} seed={4} t={t} /><Kelapa x={160} y={1080} s={0.7} t={t} c={PAL.amber.siluet[2]} /><RumahPanggung x={600} y={1130} s={0.6} t={t} /><Pisang x={930} y={1140} s={0.8} t={t} /><Tanah y={1130} t={t} /></Panel>
+  <Panel x={540} y={960}><Langit pal={PAL.biru} bulan={[260, 360]} t={t} /><Bukit pal={PAL.biru} y={820} lapis={0} t={t} /><Kabut y={860} c={PAL.biru.kabut} t={t} /><Beringin x={560} y={1120} s={0.8} t={t} c={PAL.biru.siluet[3]} /><AtapGenteng x={180} y={1120} w={360} c={PAL.biru.siluet[2]} /><Tanah y={1120} c={PAL.biru.siluet[3]} t={t} /><Tokoh x={760} y={1124} s={0.26} t={t} walk={0.8} hat="peci" sarung /></Panel>
+</svg></AbsoluteFill>); };

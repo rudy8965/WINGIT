@@ -38,6 +38,11 @@ import { Room3D } from './kelir/Room3D';
 import { OrangTest } from './kelir/OrangTest';
 import { BubrahEp, BubrahEpWide, BUB_DUR } from './bubrah/Ep';
 import { SisirEp, SISIR_DUR } from './sisir/Ep';
+import { CeritaVideo, durasiCerita } from './studio/Cerita';
+import { KENDI } from './studio/kendi/Ep';
+import { SampulKendi } from './studio/kendi/Sampul';
+import { LembarAset } from './studio/LembarAset';
+const KendiEp: React.FC = () => <CeritaVideo c={KENDI} />;
 import { SiulEp, SIUL_DUR } from './siul/Ep';
 import { Composition, staticFile } from 'remotion';
 import { TokohTest } from './kelir/TokohTest';
@@ -128,6 +133,9 @@ export const Root: React.FC = () => (
     <Composition id="RumahSari" component={SariEp} durationInFrames={Math.round(SARI_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="SisirTengahMalam" component={SisirEp} durationInFrames={Math.round(SISIR_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="SiulBersiul" component={SiulEp} durationInFrames={Math.round(SIUL_DUR * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="KendiDepanTangga" component={KendiEp} durationInFrames={Math.round(durasiCerita(KENDI) * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="SampulKendi" component={SampulKendi} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="LembarAsetStudio" component={LembarAset} durationInFrames={120} fps={60} width={1080} height={1920} />
     <Composition id="Episode" component={Episode} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ data: empty }}
       calculateMetadata={async () => {
         const data: EpisodeData = await (await fetch(staticFile('episode/episode.json'))).json();
