@@ -32,3 +32,19 @@ bagian 3, 1:20). Ini catatan pengamatan dengan kata-kata sendiri, bukan salinan 
 - `BayanganBesar`: bayangan proyeksi raksasa yang kabur (rumah, bambu, gedek) untuk mengisi bingkai.
 - Satu sumber cahaya: `LampuMinyak` (api berkedip) atau pintu/jendela redup; bayangan tokoh menjauhi sumber itu.
 - Tetap memakai tokoh dari mesin Tokoh dan preset yang sudah ada.
+
+## Hasil pengamatan semua seri (12 Des 2026) dan cara memakainya di studio WINGIT
+
+Pola yang dipakai (tanpa menyalin tokoh, adegan, atau aset mereka):
+- Siluet hitam pekat datar di dunia hangat oranye-cokelat; satu lilin atau pelita; bayangan besar kabur di dinding.
+- Dinding anyaman (tiga garis sejajar berselang arah), papan bercelah cahaya bulan, gedek; pita lantai gelap di bawah; subtitle di area gelap.
+- Shot: lebar dengan tokoh kecil, sisipan benda (kendi, lilin, jam), close-up siluet kepala, api sangat dekat.
+- Palet: amber malam, sepia siang, biru gaib, kelabu fajar.
+
+Identitas WINGIT sendiri (bukan tiruan kanal lain): judul dan kartu "Bersambung" memakai Special Elite,
+sampul berupa ilustrasi khusus dengan tokoh bergaris tepi putih tipis bercahaya, tanpa watermark, tanpa SFX.
+
+Aset ada di `remotion/src/studio/aset.tsx` (Ruang, Bayang, Siluet, Pelita, props, Langit, Bukit, Kelapa, Pisang,
+Beringin, RumahPanggung, AtapGenteng, Tanah, Kabut, GarisCahaya, BersamaTokoh + Selendang).
+Mesin cerita: `remotion/src/studio/Cerita.tsx`; contoh lengkap: `remotion/src/studio/kendi/`.
+Pratinjau: ubah `pratinjau.json`, push ke cabang kerja, workflow Pratinjau merender dan meng-commit `pratinjau/`.
