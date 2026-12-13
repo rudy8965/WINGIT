@@ -41,9 +41,12 @@ import { SisirEp, SISIR_DUR } from './sisir/Ep';
 import { CeritaVideo, durasiCerita } from './studio/Cerita';
 import { KENDI } from './studio/kendi/Ep';
 import { SampulKendi } from './studio/kendi/Sampul';
+import { SAREUPNA } from './studio/sareupna/Ep';
+import { SampulSareupna } from './studio/sareupna/Sampul';
 import { LembarAset } from './studio/LembarAset';
 import { LembarAset2 } from './studio/LembarAset2';
 const KendiEp: React.FC = () => <CeritaVideo c={KENDI} />;
+const SareupnaEp: React.FC = () => <CeritaVideo c={SAREUPNA} />;
 import { SiulEp, SIUL_DUR } from './siul/Ep';
 import { Composition, staticFile } from 'remotion';
 import { TokohTest } from './kelir/TokohTest';
@@ -136,6 +139,8 @@ export const Root: React.FC = () => (
     <Composition id="SiulBersiul" component={SiulEp} durationInFrames={Math.round(SIUL_DUR * 60)} fps={60} width={1080} height={1920} />
     <Composition id="KendiDepanTangga" component={KendiEp} durationInFrames={Math.round(durasiCerita(KENDI) * 60)} fps={60} width={1080} height={1920} />
     <Composition id="SampulKendi" component={SampulKendi} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="LayanganSareupna" component={SareupnaEp} durationInFrames={Math.round(durasiCerita(SAREUPNA) * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="SampulSareupna" component={SampulSareupna} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="LembarAsetStudio" component={LembarAset} durationInFrames={120} fps={60} width={1080} height={1920} />
     <Composition id="LembarAsetStudio2" component={LembarAset2} durationInFrames={120} fps={60} width={1080} height={1920} />
     <Composition id="Episode" component={Episode} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ data: empty }}
