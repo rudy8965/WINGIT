@@ -6,6 +6,7 @@ import { Orang, Cangkul } from './orang';
 const tl = (o: Record<string, any>) => (o._p ?? 0) * (o._dur ?? 1); // detik sejak shot mulai
 import { Langit, Bukit, Sawah, Pematang, RumpunBambu, Kelapa, RumahSunda, Surau, Kelelawar, Layangan, Kaleng, Cempor, Ruang2, PintuPalang, Tikar, Bale, Tidur } from './dunia';
 import { Tangan, Korek, WajahPerempuan } from './dekat';
+import { MasjidDesa, RumahGedek, KelapaDesa, BambuDesa, PisangDekat, JalanTanah, GangDepan, PohonKampung, JamaahKecil, Kuntul } from './desa';
 
 // "Layangan Sareupna": cerita asli WINGIT. Semua set, tokoh dan benda dibuat baru untuk video ini.
 // Daftar periksa tiap shot: satu cahaya hangat terlihat, satu objek utama detail, tokoh kecil di dunia berlapis,
@@ -164,6 +165,30 @@ const SurauBukit: React.FC<SP> = ({ t }) => { const pal = PS.surup;
     {Array.from({ length: 5 }, (_, i) => <Kelelawar key={i} x={((R(i, 7) * 1300 + t * 60) % 1300) - 110} y={520 + R(i, 8) * 300} s={0.5} t={t} c={pal.lapis[3]} seed={i} />)}
     <rect y={1330} width={W} height={600} fill={GELAP} />
     <DaunDepan t={t} sisi={1} y={1620} blur={14} />
+    <Akhir />
+  </g>); };
+
+/** 9b. azan magrib di tengah pedesaan: masjid desa beratap tumpang di antara rumah gedek, kelapa dan bambu;
+ *  pintu masjid = satu-satunya cahaya hangat, jalan tanah di depan, jamaah kecil berjalan dari dua arah menuju masjid */
+const MasjidDesaSet: React.FC<SP> = ({ t, o }) => { const pal = PS.surup, gy = 1266, mx = 540, c2 = pal.lapis[2], c3 = pal.lapis[3];
+  const jamaah = (x0: number, v: number, s: number, seed: number, anak?: boolean, mukena?: boolean) => { const x = x0 + tl(o) * v, dir = v > 0 ? 1 : -1, ar = x < mx ? 0.35 : -0.35;
+    return <g key={seed}><BayangTanah x={x} y={gy} arah={ar} panjang={0.18} op={0.35} blur={3}><JamaahKecil x={x} y={gy} s={s} c={c3} t={t} dir={dir} seed={seed} anak={anak} mukena={mukena} /></BayangTanah>
+      <Bayangan arah={x < mx ? 1 : -1} tepi={0.8} kuat={0.6}><JamaahKecil x={x} y={gy} s={s} c={c3} t={t} dir={dir} seed={seed} anak={anak} mukena={mukena} /></Bayangan></g>; };
+  return (<g>
+    <Jauh pal={pal} t={t} mh={[880, 1000]} rMh={34} y={960} />
+    {Array.from({ length: 6 }, (_, i) => <Kuntul key={i} x={((R(i, 3) * 1500 + t * 40) % 1500) - 210} y={430 + R(i, 4) * 240 + 8 * sn(t * 0.7 + i)} s={0.4 + R(i, 5) * 0.2} t={t} c={pal.lapis[1]} seed={i} />)}
+    <Lapis blur={1.2}><PohonKampung x0={-220} x1={1300} y={1130} s={0.9} c={pal.lapis[1]} t={t} seed={5} n={11} />
+      <KelapaDesa x={180} y={1150} s={0.62} c={pal.lapis[1]} t={t} condong={-3} seed={1} /><KelapaDesa x={960} y={1150} s={0.7} c={pal.lapis[1]} t={t} condong={4} seed={2} /></Lapis>
+    <Kabut y={1100} c={pal.kabut} op={0.22} t={t + 12} tebal={50} />
+    <Lapis blur={0.6}><BambuDesa x={-80} y={1190} s={0.45} c={c2} t={t} seed={3} /><BambuDesa x={1160} y={1190} s={0.42} c={c2} t={t} seed={6} />
+      <KelapaDesa x={790} y={1190} s={0.6} c={c2} t={t} condong={3} seed={4} />
+      <RumahGedek x={250} y={1190} s={0.42} c={c2} t={t} seed={8} celah={false} jauh /><RumahGedek x={850} y={1192} s={0.4} c={c2} t={t} seed={9} balik celah={false} jauh /></Lapis>
+    <MasjidDesa x={mx} y={1212} s={0.58} c={c3} t={t} />
+    <RumahGedek x={70} y={1222} s={0.62} c={c3} t={t} seed={2} /><RumahGedek x={1020} y={1224} s={0.64} c={c3} t={t} seed={5} balik />
+    <JalanTanah y0={1222} y1={1330} c={pal.lapis[2]} terang="#ff9e58" t={t} lx={mx} />
+    {jamaah(270, 20, 0.85, 1)}{jamaah(200, 20, 0.85, 2, true)}{jamaah(800, -18, 0.85, 3, false, true)}{jamaah(870, -18, 0.85, 4)}
+    <GangDepan y={1330} lx={mx} c={GELAP} tanah="#6a2c18" sisi="#3e1a0e" t={t} />
+    <Lapis blur={5}><PisangDekat x={1090} y={1960} s={1.5} c={GELAP} t={t} seed={1} /></Lapis>
     <Akhir />
   </g>); };
 
@@ -520,7 +545,7 @@ kal[5].speaker = 'Ibu'; kal[16].speaker = 'Ibu'; kal[13].speaker = 'Suara'; kal[
 export const SAREUPNA: Cerita = {
   id: 'layangan-sareupna', judul: 'Layangan Sareupna', fps: 60, audio: null, ekor: 2.4,
   kalimat: kal, gaib: ['Suara'], label: { Ibu: 'IBU' },
-  sets: { Kampung, JendelaTutup, LangitMerah, AnakPulang, Aki, BambuJauh, SawahLebar, DadanBelakang, SurauBukit, IbuPintu, GulungBenang, BenangPutus, DadanKaget, LayanganLepas, BambuLayangan, LariSamping, LariMenjauh, LorongMasuk, DahanKosong, TanganHantu, HantuBelakang, RambutDekat, WajahDadan, KakiDaun, RumahJauh, HantuMenoleh, WajahHantu, LariPulang, Palang, NyalaCempor, TidurMalam, ApiCondong, GedekCelah },
+  sets: { Kampung, JendelaTutup, LangitMerah, AnakPulang, Aki, BambuJauh, SawahLebar, DadanBelakang, SurauBukit, MasjidDesaSet, IbuPintu, GulungBenang, BenangPutus, DadanKaget, LayanganLepas, BambuLayangan, LariSamping, LariMenjauh, LorongMasuk, DahanKosong, TanganHantu, HantuBelakang, RambutDekat, WajahDadan, KakiDaun, RumahJauh, HantuMenoleh, WajahHantu, LariPulang, Palang, NyalaCempor, TidurMalam, ApiCondong, GedekCelah },
   shots: [
     { k: 0, b: 1.3, set: 'Kampung', cam: 'WIDE', isi: 'kampung Cibeureum saat matahari turun, warga kecil pulang bercangkul' },
     { k: 0, b: 1, set: 'JendelaTutup', cam: 'DI', isi: 'daun jendela rumah panggung ditutup dari dalam', o: { tutupR: [0, 1] } },
@@ -530,7 +555,7 @@ export const SAREUPNA: Cerita = {
     { k: 2, b: 1, set: 'BambuJauh', cam: 'DI', isi: 'rumpun bambu gelap di ujung sawah' },
     { k: 3, b: 1, set: 'SawahLebar', cam: 'WIDE', isi: 'Dadan kecil di pematang, layangan tinggi' },
     { k: 3, b: 1, set: 'DadanBelakang', cam: 'DO', isi: 'dari belakang Dadan, benang naik ke layangan' },
-    { k: 4, set: 'SurauBukit', cam: 'PAN KANAN', isi: 'surau dan toa di bukit, lampu surau menyala' },
+    { k: 4, set: 'MasjidDesaSet', cam: 'PAN KANAN', isi: 'masjid desa beratap tumpang di tengah permukiman, jamaah kecil berjalan di jalan tanah menuju masjid' },
     { k: 5, set: 'IbuPintu', cam: 'DI', isi: 'Ibu di ambang pintu memanggil, cempor di dalam' },
     { k: 6, set: 'GulungBenang', cam: 'CU', isi: 'tangan Dadan menggulung benang ke kaleng' },
     { k: 7, b: 1, set: 'BenangPutus', cam: 'STATIK', isi: 'benang tegang lalu putus' },

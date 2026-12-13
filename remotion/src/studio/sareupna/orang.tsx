@@ -217,7 +217,8 @@ export const Orang: React.FC<OrangP> = (p) => {
   const lenganLari = (uu: number): number[] => { // lengan berlawanan dengan kakinya, siku menekuk ±90°
     const c = -Math.cos(2 * Math.PI * (uu - 0.78)), a = Math.sign(c) * Math.pow(Math.abs(c), 0.5) * 0.8 * lk; return [a - 0.08, 1.75 + 0.15 * Math.max(0, a) / 0.8 - 0.55 * Math.max(0, -a) / 0.8]; };
   const lenganJalan = (uu: number): number[] => { if (lari) return lenganLari(uu);
-    if (jalan) { const a = -Math.cos(2 * Math.PI * (uu - 0.97)) * 0.46 * lk; return [a, 0.14 + 0.42 * Math.max(0, a) / 0.46]; } // simetris depan-belakang const a = -Math.cos(2 * Math.PI * (uu - 0.04)) * (lari ? 0.75 : 0.42) * lk;
+    if (jalan) { const a = -Math.cos(2 * Math.PI * (uu - 0.97)) * 0.46 * lk; return [a, 0.14 + 0.42 * Math.max(0, a) / 0.46]; } // simetris depan-belakang
+    const a = -Math.cos(2 * Math.PI * (uu - 0.04)) * (lari ? 0.75 : 0.42) * lk;
     return [a + (lari ? 0.02 : 0.02), lari ? 1.5 - 0.3 * Math.max(0, a) / 0.75 : 0.16 + 0.5 * Math.max(0, a)]; };
   const lA = p.lenganA ? [rad(p.lenganA[0]), rad(p.lenganA[1])] : bergerak ? lenganJalan(u) : [0.16 + 0.04 * sn(t * 1.1 + seed), 0.22];
   const lBl = p.lenganB ? [rad(p.lenganB[0]), rad(p.lenganB[1])] : bergerak ? lenganJalan(u + 0.5) : [-0.12 + 0.04 * sn(t * 1.3 + seed), 0.18];
