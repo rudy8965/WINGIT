@@ -625,12 +625,17 @@ const S50: React.FC<SP> = ({ t, o }) => (<g>
 </g>);
 /** 51. CU Jaka menoleh ke pintu ("Sebab suara itu...") */
 const S51: React.FC<SP> = ({ t, o }) => {
-  const ts = ts_(o), l = mix(1, -1, sm(cl((ts - 0.2) / 0.6)));
+  // mata lebih dulu melirik ke pintu, lalu kepala terangkat dan berputar ke pintu (sedikit lewat, lalu diam)
+  const ts = ts_(o), mt = sm(cl((ts - 0.08) / 0.18)), kp = cl((ts - 0.22) / 0.4);
+  const kq = sm(kp) + 0.06 * Math.sin(Math.PI * cl((kp - 0.7) / 0.3)), l = mix(-0.9, 1, mt);
+  const sx = mix(0.86, 1, kq), dx = mix(-50, 0, kq);
   return (<g>
     <Layar su={SU_MALAM} lx={820} ly={1100} r={1400} t={t} />
     <Kabur b={9}><DindingPapan lx={820} ly={1100} op={0.6} /><PintuBelakang x={830} y={1720} w={440} h={980} t={t} celah={1} terang={0.75} /></Kabur>
     <Halo x={830} y={1700} rx={300} ry={40} c="#c8e0d0" op={0.55} />
-    <ProfilDekat x={330} y={1180} s={0.78} t={t} jenis="jaka" lirik={l} belalak={0.7} keringat={1} tunduk={-3} />
+    <g transform={`translate(${330 + dx} 0) scale(${sx} 1) translate(-330 0)`}>
+      <ProfilDekat x={330} y={1180} s={0.78} t={t} jenis="jaka" lirik={l} belalak={mix(0.3, 0.8, mt)} keringat={1} tunduk={mix(16, -3, kq)} />
+    </g>
   </g>);
 };
 /** 52. kenangan: ibu muda menggendong Jaka kecil di halaman, siang lembut */

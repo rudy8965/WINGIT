@@ -11,7 +11,6 @@ Waktu = detik di video (sudah termasuk jeda tahan/diam). Semua bunyi dibuat deng
 | 0.00 | suasana | jangkrik sisa malam (sampai 7.6 s) |
 | 0.40 | efek | shot 1: riak saat warga menarik sesuatu dari air |
 | 2.50 | efek | shot 2: tubuh basah diangkat, kain basah |
-| 4.83 | efek | shot 3: warga mundur, langkah di tanah |
 | 6.40 | hening | shot 3: suara latar nyaris hilang sebelum kejadian |
 | 7.10 | suasana | air kedung (sisipan dekat, lebih pelan) (sampai 12.8 s) |
 | 7.30 | efek | shot 4: kain basah disibak |
@@ -21,9 +20,6 @@ Waktu = detik di video (sudah termasuk jeda tahan/diam). Semua bunyi dibuat deng
 | 12.26 | suasana | angin sore di rumpun bambu (sampai 18.4 s) |
 | 12.26 | suasana | burung sore (sampai 18.4 s) |
 | 12.26 | suasana | tonggeret sore (sampai 18.4 s) |
-| 12.46 | efek | shot 7: langkah kaki di jalan berumput, sesuai ayunan kaki tokoh |
-| 14.74 | efek | shot 8: langkah kaki di jalan berumput, sesuai ayunan kaki tokoh |
-| 16.24 | efek | shot 9: langkah kaki di jalan berumput, sesuai ayunan kaki tokoh |
 | 17.88 | suasana | air kedung sore, gemericik di batu (sampai 53.5 s) |
 | 17.88 | suasana | angin pelan di daun (sampai 53.5 s) |
 | 17.88 | suasana | burung sore jarang (sampai 34.9 s) |
@@ -44,7 +40,6 @@ Waktu = detik di video (sudah termasuk jeda tahan/diam). Semua bunyi dibuat deng
 | 44.82 | efek | shot 24: HENTAKAN KEJUT |
 | 45.12 | efek | shot 24-25: gelang dan rambut meneteskan air |
 | 48.72 | efek | shot 26: detak jantung Jaka |
-| 51.71 | efek | shot 27: Udin bangkit mundur |
 | 53.00 | suasana | kenangan: angin lembut di makam (sampai 57.0 s) |
 | 53.00 | suasana | kenangan: nada rendah lembut (sampai 57.0 s) |
 | 53.20 | kenangan | shot 28: suasana teredam seperti ingatan |
@@ -55,7 +50,6 @@ Waktu = detik di video (sudah termasuk jeda tahan/diam). Semua bunyi dibuat deng
 | 58.39 | suasana | jangkrik di luar, teredam dinding (sampai 97.9 s) |
 | 58.39 | suasana | nada ruang rumah papan (sampai 132.0 s) |
 | 61.49 | efek | shot 31: ayah menggebrak meja, gelas bergemeletuk |
-| 63.47 | efek | shot 32: bangku bergeser |
 | 68.60 | suasana | dengung pelan saat ayah terdiam dan bercerita (sampai 89.5 s) |
 | 72.45 | hening | shot 35: suara latar nyaris hilang sebelum kejadian |
 | 76.94 | efek | shot 37: detak jantung saat Jaka membeku |
@@ -84,8 +78,6 @@ Waktu = detik di video (sudah termasuk jeda tahan/diam). Semua bunyi dibuat deng
 | 123.18 | efek | shot 58: HENTAKAN KEJUT |
 | 129.14 | hening | shot 60: suara latar nyaris hilang sebelum kejadian |
 | 129.74 | efek | shot 61: detak jantung ayah |
-| 129.74 | efek | shot 61: warga mundur, langkah di tanah |
-| 129.89 | efek | shot 61: ayah mundur terseret |
 | 130.14 | efek | shot 61: tangan basah meraih bahu |
 | 131.52 | suasana | jangkrik malam di kedung (sampai 137.0 s) |
 | 131.52 | suasana | kedung malam, air tenang (sampai 137.0 s) |

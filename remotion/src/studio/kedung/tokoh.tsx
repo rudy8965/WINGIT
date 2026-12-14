@@ -133,7 +133,9 @@ export const Orang: React.FC<OrangP> = ({ x, y, s = 1, t, dir = 1, jenis, jarak 
   const profil: Pt[] = jenis === 'ibu' || jenis === 'anak'
     ? [[0, -76], [32, -70], [52, -48], [58, -20], [66, 2], [58, 10], [58, 22], [55, 30], [56, 40], [42, 56], [20, 66], [-8, 58], [-36, 42], [-56, 16], [-60, -18], [-50, -56], [-26, -74]]
     : [[0, -80], [34, -74], [56, -52], [60, -26], [76, 0], [62, 10], [62, 20], [57, 28], [60, 40], [48, 58], [24, 72], [-8, 62], [-38, 46], [-58, 18], [-62, -18], [-52, -58], [-28, -78]];
-  const kepalaD = halus(profil.map(([a, b]) => [a >= 0 ? a * f : a * mix(1, 1.05, u), b] as Pt));
+  // menoleh: sisi wajah berubah jadi bulatan belakang kepala (tidak mengempis)
+  const belakang = (b: number) => 58 * Math.sqrt(cl(1 - ((b + 6) / 80) ** 2)) + 4;
+  const kepalaD = halus(profil.map(([a, b]) => [a >= 0 ? mix(a, belakang(b), u) : a * mix(1, 1.03, u), b] as Pt));
   const aw = anginT(t, seed + 3);
   const rambut = () => {
     if (jenis === 'jaka') return <g>
@@ -159,7 +161,7 @@ export const Orang: React.FC<OrangP> = ({ x, y, s = 1, t, dir = 1, jenis, jarak 
     // ibu: rambut disanggul
     return <g><path d={halus([[-62, 0], [-58, -56], [-24, -84], [24, -82], [50, -60], [20, -62], [-20, -52], [-50, -20]])} fill={c} /><ellipse cx={-80} cy={-22} rx={34} ry={30} fill={c} /><path d="M -92 -48 l 40 -16" stroke={c} strokeWidth={4} /></g>;
   };
-  const kumis = jenis === 'ayah' ? <path d={`M ${50 * f} 18 q ${18 * f} 2 ${26 * f} 16 q ${-14 * f} -2 ${-28 * f} -6 Z`} fill={c} /> : null;
+  const kumis = jenis === 'ayah' && u < 0.5 ? <path d={`M ${50 * f} 18 q ${18 * f} 2 ${26 * f} 16 q ${-14 * f} -2 ${-28 * f} -6 Z`} fill={c} /> : null;
   // joran
   let joranG: React.ReactNode = null;
   if (bawa === 'joran' && joran) {
@@ -202,7 +204,7 @@ export const Orang: React.FC<OrangP> = ({ x, y, s = 1, t, dir = 1, jenis, jarak 
       <path d={kepalaD} fill={c} />
       {kumis}
       {rambut()}
-      <ellipse cx={mix(-8, 16, u)} cy={-4} rx={10} ry={16} fill={c} />
+      <ellipse cx={mix(-8, 52, u)} cy={-4} rx={mix(10, 7, u)} ry={16} fill={c} />
       {mata && u < 0.4 && <g opacity={1 - u * 2.5}><circle cx={40 * f} cy={-18} r={4.5} fill={mata} /><path d={`M ${28 * f} -32 q ${10 * f} -6 ${22 * f} 0`} stroke={mata} strokeWidth={2.5} fill="none" opacity={0.6} /></g>}
     </g>
     {joranG}

@@ -15,6 +15,7 @@ import json, math, os, subprocess, sys, wave
 import numpy as np
 
 SR = 48000
+LATAR_DB = -14.0  # seluruh suara latar dipelankan (14 Des: Xb bilang terlalu keras, dua kali)
 SUASANA_DB = 9.0  # suasana dinaikkan supaya terdengar di bawah VO; kejadian tetap menonjol
 RNG = np.random.default_rng(7)
 
@@ -395,17 +396,21 @@ def main(vo_p, gw_p, keluar):
               'gebrak': lambda: gebrak(1.0), 'bangku': lambda: derit(0.35, 60, 90, 300, 1800, 0.5, 0.5, 11), 'ketuk': lambda: ketuk(1.0),
               'rembes': lambda: riak(2.5, 0.25, 12), 'lepas': lambda: kain(0.15, 0.4, 13), 'pecah': lambda: pecah(1.0),
               'cebur': lambda: cebur(0.9), 'palang': lambda: gedebuk(0.9, 110), 'derit': lambda: pintu_derit(2.6, 0.75), 'raih': lambda: kain(0.5, 0.7, 14)}
-    kekuatan = {'kejut': -2, 'gebrak': -3, 'ketuk': -2, 'pecah': -3, 'palang': -4, 'derit': -4, 'cebur': -5, 'tenggelam': -6, 'plung': -6, 'lempar': -6}
+    kekuatan = {'kejut': -8, 'gebrak': -9, 'ketuk': -8, 'pecah': -9, 'palang': -10, 'derit': -10, 'cebur': -10, 'tenggelam': -10, 'plung': -10, 'lempar': -10}
     keterangan = {'tarik_air': 'riak saat warga menarik sesuatu dari air', 'angkat_basah': 'tubuh basah diangkat, kain basah', 'mundur': 'warga mundur, langkah di tanah',
                   'kain': 'kain basah disibak', 'tetes': 'tetes air', 'lempar': 'desir kail dilempar + derak gulungan', 'plung': 'kail jatuh ke air: plung', 'noleh': 'Udin menoleh, gesek baju',
                   'riak': 'riak di batu seberang', 'pelampung': 'pelampung bergetar, cipratan kecil', 'tenggelam': 'pelampung ditarik tenggelam', 'tarik': 'joran melengkung berderit, gulungan berderak',
                   'tali_air': 'tali naik dari air', 'kejut': 'HENTAKAN KEJUT', 'bangkit': 'Udin bangkit mundur', 'gebrak': 'ayah menggebrak meja, gelas bergemeletuk', 'bangku': 'bangku bergeser',
                   'ketuk': 'KETUKAN pintu belakang', 'rembes': 'air merembes di lantai', 'lepas': 'gelas lepas dari tangan', 'pecah': 'gelas pecah di lantai', 'cebur': 'kenangan: cebur dan meronta di air',
                   'palang': 'palang pintu jatuh', 'derit': 'pintu terbuka berderit panjang', 'raih': 'tangan basah meraih bahu'}
+    # 14 Des, permintaan Xb: tanpa bunyi berjalan dan bunyi duduk lalu berdiri (langkah, mundur, bangkit, bangku)
+    TANPA = {'mundur', 'bangkit', 'bangku'}
     for k in su['kejadian']:
+        if k['jenis'] in TANPA: continue
         x = lempar[k['jenis']](); taruh(x, A(k['shot']) + k['t'], kekuatan.get(k['jenis'], -8), 0.0, f"shot {k['shot']}: {keterangan[k['jenis']]}")
     # langkah kaki dari rumus gerak tokoh (fase = jarak / (SIKLUS * s * tf); tapak tiap setengah fase)
-    for L in su['langkah']:
+    LANGKAH_NYALA = False  # langkah kaki dimatikan (permintaan Xb 14 Des)
+    for L in (su['langkah'] if LANGKAH_NYALA else []):
         a, b = A(L['shot']), B(L['shot'])
         for j, tk in enumerate(L['tokoh']):
             laju = su['kecepatan'] * tk['s'] / (su['siklus'] * tk['s'] * tk['tf']); f0 = tk['geser'] / (su['siklus'] * tk['s'] * tk['tf'])
@@ -425,8 +430,6 @@ def main(vo_p, gw_p, keluar):
     taruh(deret([desis_lampu(1.6) * 6, kain(0.6, 0.4, 30)], 0.0, 1.6), A(45), -6, 0, 'shot 45: api lampu tersendat')
     taruh(denging(3.2, 0.05), A(50), -6, 0, 'shot 50: denging sesudah gelas pecah')
     taruh(jantung(5, 1.6, 0.9), A(61), -4, 0, 'shot 61: detak jantung ayah')
-    taruh(langkah(0.6, False, 61), A(61) + 0.15, -8, -0.2, 'shot 61: ayah mundur terseret')
-    taruh(langkah(0.5, False, 62), A(61) + 0.7, -9, -0.3)
     taruh(riak(3.5, 0.6, 63), A(62) + 0.3, -6, 0, 'shot 62: riak melingkar di kedung malam')
 
     # ======== DINAMIKA: hening sebelum kejut, teredam di adegan kenangan, diredam di bawah VO ========
@@ -455,7 +458,7 @@ def main(vo_p, gw_p, keluar):
     bus *= (gain * duck)[:, None]
     # tutup: memudar di ekor
     f = n_(2.0); bus[-f:] *= np.linspace(1, 0, f)[:, None]
-    bus = bus / (np.abs(bus).max() + 1e-9) * 0.7
+    bus = bus / (np.abs(bus).max() + 1e-9) * 0.7 * 10 ** (LATAR_DB / 20)
 
     # VO berjeda
     vo = sambung_vo(baca_audio(vo_p), g['jeda'])
