@@ -1,0 +1,88 @@
+# Daftar suara latar Lampor (seluruh video 2:27)
+
+Dibuat oleh scripts/suara_latar/lampor.py. Waktu sama dengan waktu video. Suasana tidak pernah hening; saat narator bicara suasana turun sampai 9 dB, dengung 5 dB, efek 2 dB. Campuran akhir -14 LUFS, puncak -1 dBFS.
+
+- 0:00.00 [suasana] subuh di desa: kicau burung jarang, angin pelan, gumam warga berdatangan jauh
+- 0:03.81 [efek] warga mengetuk pintu rumah kosong
+- 0:04.71 [efek] warga mengetuk pintu rumah kosong
+- 0:05.60 [suasana] dalam rumah pagi: nada ruang, kicau burung teredam di luar dinding
+- 0:05.70 [efek] daun pintu didorong dari luar, berderak tertahan palang (makin lemah)
+- 0:13.90 [efek] napas bayi tidur, pelan dan teratur (ikut naik-turun dada)
+- 0:16.18 [suasana] halaman pagi: burung, angin, gumam warga berkerumun
+- 0:19.99 [efek] langkah Jamin di halaman tanah
+- 0:20.85 [efek] langkah Jamin di halaman tanah
+- 0:21.71 [efek] langkah Jamin di halaman tanah
+- 0:22.57 [efek] langkah Jamin di halaman tanah
+- 0:28.27 [suasana] kilas balik sawah malam: jangkrik, kodok, angin
+- 0:36.82 [dengung] dengung rendah masuk saat rombongan berkafan muncul
+- 0:36.82 [suasana] rombongan terlihat: kodok dan jangkrik diam mendadak ("tanpa suara"), tinggal angin dan api obor
+- 0:39.54 [efek] ujung kafan menyapu rumput pematang (tanpa langkah kaki)
+- 0:41.01 [efek] api obor berkobar dan meletik dekat kamera
+- 0:43.18 [efek] pikulan keranda bambu berderit
+- 0:44.87 [dengung] dengung naik saat keranda melayang
+- 0:44.97 [efek] desir udara saat keranda terangkat sendiri
+- 0:45.37 [efek] keranda berderit di udara
+- 0:47.29 [suasana] kembali ke pagi: burung dan angin
+- 0:48.98 [efek] tongkat Mbah Wiryo menumpu lantai teras
+- 0:49.03 [efek] lincak bambu berderit saat Mbah bangkit
+- 0:49.08 [efek] kain baju Mbah bergesek
+- 0:52.12 [dengung] dengung tipis saat Mbah bergumam "Lampor"
+- 1:02.14 [dengung] dengung saat bayang rombongan lewat
+- 1:02.14 [suasana] malam: jangkrik, angin pelan, api obor rombongan lewat
+- 1:07.93 [efek] kafan rombongan berhenti berdesir
+- 1:09.48 [dengung] nada tipis melengking saat pengiring menoleh
+- 1:09.58 [efek] tudung kafan bergesek saat pengiring menoleh
+- 1:11.71 [suasana] malam desa: jangkrik, angin pelan, gemerisik daun
+- 1:12.21 [efek] pintu rumah ditutup di kejauhan (kiri)
+- 1:12.96 [efek] daun jendela kayu dirapatkan (kanan)
+- 1:13.61 [efek] pintu lain ditutup, lebih jauh
+- 1:13.92 [suasana] dalam rumah malam: jangkrik teredam, desis api teplok
+- 1:13.96 [efek] palang kayu diangkat dan digeser ke cagak
+- 1:15.66 [efek] palang menapak di cagak: "tok" kayu berat
+- 1:16.50 [efek] detak jam dinding (tik)
+- 1:17.50 [efek] detak jam dinding (tok)
+- 1:18.20 [dengung] dengung pelan (kentongan berayun sendiri)
+- 1:18.20 [suasana] kembali ke luar: jangkrik dan angin
+- 1:18.35 [efek] tali kentongan berderit
+- 1:18.40 [efek] kentongan beradu pelan dengan tiang tiap ujung ayunan (±0,35 detik sekali)
+- 1:21.38 [efek] kentongan dipukul (1), gema ke seluruh kampung
+- 1:22.14 [efek] kentongan dipukul (2), gema ke seluruh kampung
+- 1:22.89 [efek] kentongan dipukul (3), gema ke seluruh kampung
+- 1:23.65 [efek] kentongan dipukul (4), gema ke seluruh kampung
+- 1:25.03 [efek] kawat teplok di pos ronda berderit pelan
+- 1:27.75 [efek] lantai papan pos ronda berderit saat Jamin bangkit
+- 1:27.78 [efek] sarung bergesek
+- 1:28.56 [efek] pentung menyentuh tiang
+- 1:29.14 [dengung] dengung naik saat perempuan berdiri di jalan
+- 1:29.14 [suasana] perempuan terlihat: jangkrik berhenti mendadak
+- 1:34.71 [efek] rambut dan kebaya bergesek pelan saat menoleh
+- 1:36.86 [dengung] nada tipis melengking di wajah pucat perempuan
+- 1:44.87 [suasana] keranda melayang: angin sedikit lebih kencang (suasana mencekam)
+- 1:44.92 [efek] lengan perempuan terayun menunjuk (desir kain)
+- 1:45.47 [efek] keranda bambu berderit pelan di udara
+- 1:47.21 [efek] kain penutup keranda berkibar
+- 1:47.91 [efek] keranda berderit lagi
+- 1:49.71 [efek] kain keranda tersingkap perlahan
+- 1:50.06 [efek] desir naik menjelang kain terbuka
+- 1:51.48 [efek] hentakan rendah saat kain terbuka penuh
+- 1:51.54 [dengung] dengung paling kuat saat kain keranda tersingkap
+- 1:51.94 [efek] sarung Jamin berkibar saat lari
+- 1:52.15 [efek] langkah lari Jamin
+- 1:52.67 [efek] langkah lari Jamin
+- 1:53.19 [efek] langkah lari Jamin
+- 1:53.70 [efek] langkah lari Jamin
+- 1:54.22 [efek] langkah lari Jamin
+- 1:54.66 [suasana] pagi: burung, angin, gumam warga di pos ronda
+- 2:02.56 [dengung] dengung kembali di jalan berkabut
+- 2:02.56 [suasana] malam berkabut: jangkrik jarang, angin
+- 2:02.76 [efek] langkah samar di ujung jalan berkabut, bergema jauh
+- 2:07.66 [suasana] dalam rumah Pak Kades: nada ruang, desis teplok
+- 2:09.92 [dengung] nada tipis saat bayang kaki di celah pintu
+- 2:10.02 [efek] daun pintu bergetar pelan tertahan palang
+- 2:12.65 [suasana] beranda malam: jangkrik, angin
+- 2:20.65 [dengung] dengung naik saat tangan mengetuk pintu
+- 2:20.80 [efek] tangan kurus mengetuk pintu (1)
+- 2:21.43 [efek] tangan kurus mengetuk pintu (2)
+- 2:22.05 [efek] tangan kurus mengetuk pintu (3)
+- 2:22.68 [efek] tangan kurus mengetuk pintu (4)
+- 2:22.96 [suasana] penutup: jangkrik dan angin, memudar sampai akhir

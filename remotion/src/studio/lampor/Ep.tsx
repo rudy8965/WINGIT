@@ -579,7 +579,7 @@ const Penutup: React.FC<SP> = ({ t }) => { const pal = PL.larut;
 // ───────────────────────── STORYBOARD ─────────────────────────
 const malamT = { pal: 'malam', sumber: 'teplok', lampu: [860, 980] };
 export const LAMPOR: Cerita = {
-  id: 'lampor', judul: 'Lampor', fps: 60, audio: 'vo/lampor.wav', ekor: 1.4,
+  id: 'lampor', judul: 'Lampor', fps: 60, audio: 'vo/lampor-campur.mp3', ekor: 1.4,
   kalimat: KALIMAT, gaib: ['SuaraJamin'], label: { Jamin: 'JAMIN', Kades: 'PAK KADES', Mbah: 'MBAH WIRYO', Perempuan: 'PEREMPUAN' },
   sets: { DesaPagi, TigaRumah, PintuKunci, MejaSaji, BayiKamar, BayiDekatSet, WargaBingung, JaminMaju, Kepala, JaminKades, SawahMalamJauh, RombonganPematang, KakiRombongan, PembawaObor, PemikulKeranda, KerandaMelayang,
     MbahTeras, KadesMbah, MbahJawab, PintuJangan, RombonganBerhenti, KerudungNoleh, DesaMalam, PalangPintu, JamSet, KentonganUjung, KentonganSet, PosRondaSet, JaminBerdiri, PerempuanJalan, PerempuanNoleh, WajahSet,
