@@ -1,0 +1,12 @@
+1: frame 0
+2: frame 0
+3: frame 0
+4: frame 0
+5: frame 0
+6: frame 0
+7: frame 1
+8: frame 1
+9: frame 1
+10: frame 1
+11: frame 1
+12: frame 1
