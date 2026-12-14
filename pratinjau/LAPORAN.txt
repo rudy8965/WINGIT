@@ -1,3 +1,3 @@
-2026-12-14T11:40:58.186Z
-OK   ContohIrama {"komposisi":"ContohIrama","klip":[0,2173],"skala":0.5,"konkurensi":4}
-OK   ContohIrama {"komposisi":"ContohIrama","lembar":16,"skala":0.3}
+2026-12-14T12:03:37.638Z
+OK   LembarAsetStudio2 {"komposisi":"LembarAsetStudio2","still":[30],"skala":1}
+OK   LembarAsetStudio {"komposisi":"LembarAsetStudio","still":[30],"skala":1}
