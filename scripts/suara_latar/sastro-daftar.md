@@ -1,0 +1,83 @@
+# Daftar suara latar Kuburan di Belakang Rumah (seluruh video 2:22)
+
+Dibuat oleh scripts/suara_latar/sastro.py, semua bunyi disintesis baru (tanpa sampel luar). Waktu sama dengan waktu video. Saat narator bicara suasana turun sampai 9 dB, dengung 5 dB, efek 2 dB. Campuran akhir -14 LUFS, puncak -1,3 dBFS.
+
+- 0:00.00 [suasana] malam di kebun belakang: jangkrik, angin pelan, gemerisik daun nangka
+- 0:03.80 [suasana] kamar bersalin: nada ruang, desis senthir, jangkrik teredam di luar dinding gedek
+- 0:04.00 [efek] napas bayi dalam bedong, pelan
+- 0:05.48 [suasana] kembali ke kebun malam: jangkrik, angin, desis senthir di tanah
+- 0:05.53 [efek] cangkul Pak Sastro menghantam tanah (tiap ayunan, ±1,5 detik sekali) dan tanah terlempar
+- 0:08.21 [efek] mata cangkul menghantam tanah berakar (dekat) (tiap ayunan, ±1,5 detik sekali) dan tanah terlempar
+- 0:10.17 [suasana] pagi: kicau burung, angin pelan
+- 0:10.37 [efek] langkah kecil anak-anak berlari di halaman
+- 0:13.90 [dengung] dengung rendah: untuk siapa kuburan itu?
+- 0:13.90 [suasana] tiga kubur berkabut: jangkrik jarang, angin lebih terasa
+- 0:17.86 [suasana] malam kebun: jangkrik, angin, daun (berlanjut sampai shot 29 kecuali kilas balik)
+- 0:17.91 [efek] cangkul terdengar jauh di bawah nangka (tiap ayunan, ±1,5 detik sekali) dan tanah terlempar
+- 0:17.91 [efek] pintu belakang berderit pelan
+- 0:20.02 [efek] daun pisang tersibak Wawan
+- 0:20.07 [efek] cangkul makin dekat saat Wawan menembus rumpun pisang (tiap ayunan, ±1,5 detik sekali) dan tanah terlempar
+- 0:20.47 [efek] langkah Wawan di tanah kebun
+- 0:21.89 [efek] cangkul di dalam lubang sepinggang (tiap ayunan, ±1,5 detik sekali) dan tanah terlempar
+- 0:27.29 [efek] Pak Sastro buru-buru menimbun lubang: tanah dikeruk dan dijatuhkan berulang
+- 0:33.93 [dengung] dengung tipis saat Wawan menunjuk deretan kubur
+- 0:34.78 [efek] langkah Pak Sastro di antara kubur (jauh)
+- 0:43.27 [suasana] kilas balik (sepia): suara teredam seperti dari jauh
+- 0:46.54 [suasana] kilas balik makam: angin dan jangkrik teredam
+- 0:47.40 [efek] langkah Pak Sastro membawa kafan (kilas balik, teredam)
+- 0:49.09 [efek] Pak Sastro menggeleng (desir kain)
+- 0:50.58 [dengung] dengung saat "Siapa bilang adikmu meninggal?"
+- 0:54.28 [efek] pintu belakang terbuka tiba-tiba, engsel berderit
+- 0:55.91 [efek] daun pintu membentur dinding
+- 0:56.25 [efek] isak tangis Ibu saat keluar rumah
+- 0:58.89 [efek] Ibu menarik lengan baju Pak Sastro
+- 1:01.70 [efek] isak Ibu (sela kalimat)
+- 1:06.00 [suasana] emper malam: jangkrik teredam, desis senthir
+- 1:08.50 [suasana] nyala senthir dekat: api mendesis dan meletik
+- 1:08.80 [efek] sumbu senthir meletik
+- 1:10.58 [suasana] kilas balik pasangan muda: ruang teredam, burung samar di luar
+- 1:12.95 [suasana] senja menuju gubuk dukun: angin, burung sore jauh
+- 1:13.95 [efek] langkah pasangan di jalan senja (sangat jauh)
+- 1:14.78 [dengung] dengung masuk di gubuk dukun, naik saat jabat tangan
+- 1:14.78 [suasana] dalam gubuk dukun: nada ruang, bara pedupaan
+- 1:18.94 [efek] tangan dukun dan Pak Sastro bertemu (desir kain)
+- 1:19.24 [efek] hentakan rendah pelan: perjanjian disepakati
+- 1:21.44 [efek] dukun melepas tangan
+- 1:25.74 [suasana] liang kubur: angin pelan dari atas
+- 1:27.95 [dengung] dengung naik: kafan kecil masih bernapas
+- 1:28.05 [efek] napas pelan dari balik kafan (ikut naik-turun kain)
+- 1:29.61 [dengung] nada tipis melengking: tangan kecil dari celah papan
+- 1:29.70 [efek] papan berderit saat tangan kecil menjulur
+- 1:29.76 [efek] tanah berjatuhan dari celah
+- 1:31.33 [efek] gemuruh tanah rendah saat kamera turun ke ruang bawah rumah
+- 1:33.54 [suasana] dapur: nada ruang, api tungku, jangkrik teredam
+- 1:33.74 [efek] baju Wawan berkibar saat lari
+- 1:34.44 [efek] langkah lari Wawan masuk dapur
+- 1:34.81 [efek] langkah berikutnya, berhenti
+- 1:35.88 [efek] linggis menekan papan, kayu berderit tiap dorongan
+- 1:37.38 [efek] papan lantai berderit terungkit
+- 1:37.83 [efek] paku berkarat tercabut (decit logam)
+- 1:38.22 [efek] paku kedua tercabut
+- 1:38.69 [efek] papan terlepas
+- 1:38.88 [efek] papan diletakkan di lantai
+- 1:39.26 [efek] udara dingin berhembus dari lubang
+- 1:42.00 [dengung] dengung di tangga ruang bawah
+- 1:42.00 [suasana] ruang bawah tanah: gema rendah tertutup, tetes air
+- 1:42.70 [efek] tetes air jatuh di ruang bawah tanah (tiap 2-3 detik)
+- 1:42.80 [efek] anak tangga kayu berderit tiap pijakan Wawan
+- 1:45.42 [dengung] nada tipis di wajah anak yang tersorot
+- 1:49.08 [efek] saklar senter diklik, sorot menyala
+- 1:53.33 [efek] anak berdiri, tikar pandan berkeresek
+- 1:53.38 [efek] tikar pandan bergesek
+- 1:58.02 [efek] napas Wawan pendek dan gemetar
+- 2:00.49 [efek] lengan anak terayun menunjuk
+- 2:02.19 [dengung] nada tipis dan dengung naik saat Ibu terlihat berdiri di belakang Wawan
+- 2:07.06 [efek] langkah berat Pak Sastro di anak tangga atas
+- 2:07.16 [efek] tangga berderit di bawah Pak Sastro
+- 2:11.89 [efek] Wawan berbalik cepat, sorot senter menyapu
+- 2:13.12 [suasana] wajah Ibu: ruang bawah makin hening
+- 2:14.96 [dengung] dengung naik saat Ibu mulai tersenyum
+- 2:15.01 [efek] desir naik saat Ibu perlahan tersenyum
+- 2:17.30 [dengung] dengung paling kuat dan nada melengking saat wajah berubah
+- 2:17.33 [efek] hentakan rendah saat wajah mulai berubah
+- 2:17.70 [efek] kulit wajah retak sedikit demi sedikit, makin rapat dan keras
