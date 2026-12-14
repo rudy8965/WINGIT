@@ -1,6 +1,18 @@
 {
  "pekerjaan": [
-  { "komposisi": "ContohIrama", "klip": [0, 2173], "skala": 0.5, "konkurensi": 4 },
-  { "komposisi": "ContohIrama", "lembar": 16, "skala": 0.3 }
+  {
+   "komposisi": "LembarAsetStudio2",
+   "still": [
+    30
+   ],
+   "skala": 1 
+  },
+  {
+   "komposisi": "LembarAsetStudio",
+   "still": [
+    30
+   ],
+   "skala": 1 
+  }
  ]
 }
