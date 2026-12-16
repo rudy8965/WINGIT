@@ -51,6 +51,8 @@ import { CeritaIramaVideo, durasiIrama } from './studio/irama/CeritaIrama';
 import { CONTOH_IRAMA } from './studio/irama/contoh/Ep';
 import { KEDUNG } from './studio/kedung/Ep';
 import { SampulKedung } from './studio/kedung/Sampul';
+import { KEDUNG3 } from './studio/kedung3/Ep';
+import { SampulKedung3 } from './studio/kedung3/Sampul';
 import { SampulSastro } from './studio/sastro/Sampul';
 import { LembarAset } from './studio/LembarAset';
 import { LembarAset2 } from './studio/LembarAset2';
@@ -61,6 +63,7 @@ const SastroEp: React.FC = () => <CeritaVideo c={SASTRO} />;
 const ContohVisualEp: React.FC = () => <CeritaVideo c={CONTOH_VISUAL} />;
 const ContohIramaEp: React.FC = () => <CeritaIramaVideo c={CONTOH_IRAMA} />;
 const KedungEp: React.FC = () => <CeritaIramaVideo c={KEDUNG} />;
+const Kedung3Ep: React.FC = () => <CeritaIramaVideo c={KEDUNG3} />;
 import { SiulEp, SIUL_DUR } from './siul/Ep';
 import { Composition, staticFile } from 'remotion';
 import { TokohTest } from './kelir/TokohTest';
@@ -162,6 +165,8 @@ export const Root: React.FC = () => (
     <Composition id="ContohIrama" component={ContohIramaEp} durationInFrames={Math.round(durasiIrama(CONTOH_IRAMA) * 60)} fps={60} width={1080} height={1920} />
     <Composition id="Kedung" component={KedungEp} durationInFrames={Math.round(durasiIrama(KEDUNG) * 60)} fps={60} width={1080} height={1920} />
     <Composition id="SampulKedung" component={SampulKedung} durationInFrames={1} fps={60} width={1080} height={1920} />
+    <Composition id="Kedung3" component={Kedung3Ep} durationInFrames={Math.round(durasiIrama(KEDUNG3) * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="SampulKedung3" component={SampulKedung3} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="SampulSastro" component={SampulSastro} durationInFrames={1} fps={60} width={1080} height={1920} />
     <Composition id="LembarAsetStudio" component={LembarAset} durationInFrames={120} fps={60} width={1080} height={1920} />
     <Composition id="LembarAsetStudio2" component={LembarAset2} durationInFrames={120} fps={60} width={1080} height={1920} />
