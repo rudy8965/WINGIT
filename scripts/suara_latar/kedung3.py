@@ -125,6 +125,16 @@ def api_obor(d, seed=6):
     return y * 0.25
 
 
+def api_lembut(d, seed=6):
+    """api berderak yang lembut: gemuruh api rendah + derak jarang yang naik-turun halus (bukan klik tajam).
+    Pengganti api_obor di part 3, karena derak api_obor terdengar seperti "krek krek" kasar (keluhan Xb 16 Des)."""
+    n = n_(d); r = np.random.default_rng(seed); y = saring(warna(n, 2), 60, 420) * 0.25 * lfo(n, 2.3, 0.4)
+    for _ in range(int(d * 1.5)):
+        L = n_(r.uniform(0.015, 0.035)); i = r.integers(0, n - L)
+        y[i:i + L] += saring(r.standard_normal(L), 400, 2000) * r.uniform(0.02, 0.06) * np.hanning(L)
+    return saring(y, None, 3000) * 0.25
+
+
 def dengung(d, gelap=0.5, dingin=0.0, seed=7):
     n = n_(d); t = np.arange(n) / SR; r = np.random.default_rng(seed)
     y = sum(a * np.sin(2 * np.pi * f * t + r.uniform(0, 6)) for f, a in [(41, 1), (41.7, 0.8), (82.3, 0.35), (123.4, 0.15)])
@@ -371,7 +381,7 @@ def api_menyala(kuat=0.7, seed=0):
     """minyak tumpah menyala: hembus rendah (whoosh) lalu derak api"""
     r = np.random.default_rng(seed); n = n_(1.8); t = np.arange(n) / SR
     y = saring(warna(n, 2), 80, 900) * lonceng(n, 0.15) * 0.9 + saring(r.standard_normal(n), 900, 4000) * lonceng(n, 0.2) * 0.25
-    y = y[:n] + api_obor(1.8, seed) * np.minimum(1, t / 0.4) * 2.5
+    y = y[:n] + api_lembut(1.8, seed) * np.minimum(1, t / 0.4) * 2.5
     return y * kuat
 
 
@@ -481,7 +491,7 @@ def main(vo_p, gw_p, keluar):
     suasana(sungai, 1, 21, -5, 'air kedung malam, gemericik di batu', gelembung=4.0)
     suasana(jangkrik, 1, 37, -6, 'jangkrik malam', n=6)
     suasana(kodok, 1, 37, -2, 'kodok di tepi kedung')
-    suasana(api_obor, 1, 19, -5, 'api obor tancap berderak')
+    suasana(api_lembut, 1, 19, -12, 'api obor tancap, derak lembut')
     suasana(dengung, 1, 21, -4, 'dengung rendah mencekam', gelap=0.6)
     suasana(angin, 3, 21, -8, 'angin pelan di rumpun bambu', kuat=0.3)
     suasana(dengung, 14, 21, -2, 'dengung dingin saat air menjadi tenang', gelap=0.8, dingin=0.6)
@@ -490,7 +500,7 @@ def main(vo_p, gw_p, keluar):
     suasana(desis_lampu, 24, 37, 2, 'desis lampu minyak ayah')
     suasana(dengung, 22, 37, -4, 'dengung saat ayah datang dan rahasia terbuka', gelap=0.7)
     # lampu jatuh menyala di batu, arwah muncul (39-88, di luar kenangan)
-    suasana(api_obor, 46, 88, -3, 'api minyak lampu yang jatuh berderak')
+    suasana(api_lembut, 46, 88, -12, 'api minyak lampu yang jatuh, derak lembut')
     suasana(sungai, 39, 88, -9, 'air kedung')
     suasana(jangkrik, 39, 53, -10, 'jangkrik makin jarang', n=3)
     suasana(dengung, 39, 53, -3, 'dengung tegang', gelap=0.8)
