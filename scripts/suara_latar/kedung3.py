@@ -118,21 +118,7 @@ def angin(d, kuat=0.3, seed=5):
     return (saring(warna(n, 2), 120, 900) * 0.6 + saring(warna(n, 0), 1800, 6500) * 0.12 * hembus) * hembus * kuat * 0.35
 
 
-def api_obor(d, seed=6):
-    n = n_(d); r = np.random.default_rng(seed); y = saring(warna(n, 2), 60, 420) * 0.25 * lfo(n, 2.3, 0.4)
-    for _ in range(int(d * 14)):
-        L = n_(r.uniform(0.002, 0.008)); i = r.integers(0, n - L); y[i:i + L] += saring(r.standard_normal(L), 1500, 7000) * r.uniform(0.1, 0.5) * np.linspace(1, 0, L)
-    return y * 0.25
-
-
-def api_lembut(d, seed=6):
-    """api berderak yang lembut: gemuruh api rendah + derak jarang yang naik-turun halus (bukan klik tajam).
-    Pengganti api_obor di part 3, karena derak api_obor terdengar seperti "krek krek" kasar (keluhan Xb 16 Des)."""
-    n = n_(d); r = np.random.default_rng(seed); y = saring(warna(n, 2), 60, 420) * 0.25 * lfo(n, 2.3, 0.4)
-    for _ in range(int(d * 1.5)):
-        L = n_(r.uniform(0.015, 0.035)); i = r.integers(0, n - L)
-        y[i:i + L] += saring(r.standard_normal(L), 400, 2000) * r.uniform(0.02, 0.06) * np.hanning(L)
-    return saring(y, None, 3000) * 0.25
+# Derak api (api_obor / api_lembut) sengaja tidak ada: Xb minta dihapus dan jangan pernah dipakai lagi (16 Des).
 
 
 def dengung(d, gelap=0.5, dingin=0.0, seed=7):
@@ -151,8 +137,6 @@ def ruang(d, seed=8):
 def desis_lampu(d, seed=9):
     n = n_(d); r = np.random.default_rng(seed)
     y = saring(warna(n, 0), 1800, 5500) * 0.006 * lfo(n, 7.3, 0.4) + saring(warna(n, 2), 70, 260) * 0.02 * lfo(n, 3.1, 0.5)
-    for _ in range(int(d * 1.5)):
-        L = n_(0.006); i = r.integers(0, n - L); y[i:i + L] += saring(r.standard_normal(L), 1200, 6000) * 0.03 * np.linspace(1, 0, L)
     return y
 
 
@@ -368,20 +352,17 @@ def mengembang(d=1.6, kuat=0.5, tinggi=False, seed=0):
 
 
 def api_padam(kuat=0.6, seed=0):
-    """desis api obor padam ke air, lalu derak bara"""
+    """desis api obor padam ke air (tanpa derak, permintaan Xb 16 Des)"""
     r = np.random.default_rng(seed); n = n_(1.6); t = np.arange(n) / SR
     y = saring(r.standard_normal(n), 2500, 9000) * np.exp(-t / 0.35) * np.minimum(1, t / 0.02) * 0.7
     y += saring(r.standard_normal(n), 300, 1500) * np.exp(-t / 0.2) * 0.3
-    for _ in range(10):
-        L = n_(0.005); i = r.integers(n_(0.3), n - L); y[i:i + L] += saring(r.standard_normal(L), 1500, 7000) * 0.25 * np.linspace(1, 0, L)
     return y * kuat
 
 
 def api_menyala(kuat=0.7, seed=0):
-    """minyak tumpah menyala: hembus rendah (whoosh) lalu derak api"""
+    """minyak tumpah menyala: hembus rendah (whoosh) saja, tanpa derak api"""
     r = np.random.default_rng(seed); n = n_(1.8); t = np.arange(n) / SR
     y = saring(warna(n, 2), 80, 900) * lonceng(n, 0.15) * 0.9 + saring(r.standard_normal(n), 900, 4000) * lonceng(n, 0.2) * 0.25
-    y = y[:n] + api_lembut(1.8, seed) * np.minimum(1, t / 0.4) * 2.5
     return y * kuat
 
 
@@ -491,7 +472,6 @@ def main(vo_p, gw_p, keluar):
     suasana(sungai, 1, 21, -5, 'air kedung malam, gemericik di batu', gelembung=4.0)
     suasana(jangkrik, 1, 37, -6, 'jangkrik malam', n=6)
     suasana(kodok, 1, 37, -2, 'kodok di tepi kedung')
-    suasana(api_lembut, 1, 19, -12, 'api obor tancap, derak lembut')
     suasana(dengung, 1, 21, -4, 'dengung rendah mencekam', gelap=0.6)
     suasana(angin, 3, 21, -8, 'angin pelan di rumpun bambu', kuat=0.3)
     suasana(dengung, 14, 21, -2, 'dengung dingin saat air menjadi tenang', gelap=0.8, dingin=0.6)
@@ -500,7 +480,6 @@ def main(vo_p, gw_p, keluar):
     suasana(desis_lampu, 24, 37, 2, 'desis lampu minyak ayah')
     suasana(dengung, 22, 37, -4, 'dengung saat ayah datang dan rahasia terbuka', gelap=0.7)
     # lampu jatuh menyala di batu, arwah muncul (39-88, di luar kenangan)
-    suasana(api_lembut, 46, 88, -12, 'api minyak lampu yang jatuh, derak lembut')
     suasana(sungai, 39, 88, -9, 'air kedung')
     suasana(jangkrik, 39, 53, -10, 'jangkrik makin jarang', n=3)
     suasana(dengung, 39, 53, -3, 'dengung tegang', gelap=0.8)

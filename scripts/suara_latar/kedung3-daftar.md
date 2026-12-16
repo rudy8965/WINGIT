@@ -5,7 +5,6 @@ Waktu = detik di video (sudah termasuk jeda tahan/hening). Semua bunyi dibuat de
 | Detik | Lapisan | Bunyi |
 |---|---|---|
 | 0.00 | suasana | air kedung malam, gemericik di batu (sampai 41.1 s) |
-| 0.00 | suasana | api obor tancap, derak lembut (sampai 37.0 s) |
 | 0.00 | suasana | dengung rendah mencekam (sampai 41.1 s) |
 | 0.00 | suasana | jangkrik malam (sampai 69.7 s) |
 | 0.00 | suasana | kodok di tepi kedung (sampai 69.7 s) |
@@ -41,7 +40,6 @@ Waktu = detik di video (sudah termasuk jeda tahan/hening). Semua bunyi dibuat de
 | 78.76 | efek | shot 42: tubuh tercebur ke air |
 | 81.37 | efek | shot 44: cipratan air |
 | 82.97 | efek | shot 45: gagang lampu lepas dari tangan |
-| 83.05 | suasana | api minyak lampu yang jatuh, derak lembut (sampai 161.5 s) |
 | 83.40 | efek | shot 46: kaca semprong pecah |
 | 83.55 | efek | shot 46: minyak tumpah menyala |
 | 83.81 | efek | shot 47: denging sesudah kaca pecah |
